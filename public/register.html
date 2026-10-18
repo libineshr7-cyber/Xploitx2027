@@ -4,102 +4,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registration | XPLOITX 2.0 BETA - 24-Hour Cybersecurity CTF</title>
-    <meta name="description" content="Register your team for XPLOITX 2.0 BETA, 24-Hour Cybersecurity Capture The Flag competition at Prathyusha Engineering College on 8th - 9th October 2026.">
+    <title>Registration | XPLOITX 2027 - International 24-Hour Cybersecurity CTF</title>
+    <meta name="description" content="Register your team for XPLOITX 2027, International 24-Hour Cybersecurity Capture The Flag competition at Prathyusha Engineering College in February 2027.">
 
-    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cinzel+Decorative:wght@700;900&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    
-    <link rel="stylesheet" href="styles.css?v=2.6">
+    <link rel="stylesheet" href="styles.css?v=3.6">
     <link rel="stylesheet" href="register.css?v=2.6">
     <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
     <link rel="apple-touch-icon" href="Favicon.jpeg">
+  <script src="tailwind.min.js"></script>
 </head>
 
-<body>
+<body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
 
-    
-    <canvas id="cyber-canvas"></canvas>
-    <div class="cyber-scanline-overlay"></div>
-    <div class="circuit-grid-overlay"></div>
-
-    
-    <header class="college-header-wrapper">
-        <div class="college-info-block">
-            <img src="PEC Logo.png" alt="Prathyusha Engineering College Logo" class="pec-logo-img">
-            <div class="college-text-details">
-                <h1 class="header-college-title">PRATHYUSHA ENGINEERING COLLEGE</h1>
-                <div class="header-college-subtitle">(AN AUTONOMOUS INSTITUTION)</div>
-                <div class="header-accreditation-text">
-                    Approved by AICTE & Affiliated to Anna University, NAAC "A" Grade Accredited Institution<br>
-                    National Board of Accreditation (NBA) Accredited Programmes
-                </div>
-            </div>
+        <!-- TOP INSTITUTIONAL COLLEGE HEADER (CLEAN SWISS LIGHT 3-TIER ARCHITECTURE) -->
+  <header class="swiss-institutional-header" role="banner">
+    <!-- Tier 1: College Branding Strip -->
+    <div class="swiss-college-branding">
+      <div class="swiss-branding-container">
+        <a href="https://prathyusha.edu.in" target="_blank" rel="noopener noreferrer" class="swiss-college-seal-link" title="Prathyusha Engineering College - Estd. 2001">
+          <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="64" height="64" />
+        </a>
+        <div class="swiss-college-details">
+          <div class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</div>
+          <div class="swiss-college-autonomous">(AN AUTONOMOUS INSTITUTION)</div>
+          <div class="swiss-college-accreditation">
+            <span class="accred-line">Approved by AICTE &amp; Affiliated to Anna University, NAAC "A" Grade Accredited Institution</span>
+            <span class="accred-line-sep">•</span>
+            <span class="accred-line">National Board of Accreditation (NBA) Accredited Programmes</span>
+          </div>
         </div>
-
-        
-        <div class="logo-marquee-container">
-            <div class="logo-marquee-content">
-                <img src="tag.png" alt="Accreditation Logos">
-                <img src="tag.png" alt="Accreditation Logos">
-                <img src="tag.png" alt="Accreditation Logos">
-                <img src="tag.png" alt="Accreditation Logos">
-            </div>
-        </div>
-
-        
-        <div class="news-marquee-container">
-            <div class="news-marquee-content">
-                <a href="register.html">
-                    <span>🔥 EARLY BIRD OFFER EXTENDED: ₹150 / HEAD • 📢 REGISTRATION DEADLINE EXTENDED TO 07 OCTOBER 2026 • XPLOITX 2.0 BETA • 24-HOUR OFFLINE CYBERSECURITY CTF • 08 - 09 OCTOBER 2026 • PRATHYUSHA ENGINEERING COLLEGE • REGISTER NOW • </span>
-                    <span>🔥 EARLY BIRD OFFER EXTENDED: ₹150 / HEAD • 📢 REGISTRATION DEADLINE EXTENDED TO 07 OCTOBER 2026 • XPLOITX 2.0 BETA • 24-HOUR OFFLINE CYBERSECURITY CTF • 08 - 09 OCTOBER 2026 • PRATHYUSHA ENGINEERING COLLEGE • REGISTER NOW • </span>
-                </a>
-            </div>
-        </div>
-    </header>
-
-    
-    <nav class="navbar" id="navbar">
-        <div class="container nav-container">
-            <ul class="nav-links" id="nav-links-menu">
-                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> HOME</a></li>
-                <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> ABOUT</a></li>
-                <li><a href="rules.html" class="nav-link"><i class="fas fa-gavel"></i> RULES</a></li>
-                <li><a href="prizes.html" class="nav-link"><i class="fas fa-trophy"></i> PRIZES</a></li>
-                <li><a href="register.html" class="nav-link active"><i class="fas fa-user-plus"></i> REGISTER</a></li>
-            </ul>
-
-            <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu">
-                <i class="fas fa-ellipsis-v"></i>
-            </button>
-        </div>
-    </nav>
-
-    <!-- DEPARTMENT OF CYBER SECURITY BANNER -->
-    <div class="department-bar">
-        <div class="container department-bar-inner">
-            <span class="dept-accent-line left"></span>
-            <div class="department-badge">
-                <i class="fas fa-shield-alt dept-shield-icon"></i>
-                <span class="dept-title">DEPARTMENT OF CYBER SECURITY</span>
-            </div>
-            <span class="dept-accent-line right"></span>
-        </div>
+      </div>
     </div>
+
+    <!-- Tier 2: Institutional & Partner Logo Strip -->
+    <div class="swiss-partner-strip">
+      <div class="swiss-partner-container">
+        <img src="Header(2nd).jpeg" alt="Institutional Accreditations &amp; Recognitions: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" />
+      </div>
+    </div>
+
+    <!-- Tier 3: XPLOITX Event Ticker -->
+    <div class="swiss-event-ticker" role="region" aria-label="Event Announcements">
+      <div class="swiss-ticker-track">
+        <div class="swiss-ticker-group">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+        <div class="swiss-ticker-group" aria-hidden="true">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+        <div class="swiss-ticker-group" aria-hidden="true">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SWISS LIGHT TOP NAVIGATION (RESPONSIVE WHITE NAVBAR) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.05)] py-2.5 sm:py-3 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Left: XPLOITX Logo -->
+      <a href="index.html" class="flex items-center group focus:outline-none" aria-label="XPLOITX Home">
+        <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
+      </a>
+
+      <!-- Center: Navigation Links to Separate Pages (Desktop) -->
+      <nav class="hidden lg:flex items-center bg-slate-50 border border-slate-200/90 rounded-full px-6 py-2 space-x-6 text-[13.5px] font-semibold text-slate-700">
+        <a href="index.html" class="hover:text-slate-950 transition-colors py-1">Home</a>
+        <a href="about.html" class="hover:text-slate-950 transition-colors py-1">About</a>
+        <a href="challenges.html" class="hover:text-slate-950 transition-colors py-1">Challenges</a>
+        <a href="schedule.html" class="hover:text-slate-950 transition-colors py-1">Schedule</a>
+        <a href="rules.html" class="hover:text-slate-950 transition-colors py-1">Rulebook</a>
+        <a href="leaderboard.html" class="hover:text-slate-950 transition-colors py-1">Leaderboard</a>
+        <a href="gallery.html" class="hover:text-slate-950 transition-colors py-1">Gallery</a>
+        <a href="prizes.html" class="hover:text-slate-950 transition-colors py-1">Prizes</a>
+        <a href="faq.html" class="hover:text-slate-950 transition-colors py-1">FAQ</a>
+      </nav>
+
+      <!-- Right: Login, Register, & Mobile Hamburger -->
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <a href="attendance.html" class="hidden sm:inline-flex px-4 sm:px-5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm transition shadow-sm">
+          Login
+        </a>
+        <a href="register.html" class="px-3.5 sm:px-5 py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_6px_20px_rgba(0,230,118,0.4)] hover:shadow-[0_8px_25px_rgba(0,230,118,0.6)]">
+          Register
+        </a>
+        <!-- Mobile Hamburger Button -->
+        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none" aria-label="Toggle navigation menu">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-OUT NAVIGATION DRAWER -->
+  <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-nav-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
+    <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div class="flex items-center">
+            <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-10 sm:h-12 w-auto object-contain" />
+          </div>
+          <button id="mobile-nav-close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition">✕</button>
+        </div>
+
+        <nav class="mt-5 flex flex-col space-y-1.5 text-sm font-semibold">
+          <a href="index.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-home text-blue-600 text-xs"></i> Home
+          </a>
+          <a href="about.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-info-circle text-slate-400 text-xs"></i> About
+          </a>
+          <a href="challenges.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-flag text-emerald-500 text-xs"></i> Challenges
+          </a>
+          <a href="schedule.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-calendar-alt text-blue-500 text-xs"></i> Schedule
+          </a>
+          <a href="rules.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-book text-red-500 text-xs"></i> Rulebook
+          </a>
+          <a href="gallery.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-images text-purple-500 text-xs"></i> Gallery
+          </a>
+          <a href="prizes.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-trophy text-amber-500 text-xs"></i> Prizes
+          </a>
+          <a href="faq.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-question-circle text-teal-500 text-xs"></i> FAQ
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-5 border-t border-slate-100 space-y-2">
+        <a href="attendance.html" class="block w-full py-2.5 text-center rounded-xl border border-slate-300 font-semibold text-slate-800 text-xs sm:text-sm hover:bg-slate-50 transition">
+          Team Portal Login
+        </a>
+        <a href="register.html" class="block w-full py-2.5 text-center rounded-xl bg-xGreen font-bold text-slate-950 text-xs sm:text-sm shadow-[0_4px_16px_rgba(0,230,118,0.35)] hover:bg-xGreenDark transition">
+          Register Now →
+        </a>
+      </div>
+    </div>
+  </div>
 
     <div class="registration-wrapper">
 
         
         <div class="hud-hero-brand">
             <div class="hero-logo-container">
-                <img src="xploitx_logo.png" alt="XPLOITX 2.0 BETA Logo" class="hud-main-logo">
+                <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="hud-main-logo">
             </div>
             <div class="hud-event-subtitle">
-                24-HOUR OFFLINE CYBERSECURITY CTF
+                24-HOUR INTERNATIONAL HYBRID CYBERSECURITY CTF
             </div>
         </div>
 
@@ -120,7 +200,7 @@
                     
                     <div class="mission-item">
                         <div class="mission-key">TARGET</div>
-                        <div class="mission-val">24-HOUR OFFLINE CTF</div>
+                        <div class="mission-val">24-HOUR HYBRID CTF</div>
                     </div>
                     
                     <div class="mission-item">
@@ -129,8 +209,8 @@
                     </div>
 
                     <div class="mission-item">
-                        <div class="mission-key">VENUE</div>
-                        <div class="mission-val text-gold">PRATHYUSHA ENG. COLLEGE</div>
+                        <div class="mission-key">ARENA</div>
+                        <div class="mission-val text-gold">ONLINE + PEC CHENNAI</div>
                     </div>
                     
                     <div class="mission-item">
@@ -226,7 +306,7 @@
                                         <i class="fas fa-flag form-icon-hud"></i> EVENT FORMAT <span class="req">*</span>
                                     </label>
                                     <div class="input-wrapper-hud">
-                                        <input type="text" id="eventName" name="event" value="XPLOITX 2.0 BETA - 24-Hour CTF" readonly class="readonly-input">
+                                        <input type="text" id="eventName" name="event" value="XPLOITX 2027 - International Hybrid CTF" readonly class="readonly-input">
                                     </div>
                                 </div>
                             </div>
@@ -361,9 +441,9 @@
                             <div class="payment-grid-hud">
                                 
                                 <div class="payment-qr-box">
-                                    <a id="qr-code-link" href="upi://pay?pa=8122079494@pthdfc&pn=XploitX%202.0%20CTF%20Registration&am=150&cu=INR" title="Click or Tap to open UPI App directly" style="display: inline-block; cursor: pointer;">
+                                    <a id="qr-code-link" href="upi://pay?pa=8122079494@pthdfc&pn=XploitX%202027%20CTF%20Registration&am=150&cu=INR" title="Click or Tap to open UPI App directly" style="display: inline-block; cursor: pointer;">
                                          <div class="qr-code-wrapper">
-                                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&ecc=H&data=upi%3A%2F%2Fpay%3Fpa%3D8122079494%40pthdfc%26pn%3DXploitX%25202.0%2520CTF%2520Registration%26am%3D150%26cu%3DINR" id="qr-code-img" alt="Scan or Click to Pay" class="payment-qr-display">
+                                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&ecc=H&data=upi%3A%2F%2Fpay%3Fpa%3D8122079494%40pthdfc%26pn%3DXploitX%25202027%2520CTF%2520Registration%26am%3D150%26cu%3DINR" id="qr-code-img" alt="Scan or Click to Pay" class="payment-qr-display">
                                             <div class="qr-center-logo">
                                                 <img src="xploitx_logo.png" alt="XploitX" class="qr-center-logo-img">
                                             </div>
@@ -372,7 +452,7 @@
                                     <div class="amount-payable-badge">
                                         AMOUNT: <strong id="payment-amount-display" class="text-gold">₹150</strong>
                                     </div>
-                                    <a id="btn-pay-upi" href="upi://pay?pa=8122079494@pthdfc&pn=XploitX%202.0%20CTF%20Registration&am=150&cu=INR" class="btn-pay-upi-hud" style="margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 8px 10px; background: linear-gradient(135deg, rgba(0,255,102,0.2), rgba(0,180,216,0.2)); border: 1px solid var(--border-green); color: #00ff66; font-family: var(--font-mono); font-size: 0.78rem; font-weight: bold; border-radius: 4px; text-decoration: none; transition: all 0.25s ease;">
+                                    <a id="btn-pay-upi" href="upi://pay?pa=8122079494@pthdfc&pn=XploitX%202027%20CTF%20Registration&am=150&cu=INR" class="btn-pay-upi-hud" style="margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 8px 10px; background: linear-gradient(135deg, rgba(0,255,102,0.2), rgba(0,180,216,0.2)); border: 1px solid var(--border-green); color: #00ff66; font-family: var(--font-mono); font-size: 0.78rem; font-weight: bold; border-radius: 4px; text-decoration: none; transition: all 0.25s ease;">
                                         <i class="fas fa-mobile-alt"></i> PAY VIA UPI APP
                                     </a>
                                 </div>
@@ -421,7 +501,7 @@
                                                 
                                                 <div class="dropzone-preview-content" id="dropzone-preview" style="display: none;">
                                                     <div class="preview-thumbnail-wrapper">
-                                                        <img id="preview-thumbnail-img" src="" alt="Payment Screenshot Preview">
+                                                        <img id="preview-thumbnail-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Payment Screenshot Preview">
                                                     </div>
                                                     <div class="preview-info-col">
                                                         <div class="preview-badge-status"><i class="fas fa-check-circle"></i> SCREENSHOT ATTACHED</div>
@@ -534,7 +614,7 @@
                         </div>
                         <div class="meta-text-box">
                             <div class="meta-label">EVENT DATE</div>
-                            <div class="meta-value">08 - 09 OCTOBER 2026</div>
+                            <div class="meta-value">FEBRUARY 2027</div>
                         </div>
                     </div>
 
@@ -576,8 +656,8 @@
                             <i class="fas fa-hourglass-end"></i>
                         </div>
                         <div class="meta-text-box">
-                            <div class="meta-label">REGISTRATION DEADLINE (EXTENDED)</div>
-                            <div class="meta-value text-gold">07 OCTOBER 2026</div>
+                            <div class="meta-label">REGISTRATION DEADLINE</div>
+                            <div class="meta-value text-gold">FEBRUARY 2027</div>
                         </div>
                     </div>
                 </div>
@@ -605,13 +685,68 @@
         </main>
 
         
-        <footer class="hud-bottom-footer">
-            <div class="footer-directives">
-                <span>EXCELLENCE</span>
-                <span class="footer-dot">•</span>
-                <span>INNOVATION</span>
-                <span class="footer-dot">•</span>
-                <span>SECURITY</span>
+        <footer class="swiss-footer">
+            <div class="container">
+                <div class="swiss-footer-grid">
+                    <!-- Brand Column -->
+                    <div class="swiss-footer-brand">
+                        <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="swiss-footer-logo">
+                        <p class="swiss-footer-tagline">
+                            A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
+                        </p>
+                        <div class="swiss-social-icons">
+                            <a href="https://instagram.com/xploitxctf" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="about.html" aria-label="About Us"><i class="fas fa-info-circle"></i></a>
+                            <a href="rules.html" aria-label="Rules"><i class="fas fa-gavel"></i></a>
+                            <a href="register.html" aria-label="Register"><i class="fas fa-user-plus"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="swiss-footer-links-col">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="challenges.html">Challenges</a></li>
+                            <li><a href="schedule.html">Schedule</a></li>
+                            <li><a href="rules.html">Rulebook</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Community -->
+                    <div class="swiss-footer-links-col">
+                        <h4>Community</h4>
+                        <ul>
+                            <li><a href="gallery.html">Gallery</a></li>
+                            <li><a href="faq.html">FAQ</a></li>
+                            <li><a href="prizes.html">Prizes</a></li>
+                            <li><a href="register.html">Register</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Organized By -->
+                    <div class="swiss-footer-org-col">
+                        <h4>Organized By</h4>
+                        <div class="swiss-org-card">
+                            <img src="PEC Logo.png" alt="Prathyusha Engineering College" class="swiss-org-logo">
+                            <div class="swiss-org-text">
+                                <strong>Department of Cyber Security</strong>
+                                <span>Prathyusha Engineering College</span>
+                                <span>Chennai, India</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiss-footer-bottom">
+                    <span>&copy; 2027 XPLOITX 2.0 • Department of Cyber Security • Prathyusha Engineering College. All rights reserved.</span>
+                    <div class="swiss-footer-bottom-links">
+                        <a href="rules.html">Rules of Engagement</a>
+                        <a href="rules.html">Code of Conduct</a>
+                        <a href="faq.html">FAQ</a>
+                    </div>
+                </div>
             </div>
         </footer>
 
@@ -624,9 +759,9 @@
                 <i class="fas fa-check-circle"></i>
             </div>
             <h3 class="modal-title">MISSION REGISTRATION CONFIRMED</h3>
-            <p class="modal-msg">Your strike team <strong id="modal-team-name" class="text-green"></strong> is now enrolled for <strong>XPLOITX 2.0 BETA</strong> on 08 - 09 October 2026.</p>
+            <p class="modal-msg">Your strike team <strong id="modal-team-name" class="text-green"></strong> is now enrolled for <strong>XPLOITX 2027</strong> in February 2027.</p>
             <div class="modal-details-hud">
-                <div><span>TEAM ID:</span> <strong id="modal-team-id" class="text-gold">XCTF-26-0001</strong></div>
+                <div><span>TEAM ID:</span> <strong id="modal-team-id" class="text-gold">XCTF-27-0001</strong></div>
                 <div><span>TEAM LEADER:</span> <strong id="modal-leader-name"></strong></div>
                 <div><span>LEADER EMAIL:</span> <strong id="modal-email"></strong></div>
                 <div><span>MODE & VENUE:</span> <strong class="text-gold">OFFLINE @ Prathyusha Engineering College</strong></div>

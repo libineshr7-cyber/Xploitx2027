@@ -1,10 +1,10 @@
-name: XPLOITX 2.0 BETA CI/CD Pipeline
+name: XPLOITX 2027 International CI/CD Pipeline
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "master" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "master" ]
   workflow_dispatch:
 
 jobs:
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [18.x, 20.x]
+        node-version: [18.x, 20.x, 22.x]
 
     steps:
       - name: 📥 Checkout Repository Code
@@ -39,16 +39,27 @@ jobs:
       - name: 🔍 Verify Backend Syntax & Server Module
         run: |
           node -c backend/server.js
-          node -e "console.log('✅ Server syntax validated successfully')"
+          node -c api/index.js
+          node -e "console.log('✅ Server and API syntax validated successfully')"
 
-      - name: 🛡️ Validate Core Frontend Assets
+      - name: 🛡️ Validate Core Frontend Assets & Pages
         run: |
           test -f public/index.html && echo "✅ index.html verified"
+          test -f public/about.html && echo "✅ about.html verified"
+          test -f public/challenges.html && echo "✅ challenges.html verified"
+          test -f public/schedule.html && echo "✅ schedule.html verified"
+          test -f public/rules.html && echo "✅ rules.html verified"
+          test -f public/leaderboard.html && echo "✅ leaderboard.html verified"
+          test -f public/gallery.html && echo "✅ gallery.html verified"
+          test -f public/prizes.html && echo "✅ prizes.html verified"
+          test -f public/faq.html && echo "✅ faq.html verified"
           test -f public/register.html && echo "✅ register.html verified"
+          test -f public/attendance.html && echo "✅ attendance.html verified"
           test -f public/styles.css && echo "✅ styles.css verified"
           test -f public/register.css && echo "✅ register.css verified"
-          test -f public/doomsday-bg.jpg && echo "✅ doomsday-bg.jpg verified"
-          test -f public/doomsday-mobile-bg.jpg && echo "✅ doomsday-mobile-bg.jpg verified"
+          test -f "public/PEC Logo.png" && echo "✅ PEC Logo.png verified"
+          test -f "public/Header(2nd).jpeg" && echo "✅ Header(2nd).jpeg verified"
+          test -f public/xploitx_logo.png && echo "✅ xploitx_logo.png verified"
           test -f vercel.json && echo "✅ vercel.json verified"
 
   # ==========================================
@@ -57,7 +68,7 @@ jobs:
   continuous-deployment:
     name: Vercel Production Deployment
     needs: continuous-integration
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && github.event_name == 'push'
     runs-on: ubuntu-latest
 
     steps:
@@ -69,10 +80,21 @@ jobs:
         with:
           node-version: 20.x
 
+      - name: 📦 Deploy to Vercel (When Secrets Configured)
+        if: env.VERCEL_TOKEN != ''
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: '--prod'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
       - name: 🚀 Deployment Notification & Verification
         run: |
           echo "=========================================="
-          echo "⚡ XPLOITX 2.0 BETA CI/CD PIPELINE"
+          echo "⚡ XPLOITX 2027 CI/CD PIPELINE"
           echo "Target: Vercel Production Environment"
           echo "Commit: ${{ github.sha }}"
           echo "Branch: ${{ github.ref_name }}"

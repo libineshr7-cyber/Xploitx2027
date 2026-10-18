@@ -1,40 +1,72 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cinzel+Decorative:wght@700;900&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
+    /* ==========================================================================
+       CLEAN SWISS LIGHT DESIGN SYSTEM (VARIATION 1) - CYBER SECURITY EDITION
+       ========================================================================== */
+    --bg-page: #FFFFFF;
+    --bg-surface: #FFFFFF;
+    --bg-muted: #F6F8FB;
+    --bg-subtle: #F1F5F9;
+    --bg-card: #FFFFFF;
+    --bg-card-hover: #FAFCFF;
+
+    /* Legacy compatibility mappings redirected to Swiss Light theme */
+    --bg-deep: #FFFFFF;
+    --bg-dark: #F6F8FB;
+    --bg-glass: #FFFFFF;
+
+    /* Primary Brand Accents (Exact Prompt Specification) */
+    --doom-green: #36F58B;
+    --doom-green-dark: #10B981;
+    --doom-green-glow: rgba(54, 245, 139, 0.25);
+    --neon-green: #36F58B;
     
-    --bg-deep: #03040a;
-    --bg-dark: #070a14;
-    --bg-card: rgba(10, 15, 30, 0.75);
-    --bg-glass: rgba(12, 18, 38, 0.65);
+    --electric-blue: #3985FF;
+    --electric-blue-glow: rgba(57, 133, 255, 0.2);
+    --cyber-cyan: #3985FF;
+    
+    --deep-magenta: #FF4057;
+    --magenta-glow: rgba(255, 64, 87, 0.2);
+    --alert-red: #FF4057;
+    --laser-red: #FF4057;
 
-    --doom-green: #00ff66;
-    --doom-green-glow: rgba(0, 255, 102, 0.35);
-    --doom-gold: #ffd700;
-    --doom-gold-glow: rgba(255, 215, 0, 0.3);
-    --electric-blue: #00d2ff;
-    --electric-blue-glow: rgba(0, 210, 255, 0.35);
-    --incursion-purple: #9d4edd;
-    --incursion-purple-glow: rgba(157, 78, 221, 0.35);
-    --deep-magenta: #f72585;
-    --magenta-glow: rgba(247, 37, 133, 0.3);
-    --cosmic-orange: #ff9e00;
-    --cosmic-orange-glow: rgba(255, 158, 0, 0.3);
+    /* Secondary Mappings */
+    --doom-gold: #36F58B;
+    --doom-gold-glow: rgba(54, 245, 139, 0.2);
+    --incursion-purple: #3985FF;
+    --incursion-purple-glow: rgba(57, 133, 255, 0.2);
+    --cosmic-orange: #3985FF;
+    --cosmic-orange-glow: rgba(57, 133, 255, 0.2);
 
-    --text-main: #f0f4fc;
-    --text-muted: #94a3b8;
-    --text-dim: #64748b;
+    /* Text & Neutral Hierarchy */
+    --text-main: #080A0D;
+    --text-primary: #080A0D;
+    --text-secondary: #334155;
+    --text-muted: #64748B;
+    --text-dim: #94A3B8;
 
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-hud: rgba(0, 255, 102, 0.25);
-    --border-purple: rgba(157, 78, 221, 0.3);
-    --border-gold: rgba(255, 215, 0, 0.25);
+    /* Subtle Cool Grey Borders */
+    --border-light: #E2E8F0;
+    --border-subtle: #E2E8F0;
+    --border-card: #E2E8F0;
+    --border-hud: #CBD5E1;
+    --border-purple: #CBD5E1;
+    --border-gold: #00D26A;
 
-    --font-marvel: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    --font-brand: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    --font-heading: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    --font-tech: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    --font-mono: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.06);
+
+    /* Cybersecurity Themed Typography */
+    --font-heading: 'Chakra Petch', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-brand: 'Chakra Petch', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-cyber: 'Chakra Petch', 'Orbitron', monospace;
+    --font-marvel: 'Chakra Petch', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-tech: 'Share Tech Mono', 'Rajdhani', monospace;
+    --font-body: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
 }
 
 *,
@@ -51,6 +83,7 @@ html {
     width: 100%;
     max-width: 100vw;
     overflow-x: hidden;
+    background-color: #FFFFFF;
 }
 
 img {
@@ -61,64 +94,112 @@ img {
 body {
     position: relative;
     min-height: 100vh;
-    background-color: var(--bg-deep);
-    background-image:
-        linear-gradient(180deg, rgba(3, 4, 10, 0.45) 0%, rgba(3, 4, 10, 0.82) 60%, var(--bg-deep) 100%),
-        url("doomsday-bg.jpg");
-    background-size: cover;
-    background-position: center 25%;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    color: var(--text-main);
+    background-color: #F6F8FB !important;
+    background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px) !important;
+    background-size: 64px 64px !important;
+    color: #0F172A;
     font-family: var(--font-body);
-    font-size: 1.1rem;
+    font-size: 1rem;
     line-height: 1.6;
     overflow-x: hidden;
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-        radial-gradient(circle at 50% 45%, transparent 0%, rgba(3, 4, 10, 0.3) 45%, rgba(3, 4, 10, 0.95) 100%);
-    pointer-events: none;
-    z-index: -2;
+/* Hollow 2.0 Outlined Text */
+.outline-20 {
+    color: transparent;
+    -webkit-text-stroke: 2.2px #1E293B;
+    text-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
 }
 
+/* Glowing Capture The Flag Green Headline */
+.ctf-green-glow {
+    color: #00D96B;
+    text-shadow: 0 0 28px rgba(0, 230, 118, 0.35);
+}
+
+/* Red X Logo Highlight */
+.red-x-glow {
+    color: #EF4444;
+    text-shadow: 0 0 16px rgba(239, 68, 68, 0.35);
+}
+
+/* 3D Perspective Tilt Cards */
+.tilt-card {
+    transform-style: preserve-3d;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    will-change: transform;
+}
+.tilt-card-inner {
+    transform: translateZ(22px);
+}
+.tilt-art-pop {
+    transform: translateZ(34px);
+}
+
+/* Angled Cyber Window on Right Side of Challenge Track Cards */
+.cyber-window-clip {
+    clip-path: polygon(24% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+/* Diagonal Background Cyber Bars behind Globe */
+.cyber-bar {
+    transform: rotate(-34deg);
+    transform-origin: center;
+}
+
+/* Phase Card Left Colored Bracket Accent */
+.phase-bracket-green {
+    border-left: 3.5px solid #00D96B !important;
+    border-top-left-radius: 14px;
+    border-bottom-left-radius: 14px;
+}
+.phase-bracket-blue {
+    border-left: 3.5px solid #2563EB !important;
+    border-top-left-radius: 14px;
+    border-bottom-left-radius: 14px;
+}
+.phase-bracket-red {
+    border-left: 3.5px solid #EF4444 !important;
+    border-top-left-radius: 14px;
+    border-bottom-left-radius: 14px;
+}
+
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) rotate(-32deg); }
+    50% { transform: translateY(-10px) rotate(-32deg); }
+}
+.animate-float-bar {
+    animation: floatSlow 5s ease-in-out infinite;
+}
+
+/* Decorative Swiss Crosshair Overlays */
+.swiss-crosshair-overlay {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+.swiss-crosshair-overlay span {
+    position: absolute;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: #94A3B8;
+    user-select: none;
+}
+
+body::before,
 body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-        radial-gradient(ellipse at 15% 30%, rgba(0, 255, 102, 0.06), transparent 45%),
-        radial-gradient(ellipse at 85% 75%, rgba(157, 78, 221, 0.08), transparent 50%),
-        radial-gradient(ellipse at 50% 90%, rgba(255, 215, 0, 0.04), transparent 50%);
-    mix-blend-mode: screen;
-    pointer-events: none;
-    z-index: -2;
+    display: none !important;
 }
 
-#particles-bg {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    pointer-events: none;
-}
-
-.cyber-grid-overlay {
-    position: fixed;
-    inset: 0;
-    background-image:
-        linear-gradient(rgba(0, 255, 102, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 255, 102, 0.025) 1px, transparent 1px);
-    background-size: 60px 60px;
-    pointer-events: none;
-    z-index: -1;
-    opacity: 0.7;
+#particles-bg,
+.cyber-grid-overlay,
+.cyber-scanline-overlay,
+.circuit-grid-overlay {
+    display: none !important;
 }
 
 .register-floating-btn {
@@ -283,83 +364,58 @@ section {
 
 .section-header {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
 }
 
 .section-tag {
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-    letter-spacing: 3px;
-    color: var(--doom-green);
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    background: rgba(0, 255, 102, 0.08);
-    border: 1px solid var(--border-hud);
-    padding: 6px 16px;
+    gap: 6px;
+    background: #F1F5F9;
+    border: 1px solid var(--border-light);
+    padding: 4px 12px;
     border-radius: 4px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     text-transform: uppercase;
 }
 
 .section-title {
-    font-family: var(--font-marvel);
-    font-size: clamp(2rem, 4.2vw, 3.4rem);
-    font-weight: 900;
-    letter-spacing: 3.5px;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.8vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
     text-transform: uppercase;
-    color: #ffffff;
-    text-shadow: 0 0 15px rgba(255, 255, 255, 0.4), 0 0 28px var(--doom-green-glow), 0 2px 4px rgba(0, 0, 0, 0.9);
+    color: #080A0D;
+    text-shadow: none;
     margin-bottom: 10px;
 }
 
 .section-subtitle {
     font-family: var(--font-body);
-    font-size: 1.15rem;
-    color: var(--text-muted);
+    font-size: 1.1rem;
+    color: var(--text-secondary);
     max-width: 720px;
     margin: 0 auto;
-    letter-spacing: 0.5px;
+    letter-spacing: 0;
+    line-height: 1.55;
 }
 
 .hud-panel {
     position: relative;
-    background: var(--bg-glass);
-    border: 1px solid var(--border-subtle);
-    backdrop-filter: blur(12px);
-    border-radius: 6px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
 }
 
 .hud-panel::before,
 .hud-panel::after {
-    content: "";
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    border-color: var(--doom-green);
-    pointer-events: none;
-    transition: all 0.3s ease;
-}
-
-.hud-panel::before {
-    top: -1px;
-    left: -1px;
-    border-top: 2px solid var(--doom-green);
-    border-left: 2px solid var(--doom-green);
-}
-
-.hud-panel::after {
-    bottom: -1px;
-    right: -1px;
-    border-bottom: 2px solid var(--doom-green);
-    border-right: 2px solid var(--doom-green);
-}
-
-.hud-panel:hover::before,
-.hud-panel:hover::after {
-    width: 18px;
-    height: 18px;
-    border-color: var(--doom-gold);
+    display: none !important;
 }
 
 .college-header-wrapper {
@@ -761,31 +817,39 @@ section {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, rgba(0, 255, 102, 0.25) 0%, rgba(157, 78, 221, 0.35) 100%);
-    border: 1px solid var(--doom-green);
-    color: #ffffff;
-    box-shadow: 0 0 18px rgba(0, 255, 102, 0.25), inset 0 0 10px rgba(0, 255, 102, 0.1);
+    background: var(--neon-green);
+    border: 1px solid var(--neon-green);
+    color: #080A0D !important;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(54, 245, 139, 0.35);
+    border-radius: 6px;
+    letter-spacing: 0.5px;
 }
 
 .btn-primary:hover {
-    background: linear-gradient(135deg, rgba(0, 255, 102, 0.45) 0%, rgba(255, 215, 0, 0.55) 100%);
-    border-color: var(--doom-gold);
-    box-shadow: 0 0 30px rgba(0, 255, 102, 0.45), 0 0 15px var(--doom-gold-glow);
+    background: #2ed878;
+    border-color: #2ed878;
+    color: #080A0D !important;
+    box-shadow: 0 4px 14px rgba(54, 245, 139, 0.45);
     transform: translateY(-2px);
 }
 
 .btn-secondary {
-    background: rgba(12, 18, 38, 0.7);
-    border: 1px solid var(--border-purple);
-    color: var(--text-main);
-    backdrop-filter: blur(8px);
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    color: #080A0D !important;
+    font-weight: 600;
+    backdrop-filter: none;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    letter-spacing: 0.5px;
 }
 
 .btn-secondary:hover {
-    background: rgba(157, 78, 221, 0.2);
-    border-color: var(--incursion-purple);
-    color: #ffffff;
-    box-shadow: 0 0 20px var(--incursion-purple-glow);
+    background: #F8FAFC;
+    border-color: #94A3B8;
+    color: #080A0D !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     transform: translateY(-2px);
 }
 
@@ -2195,12 +2259,11 @@ section {
     }
 
     body {
-        background-image:
-            linear-gradient(180deg, rgba(3, 4, 10, 0.55) 0%, rgba(3, 4, 10, 0.85) 60%, var(--bg-deep) 100%),
-            url("doomsday-mobile-bg.jpg");
-        background-size: cover;
-        background-position: center top;
-        background-attachment: scroll;
+        background-color: #F6F8FB !important;
+        background-image: 
+            linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px) !important;
+        background-size: 48px 48px !important;
     }
 
     body.mobile-nav-active {
@@ -3604,29 +3667,16 @@ body.loader-locked .register-floating-btn {
 /* ========================================================
    DEADLINE URGENCY POPUP MODAL (OCTOBER 04, 2026)
    ======================================================== */
-.deadline-popup-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(3, 7, 18, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 999999;
-    padding: 20px;
-    box-sizing: border-box;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+.deadline-popup-overlay,
+#deadline-popup-overlay {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
 }
 
 .deadline-popup-overlay.active {
-    opacity: 1;
-    pointer-events: auto;
+    display: none !important;
 }
 
 .deadline-popup-card {
@@ -4263,5 +4313,2514 @@ body.loader-locked .register-floating-btn {
         gap: 8px;
     }
 }
+
+/* =====================================================================
+   INTERNATIONAL HYBRID PARTICIPATION MODES STYLING
+   ===================================================================== */
+.hybrid-modes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 35px;
+}
+
+.hybrid-mode-card {
+    background: linear-gradient(180deg, rgba(13, 17, 23, 0.92) 0%, rgba(8, 10, 13, 0.98) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hybrid-mode-card.online-mode {
+    border-top: 3px solid var(--electric-blue);
+}
+
+.hybrid-mode-card.offline-mode {
+    border-top: 3px solid var(--doom-green);
+}
+
+.hybrid-mode-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(54, 245, 139, 0.15);
+}
+
+.hybrid-mode-card.online-mode:hover {
+    border-color: var(--electric-blue);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(57, 133, 255, 0.2);
+}
+
+.hybrid-mode-card.offline-mode:hover {
+    border-color: var(--doom-green);
+}
+
+.mode-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    width: fit-content;
+}
+
+.mode-badge.badge-blue {
+    background: rgba(57, 133, 255, 0.1);
+    border: 1px solid rgba(57, 133, 255, 0.3);
+    color: var(--electric-blue);
+}
+
+.mode-badge.badge-green {
+    background: rgba(54, 245, 139, 0.1);
+    border: 1px solid rgba(54, 245, 139, 0.3);
+    color: var(--doom-green);
+}
+
+.mode-title {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 14px;
+    line-height: 1.2;
+}
+
+.mode-desc {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.mode-perks-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mode-perks-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.92rem;
+    color: #e2e8f0;
+    line-height: 1.5;
+}
+
+.mode-perks-list li i {
+    margin-top: 3px;
+    font-size: 0.9rem;
+}
+
+.mode-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mode-meta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 900px) {
+    .hybrid-modes-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* =====================================================================
+   EIGHT SPECIALIZED CHALLENGE TRACKS STYLING
+   ===================================================================== */
+.tracks-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.track-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 26px 22px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.track-box:hover {
+    transform: translateY(-5px);
+    border-color: var(--doom-green);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 20px var(--doom-green-glow);
+}
+
+.track-box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.track-tag-badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    color: var(--text-muted);
+}
+
+.track-glyph {
+    font-size: 1.8rem;
+    color: var(--doom-green);
+    text-shadow: 0 0 10px var(--doom-green-glow);
+}
+
+.track-box h3 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.track-box p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.track-skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+}
+
+.skill-chip {
+    font-family: var(--font-mono);
+    font-size: 0.70rem;
+    padding: 2px 7px;
+    background: rgba(57, 133, 255, 0.08);
+    border: 1px solid rgba(57, 133, 255, 0.2);
+    border-radius: 3px;
+    color: var(--electric-blue);
+}
+
+@media (max-width: 1100px) {
+    .tracks-showcase-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .tracks-showcase-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================================
+   FIVE-PHASE MISSION PROGRESSION TIMELINE STYLING
+   ===================================================================== */
+.phases-timeline-container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 35px;
+    position: relative;
+}
+
+.phase-step-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 80px 1fr 180px;
+    align-items: center;
+    gap: 24px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.phase-step-card:hover {
+    border-color: var(--doom-green);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px var(--doom-green-glow);
+    transform: translateX(6px);
+}
+
+.phase-number-box {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    background: rgba(54, 245, 139, 0.08);
+    border: 1.5px solid var(--doom-green);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    color: var(--doom-green);
+}
+
+.phase-number-box span.num {
+    font-size: 1.4rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.phase-number-box span.lbl {
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+}
+
+.phase-info h3 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.phase-info p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.phase-meta-box {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--font-mono);
+}
+
+.phase-meta-box .time-badge {
+    font-size: 0.78rem;
+    color: var(--electric-blue);
+    background: rgba(57, 133, 255, 0.1);
+    border: 1px solid rgba(57, 133, 255, 0.25);
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.phase-meta-box .impact-badge {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+}
+
+@media (max-width: 800px) {
+    .phase-step-card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .phase-meta-box {
+        text-align: left;
+    }
+}
+
+/* ==========================================================================
+   TOP INSTITUTIONAL BAR & BANNER (ORGANIZED BY PRATHYUSHA ENGINEERING COLLEGE)
+   ========================================================================== */
+/* ==========================================================================
+   CLEAN SWISS LIGHT INSTITUTIONAL HEADER (3 TIERS)
+   1. College Branding Strip (Plain White, Seal, Name, Autonomous, Accreditation)
+   2. Institutional Logo Strip (Accreditation & Partner Logos, Smooth Mobile Scroll)
+   3. XPLOITX Event Ticker (Slim Dark-Green Bar, Uppercase White Text, Dot Separators)
+   ========================================================================== */
+
+.swiss-institutional-header {
+    width: 100%;
+    background: #FFFFFF;
+    position: relative;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+/* Tier 1: College Branding Strip */
+.swiss-college-branding {
+    width: 100%;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 10px 0;
+}
+
+.swiss-branding-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.swiss-college-seal-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.swiss-college-seal {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    border-radius: 50%;
+    filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.08));
+    transition: transform 0.2s ease;
+}
+
+.swiss-college-seal-link:hover .swiss-college-seal {
+    transform: scale(1.05);
+}
+
+.swiss-college-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.swiss-college-name {
+    font-family: var(--font-heading, 'Space Grotesk', -apple-system, sans-serif);
+    font-size: clamp(0.95rem, 2.1vw, 1.45rem);
+    font-weight: 800;
+    color: #0F172A; /* Near-black uppercase */
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.swiss-college-autonomous {
+    font-family: var(--font-heading, 'Space Grotesk', -apple-system, sans-serif);
+    font-size: clamp(0.72rem, 1.2vw, 0.88rem);
+    font-weight: 800;
+    color: #D97706; /* Rich golden yellow */
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-top: 2px;
+    line-height: 1.25;
+}
+
+.swiss-college-accreditation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: var(--font-body, 'Inter', -apple-system, sans-serif);
+    font-size: clamp(0.64rem, 1.05vw, 0.78rem);
+    font-weight: 600;
+    color: #0284C7; /* Cyan-blue affiliation & accreditation text */
+    letter-spacing: 0.25px;
+    margin-top: 3px;
+    line-height: 1.35;
+}
+
+.accred-line-sep {
+    color: #94A3B8;
+    font-size: 0.75rem;
+    line-height: 1;
+}
+
+/* Tier 2: Institutional & Partner Logo Strip */
+.swiss-partner-strip {
+    width: 100%;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 6px 0;
+    overflow: hidden;
+}
+
+.swiss-partner-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+}
+
+.swiss-partner-container::-webkit-scrollbar {
+    display: none; /* Chrome, Edge, Safari */
+}
+
+.swiss-partner-logos-img {
+    height: 36px;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    display: block;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+/* Tier 3: XPLOITX Event Ticker */
+.swiss-event-ticker {
+    width: 100%;
+    background: #064E3B; /* Dark green background */
+    border-bottom: 1px solid #047857;
+    overflow: hidden;
+    position: relative;
+    padding: 6px 0;
+    user-select: none;
+}
+
+.swiss-ticker-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: swissTickerMarquee 26s linear infinite;
+}
+
+.swiss-ticker-track:hover {
+    animation-play-state: paused;
+}
+
+.swiss-ticker-group {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #FFFFFF; /* Uppercase white text */
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.ticker-dot {
+    display: inline-block;
+    margin: 0 16px;
+    color: #34D399; /* Mint dot separator */
+    font-size: 12px;
+}
+
+@keyframes swissTickerMarquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-33.333333%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .swiss-ticker-track {
+        animation: none !important;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .swiss-branding-container {
+        gap: 14px;
+        padding: 0 16px;
+    }
+    .swiss-college-seal {
+        width: 54px;
+        height: 54px;
+    }
+    .swiss-partner-logos-img {
+        height: 32px;
+    }
+}
+
+@media (max-width: 640px) {
+    .swiss-college-branding {
+        padding: 7px 0;
+    }
+    .swiss-branding-container {
+        padding: 0 10px;
+        gap: 10px;
+        justify-content: flex-start;
+        align-items: center;
+    }
+    .swiss-college-seal {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+    }
+    .swiss-college-details {
+        flex: 1;
+        min-width: 0;
+        align-items: flex-start;
+        text-align: left;
+    }
+    .swiss-college-name {
+        font-size: 0.84rem;
+        line-height: 1.15;
+        white-space: normal;
+        word-break: normal;
+    }
+    .swiss-college-autonomous {
+        font-size: 0.64rem;
+        line-height: 1.2;
+    }
+    .swiss-college-accreditation {
+        justify-content: flex-start;
+        font-size: 0.58rem;
+        line-height: 1.25;
+        gap: 2px;
+    }
+    .accred-line-sep {
+        display: none;
+    }
+    .accred-line {
+        display: block;
+        width: 100%;
+        white-space: normal;
+        word-break: normal;
+        overflow-wrap: break-word;
+    }
+    .swiss-partner-container {
+        justify-content: flex-start;
+        padding: 0 10px;
+    }
+    .swiss-partner-logos-img {
+        height: 28px;
+    }
+    .swiss-event-ticker {
+        padding: 5px 0;
+    }
+    .swiss-ticker-group {
+        font-size: 10px;
+        letter-spacing: 1.1px;
+    }
+    .ticker-dot {
+        margin: 0 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    .swiss-branding-container {
+        padding: 0 8px;
+        gap: 8px;
+    }
+    .swiss-college-seal {
+        width: 38px;
+        height: 38px;
+    }
+    .swiss-college-name {
+        font-size: 0.76rem;
+        letter-spacing: 0.3px;
+    }
+    .swiss-college-autonomous {
+        font-size: 0.58rem;
+        letter-spacing: 0.8px;
+    }
+    .swiss-college-accreditation {
+        font-size: 0.52rem;
+        line-height: 1.2;
+    }
+    .swiss-partner-logos-img {
+        height: 24px;
+    }
+    .swiss-ticker-group {
+        font-size: 9.5px;
+    }
+}
+
+.swiss-top-bar {
+    background: #FFFFFF;
+    color: #080A0D;
+    padding: 12px 0;
+    border-bottom: 1px solid #E2E8F0;
+    position: relative;
+    z-index: 1002;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+}
+
+.swiss-top-bar-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.swiss-header-org-block {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.swiss-header-org-title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #080A0D;
+    letter-spacing: -0.2px;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.swiss-header-org-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.swiss-header-org-logo {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    border: 1px solid #E2E8F0;
+}
+
+.swiss-header-org-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.swiss-header-dept {
+    font-family: var(--font-heading);
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #080A0D;
+    line-height: 1.25;
+    letter-spacing: 0.2px;
+}
+
+.swiss-header-college {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #4B6382;
+    line-height: 1.35;
+}
+
+.swiss-header-loc {
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #64748B;
+    line-height: 1.35;
+}
+
+.swiss-top-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.swiss-top-badge {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.swiss-top-badge.badge-green {
+    background: rgba(54, 245, 139, 0.12);
+    color: #059669;
+    border: 1px solid rgba(54, 245, 139, 0.35);
+}
+
+.swiss-top-badge.badge-blue {
+    background: rgba(57, 133, 255, 0.10);
+    color: #2563EB;
+    border: 1px solid rgba(57, 133, 255, 0.3);
+}
+
+.swiss-top-badge.badge-red {
+    background: rgba(255, 64, 87, 0.10);
+    color: #E11D48;
+    border: 1px solid rgba(255, 64, 87, 0.3);
+}
+
+/* CYBER SECURITY TYPOGRAPHY ACCENTS */
+.cyber-text-black { color: #080A0D !important; }
+.cyber-text-green { color: #00D26A !important; }
+.cyber-text-blue { color: #2563EB !important; }
+.cyber-text-red { color: #EF4444 !important; }
+
+.gradient-text-green-blue {
+    background: linear-gradient(135deg, #00D26A 0%, #2563EB 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-red-blue {
+    background: linear-gradient(135deg, #EF4444 0%, #2563EB 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-cyber {
+    background: linear-gradient(135deg, #080A0D 0%, #2563EB 60%, #00D26A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================================================
+   CLEAN SWISS LIGHT THEME — DEDICATED COMPONENTS (VARIATION 1 REFERENCE)
+   ========================================================================== */
+
+/* 1. Swiss Navigation Bar */
+.swiss-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border-light);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    padding: 12px 0;
+    transition: all 0.25s ease;
+}
+
+.swiss-nav-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.swiss-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.swiss-nav-logo {
+    height: 56px;
+    max-height: 68px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.2s ease;
+}
+.swiss-nav-logo:hover {
+    transform: scale(1.04);
+}
+
+.swiss-nav-brand-text {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #080A0D;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.swiss-nav-brand-text .accent-x {
+    color: var(--alert-red);
+}
+
+.swiss-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.swiss-nav-link {
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #475569;
+    text-decoration: none;
+    transition: color 0.15s ease;
+    padding: 6px 2px;
+    position: relative;
+    letter-spacing: 0.3px;
+}
+
+.swiss-nav-link:hover {
+    color: #080A0D;
+}
+
+.swiss-nav-link.active {
+    color: #080A0D;
+    font-weight: 700;
+}
+
+.swiss-nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: -14px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #080A0D;
+}
+
+.swiss-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.swiss-btn-login {
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    color: #080A0D;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 7px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+.swiss-btn-login:hover {
+    background: #F8FAFC;
+    border-color: #CBD5E1;
+    color: #080A0D;
+}
+
+.swiss-btn-register {
+    background: var(--neon-green);
+    border: 1px solid var(--neon-green);
+    color: #080A0D !important;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 7px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    box-shadow: 0 2px 6px rgba(54, 245, 139, 0.35);
+}
+
+.swiss-btn-register:hover {
+    background: #2ed878;
+    border-color: #2ed878;
+    color: #080A0D !important;
+    transform: translateY(-1px);
+}
+
+.swiss-nav-hamburger {
+    display: none;
+    background: none;
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 1.1rem;
+    color: #080A0D;
+    cursor: pointer;
+}
+
+/* 2. Swiss Hero Section (Split Layout) */
+.swiss-hero-section {
+    position: relative;
+    padding: 60px 0 40px 0;
+    background: #FFFFFF;
+    overflow: hidden;
+}
+
+.swiss-hero-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.swiss-hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.swiss-hero-meta-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    max-width: 480px;
+}
+
+.swiss-hero-tags-stacked {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #94A3B8;
+    letter-spacing: 2px;
+}
+
+.swiss-hero-code-tag {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #64748B;
+    letter-spacing: 1px;
+}
+
+.swiss-hero-title-group {
+    margin-bottom: 20px;
+}
+
+.swiss-hero-main-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.8rem, 5.2vw, 4.2rem);
+    font-weight: 900;
+    color: #080A0D;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin: 0 0 4px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.swiss-hero-version-outline {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 2.2px #080A0D;
+    letter-spacing: 1px;
+}
+
+.swiss-hero-sub-black {
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    font-weight: 800;
+    color: #080A0D;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+
+.swiss-hero-sub-green {
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    font-weight: 800;
+    color: #36F58B;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+
+.swiss-hero-desc {
+    font-family: var(--font-body);
+    font-size: 1.12rem;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0 0 28px 0;
+    max-width: 500px;
+}
+
+.swiss-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.swiss-btn-hero-primary {
+    background: var(--neon-green);
+    border: 1px solid var(--neon-green);
+    color: #080A0D !important;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 13px 30px;
+    border-radius: 7px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 10px rgba(54, 245, 139, 0.35);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.swiss-btn-hero-primary:hover {
+    background: #2ed878;
+    border-color: #2ed878;
+    color: #080A0D !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(54, 245, 139, 0.45);
+}
+
+.swiss-btn-hero-secondary {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    color: #080A0D !important;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 13px 26px;
+    border-radius: 7px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.swiss-btn-hero-secondary:hover {
+    background: #F8FAFC;
+    border-color: #94A3B8;
+    color: #080A0D !important;
+    transform: translateY(-2px);
+}
+
+.swiss-hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 480px;
+    position: relative;
+}
+
+.swiss-hero-diag-bars {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-32deg);
+    width: 600px;
+    height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    opacity: 0.16;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.swiss-diag-bar {
+    height: 120%;
+    border-radius: 4px;
+}
+
+.swiss-diag-bar.bar-green {
+    width: 22px;
+    background: #36F58B;
+}
+
+.swiss-diag-bar.bar-blue {
+    width: 44px;
+    background: #3985FF;
+}
+
+.swiss-diag-bar.bar-black {
+    width: 62px;
+    background: #080A0D;
+}
+
+.swiss-diag-bar.bar-red {
+    width: 18px;
+    background: #FF4057;
+}
+
+.swiss-hero-hud-rings {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.swiss-hud-ring {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.swiss-hud-ring.ring-1 {
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(54, 245, 139, 0.22);
+}
+
+.swiss-hud-ring.ring-2 {
+    width: 440px;
+    height: 440px;
+    border: 1px dashed rgba(57, 133, 255, 0.2);
+}
+
+.swiss-hud-ring.ring-3 {
+    width: 510px;
+    height: 510px;
+    border: 1px solid rgba(8, 10, 13, 0.08);
+}
+
+.swiss-hero-tag-tr {
+    position: absolute;
+    top: 0;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #94A3B8;
+    letter-spacing: 2px;
+    text-align: right;
+    z-index: 5;
+}
+
+.swiss-hero-globe-wrapper {
+    width: 100%;
+    max-width: 520px;
+    height: 480px;
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.swiss-hero-globe-canvas {
+    width: 100% !important;
+    height: 100% !important;
+    cursor: grab;
+    outline: none;
+}
+
+.swiss-hero-globe-canvas:active {
+    cursor: grabbing;
+}
+
+.swiss-hero-globe-fallback {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.08));
+}
+
+.swiss-hero-node-tag {
+    position: absolute;
+    bottom: 8px;
+    left: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #475569;
+    background: rgba(246, 248, 251, 0.92);
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid #E2E8F0;
+    z-index: 5;
+    letter-spacing: 0.5px;
+}
+
+.swiss-hero-tag-br {
+    position: absolute;
+    bottom: 8px;
+    right: 15px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #64748B;
+    letter-spacing: 1px;
+    z-index: 5;
+}
+
+/* 3. Event Statistics Strip */
+.swiss-stats-strip-section {
+    padding: 20px 0 40px 0;
+    background: #FFFFFF;
+}
+
+.swiss-stats-strip-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 16px 28px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.swiss-stat-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.swiss-stat-icon {
+    font-size: 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.swiss-stat-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.swiss-stat-text strong {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #080A0D;
+    line-height: 1.25;
+}
+
+.swiss-stat-text span {
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    color: #64748B;
+    line-height: 1.3;
+}
+
+.swiss-stat-divider {
+    width: 1px;
+    height: 38px;
+    background: var(--border-light);
+    flex-shrink: 0;
+}
+
+/* 4. Challenge Tracks Section */
+.swiss-tracks-section {
+    padding: 50px 0 60px 0;
+    background: #FFFFFF;
+}
+
+.swiss-tag-red-plus {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #64748B;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.swiss-tag-red-plus .plus-icon {
+    color: var(--alert-red);
+    font-weight: 900;
+    font-size: 0.9rem;
+}
+
+.swiss-section-header-split {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.swiss-section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #080A0D;
+    margin: 0 0 6px 0;
+    text-transform: uppercase;
+}
+
+.swiss-section-subtitle {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: #475569;
+    margin: 0;
+    max-width: 680px;
+}
+
+.swiss-view-all-link {
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #080A0D;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+}
+
+.swiss-view-all-link:hover {
+    color: var(--electric-blue);
+}
+
+.swiss-tracks-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.swiss-track-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: all 0.25s ease;
+    overflow: hidden;
+}
+
+.swiss-track-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
+    border-color: #CBD5E1;
+}
+
+.swiss-track-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.swiss-track-icon-wrap {
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+}
+
+.swiss-track-name {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #080A0D;
+    margin: 0;
+}
+
+.swiss-track-desc {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: #64748B;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.swiss-track-media {
+    width: 100%;
+    height: 120px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #080A0D;
+}
+
+.swiss-track-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.swiss-track-card:hover .swiss-track-media img {
+    transform: scale(1.05);
+}
+
+/* 5. Five-Phase Timeline Section */
+.swiss-timeline-section {
+    padding: 40px 0 60px 0;
+    background: #FFFFFF;
+}
+
+.swiss-phases-chain {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 35px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.swiss-phase-node {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.swiss-phase-pill {
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    transition: all 0.2s ease;
+}
+
+.swiss-phase-pill:hover {
+    border-color: #CBD5E1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.phase-num-circle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.phase-num-circle.phase-green {
+    color: #059669;
+}
+
+.phase-num-circle.phase-blue {
+    color: #3985FF;
+}
+
+.phase-num-circle.phase-red {
+    color: #FF4057;
+}
+
+.phase-title-wrap {
+    display: flex;
+    flex-direction: column;
+}
+
+.phase-title-wrap .p-title {
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #080A0D;
+}
+
+.phase-title-wrap .p-sub {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: #64748B;
+}
+
+.phase-arrow {
+    color: #94A3B8;
+    font-size: 0.85rem;
+    padding: 0 4px;
+    flex-shrink: 0;
+}
+
+/* 6. Three Feature Cards Section */
+.swiss-feature-cards-section {
+    padding: 40px 0 70px 0;
+    background: #FFFFFF;
+}
+
+.swiss-features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.swiss-feature-card {
+    background: #0B0F17;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    transition: all 0.25s ease;
+    position: relative;
+}
+
+.swiss-feature-card.card-leaderboard {
+    border-top: 3px solid #F59E0B;
+}
+
+.swiss-feature-card.card-gallery {
+    border-top: 3px solid #36F58B;
+}
+
+.swiss-feature-card.card-rulebook {
+    border-top: 3px solid #3985FF;
+}
+
+.swiss-feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.swiss-feature-body {
+    padding: 24px 24px 14px 24px;
+}
+
+.swiss-feature-heading {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin: 0 0 6px 0;
+}
+
+.swiss-feature-desc {
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    color: #94A3B8;
+    margin: 0;
+}
+
+.swiss-feature-media {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    background: #080A0D;
+}
+
+.swiss-feature-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.swiss-feature-card:hover .swiss-feature-media img {
+    transform: scale(1.05);
+}
+
+.swiss-feature-action {
+    padding: 18px 24px 24px 24px;
+}
+
+.swiss-btn-outline-green {
+    width: 100%;
+    background: transparent;
+    border: 1.5px solid var(--neon-green);
+    color: #FFFFFF;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 11px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    letter-spacing: 0.5px;
+}
+
+.swiss-btn-outline-green:hover {
+    background: var(--neon-green);
+    color: #080A0D;
+    box-shadow: 0 0 16px rgba(54, 245, 139, 0.4);
+    transform: translateY(-1px);
+}
+
+/* 7. Clean White Footer */
+.swiss-footer {
+    background: #FFFFFF;
+    border-top: 1px solid var(--border-light);
+    padding: 60px 0 30px 0;
+}
+
+.swiss-footer-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1.6fr;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.swiss-footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.swiss-footer-logo {
+    height: 56px;
+    max-height: 64px;
+    width: auto;
+    object-fit: contain;
+    align-self: flex-start;
+}
+
+.swiss-footer-tagline {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: #64748B;
+    line-height: 1.5;
+    max-width: 320px;
+    margin: 0;
+}
+
+.swiss-social-icons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.swiss-social-icons a {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border-light);
+    background: #FFFFFF;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+.swiss-social-icons a:hover {
+    background: #080A0D;
+    color: #FFFFFF;
+    border-color: #080A0D;
+    transform: translateY(-2px);
+}
+
+.swiss-footer-links-col h4,
+.swiss-footer-org-col h4 {
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #080A0D;
+    letter-spacing: 0.5px;
+    margin: 0 0 16px 0;
+}
+
+.swiss-footer-links-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.swiss-footer-links-col ul li a {
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    color: #64748B;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.swiss-footer-links-col ul li a:hover {
+    color: #080A0D;
+}
+
+.swiss-org-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.swiss-org-logo {
+    height: 64px;
+    width: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.swiss-org-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.swiss-org-text strong {
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #080A0D;
+}
+
+.swiss-org-text span {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: #64748B;
+}
+
+.swiss-footer-bottom {
+    border-top: 1px solid var(--border-light);
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: #94A3B8;
+}
+
+.swiss-footer-bottom-links {
+    display: flex;
+    gap: 20px;
+}
+
+.swiss-footer-bottom-links a {
+    color: #64748B;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.swiss-footer-bottom-links a:hover {
+    color: #080A0D;
+}
+
+/* 8. Global Universal Light Overrides for Existing Pages */
+.faq-card,
+.organizer-person-box,
+.stat-card,
+.mission-text-card,
+.rule-card,
+.prize-card,
+.grand-prize-card,
+.org-unit-card,
+.hybrid-mode-card {
+    background: #FFFFFF !important;
+    border: 1px solid var(--border-light) !important;
+    color: #080A0D !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+.organizer-person-name,
+.organizer-category-title,
+.grand-prize-title,
+.mode-title,
+.rule-title,
+.faq-question,
+.stat-info h4 {
+    color: #080A0D !important;
+    text-shadow: none !important;
+}
+
+.organizer-person-role,
+.grand-prize-desc,
+.mode-desc,
+.rule-desc,
+.faq-answer,
+.stat-info p,
+.mission-paragraph {
+    color: #475569 !important;
+}
+
+.faq-card {
+    border-radius: 8px !important;
+    margin-bottom: 12px !important;
+}
+
+.faq-card.active,
+.faq-card:hover {
+    border-color: #CBD5E1 !important;
+}
+
+/* 9. Responsive Adjustments for Swiss Design */
+@media (max-width: 1100px) {
+    .swiss-tracks-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .swiss-stats-strip-container {
+        flex-wrap: wrap;
+    }
+    .swiss-stat-divider {
+        display: none;
+    }
+    .swiss-footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 860px) {
+    .swiss-top-bar-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 0 16px;
+    }
+    .swiss-top-meta {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 6px;
+    }
+    .swiss-hero-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    .swiss-hero-left {
+        align-items: center;
+    }
+    .swiss-hero-meta-top {
+        width: 100%;
+        justify-content: space-around;
+    }
+    .swiss-hero-desc {
+        margin: 0 auto 28px auto;
+    }
+    .swiss-hero-actions {
+        justify-content: center;
+    }
+    .swiss-hero-right {
+        order: -1;
+    }
+    .swiss-hero-globe-wrapper {
+        max-width: 320px;
+        margin: 0 auto;
+    }
+    .swiss-features-grid {
+        grid-template-columns: 1fr;
+    }
+    .swiss-nav-hamburger {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: #FFFFFF;
+        border: 1px solid #CBD5E1;
+        border-radius: 10px;
+        color: #0F172A;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .swiss-nav-hamburger:hover {
+        background: #F8FAFC;
+        border-color: #00E676;
+        color: #00E676;
+    }
+    .swiss-nav-links {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 290px;
+        max-width: 85vw;
+        background: #FFFFFF;
+        border-left: 1px solid #E2E8F0;
+        box-shadow: -8px 0 30px rgba(15, 23, 42, 0.15);
+        display: flex !important;
+        flex-direction: column;
+        padding: 24px 20px;
+        gap: 8px;
+        z-index: 2000;
+        transform: translateX(100%);
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s ease;
+        overflow-y: auto;
+    }
+    .swiss-nav-links.open {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+    .swiss-nav-item {
+        width: 100%;
+        list-style: none;
+    }
+    .swiss-nav-link {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #1E293B;
+        text-decoration: none;
+        transition: all 0.15s ease;
+    }
+    .swiss-nav-link:hover,
+    .swiss-nav-link.active {
+        background: #F1F5F9;
+        color: #0F172A;
+    }
+    .swiss-nav-link.active {
+        color: #00C864 !important;
+        font-weight: 700;
+        border-left: 3px solid #00E676;
+    }
+    .mobile-nav-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.5);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 1999;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+    .mobile-nav-backdrop.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    .mobile-drawer-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #E2E8F0;
+        margin-bottom: 12px;
+    }
+    .mobile-brand-title {
+        font-family: var(--font-cyber, 'Orbitron', sans-serif);
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #0F172A;
+        letter-spacing: 1px;
+    }
+    .mobile-brand-tag {
+        font-family: var(--font-mono, monospace);
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #2563EB;
+        background: #EFF6FF;
+        border: 1px solid #BFDBFE;
+        padding: 2px 6px;
+        border-radius: 4px;
+    }
+    .mobile-drawer-close {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #F1F5F9;
+        border: 1px solid #E2E8F0;
+        color: #64748B;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+    .mobile-drawer-close:hover {
+        background: #E2E8F0;
+        color: #0F172A;
+    }
+}
+
+@media (max-width: 580px) {
+    .swiss-tracks-grid {
+        grid-template-columns: 1fr;
+    }
+    .swiss-footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .swiss-stats-strip-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    .swiss-top-bar-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 0 16px;
+    }
+    .swiss-top-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        width: 100%;
+    }
+    .swiss-top-badge {
+        font-size: 0.68rem;
+        padding: 3px 8px;
+        border-radius: 4px;
+    }
+}
+
+/* 10. Swiss Light Subpages Dedicated Components */
+.swiss-page-header {
+    background: transparent !important;
+    border-bottom: 1px solid var(--border-light);
+    padding: 55px 0 45px 0;
+    position: relative;
+}
+
+.swiss-page-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 140px;
+    height: 3px;
+    background: var(--electric-blue);
+}
+
+.swiss-page-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.swiss-page-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    color: #080A0D;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    margin: 0 0 12px 0;
+    text-transform: uppercase;
+}
+
+.swiss-page-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: #475569;
+    max-width: 780px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.swiss-page-content {
+    background: transparent !important;
+    padding: 60px 0 90px 0;
+    min-height: 60vh;
+}
+
+.swiss-card-white {
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    transition: all 0.25s ease;
+}
+
+.swiss-card-white:hover {
+    border-color: #CBD5E1;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* Swiss Data Tables (Schedule, Leaderboard) */
+.swiss-table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.swiss-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.swiss-table th {
+    background: #F1F5F9;
+    color: #080A0D;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 16px 20px;
+    border-bottom: 2px solid var(--border-light);
+}
+
+.swiss-table td {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border-light);
+    color: #334155;
+    vertical-align: middle;
+}
+
+.swiss-table tr:last-child td {
+    border-bottom: none;
+}
+
+.swiss-table tr:hover td {
+    background: #F8FAFC;
+}
+
+/* Badges for Cyber Theme */
+.cyber-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cyber-badge-green {
+    background: rgba(0, 210, 106, 0.12);
+    color: #059669;
+    border: 1px solid rgba(0, 210, 106, 0.35);
+}
+
+.cyber-badge-blue {
+    background: rgba(37, 99, 235, 0.1);
+    color: #2563EB;
+    border: 1px solid rgba(37, 99, 235, 0.3);
+}
+
+.cyber-badge-red {
+    background: rgba(239, 68, 68, 0.1);
+    color: #DC2626;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.cyber-badge-black {
+    background: #080A0D;
+    color: #FFFFFF;
+}
+
+/* Swiss Gallery Grid */
+.swiss-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 22px;
+}
+
+.swiss-gallery-item {
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.swiss-gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+    border-color: #94A3B8;
+}
+
+.swiss-gallery-thumb {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    background: #080A0D;
+}
+
+.swiss-gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.swiss-gallery-item:hover .swiss-gallery-thumb img {
+    transform: scale(1.06);
+}
+
+.swiss-gallery-caption {
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.swiss-gallery-title {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #080A0D;
+    margin: 0;
+}
+
+/* Swiss FAQ Accordion */
+.swiss-faq-group {
+    margin-bottom: 35px;
+}
+
+.swiss-faq-category-title {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #080A0D;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.swiss-accordion-item {
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.swiss-accordion-item:hover {
+    border-color: #CBD5E1;
+}
+
+.swiss-accordion-header {
+    padding: 18px 22px;
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #080A0D;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease;
+}
+
+.swiss-accordion-header:hover {
+    background-color: #F8FAFC;
+}
+
+.swiss-accordion-icon {
+    font-size: 0.9rem;
+    color: #64748B;
+    transition: transform 0.25s ease;
+}
+
+.swiss-accordion-item.active .swiss-accordion-icon {
+    transform: rotate(180deg);
+    color: var(--electric-blue);
+}
+
+.swiss-accordion-body {
+    padding: 0 22px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: #475569;
+    line-height: 1.7;
+}
+
+.swiss-accordion-item.active .swiss-accordion-body {
+    padding: 0 22px 20px 22px;
+    max-height: 500px;
+}
+
+/* Swiss Podium Cards (Leaderboard & Prizes) */
+.swiss-podium-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+    align-items: stretch;
+}
+
+.swiss-podium-card {
+    background: #FFFFFF;
+    border: 2px solid var(--border-light);
+    border-radius: 12px;
+    padding: 30px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.swiss-podium-card.rank-1 {
+    border-color: #EF4444;
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(239, 68, 68, 0.18);
+}
+
+.swiss-podium-card.rank-2 {
+    border-color: #2563EB;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
+}
+
+.swiss-podium-card.rank-3 {
+    border-color: #00E676;
+    box-shadow: 0 8px 24px rgba(0, 230, 118, 0.15);
+}
+
+.swiss-podium-trophy-img {
+    height: 110px;
+    object-fit: contain;
+    margin: 0 auto 16px auto;
+}
+
+.swiss-podium-rank-badge {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 4px 14px;
+    border-radius: 30px;
+    display: inline-block;
+    margin: 0 auto 12px auto;
+}
+
+.rank-1 .swiss-podium-rank-badge {
+    background: #FEF2F2;
+    color: #DC2626;
+    border: 1px solid #FECACA;
+}
+
+.rank-2 .swiss-podium-rank-badge {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
+}
+
+.rank-3 .swiss-podium-rank-badge {
+    background: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+}
+
+.swiss-podium-cash {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 800;
+    color: #080A0D;
+    margin: 10px 0;
+}
+
+.swiss-podium-team-title {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #080A0D;
+    margin-bottom: 6px;
+}
+
+/* Lightbox Modal */
+.swiss-lightbox-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(8, 10, 13, 0.9);
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.swiss-lightbox-modal.active {
+    display: flex;
+}
+
+.swiss-lightbox-img {
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: 8px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.swiss-lightbox-close {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    color: #FFFFFF;
+    font-size: 2rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+@media (max-width: 900px) {
+    .swiss-podium-grid {
+        grid-template-columns: 1fr;
+    }
+    .swiss-podium-card.rank-1 {
+        transform: none;
+    }
+}
+
+
+
 
 

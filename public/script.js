@@ -4,17 +4,17 @@
 
 
 const EVENT_CONFIG = {
-    eventName: "XPLOITX 2.0 BETA",
-    eventEdition: "24-HOUR OFFLINE CTF",
-    eventFormat: "24-HOUR OFFLINE CYBERSECURITY CAPTURE THE FLAG COMPETITION",
+    eventName: "XPLOITX 2027",
+    eventEdition: "INTERNATIONAL HYBRID CTF",
+    eventFormat: "24-HOUR INTERNATIONAL HYBRID CYBERSECURITY CTF & HACKATHON",
 
-    eventDate: "2026-10-08T09:30:00+05:30",
-    registrationDeadline: "October 07, 2026 (Extended)",
-    venue: "Prathyusha Engineering College (Offline In-Person)",
+    eventDate: "2027-02-15T09:30:00+05:30",
+    registrationDeadline: "TBA / February 2027",
+    venue: "Online Worldwide (International) + PEC Chennai (National)",
     registrationLink: "register.html",
     teamSize: "1 - 4 Members",
-    prizePool: "Worth up to ₹1,00,000",
-    registrationFee: "₹150 per head (Early Bird Offer)"
+    prizePool: "TBA Upon Formal Sponsor Ratification",
+    registrationFee: "Free Proposed (Pending Administrative Approval)"
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -25,20 +25,24 @@ document.addEventListener('DOMContentLoaded', () => {
     initMobileNav();
     initAccordions();
     initLegacyGalleryModal();
-    initEventModals();
+    initSwissCyberGlobe();
+    initSwissCrosshairs();
+    init3DTiltCards();
 });
 
 
 
 
 function initAccessLoader() {
-    let loaderOverlay = document.getElementById('loader-overlay');
-
-
-    if (!loaderOverlay) return;
-
-    document.documentElement.classList.add('loader-locked');
-    document.body.classList.add('loader-locked');
+    document.documentElement.classList.remove('loader-locked');
+    document.body.classList.remove('loader-locked');
+    const loaderOverlay = document.getElementById('loader-overlay');
+    if (loaderOverlay) {
+        loaderOverlay.style.display = 'none';
+        loaderOverlay.remove();
+    }
+    window.dispatchEvent(new CustomEvent('xploitx:entered_index'));
+    return;
 
     loaderOverlay.className = 'xploitx-access-loader';
     loaderOverlay.setAttribute('aria-label', 'Security Access Gateway');
@@ -71,7 +75,7 @@ function initAccessLoader() {
 
             <div class="loader-granted-reveal-box" id="loader-granted-box">
                 <div class="loader-horizontal-scan"></div>
-                <img src="xploitx_logo.png" alt="XPLOITX 2.0 BETA Logo" class="loader-logo-img" id="loader-logo-img">
+                <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="loader-logo-img" id="loader-logo-img">
                 <div class="loader-granted-text" id="loader-granted-text">
                     <span class="granted-word">ACCESS</span>
                     <span class="granted-word highlight">GRANTED</span>
@@ -444,6 +448,30 @@ function initNavbarScroll() {
 
 function initMobileNav() {
     const hamburger = document.getElementById('hamburger-btn') || document.getElementById('mobile-menu-open') || document.querySelector('.hamburger-btn');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const drawerClose = document.getElementById('mobile-nav-close');
+    const drawerBackdrop = document.getElementById('mobile-nav-backdrop');
+
+    if (drawer && hamburger) {
+        hamburger.addEventListener('click', () => {
+            drawer.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        });
+        if (drawerClose) {
+            drawerClose.addEventListener('click', () => {
+                drawer.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            });
+        }
+        if (drawerBackdrop) {
+            drawerBackdrop.addEventListener('click', () => {
+                drawer.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            });
+        }
+        return;
+    }
+
     const navMenu = document.getElementById('nav-links-menu') || document.getElementById('mobile-nav') || document.querySelector('.nav-links');
 
     if (!hamburger || !navMenu) return;
@@ -465,7 +493,7 @@ function initMobileNav() {
         drawerHeader.innerHTML = `
             <div class="mobile-drawer-brand">
                 <span class="mobile-brand-title">XPLOITX</span>
-                <span class="mobile-brand-tag">2.0 BETA</span>
+                <span class="mobile-brand-tag">2027</span>
             </div>
             <button class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Close navigation" tabindex="0">
                 <i class="fas fa-times"></i>
@@ -480,8 +508,8 @@ function initMobileNav() {
         drawerFooter = document.createElement('div');
         drawerFooter.className = 'mobile-drawer-footer';
         drawerFooter.innerHTML = `
-            <div class="mobile-footer-text">XPLOITX 2.0 BETA</div>
-            <div class="mobile-footer-sub">24-HOUR CYBERSECURITY CTF • 09 OCT 2026</div>
+            <div class="mobile-footer-text">XPLOITX 2027</div>
+            <div class="mobile-footer-sub">24-HOUR CYBERSECURITY CTF • 15 FEB 2027</div>
         `;
         navMenu.appendChild(drawerFooter);
     }
@@ -740,229 +768,554 @@ function initLegacyGalleryModal() {
 
 /**
  * ========================================================
- * EVENT MODALS SEQUENCE (POSTER & DEADLINE URGENCY)
- * 1. After Access Granted & entering index page:
- *    - After 3-5s (4s): Show Poster.jpeg modal
- *    - After 10-15s (12s): Show Deadline Urgency Popup modal
- * 2. On Page Refresh: Sequence plays cleanly again.
+/**
+ * ========================================================
+ * EVENT MODALS SEQUENCE (Disabled as requested)
  * ========================================================
  */
 function initEventModals() {
-    const path = (window.location.pathname || '').toLowerCase();
-    // Do not show on registration form or admin pages
-    if (path.includes('register') || path.includes('attendance') || path.includes('a1109a6e')) {
-        return;
+    // Explicitly removed deadline extension popup
+    const overlay = document.getElementById('deadline-popup-overlay');
+    if (overlay && overlay.parentNode) {
+        overlay.parentNode.removeChild(overlay);
     }
-
-    // Clean up any legacy suppression flags so refresh always shows both modals
-    try {
-        sessionStorage.removeItem('xploitx_deadline_popup_dismissed');
-        sessionStorage.removeItem('xploitx_poster_popup_dismissed');
-        localStorage.removeItem('xploitx_deadline_popup_dismissed');
-        localStorage.removeItem('xploitx_poster_popup_dismissed');
-    } catch (e) { }
-
-    const isIndex = path === '' || path.endsWith('/') || path.includes('index');
-    const hasLoader = !!document.getElementById('loader-overlay');
-
-    const startSequence = () => {
-        if (isIndex) {
-            // After 10 to 15 seconds (12s) from entering into index page: show deadline urgency modal
-            setTimeout(() => {
-                showDeadlinePopup();
-            }, 12000);
-        } else {
-            // On other subpages (about, rules, prizes), show deadline urgency modal after 12s
-            setTimeout(() => {
-                showDeadlinePopup();
-            }, 12000);
-        }
-    };
-
-    if (hasLoader) {
-        let sequenceStarted = false;
-        const triggerOnce = () => {
-            if (sequenceStarted) return;
-            sequenceStarted = true;
-            startSequence();
-        };
-
-        window.addEventListener('xploitx:entered_index', triggerOnce, { once: true });
-
-        // Safety fallback timer if event was already dispatched or skipped
-        setTimeout(() => {
-            const loader = document.getElementById('loader-overlay');
-            if (!loader || loader.style.display === 'none') {
-                triggerOnce();
-            }
-        }, 3200);
-    } else {
-        startSequence();
+    const poster = document.getElementById('poster-popup-overlay');
+    if (poster && poster.parentNode) {
+        poster.parentNode.removeChild(poster);
     }
 }
 
-// Backward compatibility alias
 const initDeadlinePopup = initEventModals;
 
-/**
- * ========================================================
- * OFFICIAL EVENT POSTER POPUP (Disabled)
- * ========================================================
- */
 function showPosterPopup() {
-    // Disabled poster popup as requested
     return;
 }
 window.showPosterPopup = showPosterPopup;
 window.closePosterPopup = function() {};
 
+function showDeadlinePopup() {
+    // Disabled as requested
+    const overlay = document.getElementById('deadline-popup-overlay');
+    if (overlay && overlay.parentNode) {
+        overlay.parentNode.removeChild(overlay);
+    }
+}
+window.showDeadlinePopup = showDeadlinePopup;
+
 /**
  * ========================================================
- * DEADLINE URGENCY POPUP (OCTOBER 07, 2026)
+ * CINEMATIC 3D EARTH CYBER GLOBE (WEBGL)
+ * Features:
+ * - Real world continent coastlines (595 vector arcs)
+ * - Glowing continent matrix dots
+ * - Dark glossy inner earth sphere with specular lighting
+ * - Atmospheric rim glow
+ * - Major CTF hubs (Chennai host with pulsing radar beacon)
+ * - Animated flight data arcs with travelling cyber packets
+ * - Dual counter-rotating orbital HUD rings
+ * - Full 3D interactive drag rotation with inertia & damping
+ * - Responsive touch support on mobile
  * ========================================================
  */
-function showDeadlinePopup() {
-    // If the poster popup is open, close it cleanly
-    if (window.closePosterPopup) {
-        window.closePosterPopup();
-    } else {
-        const posterEl = document.getElementById('poster-popup-overlay');
-        if (posterEl) {
-            posterEl.classList.remove('active');
-            setTimeout(() => {
-                if (posterEl.parentNode) posterEl.parentNode.removeChild(posterEl);
-            }, 350);
-        }
-    }
+function initSwissCyberGlobe() {
+    const canvas = document.getElementById('hero-globe-canvas');
+    const container = document.getElementById('hero-globe-container');
+    const fallback = document.getElementById('hero-globe-fallback');
+    if (!canvas || !container) return;
 
-    if (document.getElementById('deadline-popup-overlay')) {
-        const existing = document.getElementById('deadline-popup-overlay');
-        existing.classList.add('active');
+    if (typeof THREE === 'undefined') {
+        if (fallback) fallback.style.display = 'block';
+        canvas.style.display = 'none';
         return;
     }
 
-    const overlay = document.createElement('div');
-    overlay.id = 'deadline-popup-overlay';
-    overlay.className = 'deadline-popup-overlay active';
-    overlay.setAttribute('role', 'dialog');
-    overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-labelledby', 'deadline-popup-title');
-
-    overlay.innerHTML = `
-        <div class="deadline-popup-card">
-            <button class="deadline-popup-close" id="deadline-popup-close" aria-label="Close Announcement">&times;</button>
-            <div class="deadline-popup-badge">
-                <span class="deadline-beacon"></span>
-                <i class="fas fa-bullhorn"></i> URGENT TRANSMISSION // REGISTRATION DEADLINE EXTENDED
-            </div>
-            
-            <h2 class="deadline-popup-title" id="deadline-popup-title">
-                REGISTRATION DEADLINE EXTENDED TO <span class="deadline-highlight">OCTOBER 07, 2026</span>
-            </h2>
-            
-            <p class="deadline-popup-desc">
-                Due to high demand from operative squads, registration and Early Bird pricing have been officially <strong>EXTENDED to October 07, 2026</strong>! Complete your squad verification before terminals permanently lock down.
-            </p>
-            
-            <div class="deadline-countdown-box">
-                <div class="deadline-countdown-unit">
-                    <span class="deadline-digit" id="popup-days">--</span>
-                    <span class="deadline-label">DAYS</span>
-                </div>
-                <div class="deadline-colon">:</div>
-                <div class="deadline-countdown-unit">
-                    <span class="deadline-digit" id="popup-hours">--</span>
-                    <span class="deadline-label">HOURS</span>
-                </div>
-                <div class="deadline-colon">:</div>
-                <div class="deadline-countdown-unit">
-                    <span class="deadline-digit" id="popup-mins">--</span>
-                    <span class="deadline-label">MINS</span>
-                </div>
-                <div class="deadline-colon">:</div>
-                <div class="deadline-countdown-unit">
-                    <span class="deadline-digit" id="popup-secs">--</span>
-                    <span class="deadline-label">SECS</span>
-                </div>
-            </div>
-
-            <div class="deadline-perks-row">
-                <span><i class="fas fa-users"></i> 1-4 Members</span>
-                <span><i class="fas fa-trophy"></i> ₹1,00,000 Prize Pool</span>
-                <span><i class="fas fa-shield-alt"></i> ₹150 Early Bird</span>
-            </div>
-            
-            <div class="deadline-popup-actions">
-                <a href="register.html" class="deadline-btn-primary" id="deadline-register-btn">
-                    <i class="fas fa-bolt"></i> SECURE YOUR TEAM SLOT NOW
-                </a>
-                <button class="deadline-btn-secondary" id="deadline-dismiss-btn">
-                    DISMISS FOR NOW
-                </button>
-            </div>
-        </div>
-    `;
-
-    document.body.appendChild(overlay);
-
-    // Target: October 07, 2026, 23:59:59 IST
-    const targetDate = new Date('2026-10-07T23:59:59+05:30').getTime();
-    function updateCountdown() {
-        const now = new Date().getTime();
-        const diff = targetDate - now;
-        if (diff <= 0) {
-            const dEl = document.getElementById('popup-days');
-            if (dEl) dEl.textContent = '00';
+    // Check WebGL availability
+    try {
+        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+        if (!gl) {
+            if (fallback) fallback.style.display = 'block';
+            canvas.style.display = 'none';
             return;
         }
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        const secs = Math.floor((diff % (1000 * 60)) / 1000);
-
-        const pad = (n) => String(n).padStart(2, '0');
-        const daysEl = document.getElementById('popup-days');
-        const hoursEl = document.getElementById('popup-hours');
-        const minsEl = document.getElementById('popup-mins');
-        const secsEl = document.getElementById('popup-secs');
-
-        if (daysEl) daysEl.textContent = pad(days);
-        if (hoursEl) hoursEl.textContent = pad(hours);
-        if (minsEl) minsEl.textContent = pad(mins);
-        if (secsEl) secsEl.textContent = pad(secs);
+    } catch (e) {
+        if (fallback) fallback.style.display = 'block';
+        canvas.style.display = 'none';
+        return;
     }
-    updateCountdown();
-    const timerInterval = setInterval(updateCountdown, 1000);
 
-    const closePopup = () => {
-        overlay.classList.remove('active');
-        clearInterval(timerInterval);
-        // Do not persistently suppress across page reloads/refreshes
-        setTimeout(() => {
-            if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-        }, 350);
-    };
+    const width = container.clientWidth || 520;
+    const height = container.clientHeight || 480;
 
-    const closeBtn = overlay.querySelector('#deadline-popup-close');
-    const dismissBtn = overlay.querySelector('#deadline-dismiss-btn');
-    if (closeBtn) closeBtn.addEventListener('click', closePopup);
-    if (dismissBtn) dismissBtn.addEventListener('click', closePopup);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+    camera.position.z = 230;
 
-    overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) closePopup();
+    let renderer;
+    try {
+        renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            alpha: true,
+            antialias: true,
+            powerPreference: 'high-performance'
+        });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    } catch (e) {
+        if (fallback) fallback.style.display = 'block';
+        canvas.style.display = 'none';
+        return;
+    }
+
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+    scene.add(ambientLight);
+
+    const dirLight1 = new THREE.DirectionalLight(0x3985FF, 1.4);
+    dirLight1.position.set(200, 150, 160);
+    scene.add(dirLight1);
+
+    const dirLight2 = new THREE.DirectionalLight(0x36F58B, 0.9);
+    dirLight2.position.set(-160, -100, 100);
+    scene.add(dirLight2);
+
+    const globeGroup = new THREE.Group();
+    // Default initial tilt so India / Asia / Europe face forward
+    globeGroup.rotation.x = 0.22;
+    globeGroup.rotation.y = -0.65;
+    scene.add(globeGroup);
+
+    const sphereRadius = 68;
+
+    function latLonToVec3(lat, lon, r) {
+        const phi = (90 - lat) * (Math.PI / 180);
+        const theta = (lon + 180) * (Math.PI / 180);
+        const x = -(r * Math.sin(phi) * Math.cos(theta));
+        const z = r * Math.sin(phi) * Math.sin(theta);
+        const y = r * Math.cos(phi);
+        return new THREE.Vector3(x, y, z);
+    }
+
+    // 1. Inner Dark Glossy Core Sphere
+    const coreGeo = new THREE.SphereGeometry(sphereRadius * 0.985, 48, 48);
+    const coreMat = new THREE.MeshPhongMaterial({
+        color: 0x070A0F,
+        emissive: 0x020408,
+        specular: 0x3985FF,
+        shininess: 35,
+        wireframe: false
+    });
+    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+    globeGroup.add(coreMesh);
+
+    // 2. Subtle latitude / longitude cyber grid lines
+    const gridMat = new THREE.LineBasicMaterial({
+        color: 0x1E293B,
+        transparent: true,
+        opacity: 0.22
+    });
+    // Parallels (latitudes)
+    [-60, -30, 0, 30, 60].forEach(lat => {
+        const points = [];
+        for (let lon = -180; lon <= 180; lon += 5) {
+            points.push(latLonToVec3(lat, lon, sphereRadius * 0.99));
+        }
+        const latGeo = new THREE.BufferGeometry().setFromPoints(points);
+        globeGroup.add(new THREE.Line(latGeo, gridMat));
+    });
+    // Meridians (longitudes)
+    [-120, -60, 0, 60, 120, 180].forEach(lon => {
+        const points = [];
+        for (let lat = -80; lat <= 80; lat += 4) {
+            points.push(latLonToVec3(lat, lon, sphereRadius * 0.99));
+        }
+        const lonGeo = new THREE.BufferGeometry().setFromPoints(points);
+        globeGroup.add(new THREE.Line(lonGeo, gridMat));
     });
 
-    document.addEventListener('keydown', function escListener(e) {
-        if (e.key === 'Escape' && overlay.classList.contains('active')) {
-            closePopup();
-            document.removeEventListener('keydown', escListener);
+    // 3. Real World Continent Coastlines & Dot Matrix
+    const arcs = window.WORLD_COASTLINE_ARCS;
+    if (arcs && Array.isArray(arcs)) {
+        const linePositions = [];
+        const dotPositions = [];
+
+        arcs.forEach(arc => {
+            if (!arc || arc.length < 2) return;
+            for (let i = 0; i < arc.length - 1; i++) {
+                const p0 = latLonToVec3(arc[i][1], arc[i][0], sphereRadius + 0.3);
+                const p1 = latLonToVec3(arc[i + 1][1], arc[i + 1][0], sphereRadius + 0.3);
+                linePositions.push(p0.x, p0.y, p0.z);
+                linePositions.push(p1.x, p1.y, p1.z);
+
+                // Add glowing dots along coastline
+                if (i % 2 === 0) {
+                    dotPositions.push(p0.x, p0.y, p0.z);
+                }
+            }
+        });
+
+        const linesGeo = new THREE.BufferGeometry();
+        linesGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+        const linesMat = new THREE.LineBasicMaterial({
+            color: 0x3985FF,
+            transparent: true,
+            opacity: 0.72,
+            blending: THREE.AdditiveBlending
+        });
+        const coastlinesMesh = new THREE.LineSegments(linesGeo, linesMat);
+        globeGroup.add(coastlinesMesh);
+
+        // Coastline dots
+        const dotsGeo = new THREE.BufferGeometry();
+        dotsGeo.setAttribute('position', new THREE.Float32BufferAttribute(dotPositions, 3));
+        const dotsMat = new THREE.PointsMaterial({
+            size: 2.3,
+            color: 0x36F58B,
+            transparent: true,
+            opacity: 0.85,
+            blending: THREE.AdditiveBlending
+        });
+        const dotsMesh = new THREE.Points(dotsGeo, dotsMat);
+        globeGroup.add(dotsMesh);
+    } else {
+        // Fallback wireframe if vector arcs aren't loaded
+        const wireGeo = new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(sphereRadius, 3));
+        const wireMat = new THREE.LineBasicMaterial({ color: 0x3985FF, transparent: true, opacity: 0.28 });
+        globeGroup.add(new THREE.LineSegments(wireGeo, wireMat));
+    }
+
+    // 4. Atmospheric Outer Glow (Halo)
+    const atmoGeo = new THREE.SphereGeometry(sphereRadius + 5, 32, 32);
+    const atmoMat = new THREE.ShaderMaterial({
+        vertexShader: `
+            varying vec3 vNormal;
+            void main() {
+                vNormal = normalize(normalMatrix * normal);
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+        `,
+        fragmentShader: `
+            varying vec3 vNormal;
+            void main() {
+                float intensity = pow(0.62 - dot(vNormal, vec3(0, 0, 1.0)), 2.2);
+                gl_FragColor = vec4(0.22, 0.52, 1.0, 1.0) * intensity * 0.65;
+            }
+        `,
+        blending: THREE.AdditiveBlending,
+        side: THREE.BackSide,
+        transparent: true
+    });
+    const atmoMesh = new THREE.Mesh(atmoGeo, atmoMat);
+    scene.add(atmoMesh);
+
+    // 5. Major Global CTF Hubs
+    const hubs = [
+        { lat: 13.08, lon: 80.27, name: 'PEC Chennai', isHost: true },
+        { lat: 28.61, lon: 77.20, name: 'New Delhi' },
+        { lat: 1.35,  lon: 103.81, name: 'Singapore' },
+        { lat: 35.67, lon: 139.65, name: 'Tokyo' },
+        { lat: 25.20, lon: 55.27,  name: 'Dubai' },
+        { lat: 51.50, lon: -0.12,  name: 'London' },
+        { lat: 52.52, lon: 13.40,  name: 'Berlin' },
+        { lat: 48.85, lon: 2.35,   name: 'Paris' },
+        { lat: 40.71, lon: -74.00, name: 'New York' },
+        { lat: 37.77, lon: -122.41, name: 'San Francisco' },
+        { lat: -23.55, lon: -46.63, name: 'Sao Paulo' },
+        { lat: -33.86, lon: 151.20, name: 'Sydney' },
+        { lat: -1.29, lon: 36.82,  name: 'Nairobi' }
+    ];
+
+    const hubPoints = [];
+    const hubColors = [];
+    const hubPositions = [];
+
+    hubs.forEach((hub, idx) => {
+        const pos = latLonToVec3(hub.lat, hub.lon, sphereRadius + 1.2);
+        hubPositions.push(pos);
+        hubPoints.push(pos.x, pos.y, pos.z);
+        if (hub.isHost) {
+            hubColors.push(54 / 255, 245 / 255, 139 / 255); // Emerald Green
+        } else if (idx % 3 === 0) {
+            hubColors.push(255 / 255, 64 / 255, 87 / 255);   // Red
+        } else {
+            hubColors.push(57 / 255, 133 / 255, 255 / 255);  // Cyan Blue
         }
     });
+
+    const hubsGeo = new THREE.BufferGeometry();
+    hubsGeo.setAttribute('position', new THREE.Float32BufferAttribute(hubPoints, 3));
+    hubsGeo.setAttribute('color', new THREE.Float32BufferAttribute(hubColors, 3));
+    const hubsMat = new THREE.PointsMaterial({
+        size: 6.5,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.98,
+        blending: THREE.AdditiveBlending
+    });
+    const hubsMesh = new THREE.Points(hubsGeo, hubsMat);
+    globeGroup.add(hubsMesh);
+
+    // Host Pulsing Radar Ripple Ring at Chennai
+    const chennaiPos = hubPositions[0];
+    const rippleGeo = new THREE.RingGeometry(2.5, 4.0, 32);
+    const rippleMat = new THREE.MeshBasicMaterial({
+        color: 0x36F58B,
+        transparent: true,
+        opacity: 0.85,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending
+    });
+    const rippleMesh = new THREE.Mesh(rippleGeo, rippleMat);
+    rippleMesh.position.copy(chennaiPos);
+    rippleMesh.lookAt(new THREE.Vector3(0, 0, 0));
+    globeGroup.add(rippleMesh);
+
+    // 6. Great Circle Arcs connecting International Hubs to Chennai + Animated Packets
+    const arcCurves = [];
+    const arcLinesGroup = new THREE.Group();
+    const arcMat = new THREE.LineBasicMaterial({
+        color: 0x36F58B,
+        transparent: true,
+        opacity: 0.35,
+        blending: THREE.AdditiveBlending
+    });
+
+    hubPositions.slice(1).forEach(destPos => {
+        const midPoint = new THREE.Vector3().addVectors(chennaiPos, destPos).multiplyScalar(0.5);
+        const dist = chennaiPos.distanceTo(destPos);
+        const arcHeight = sphereRadius + dist * 0.28;
+        midPoint.setLength(arcHeight);
+
+        const curve = new THREE.QuadraticBezierCurve3(destPos, midPoint, chennaiPos);
+        arcCurves.push(curve);
+
+        const points = curve.getPoints(28);
+        const arcGeo = new THREE.BufferGeometry().setFromPoints(points);
+        arcLinesGroup.add(new THREE.Line(arcGeo, arcMat));
+    });
+    globeGroup.add(arcLinesGroup);
+
+    // Animated Flying Cyber Data Packets (Comets)
+    const packetsCount = arcCurves.length;
+    const packetsGeo = new THREE.BufferGeometry();
+    const packetPositions = new Float32Array(packetsCount * 3);
+    packetsGeo.setAttribute('position', new THREE.BufferAttribute(packetPositions, 3));
+    const packetMat = new THREE.PointsMaterial({
+        color: 0x36F58B,
+        size: 4.8,
+        transparent: true,
+        opacity: 0.95,
+        blending: THREE.AdditiveBlending
+    });
+    const packetsMesh = new THREE.Points(packetsGeo, packetMat);
+    globeGroup.add(packetsMesh);
+
+    // 7. Dual Orbital HUD Data Rings
+    const ringGeo1 = new THREE.RingGeometry(sphereRadius + 14, sphereRadius + 15.2, 64);
+    const ringMat1 = new THREE.MeshBasicMaterial({
+        color: 0x36F58B,
+        transparent: true,
+        opacity: 0.24,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending
+    });
+    const ringMesh1 = new THREE.Mesh(ringGeo1, ringMat1);
+    ringMesh1.rotation.x = Math.PI * 0.42;
+    globeGroup.add(ringMesh1);
+
+    const ringGeo2 = new THREE.RingGeometry(sphereRadius + 22, sphereRadius + 23, 64);
+    const ringMat2 = new THREE.MeshBasicMaterial({
+        color: 0x3985FF,
+        transparent: true,
+        opacity: 0.18,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending
+    });
+    const ringMesh2 = new THREE.Mesh(ringGeo2, ringMat2);
+    ringMesh2.rotation.x = -Math.PI * 0.32;
+    ringMesh2.rotation.y = Math.PI * 0.25;
+    globeGroup.add(ringMesh2);
+
+    // 8. Ambient Particle Dust
+    const particleCount = 200;
+    const particleGeo = new THREE.BufferGeometry();
+    const particleCoords = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount * 3; i += 3) {
+        const r = 95 + Math.random() * 80;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(Math.random() * 2 - 1);
+        particleCoords[i] = r * Math.sin(phi) * Math.cos(theta);
+        particleCoords[i + 1] = r * Math.sin(phi) * Math.sin(theta);
+        particleCoords[i + 2] = r * Math.cos(phi);
+    }
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(particleCoords, 3));
+    const particleMat = new THREE.PointsMaterial({
+        color: 0x3985FF,
+        size: 1.6,
+        transparent: true,
+        opacity: 0.35,
+        blending: THREE.AdditiveBlending
+    });
+    const particleCloud = new THREE.Points(particleGeo, particleMat);
+    scene.add(particleCloud);
+
+    // 9. Interactive Drag Controls & Mouse Parallax
+    let isDragging = false;
+    let previousPointer = { x: 0, y: 0 };
+    let dragVelocity = { x: 0, y: 0 };
+    let mouseX = 0;
+    let mouseY = 0;
+    let targetTiltX = 0.22;
+    let targetTiltY = -0.65;
+
+    canvas.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        previousPointer = { x: e.clientX, y: e.clientY };
+    });
+
+    window.addEventListener('mouseup', () => {
+        isDragging = false;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+        if (isDragging) {
+            const deltaX = e.clientX - previousPointer.x;
+            const deltaY = e.clientY - previousPointer.y;
+            dragVelocity = { x: deltaX * 0.0055, y: deltaY * 0.0055 };
+            globeGroup.rotation.y += dragVelocity.x;
+            globeGroup.rotation.x += dragVelocity.y;
+            previousPointer = { x: e.clientX, y: e.clientY };
+        } else {
+            const rect = canvas.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / (rect.width || 1)) * 2 - 1;
+            const y = -(((e.clientY - rect.top) / (rect.height || 1)) * 2 - 1);
+            mouseX = x * 0.35;
+            mouseY = y * 0.25;
+        }
+    });
+
+    // Touch controls for mobile
+    canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+            isDragging = true;
+            previousPointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+        isDragging = false;
+    });
+
+    window.addEventListener('touchmove', (e) => {
+        if (isDragging && e.touches.length === 1) {
+            const deltaX = e.touches[0].clientX - previousPointer.x;
+            const deltaY = e.touches[0].clientY - previousPointer.y;
+            globeGroup.rotation.y += deltaX * 0.0065;
+            globeGroup.rotation.x += deltaY * 0.0065;
+            previousPointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+    }, { passive: true });
+
+    // Responsive Resize Handler
+    const handleResize = () => {
+        if (!container || !canvas) return;
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (w > 0 && h > 0) {
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+        }
+    };
+    window.addEventListener('resize', handleResize);
+
+    // 10. Animation Loop
+    let clock = new THREE.Clock();
+    let ripplePhase = 0;
+
+    const animate = () => {
+        requestAnimationFrame(animate);
+        const delta = clock.getDelta();
+        const time = clock.getElapsedTime();
+
+        if (!isDragging) {
+            // Smooth auto-rotation and inertial damping
+            globeGroup.rotation.y += delta * 0.18 + dragVelocity.x * 0.92;
+            globeGroup.rotation.x += dragVelocity.y * 0.92;
+            dragVelocity.x *= 0.94;
+            dragVelocity.y *= 0.94;
+        }
+
+        // Counter-rotating rings
+        ringMesh1.rotation.z += delta * 0.07;
+        ringMesh2.rotation.z -= delta * 0.05;
+        particleCloud.rotation.y -= delta * 0.025;
+
+        // Animate radar ripple at Chennai
+        ripplePhase = (ripplePhase + delta * 1.2) % 1.0;
+        const scaleVal = 1.0 + ripplePhase * 2.5;
+        rippleMesh.scale.set(scaleVal, scaleVal, 1.0);
+        rippleMat.opacity = Math.max(0, 0.85 * (1.0 - ripplePhase));
+
+        // Animate travelling cyber packets along flight arcs
+        const packetPosAttr = packetsGeo.attributes.position;
+        arcCurves.forEach((curve, i) => {
+            const packetT = (time * 0.35 + i / arcCurves.length) % 1.0;
+            const pt = curve.getPoint(packetT);
+            packetPosAttr.setXYZ(i, pt.x, pt.y, pt.z);
+        });
+        packetPosAttr.needsUpdate = true;
+
+        // Parallax cursor tracking
+        targetTiltX += (mouseY - targetTiltX) * 0.025;
+        targetTiltY += (mouseX - targetTiltY) * 0.025;
+        camera.position.x += (targetTiltY * 22 - camera.position.x) * 0.04;
+        camera.position.y += (-targetTiltX * 18 - camera.position.y) * 0.04;
+        camera.lookAt(0, 0, 0);
+
+        renderer.render(scene, camera);
+    };
+
+    animate();
 }
 
-// Expose globally for convenience and testing
-window.showDeadlinePopup = showDeadlinePopup;
+/**
+ * DECORATIVE SWISS GRID CROSSHAIRS (+)
+ */
+function initSwissCrosshairs() {
+    if (document.querySelector('.swiss-crosshair-overlay') || document.querySelector('.pointer-events-none.fixed.inset-0.z-0')) return;
+    const overlay = document.createElement('div');
+    overlay.className = 'swiss-crosshair-overlay pointer-events-none fixed inset-0 z-0 overflow-hidden';
+    overlay.innerHTML = `
+        <span style="top: 112px; left: 40px;">+</span>
+        <span style="top: 112px; right: 40px;">+</span>
+        <span style="top: 480px; left: 48px; color: rgba(57, 133, 255, 0.6); font-size: 16px;">+</span>
+        <span style="top: 880px; right: 48px;">+</span>
+        <span style="bottom: 288px; left: 40px; color: rgba(57, 133, 255, 0.6); font-size: 16px;">+</span>
+        <span style="bottom: 288px; right: 40px; color: rgba(57, 133, 255, 0.6); font-size: 16px;">+</span>
+    `;
+    document.body.appendChild(overlay);
+}
 
-
-
-
+/**
+ * 3D PERSPECTIVE TILT EFFECT ON CARDS ([data-tilt])
+ */
+function init3DTiltCards() {
+    const cards = document.querySelectorAll('[data-tilt], .swiss-track-card, .swiss-card-white, .swiss-feature-card, .tilt-card');
+    cards.forEach((card) => {
+        if (card.dataset.tiltInitialized) return;
+        card.dataset.tiltInitialized = 'true';
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -7;
+            const rotateY = ((x - centerX) / centerX) * 7;
+            card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+    });
+}

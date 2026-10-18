@@ -4,918 +4,427 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Decrees & Rules - AVENGERS: DOOMSDAY | XPLOITX 2026</title>
+    <title>Official Rulebook & Code of Conduct | XPLOITX 2027</title>
     <meta name="description"
-        content="Official decrees, competition rules, and engagement protocols for XPLOITX 2.0 BETA 24-Hour Cybersecurity CTF at Prathyusha Engineering College.">
+        content="Official competition rules, ethics policies, authorized scope, and engagement protocols for XPLOITX 2027 International Cybersecurity CTF.">
 
-    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cinzel+Decorative:wght@700;900&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    
-    <link rel="stylesheet" href="styles.css?v=2.6">
+    <link rel="stylesheet" href="styles.css?v=3.6">
     <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
     <link rel="apple-touch-icon" href="Favicon.jpeg">
+  <script src="tailwind.min.js"></script>
 </head>
 
-<body>
+<body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
 
-    
-    <a href="register.html" class="register-floating-btn" id="floating-reg-btn" title="Enlist for XPLOITX 2.0 BETA">
-        <span class="reg-btn-offer">🔥 EARLY BIRD: ₹150</span>
+    <a href="register.html" class="register-floating-btn" id="floating-reg-btn" title="Enlist for XPLOITX 2027">
+        <span class="reg-btn-offer">🔥 REGISTER NOW</span>
         <span class="reg-btn-status"><span class="pulse-dot"></span> REGISTRATION OPEN</span>
         <span class="reg-btn-label">[ REGISTER NOW ] <i class="fas fa-arrow-right"></i></span>
     </a>
 
-    
-    <canvas id="particles-bg"></canvas>
-    <div class="cyber-grid-overlay"></div>
+        <!-- TOP INSTITUTIONAL COLLEGE HEADER (CLEAN SWISS LIGHT 3-TIER ARCHITECTURE) -->
+  <header class="swiss-institutional-header" role="banner">
+    <!-- Tier 1: College Branding Strip -->
+    <div class="swiss-college-branding">
+      <div class="swiss-branding-container">
+        <a href="https://prathyusha.edu.in" target="_blank" rel="noopener noreferrer" class="swiss-college-seal-link" title="Prathyusha Engineering College - Estd. 2001">
+          <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="64" height="64" />
+        </a>
+        <div class="swiss-college-details">
+          <div class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</div>
+          <div class="swiss-college-autonomous">(AN AUTONOMOUS INSTITUTION)</div>
+          <div class="swiss-college-accreditation">
+            <span class="accred-line">Approved by AICTE &amp; Affiliated to Anna University, NAAC "A" Grade Accredited Institution</span>
+            <span class="accred-line-sep">•</span>
+            <span class="accred-line">National Board of Accreditation (NBA) Accredited Programmes</span>
+          </div>
+        </div>
+      </div>
+    </div>
 
-    
-    <header class="college-header-wrapper">
-        <div class="college-info-block">
-            <img src="PEC Logo.png" alt="Prathyusha Engineering College Logo" class="pec-logo-img">
-            <div class="college-text-details">
-                <h1 class="header-college-title">PRATHYUSHA ENGINEERING COLLEGE</h1>
-                <div class="header-college-subtitle">(AN AUTONOMOUS INSTITUTION)</div>
-                <div class="header-accreditation-text">
-                    Approved by AICTE & Affiliated to Anna University, NAAC "A" Grade Accredited Institution<br>
-                    National Board of Accreditation (NBA) Accredited Programmes
-                </div>
-            </div>
+    <!-- Tier 2: Institutional & Partner Logo Strip -->
+    <div class="swiss-partner-strip">
+      <div class="swiss-partner-container">
+        <img src="Header(2nd).jpeg" alt="Institutional Accreditations &amp; Recognitions: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" />
+      </div>
+    </div>
+
+    <!-- Tier 3: XPLOITX Event Ticker -->
+    <div class="swiss-event-ticker" role="region" aria-label="Event Announcements">
+      <div class="swiss-ticker-track">
+        <div class="swiss-ticker-group">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+        <div class="swiss-ticker-group" aria-hidden="true">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+        <div class="swiss-ticker-group" aria-hidden="true">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SWISS LIGHT TOP NAVIGATION (RESPONSIVE WHITE NAVBAR) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.05)] py-2.5 sm:py-3 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Left: XPLOITX Logo -->
+      <a href="index.html" class="flex items-center group focus:outline-none" aria-label="XPLOITX Home">
+        <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
+      </a>
+
+      <!-- Center: Navigation Links to Separate Pages (Desktop) -->
+      <nav class="hidden lg:flex items-center bg-slate-50 border border-slate-200/90 rounded-full px-6 py-2 space-x-6 text-[13.5px] font-semibold text-slate-700">
+        <a href="index.html" class="hover:text-slate-950 transition-colors py-1">Home</a>
+        <a href="about.html" class="hover:text-slate-950 transition-colors py-1">About</a>
+        <a href="challenges.html" class="hover:text-slate-950 transition-colors py-1">Challenges</a>
+        <a href="schedule.html" class="hover:text-slate-950 transition-colors py-1">Schedule</a>
+        <a href="rules.html" class="relative text-slate-950 font-bold py-1">
+          Rulebook
+          <span class="absolute bottom-0 left-0 right-0 h-[2.5px] bg-xGreen rounded-full shadow-[0_0_8px_#00E676]"></span>
+        </a>
+          <a href="leaderboard.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition"><i class="fas fa-chart-line text-blue-500 text-xs"></i> Live Leaderboard</a>
+          <a href="gallery.html" class="hover:text-slate-950 transition-colors py-1">Gallery</a>
+        <a href="prizes.html" class="hover:text-slate-950 transition-colors py-1">Prizes</a>
+        <a href="faq.html" class="hover:text-slate-950 transition-colors py-1">FAQ</a>
+      </nav>
+
+      <!-- Right: Login, Register, & Mobile Hamburger -->
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <a href="attendance.html" class="hidden sm:inline-flex px-4 sm:px-5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm transition shadow-sm">
+          Login
+        </a>
+        <a href="register.html" class="px-3.5 sm:px-5 py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_6px_20px_rgba(0,230,118,0.4)] hover:shadow-[0_8px_25px_rgba(0,230,118,0.6)]">
+          Register
+        </a>
+        <!-- Mobile Hamburger Button -->
+        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none" aria-label="Toggle navigation menu">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-OUT NAVIGATION DRAWER -->
+  <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-nav-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
+    <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div class="flex items-center">
+            <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-10 sm:h-12 w-auto object-contain" />
+          </div>
+          <button id="mobile-nav-close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition">✕</button>
         </div>
 
-        
-        <div class="logo-marquee-container">
-            <div class="logo-marquee-content">
-                <img src="tag.png" alt="Accreditation Logos">
-                <img src="tag.png" alt="Accreditation Logos">
-                <img src="tag.png" alt="Accreditation Logos">
-                <img src="tag.png" alt="Accreditation Logos">
-            </div>
-        </div>
+        <nav class="mt-5 flex flex-col space-y-1.5 text-sm font-semibold">
+          <a href="index.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-home text-blue-600 text-xs"></i> Home
+          </a>
+          <a href="about.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-info-circle text-slate-400 text-xs"></i> About
+          </a>
+          <a href="challenges.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-flag text-emerald-500 text-xs"></i> Challenges
+          </a>
+          <a href="schedule.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-calendar-alt text-blue-500 text-xs"></i> Schedule
+          </a>
+          <a href="rules.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-950 font-bold">
+            <span class="flex items-center gap-2.5"><i class="fas fa-book text-red-500 text-xs"></i> Rulebook</span>
+            <span class="w-2 h-2 rounded-full bg-xGreen"></span>
+          </a>
+          <a href="gallery.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-images text-purple-500 text-xs"></i> Gallery
+          </a>
+          <a href="prizes.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-trophy text-amber-500 text-xs"></i> Prizes
+          </a>
+          <a href="faq.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-question-circle text-teal-500 text-xs"></i> FAQ
+          </a>
+        </nav>
+      </div>
 
-        
-        <div class="news-marquee-container">
-            <div class="news-marquee-content">
-                <a href="register.html">
-                    <span>🔥 EARLY BIRD OFFER EXTENDED: ₹150 / HEAD • 📢 REGISTRATION DEADLINE EXTENDED TO 07 OCTOBER 2026 • XPLOITX 2.0 BETA • 24-HOUR OFFLINE CYBERSECURITY CTF • 08 - 09 OCTOBER 2026 • PRATHYUSHA ENGINEERING COLLEGE • REGISTER NOW • </span>
-                    <span>🔥 EARLY BIRD OFFER EXTENDED: ₹150 / HEAD • 📢 REGISTRATION DEADLINE EXTENDED TO 07 OCTOBER 2026 • XPLOITX 2.0 BETA • 24-HOUR OFFLINE CYBERSECURITY CTF • 08 - 09 OCTOBER 2026 • PRATHYUSHA ENGINEERING COLLEGE • REGISTER NOW • </span>
-                </a>
+      <div class="pt-5 border-t border-slate-100 space-y-2">
+        <a href="attendance.html" class="block w-full py-2.5 text-center rounded-xl border border-slate-300 font-semibold text-slate-800 text-xs sm:text-sm hover:bg-slate-50 transition">
+          Team Portal Login
+        </a>
+        <a href="register.html" class="block w-full py-2.5 text-center rounded-xl bg-xGreen font-bold text-slate-950 text-xs sm:text-sm shadow-[0_4px_16px_rgba(0,230,118,0.35)] hover:bg-xGreenDark transition">
+          Register Now →
+        </a>
+      </div>
+    </div>
+  </div>
+
+    <!-- PAGE HERO HEADER -->
+    <header class="swiss-page-header">
+        <div class="container">
+            <div class="swiss-page-tag text-red">
+                <i class="fas fa-gavel"></i> // RULES OF ENGAGEMENT & ETHICS CHARTER
             </div>
+            <h1 class="swiss-page-title">
+                OFFICIAL <span class="cyber-text-red">RULEBOOK</span> & <span class="cyber-text-blue">CODE OF CONDUCT</span>
+            </h1>
+            <p class="swiss-page-subtitle">
+                Adherence to the Official Competition Rules is absolute. All teams participating in XPLOITX 2027 must operate with technical rigor, strict ethical compliance, and unyielding sportsmanship across all 24 hours of engagement.
+            </p>
         </div>
     </header>
 
-    
-    <nav class="navbar" id="navbar">
-        <div class="container nav-container">
-            <ul class="nav-links" id="nav-links-menu">
-                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> HOME</a></li>
-                <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> ABOUT</a></li>
-                <li><a href="rules.html" class="nav-link active"><i class="fas fa-gavel"></i> RULES</a></li>
-                <li><a href="prizes.html" class="nav-link"><i class="fas fa-trophy"></i> PRIZES</a></li>
-                <li><a href="register.html" class="nav-link"><i class="fas fa-user-plus"></i> REGISTER</a></li>
-            </ul>
+    <!-- MAIN CONTENT -->
+    <main class="swiss-page-content">
+        <div class="container">
 
-            <button class="hamburger-btn" id="mobile-menu-open" aria-label="Toggle navigation">
-                <i class="fas fa-ellipsis-v"></i>
-            </button>
-        </div>
-    </nav>
-
-    <!-- DEPARTMENT OF CYBER SECURITY BANNER -->
-    <div class="department-bar">
-        <div class="container department-bar-inner">
-            <span class="dept-accent-line left"></span>
-            <div class="department-badge">
-                <i class="fas fa-shield-alt dept-shield-icon"></i>
-                <span class="dept-title">DEPARTMENT OF CYBER SECURITY</span>
-            </div>
-            <span class="dept-accent-line right"></span>
-        </div>
-    </div>
-    
-    <section class="hero-section">
-        <div class="hero-content">
-            <h1 class="hero-main-title">DECREES OF DOOM</h1>
-
-            <div class="hud-panel"
-                style="max-width: 920px; margin: 25px auto 0 auto; padding: 35px; text-align: justify;">
-                <p
-                    style="font-family: var(--font-body); font-size: 1.2rem; line-height: 1.8; color: var(--text-main); margin: 0;">
-                    Adherence to the <strong class="text-gold">Imperial Decrees</strong> and <span class="text-cyan"
-                        style="font-weight: bold;">Battleworld Code</span> is absolute. All strike teams participating
-                    in <span class="text-green" style="font-weight: bold;">XPLOITX 2026</span> must operate with
-                    technical rigor, strict ethical adherence, and unyielding tactical honor across all 24 hours of
-                    engagement.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <div class="container">
-
-        
-        <section>
-            <div class="section-header">
-                <div class="section-tag"><i class="fas fa-terminal"></i> ENLISTMENT DIRECTIVES</div>
-                <h2 class="section-title">ENLISTMENT & ENGAGEMENT PROTOCOLS</h2>
-                <p class="section-subtitle">Core baseline rules for all participating cadets and strike teams.</p>
+            <!-- CORE DIRECTIVES GRID -->
+            <div class="swiss-section-header-split">
+                <div>
+                    <h2 class="swiss-section-title">CORE <span class="cyber-text-black">DIRECTIVES</span></h2>
+                    <p class="swiss-section-subtitle">Non-negotiable protocols governing every participating squad.</p>
+                </div>
+                <span class="cyber-badge cyber-badge-red">MANDATORY COMPLIANCE</span>
             </div>
 
-            <div class="hud-panel"
-                style="max-width: 1000px; margin: 0 auto; padding: 0; overflow: hidden; border: 1px solid var(--border-hud); box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px var(--doom-green-glow);">
-                <div
-                    style="background: rgba(0, 15, 30, 0.9); padding: 12px 20px; border-bottom: 1px solid var(--border-hud); display: flex; align-items: center; justify-content: space-between;">
-                    <div style="display: flex; gap: 8px;">
-                        <span
-                            style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f56; display: inline-block;"></span>
-                        <span
-                            style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e; display: inline-block;"></span>
-                        <span
-                            style="width: 12px; height: 12px; border-radius: 50%; background: #27c93f; display: inline-block;"></span>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-bottom: 50px;">
+
+                <!-- Directive 1 -->
+                <div class="swiss-card-white" style="border-left: 4px solid var(--neon-green);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <span class="cyber-badge cyber-badge-green"><i class="fas fa-shield-alt"></i> DIRECTIVE 01</span>
+                        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: #64748B;">ETHICAL SCOPE</span>
                     </div>
-                    <div
-                        style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--doom-gold); letter-spacing: 1px;">
-                        <i class="fas fa-terminal"></i> imperial_accord@doomsday:~/decrees.txt
-                    </div>
-                </div>
-
-                <div style="padding: 35px;">
-                    <ul style="list-style: none; padding: 0; margin: 0;">
-                        <li
-                            style="margin-bottom: 24px; border-bottom: 1px dashed var(--border-subtle); padding-bottom: 20px;">
-                            <div
-                                style="font-family: var(--font-brand); color: var(--electric-blue); font-size: 1.2rem; font-weight: 800; letter-spacing: 1.5px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                                <i class="fas fa-id-card text-cyan"></i> 01. OPERATIVE ELIGIBILITY
-                            </div>
-                            <p
-                                style="font-family: var(--font-body); color: var(--text-main); font-size: 1.05rem; line-height: 1.7; margin: 0;">
-                                Open to undergraduate and postgraduate cadets from recognized institutions across all
-                                technical disciplines. <strong class="text-green">Cross-college strike teams</strong>
-                                are fully authorized and encouraged.
-                            </p>
-                        </li>
-
-                        <li
-                            style="margin-bottom: 24px; border-bottom: 1px dashed var(--border-subtle); padding-bottom: 20px;">
-                            <div
-                                style="font-family: var(--font-brand); color: var(--electric-blue); font-size: 1.2rem; font-weight: 800; letter-spacing: 1.5px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                                <i class="fas fa-door-open text-cyan"></i> 02. REGISTRATION GATEWAY
-                            </div>
-                            <p
-                                style="font-family: var(--font-body); color: var(--text-main); font-size: 1.05rem; line-height: 1.7; margin: 0;">
-                                All operatives must complete official enrollment prior to the registration deadline (extended to <strong class="text-gold">October 07, 2026</strong>) via the encrypted
-                                portal. Team sizes range from single operatives up to 4 members.
-                            </p>
-                        </li>
-
-                        <li style="margin-bottom: 0; padding-bottom: 0;">
-                            <div
-                                style="font-family: var(--font-brand); color: var(--electric-blue); font-size: 1.2rem; font-weight: 800; letter-spacing: 1.5px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                                <i class="fas fa-network-wired text-cyan"></i> 03. EVENT ARCHITECTURE
-                            </div>
-                            <p
-                                style="font-family: var(--font-body); color: var(--text-main); font-size: 1.05rem; line-height: 1.7; margin: 0;">
-                                XploitX 2026 is a <strong class="text-gold">24-Hour National-Level Cybersecurity Capture
-                                    The Flag (CTF)</strong> simulation. Continuous presence, schedule compliance, and
-                                prompt flag submissions are mandatory.
-                            </p>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        
-        <section>
-            <div class="section-header">
-                <div class="section-tag"><i class="fas fa-layer-group"></i> COMPETITION TRACKS</div>
-                <h2 class="section-title">TRACK SPECIFIC PROTOCOLS</h2>
-                <p class="section-subtitle">Operational guidelines governing each specialized arena of battle.</p>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 25px;">
-
-                
-                <div class="hud-panel" style="padding: 30px;">
-                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
-                        <span
-                            style="width: 50px; height: 50px; border-radius: 8px; background: rgba(247, 37, 133, 0.15); border: 1px solid var(--deep-magenta); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;"
-                            class="text-magenta">
-                            <i class="fas fa-bug"></i>
-                        </span>
-                        <div>
-                            <h3 style="font-family: var(--font-brand); font-size: 1.25rem; font-weight: 800; letter-spacing: 1px;"
-                                class="text-magenta">MALWARE ANALYSIS</h3>
-                            <span
-                                style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">REVERSE
-                                ENGINEERING</span>
-                        </div>
-                    </div>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.98rem; color: var(--text-main);">
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-angle-right text-magenta" style="margin-top: 4px;"></i>
-                            <span>Analyze only provided sandbox binary samples.</span>
-                        </li>
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-shield-alt text-gold" style="margin-top: 4px;"></i>
-                            <span><strong style="color: #fff;">STRICT ISOLATION:</strong> Executing malware outside the
-                                isolated sandbox environment is prohibited.</span>
-                        </li>
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-angle-right text-magenta" style="margin-top: 4px;"></i>
-                            <span>Network access may be restricted per challenge protocol.</span>
-                        </li>
-                        <li style="display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-exclamation-triangle text-magenta" style="margin-top: 4px;"></i>
-                            <span><strong style="color: var(--deep-magenta);">WARNING:</strong> Sample execution on host
-                                network results in immediate disqualification.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                
-                <div class="hud-panel" style="padding: 30px;">
-                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
-                        <span
-                            style="width: 50px; height: 50px; border-radius: 8px; background: rgba(0, 210, 255, 0.15); border: 1px solid var(--electric-blue); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;"
-                            class="text-cyan">
-                            <i class="fas fa-code"></i>
-                        </span>
-                        <div>
-                            <h3 style="font-family: var(--font-brand); font-size: 1.25rem; font-weight: 800; letter-spacing: 1px;"
-                                class="text-cyan">SECURE CODE & VAPT</h3>
-                            <span
-                                style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">AUDITING
-                                & AUDIT DEFENSE</span>
-                        </div>
-                    </div>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.98rem; color: var(--text-main);">
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-angle-right text-cyan" style="margin-top: 4px;"></i>
-                            <span>Utilize strictly authorized penetration techniques.</span>
-                        </li>
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-angle-right text-cyan" style="margin-top: 4px;"></i>
-                            <span>Audit and patch only designated application targets.</span>
-                        </li>
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-ban text-gold" style="margin-top: 4px;"></i>
-                            <span><strong style="color: #fff;">FORBIDDEN:</strong> Targeting production infrastructure
-                                outside target ranges is strictly banned.</span>
-                        </li>
-                        <li style="display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-file-alt text-cyan" style="margin-top: 4px;"></i>
-                            <span>Document vulnerability PoCs clearly within allotted time windows.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                
-                <div class="hud-panel" style="padding: 30px;">
-                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
-                        <span
-                            style="width: 50px; height: 50px; border-radius: 8px; background: rgba(0, 255, 102, 0.15); border: 1px solid var(--doom-green); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;"
-                            class="text-green">
-                            <i class="fas fa-search"></i>
-                        </span>
-                        <div>
-                            <h3 style="font-family: var(--font-brand); font-size: 1.25rem; font-weight: 800; letter-spacing: 1px;"
-                                class="text-green">OSINT INTELLIGENCE</h3>
-                            <span
-                                style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">OPEN
-                                SOURCE INTEL</span>
-                        </div>
-                    </div>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.98rem; color: var(--text-main);">
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-angle-right text-green" style="margin-top: 4px;"></i>
-                            <span>Leverage open, publicly available intelligence feeds.</span>
-                        </li>
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-user-secret text-gold" style="margin-top: 4px;"></i>
-                            <span><strong style="color: #fff;">NO IMPERSONATION:</strong> Doxxing, harassment, or social
-                                engineering real individuals is strictly forbidden.</span>
-                        </li>
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-angle-right text-green" style="margin-top: 4px;"></i>
-                            <span>Non-public account breaches or illegal access techniques are prohibited.</span>
-                        </li>
-                        <li style="display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-check text-green" style="margin-top: 4px;"></i>
-                            <span>Accuracy, evidence verification, and analytical rigor determine score
-                                multiplier.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                
-                <div class="hud-panel" style="padding: 30px;">
-                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
-                        <span
-                            style="width: 50px; height: 50px; border-radius: 8px; background: rgba(255, 215, 0, 0.15); border: 1px solid var(--doom-gold); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;"
-                            class="text-gold">
-                            <i class="fas fa-flag"></i>
-                        </span>
-                        <div>
-                            <h3 style="font-family: var(--font-brand); font-size: 1.25rem; font-weight: 800; letter-spacing: 1px;"
-                                class="text-gold">24-HOUR CTF BATTLEFIELD</h3>
-                            <span
-                                style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">MAIN
-                                COMPETITION TRACK</span>
-                        </div>
-                    </div>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.98rem; color: var(--text-main);">
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-angle-right text-gold" style="margin-top: 4px;"></i>
-                            <span>Flags must be independently solved by enrolled strike teams. All flags follow the standard format: <code>XploitXβ{flag}</code>.</span>
-                        </li>
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-times-circle text-magenta" style="margin-top: 4px;"></i>
-                            <span><strong style="color: #fff;">ZERO SHARING:</strong> Flag or solution sharing across
-                                teams yields immediate double disqualification.</span>
-                        </li>
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-angle-right text-gold" style="margin-top: 4px;"></i>
-                            <span>DoS/DDoS attacks on scoring infrastructure are strictly forbidden.</span>
-                        </li>
-                        <li style="display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-gavel text-gold" style="margin-top: 4px;"></i>
-                            <span>Organizing committee scoring and flag verification decisions are final.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                
-                <div class="hud-panel" style="padding: 30px;">
-                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
-                        <span
-                            style="width: 50px; height: 50px; border-radius: 8px; background: rgba(157, 78, 221, 0.15); border: 1px solid var(--incursion-purple); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;"
-                            class="text-purple">
-                            <i class="fas fa-shield-alt"></i>
-                        </span>
-                        <div>
-                            <h3 style="font-family: var(--font-brand); font-size: 1.25rem; font-weight: 800; letter-spacing: 1px;"
-                                class="text-purple">NETWORK DEFENSE</h3>
-                            <span
-                                style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">BLUE
-                                TEAM PROTOCOL</span>
-                        </div>
-                    </div>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.98rem; color: var(--text-main);">
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-angle-right text-purple" style="margin-top: 4px;"></i>
-                            <span>Harden assigned network segments against active Red Team simulations.</span>
-                        </li>
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-hand-paper text-gold" style="margin-top: 4px;"></i>
-                            <span><strong style="color: #fff;">DEFENSE ONLY:</strong> Tampering with rival team network
-                                nodes or sensors is strictly prohibited.</span>
-                        </li>
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-angle-right text-purple" style="margin-top: 4px;"></i>
-                            <span>Prioritize real-time monitoring, threat detection, and swift incident
-                                mitigation.</span>
-                        </li>
-                        <li style="display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-file-contract text-purple" style="margin-top: 4px;"></i>
-                            <span>SIEM log explanations and root cause analysis documents are required for
-                                points.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                
-                <div class="hud-panel" style="padding: 30px;">
-                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
-                        <span
-                            style="width: 50px; height: 50px; border-radius: 8px; background: rgba(255, 158, 0, 0.15); border: 1px solid var(--cosmic-orange); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;"
-                            class="text-orange">
-                            <i class="fas fa-file-alt"></i>
-                        </span>
-                        <div>
-                            <h3 style="font-family: var(--font-brand); font-size: 1.25rem; font-weight: 800; letter-spacing: 1px;"
-                                class="text-orange">PAPER PRESENTATION</h3>
-                            <span
-                                style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">RESEARCH
-                                SYMPOSIUM</span>
-                        </div>
-                    </div>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.98rem; color: var(--text-main);">
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-angle-right text-orange" style="margin-top: 4px;"></i>
-                            <span>Research submissions must be <strong style="color: #fff;">ORIGINAL</strong> and
-                                plagiarism-free.</span>
-                        </li>
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-angle-right text-orange" style="margin-top: 4px;"></i>
-                            <span>Core domains: Offensive Security, AI in Cyber Defense, Forensics, and
-                                Cryptography.</span>
-                        </li>
-                        <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-clock text-gold" style="margin-top: 4px;"></i>
-                            <span>Strictly adhere to presentation time limits and jury Q&A sessions.</span>
-                        </li>
-                        <li style="display: flex; align-items: flex-start; gap: 10px;">
-                            <i class="fas fa-award text-orange" style="margin-top: 4px;"></i>
-                            <span>Jury panel recommendations and scoring criteria are binding.</span>
-                        </li>
-                    </ul>
-                </div>
-
-            </div>
-        </section>
-
-        
-        <section style="margin-bottom: 60px;">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px;">
-
-                
-                <div class="hud-panel"
-                    style="padding: 35px; border-color: rgba(247, 37, 133, 0.35); box-shadow: 0 0 25px rgba(247, 37, 133, 0.1);">
-                    <h3 class="text-magenta"
-                        style="font-family: var(--font-brand); margin-bottom: 20px; font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; gap: 12px;">
-                        <i class="fas fa-exclamation-triangle"></i> CODE OF CONDUCT
+                    <h3 style="font-family: var(--font-heading); font-size: 1.15rem; color: #080A0D; margin-bottom: 8px;">
+                        White-Hat Principle & Target Scope
                     </h3>
-                    <p style="color: var(--text-main); margin-bottom: 15px; font-size: 1.05rem;">
-                        <i class="fas fa-check text-magenta"></i> Ethical hacking principles and standard codes of
-                        conduct must be observed at all times.
-                    </p>
-                    <p style="color: var(--text-main); margin-bottom: 15px; font-size: 1.05rem;">
-                        <i class="fas fa-exclamation-circle text-gold"></i> <strong style="color: #fff;">ZERO
-                            TOLERANCE:</strong> Any form of harassment, malicious interference, or unsportsmanlike
-                        behavior will cause instant disqualification.
-                    </p>
-                    <p style="color: var(--text-main); margin-bottom: 15px; font-size: 1.05rem;">
-                        <i class="fas fa-hands-helping text-magenta"></i> Treat fellow operatives, volunteer staff, and
-                        judicial panels with absolute professionalism and respect.
-                    </p>
-                    <p style="color: var(--text-main); font-size: 1.05rem; margin: 0;">
-                        <i class="fas fa-ban text-magenta"></i> Substance use, contraband, or disruptive behavior on
-                        campus grounds is strictly prohibited.
+                    <p style="font-size: 0.92rem; color: #475569; line-height: 1.6; margin: 0;">
+                        All exploitation activity must be strictly confined to challenge target containers and designated virtual IPs. Attacking host campus infrastructure, college gateways, other squads' workstations, or personal devices is prohibited and results in instantaneous disqualification and law enforcement notification.
                     </p>
                 </div>
 
-                
-                <div class="hud-panel"
-                    style="padding: 35px; border-color: rgba(0, 210, 255, 0.35); box-shadow: 0 0 25px rgba(0, 210, 255, 0.1);">
-                    <h3 class="text-cyan"
-                        style="font-family: var(--font-brand); margin-bottom: 20px; font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; gap: 12px;">
-                        <i class="fas fa-chart-line"></i> EVALUATION METRICS
+                <!-- Directive 2 -->
+                <div class="swiss-card-white" style="border-left: 4px solid var(--electric-blue);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <span class="cyber-badge cyber-badge-blue"><i class="fas fa-users"></i> DIRECTIVE 02</span>
+                        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: #64748B;">SQUAD LIMITS</span>
+                    </div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.15rem; color: #080A0D; margin-bottom: 8px;">
+                        Operative Eligibility & Team Roster
                     </h3>
-                    <ul style="list-style: none; padding: 0; margin-bottom: 20px;">
-                        <li
-                            style="margin-bottom: 15px; display: flex; align-items: center; gap: 12px; font-size: 1.05rem;">
-                            <i class="fas fa-check-circle text-green" style="font-size: 1.2rem;"></i>
-                            <span style="color: #ffffff; font-weight: 600;">Technical Rigor & Exploit Execution</span>
-                        </li>
-                        <li
-                            style="margin-bottom: 15px; display: flex; align-items: center; gap: 12px; font-size: 1.05rem;">
-                            <i class="fas fa-check-circle text-green" style="font-size: 1.2rem;"></i>
-                            <span style="color: #ffffff; font-weight: 600;">Innovation & Strategic Problem
-                                Solving</span>
-                        </li>
-                        <li
-                            style="margin-bottom: 15px; display: flex; align-items: center; gap: 12px; font-size: 1.05rem;">
-                            <i class="fas fa-check-circle text-green" style="font-size: 1.2rem;"></i>
-                            <span style="color: #ffffff; font-weight: 600;">Accuracy, Speed & Precision</span>
-                        </li>
-                        <li style="display: flex; align-items: center; gap: 12px; font-size: 1.05rem;">
-                            <i class="fas fa-check-circle text-green" style="font-size: 1.2rem;"></i>
-                            <span style="color: #ffffff; font-weight: 600;">Quality of PoC Documentation &
-                                Briefing</span>
-                        </li>
-                    </ul>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; font-family: var(--font-mono); margin: 0;">
-                        * Official evaluation decisions by jury panel remain final and binding across all tracks.
+                    <p style="font-size: 0.92rem; color: #475569; line-height: 1.6; margin: 0;">
+                        Teams must consist of <strong>1 to 4 members</strong> currently enrolled as students (undergraduate, postgraduate, or school). Cross-institutional and international squads are authorized. Every member must present a valid institutional ID card prior to platform key activation.
+                    </p>
+                </div>
+
+                <!-- Directive 3 -->
+                <div class="swiss-card-white" style="border-left: 4px solid var(--alert-red);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <span class="cyber-badge cyber-badge-red"><i class="fas fa-ban"></i> DIRECTIVE 03</span>
+                        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: #64748B;">ZERO TOLERANCE</span>
+                    </div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.15rem; color: #080A0D; margin-bottom: 8px;">
+                        Zero Collusion & No Flag Sharing
+                    </h3>
+                    <p style="font-size: 0.92rem; color: #475569; line-height: 1.6; margin: 0;">
+                        Sharing flags, solution scripts, hints, or credentials with other teams (or receiving them from third parties) will result in immediate disqualification of all participating parties. Automated network telemetry and flag entropy auditing run 24/7 across all submissions.
+                    </p>
+                </div>
+
+                <!-- Directive 4 -->
+                <div class="swiss-card-white" style="border-left: 4px solid #F59E0B;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <span class="cyber-badge cyber-badge-black"><i class="fas fa-server"></i> DIRECTIVE 04</span>
+                        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: #64748B;">INFRASTRUCTURE</span>
+                    </div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.15rem; color: #080A0D; margin-bottom: 8px;">
+                        No Denial of Service (DoS / DDoS)
+                    </h3>
+                    <p style="font-size: 0.92rem; color: #475569; line-height: 1.6; margin: 0;">
+                        Denial of Service attacks against the judging portal, target subnet gateways, or institutional DNS are strictly prohibited. Automated directory fuzzing must be throttled below 50 requests/sec. Excessive traffic generation leads to automated IP firewall bans.
+                    </p>
+                </div>
+
+                <!-- Directive 5 -->
+                <div class="swiss-card-white" style="border-left: 4px solid var(--electric-blue);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <span class="cyber-badge cyber-badge-blue"><i class="fas fa-file-code"></i> DIRECTIVE 05</span>
+                        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: #64748B;">VALIDATION</span>
+                    </div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.15rem; color: #080A0D; margin-bottom: 8px;">
+                        Write-Up Submission for Top 10
+                    </h3>
+                    <p style="font-size: 0.92rem; color: #475569; line-height: 1.6; margin: 0;">
+                        The top 10 placing squads must submit technical proof-of-concept write-ups (including source scripts, exploit methodology, and terminal history) within 60 minutes of competition close. Failure to provide reproducible proof results in forfeiture of prize eligibility.
+                    </p>
+                </div>
+
+                <!-- Directive 6 -->
+                <div class="swiss-card-white" style="border-left: 4px solid var(--neon-green);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <span class="cyber-badge cyber-badge-green"><i class="fas fa-balance-scale"></i> DIRECTIVE 06</span>
+                        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: #64748B;">JUDGING</span>
+                    </div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.15rem; color: #080A0D; margin-bottom: 8px;">
+                        Finality of Academic Jury Decisions
+                    </h3>
+                    <p style="font-size: 0.92rem; color: #475569; line-height: 1.6; margin: 0;">
+                        The decisions rendered by the faculty committee, technical leads, and designated industry judges are final and binding in all disputes regarding challenge validity, dynamic point calculations, and tiebreaking timestamps.
                     </p>
                 </div>
 
             </div>
-        </section>
 
-    </div>
-
-    
-    <section class="mou-section" id="partners">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-tag">[ ALLIANCES & COLLABORATIONS ]</div>
-                <h2 class="section-title">JOINTLY ORGANIZED BY</h2>
-                <p class="section-subtitle">Under the auspices of official college clubs and student associations.</p>
-            </div>
-
-            
-            <div class="joint-org-wrapper">
-                <div class="org-unit-card">
-                    <img src="Ethical Hacking Logo.jpeg" alt="Ethical Hacking Club" class="joint-logo-img">
-                    <div class="joint-text-info">
-                        DEPARTMENT OF CYBER SECURITY<br>
-                        <span class="text-green">(ETHICAL HACKING CLUB)</span>
+            <!-- HARDWARE & PHYSICAL CAMPUS CONDUCT -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-bottom: 55px;">
+                <div class="swiss-card-white">
+                    <div class="cyber-badge cyber-badge-blue" style="margin-bottom: 10px;">
+                        <i class="fas fa-laptop"></i> HARDWARE & SYSTEM REQUISITES
                     </div>
-                </div>
-
-                <div class="joint-separator">&</div>
-
-                <div class="org-unit-card">
-                    <img src="Hackshield.jpeg" alt="Hackshield Student Association" class="joint-logo-img">
-                    <div class="joint-text-info">
-                        HACKSHIELD<br>
-                        <span class="text-gold">(STUDENT ASSOCIATION)</span>
-                    </div>
-                </div>
-            </div>
-
-            
-            <div class="partner-category-block">
-                <h3 class="partner-category-title"><i class="fas fa-crown text-gold"></i> OUR SPONSORS</h3>
-                <div class="partner-cards-grid">
-                    <a href="https://dragotool.shop/" target="_blank" rel="noopener noreferrer" class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="Dragoz.jpeg" alt="DragoZ" class="partner-logo-img">
-                        </div>
-                    </a>
-                    <div class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="learncorp.jpeg" alt="Learncorp" class="partner-logo-img">
-                        </div>
-                    </div>
-                    <div class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="CyberDefenders.png" alt="Cyber Defenders" class="partner-logo-img">
-                        </div>
-                    </div>
-                    <div class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="ThunderCipher.png" alt="ThunderCipher" class="partner-logo-img">
-                        </div>
-                    </div>
-                    <div class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="KnightSquad.png" alt="Knight Squad Academy" class="partner-logo-img">
-                        </div>
-                    </div>
-                    <a href="https://k7academy.com/" target="_blank" rel="noopener noreferrer" class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="K7.png" alt="K7 Academy" class="partner-logo-img">
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <div class="partner-category-block" style="margin-top: 40px;">
-                <h3 class="partner-category-title"><i class="fas fa-handshake"></i> INDUSTRY MoU PARTNERS</h3>
-                <div class="partner-cards-grid">
-                    <a href="https://tanmay.pro/" target="_blank" rel="noopener noreferrer" class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="cyber sanskar.jpg" alt="Cyber Sanskar" class="partner-logo-img">
-                        </div>
-                    </a>
-
-                    <a href="https://cyberheals.com/" target="_blank" rel="noopener noreferrer"
-                        class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="cyber heals.jpg" alt="Cyber Heals" class="partner-logo-img">
-                        </div>
-                    </a>
-
-                    <a href="https://junisys.in/" target="_blank" rel="noopener noreferrer" class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="Junisys.png" alt="Junisys" class="partner-logo-img">
-                        </div>
-                    </a>
-
-                    <a href="https://rocheston.com/" target="_blank" rel="noopener noreferrer"
-                        class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="Rocheston.png" alt="Rocheston" class="partner-logo-img">
-                        </div>
-                    </a>
-
-                    <a href="https://secureworldz.pro/" target="_blank" rel="noopener noreferrer"
-                        class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="Secure Worldz.jpg" alt="Secure Worldz" class="partner-logo-img">
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            
-            <div class="partner-category-block" style="margin-top: 40px;">
-                <h3 class="partner-category-title"><i class="fas fa-globe"></i> DIGITAL PARTNERS</h3>
-                <div class="partner-cards-grid">
-                    <a href="https://eventopia.in/" target="_blank" rel="noopener noreferrer" class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="Eventopia.jpeg" alt="Eventopia" class="partner-logo-img">
-                        </div>
-                    </a>
-
-                    <a href="https://www.knowafest.com/" target="_blank" rel="noopener noreferrer" class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="Knowafest.png" alt="Knowafest" class="partner-logo-img">
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <div class="partner-category-block" style="margin-top: 40px;">
-                <h3 class="partner-category-title"><i class="fas fa-users"></i> COMMUNITY PARTNERS</h3>
-                <div class="partner-cards-grid">
-                    <a href="https://whitehat-hub.vercel.app/partners" target="_blank" rel="noopener noreferrer" class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="White-Hub.jpeg" alt="White Hat Hub" class="partner-logo-img">
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    
-    <section class="organizing-nodes-section" id="coordinators">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-tag">[ ARCHITECTS OF THE SIMULATION ]</div>
-                <h2 class="section-title">ORGANIZING NODES</h2>
-                <p class="section-subtitle">Connect directly with student command leads and faculty coordinators.</p>
-            </div>
-
-            
-            <div class="organizers-table-grid">
-                
-                <div class="organizer-section-block">
-                    <h3 class="organizer-category-title"><i class="fas fa-id-card-alt"></i> STAFF COORDINATORS</h3>
-
-                    <div class="organizer-vertical-list">
-                        
-                        <div class="organizer-person-box hod-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Anithalakshmi Mam.jpeg" alt="Mrs. Anithalakshmi" class="organizer-person-avatar-img" style="border-color: var(--doom-gold);">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Mrs. Anithalakshmi</div>
-                                    <div class="organizer-person-role">Head of Department (HOD)</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Devi Mam.jpeg" alt="Mrs. Devi" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Mrs. Devi</div>
-                                    <div class="organizer-person-role">Staff Coordinator</div>
-                                </div>
-                            </div>
-                            <a href="tel:+919940592672" class="organizer-person-phone">
-                                <i class="fas fa-phone-alt"></i> +91 99405 92672
-                            </a>
-                        </div>
-
-                        
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Ramya Mam.jpeg" alt="Mrs. Ramya" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Mrs. Ramya</div>
-                                    <div class="organizer-person-role">Assistant Professor</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Rama Mam.jpeg" alt="Mrs. Rama Mathrasi" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Mrs. Rama Mathrasi</div>
-                                    <div class="organizer-person-role">Assistant Professor</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Aswini Mam.jpeg" alt="Mrs. Aswini" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Mrs. Aswini</div>
-                                    <div class="organizer-person-role">Assistant Professor</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Kalai.jpeg" alt="Mr. Kalaimani" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Mr. Kalaimani</div>
-                                    <div class="organizer-person-role">Assistant Professor</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Keerthana.jpeg" alt="Mrs. Keerthana" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Mrs. Keerthana</div>
-                                    <div class="organizer-person-role">Assistant Professor</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                
-                <div class="organizer-section-block">
-                    <h3 class="organizer-category-title"><i class="fas fa-user-shield"></i> STUDENT COORDINATORS</h3>
-
-                    <div class="organizer-vertical-list">
-                        
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Ashish(1st).jpeg" alt="N Ashish" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">N Ashish</div>
-                                    <div class="organizer-person-role">Overall Coordinator</div>
-                                </div>
-                            </div>
-                            <a href="tel:+918122079494" class="organizer-person-phone">
-                                <i class="fas fa-phone-alt"></i> +91 81220 79494
-                            </a>
-                        </div>
-
-                        
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Madhu(2nd).jpeg" alt="Madhumitha Narayanan" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Madhumitha Narayanan</div>
-                                    <div class="organizer-person-role">Overall Coordinator</div>
-                                </div>
-                            </div>
-                            <a href="tel:+917305456171" class="organizer-person-phone">
-                                <i class="fas fa-phone-alt"></i> +91 73054 56171
-                            </a>
-                        </div>
-
-                        
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Amuthini.jpeg" alt="Amuthini K" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Amuthini K</div>
-                                    <div class="organizer-person-role">Overall CTF Tech Head</div>
-                                </div>
-                            </div>
-                            <a href="tel:+916383898745" class="organizer-person-phone">
-                                <i class="fas fa-phone-alt"></i> +91 63838 98745
-                            </a>
-                        </div>
-
-                        
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Nirajan.jpeg" alt="Niranjan M" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Niranjan M</div>
-                                    <div class="organizer-person-role">CTF Head</div>
-                                </div>
-                            </div>
-                            <a href="tel:+918667365915" class="organizer-person-phone">
-                                <i class="fas fa-phone-alt"></i> +91 86673 65915
-                            </a>
-                        </div>
-
-                        
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Jesin Milesh.png" alt="M Jesin Milesh" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">M Jesin Milesh</div>
-                                    <div class="organizer-person-role">Registration & Technical Head</div>
-                                </div>
-                            </div>
-                            <a href="tel:+917418431480" class="organizer-person-phone">
-                                <i class="fas fa-phone-alt"></i> +91 74184 31480
-                            </a>
-                        </div>
-
-                        
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Libinesh.png" alt="Libinesh R U" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Libinesh R U</div>
-                                    <div class="organizer-person-role">Marketing Head</div>
-                                </div>
-                            </div>
-                            <a href="tel:+919514159632" class="organizer-person-phone">
-                                <i class="fas fa-phone-alt"></i> +91 95141 59632
-                            </a>
-                        </div>
-
-                        
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Jeswanth.jpeg" alt="Jeshwanth V" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Jeshwanth V</div>
-                                    <div class="organizer-person-role">Marketing Head</div>
-                                </div>
-                            </div>
-                            <a href="tel:+917200355299" class="organizer-person-phone">
-                                <i class="fas fa-phone-alt"></i> +91 72003 55299
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <h3>XPLOITX 2.0 <span class="text-green">BETA</span></h3>
-                    <p>24-HOUR CYBERSECURITY CAPTURE THE FLAG</p>
-                    <div class="org-info">
-                        Department of Cyber Security<br>
-                        Prathyusha Engineering College<br>
-                        (An Autonomous Institution)
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h4>NAVIGATION</h4>
-                    <ul class="footer-links">
-                        <li><a href="index.html">HOME</a></li>
-                        <li><a href="about.html">ABOUT US</a></li>
-                        <li><a href="rules.html">RULES</a></li>
-                        <li><a href="prizes.html">PRIZES</a></li>
-                        <li><a href="register.html">REGISTER</a></li>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.2rem; color: #080A0D; margin-bottom: 10px;">
+                        Cadet Equipment Requirements
+                    </h3>
+                    <ul style="padding-left: 18px; color: #475569; font-size: 0.92rem; line-height: 1.8; margin: 0;">
+                        <li>Laptops with minimum 8GB RAM and virtualization enabled in BIOS.</li>
+                        <li>Recommended OS: Kali Linux, Parrot Security OS, or Ubuntu with WSL2.</li>
+                        <li>Pre-installed tools: Wireshark, Burp Suite Community, Ghidra, Python 3, Docker.</li>
+                        <li>Hardware spike busters / power extension cables for multi-laptop squads.</li>
                     </ul>
                 </div>
 
-                <div class="footer-col">
-                    <h4>COMMUNICATIONS</h4>
-                    <div class="footer-social-links" style="margin-bottom: 20px;">
-                        <a href="https://instagram.com/xploitxctf.2k26" target="_blank" rel="noopener noreferrer" class="social-icon-btn"
-                            aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <div class="swiss-card-white">
+                    <div class="cyber-badge cyber-badge-red" style="margin-bottom: 10px;">
+                        <i class="fas fa-university"></i> CAMPUS DECORUM (PEC CHENNAI)
                     </div>
-                    <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted);">
-                        Official communication channels open prior to competition launch.
-                    </p>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.2rem; color: #080A0D; margin-bottom: 10px;">
+                        Institutional Campus Protocols
+                    </h3>
+                    <ul style="padding-left: 18px; color: #475569; font-size: 0.92rem; line-height: 1.8; margin: 0;">
+                        <li>Physical attendees must wear institutional ID cards and official event badges at all times.</li>
+                        <li>Restricted areas on campus grounds are strictly off-limits outside competition lab wings.</li>
+                        <li>Zero tolerance for alcohol, tobacco, or hazardous materials on campus premises.</li>
+                        <li>Respectful, professional interaction with organizing volunteers and security personnel.</li>
+                    </ul>
                 </div>
             </div>
 
-            <div class="footer-bottom">
-                &copy; 2026 XPLOITX 2.0 BETA • Department of Cyber Security • Prathyusha Engineering College. All rights
-                reserved.
+            <!-- MOU ALLIANCES & PARTNERS -->
+            <div>
+                <div class="swiss-section-header-split">
+                    <div>
+                        <h2 class="swiss-section-title">INDUSTRY <span class="cyber-text-blue">MoU PARTNERS</span></h2>
+                        <p class="swiss-section-subtitle">Collaborating organizations verifying our curriculum and competitive standards.</p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px;">
+                    <a href="https://tanmay.pro/" target="_blank" rel="noopener noreferrer" class="swiss-card-white" style="display: flex; align-items: center; justify-content: center; padding: 20px; text-decoration: none;">
+                        <img src="cyber sanskar.jpg" alt="Cyber Sanskar" style="max-height: 55px; max-width: 100%; object-fit: contain;">
+                    </a>
+                    <a href="https://cyberheals.com/" target="_blank" rel="noopener noreferrer" class="swiss-card-white" style="display: flex; align-items: center; justify-content: center; padding: 20px; text-decoration: none;">
+                        <img src="cyber heals.jpg" alt="Cyber Heals" style="max-height: 55px; max-width: 100%; object-fit: contain;">
+                    </a>
+                    <a href="https://k7academy.com/" target="_blank" rel="noopener noreferrer" class="swiss-card-white" style="display: flex; align-items: center; justify-content: center; padding: 20px; text-decoration: none;">
+                        <img src="K7.png" alt="K7 Academy" style="max-height: 55px; max-width: 100%; object-fit: contain;">
+                    </a>
+                    <div class="swiss-card-white" style="display: flex; align-items: center; justify-content: center; padding: 20px;">
+                        <img src="KnightSquad.png" alt="Knight Squad Academy" style="max-height: 55px; max-width: 100%; object-fit: contain;">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="swiss-footer">
+        <div class="container">
+            <div class="swiss-footer-grid">
+                <!-- Brand Column -->
+                <div class="swiss-footer-brand">
+                    <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="swiss-footer-logo">
+                    <p class="swiss-footer-tagline">
+                        A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
+                    </p>
+                    <div class="swiss-social-icons">
+                        <a href="https://instagram.com/xploitxctf" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="about.html" aria-label="About Us"><i class="fas fa-info-circle"></i></a>
+                        <a href="rules.html" aria-label="Rules"><i class="fas fa-gavel"></i></a>
+                        <a href="register.html" aria-label="Register"><i class="fas fa-user-plus"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="swiss-footer-links-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="challenges.html">Challenges</a></li>
+                        <li><a href="schedule.html">Schedule</a></li>
+                        <li><a href="rules.html">Rulebook</a></li>
+                    </ul>
+                </div>
+
+                <!-- Community -->
+                <div class="swiss-footer-links-col">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="prizes.html">Prizes</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+
+                <!-- Organized By -->
+                <div class="swiss-footer-org-col">
+                    <h4>Organized By</h4>
+                    <div class="swiss-org-card">
+                        <img src="PEC Logo.png" alt="Prathyusha Engineering College" class="swiss-org-logo">
+                        <div class="swiss-org-text">
+                            <strong>Department of Cyber Security</strong>
+                            <span>Prathyusha Engineering College</span>
+                            <span>Chennai, India</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiss-footer-bottom">
+                <span>&copy; 2027 XPLOITX 2.0 • Department of Cyber Security • Prathyusha Engineering College. All rights reserved.</span>
+                <div class="swiss-footer-bottom-links">
+                    <a href="rules.html">Rules of Engagement</a>
+                    <a href="rules.html">Code of Conduct</a>
+                    <a href="faq.html">FAQ</a>
+                </div>
             </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3.2"></script>
 </body>
 
 </html>

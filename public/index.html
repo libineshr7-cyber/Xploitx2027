@@ -1,1380 +1,1776 @@
 <!DOCTYPE html>
-<html lang="en" class="loader-locked">
+<html lang="en" class="scroll-smooth">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XPLOITX 2.0 BETA | 24-Hour Cybersecurity CTF</title>
-    <meta name="description"
-        content="XPLOITX 2.0 BETA - 24-Hour Cybersecurity Capture The Flag Competition organized by Department of Cyber Security, Prathyusha Engineering College on 8th - 9th October 2026.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>XPLOITX 2.0 | International Hybrid Capture The Flag</title>
+  <meta name="description"
+    content="XPLOITX 2.0 - 24-Hour International Hybrid Cybersecurity Capture The Flag Competition organized by Department of Cyber Security, Prathyusha Engineering College, Chennai, India." />
 
+  <!-- Tailwind CSS (Local for 100% offline & fast rendering) -->
+  <script src="tailwind.min.js"></script>
+  <!-- Three.js for Interactive 3D Cyber Globe (Local) -->
+  <script src="three.min.js"></script>
+  <!-- World Landmass Data for High-Definition Cyber Globe Continents -->
+  <script src="world_land.js"></script>
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cinzel+Decorative:wght@700;900&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Space Grotesk, Orbitron, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap"
+    rel="stylesheet" />
 
+  <link rel="stylesheet" href="styles.css?v=4.0" />
+  <link rel="icon" type="image/jpeg" href="Favicon.jpeg" />
+  <link rel="apple-touch-icon" href="Favicon.jpeg" />
 
-    <link rel="stylesheet" href="styles.css?v=2.6">
-    <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
-    <link rel="apple-touch-icon" href="Favicon.jpeg">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          screens: {
+            'xs': '420px',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            cyber: ['Orbitron', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            swissBg: '#F6F8FB',
+            xGreen: '#00E676',
+            xGreenDark: '#00C864',
+            xRed: '#EF4444',
+            xBlue: '#2563EB',
+            darkCard: '#0B101B',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Swiss Technical Grid & Crosshair Aesthetics */
+    body {
+      background-color: #F6F8FB !important;
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px) !important;
+      background-size: 64px 64px !important;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    /* Hollow 2.0 Outlined Text */
+    .outline-20 {
+      color: transparent;
+      -webkit-text-stroke: 2.2px #1E293B;
+      text-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Glowing Capture The Flag Green Headline */
+    .ctf-green-glow {
+      color: #00D96B;
+      text-shadow: 0 0 28px rgba(0, 230, 118, 0.35);
+    }
+
+    /* Red X Logo Highlight */
+    .red-x-glow {
+      color: #EF4444;
+      text-shadow: 0 0 16px rgba(239, 68, 68, 0.35);
+    }
+
+    /* 3D Perspective Tilt Cards */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      will-change: transform;
+    }
+    .tilt-card-inner {
+      transform: translateZ(22px);
+    }
+    .tilt-art-pop {
+      transform: translateZ(34px);
+    }
+
+    /* Angled Cyber Window on Right Side of Challenge Track Cards */
+    .cyber-window-clip {
+      clip-path: polygon(24% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+
+    /* Diagonal Background Cyber Bars behind Globe */
+    .cyber-bar {
+      transform: rotate(-34deg);
+      transform-origin: center;
+    }
+
+    /* Phase Card Left Colored Bracket Accent */
+    .phase-bracket-green {
+      border-left: 3.5px solid #00D96B !important;
+      border-top-left-radius: 14px;
+      border-bottom-left-radius: 14px;
+    }
+    .phase-bracket-blue {
+      border-left: 3.5px solid #2563EB !important;
+      border-top-left-radius: 14px;
+      border-bottom-left-radius: 14px;
+    }
+    .phase-bracket-red {
+      border-left: 3.5px solid #EF4444 !important;
+      border-top-left-radius: 14px;
+      border-bottom-left-radius: 14px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-32deg); }
+      50% { transform: translateY(-10px) rotate(-32deg); }
+    }
+    .animate-float-bar {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+  </style>
 </head>
 
-<body class="loader-locked">
+<body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
 
-    <div id="loader-overlay"></div>
+  <!-- DECORATIVE SWISS GRID CROSSHAIRS (+) -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <span class="absolute top-28 left-6 sm:left-10 text-slate-300 font-mono text-sm select-none">+</span>
+    <span class="absolute top-28 right-6 sm:right-10 text-slate-300 font-mono text-sm select-none">+</span>
+    <span class="absolute top-[480px] left-8 sm:left-12 text-blue-400/60 font-mono text-base select-none">+</span>
+    <span class="absolute top-[880px] right-8 sm:right-12 text-slate-300 font-mono text-sm select-none">+</span>
+    <span class="absolute bottom-72 left-6 sm:left-10 text-blue-500/60 font-mono text-base select-none">+</span>
+    <span class="absolute bottom-72 right-6 sm:right-10 text-blue-500/60 font-mono text-base select-none">+</span>
+  </div>
 
+  <!-- FLOATING REGISTER CTA -->
+  <a href="register.html" class="register-floating-btn" id="floating-reg-btn" title="Enlist for XPLOITX 2.0">
+    <span class="reg-btn-offer">⚡ REGISTER NOW</span>
+    <span class="reg-btn-status"><span class="pulse-dot"></span> REGISTRATION OPEN</span>
+    <span class="reg-btn-label">[ REGISTER NOW ] <i class="fas fa-arrow-right"></i></span>
+  </a>
 
-    <a href="register.html" class="register-floating-btn" id="floating-reg-btn" title="Enlist for XPLOITX 2.0 BETA">
-        <span class="reg-btn-offer">🔥 EARLY BIRD: ₹150</span>
-        <span class="reg-btn-status"><span class="pulse-dot"></span> REGISTRATION OPEN</span>
-        <span class="reg-btn-label">[ REGISTER NOW ] <i class="fas fa-arrow-right"></i></span>
-    </a>
-
-
-    <canvas id="particles-bg"></canvas>
-    <div class="cyber-grid-overlay"></div>
-
-
-    <header class="college-header-wrapper">
-        <div class="college-info-block">
-            <img src="PEC Logo.png" alt="Prathyusha Engineering College Logo" class="pec-logo-img">
-            <div class="college-text-details">
-                <h1 class="header-college-title">PRATHYUSHA ENGINEERING COLLEGE</h1>
-                <div class="header-college-subtitle">(AN AUTONOMOUS INSTITUTION)</div>
-                <div class="header-accreditation-text">
-                    Approved by AICTE & Affiliated to Anna University, NAAC "A" Grade Accredited Institution<br>
-                    National Board of Accreditation (NBA) Accredited Programmes
-                </div>
-            </div>
+  <!-- TOP INSTITUTIONAL COLLEGE HEADER (CLEAN SWISS LIGHT 3-TIER ARCHITECTURE) -->
+  <header class="swiss-institutional-header" role="banner">
+    <!-- Tier 1: College Branding Strip -->
+    <div class="swiss-college-branding">
+      <div class="swiss-branding-container">
+        <a href="https://prathyusha.edu.in" target="_blank" rel="noopener noreferrer" class="swiss-college-seal-link" title="Prathyusha Engineering College - Estd. 2001">
+          <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="64" height="64" />
+        </a>
+        <div class="swiss-college-details">
+          <div class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</div>
+          <div class="swiss-college-autonomous">(AN AUTONOMOUS INSTITUTION)</div>
+          <div class="swiss-college-accreditation">
+            <span class="accred-line">Approved by AICTE &amp; Affiliated to Anna University, NAAC "A" Grade Accredited Institution</span>
+            <span class="accred-line-sep">•</span>
+            <span class="accred-line">National Board of Accreditation (NBA) Accredited Programmes</span>
+          </div>
         </div>
-
-
-        <div class="logo-marquee-container">
-            <div class="logo-marquee-content">
-                <img src="tag.png" alt="Accreditation Logos">
-                <img src="tag.png" alt="Accreditation Logos">
-                <img src="tag.png" alt="Accreditation Logos">
-                <img src="tag.png" alt="Accreditation Logos">
-            </div>
-        </div>
-
-
-        <div class="news-marquee-container">
-            <div class="news-marquee-content">
-                <a href="register.html">
-                    <span>🔥 EARLY BIRD OFFER EXTENDED: ₹150 / HEAD • 📢 REGISTRATION DEADLINE EXTENDED TO 07 OCTOBER 2026 • XPLOITX 2.0 BETA • 24-HOUR OFFLINE
-                        CYBERSECURITY CTF • 08 - 09 OCTOBER 2026 • PRATHYUSHA ENGINEERING COLLEGE • REGISTER NOW •
-                    </span>
-                    <span>🔥 EARLY BIRD OFFER EXTENDED: ₹150 / HEAD • 📢 REGISTRATION DEADLINE EXTENDED TO 07 OCTOBER 2026 • XPLOITX 2.0 BETA • 24-HOUR OFFLINE
-                        CYBERSECURITY CTF • 08 - 09 OCTOBER 2026 • PRATHYUSHA ENGINEERING COLLEGE • REGISTER NOW •
-                    </span>
-                </a>
-            </div>
-        </div>
-    </header>
-
-
-    <nav class="navbar" id="navbar">
-        <div class="container nav-container">
-            <ul class="nav-links" id="nav-links-menu">
-                <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> HOME</a></li>
-                <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> ABOUT</a></li>
-                <li><a href="rules.html" class="nav-link"><i class="fas fa-gavel"></i> RULES</a></li>
-                <li><a href="prizes.html" class="nav-link"><i class="fas fa-trophy"></i> PRIZES</a></li>
-                <li><a href="register.html" class="nav-link"><i class="fas fa-user-plus"></i> REGISTER</a></li>
-            </ul>
-
-            <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu">
-                <i class="fas fa-ellipsis-v"></i>
-            </button>
-        </div>
-    </nav>
-    
-    <!-- DEPARTMENT OF CYBER SECURITY BANNER -->
-    <div class="department-bar">
-        <div class="container department-bar-inner">
-            <span class="dept-accent-line left"></span>
-            <div class="department-badge">
-                <i class="fas fa-shield-alt dept-shield-icon"></i>
-                <span class="dept-title">DEPARTMENT OF CYBER SECURITY</span>
-            </div>
-            <span class="dept-accent-line right"></span>
-        </div>
+      </div>
     </div>
 
-    <section class="hero-section" id="home">
-        <div class="container hero-content">
+    <!-- Tier 2: Institutional & Partner Logo Strip -->
+    <div class="swiss-partner-strip">
+      <div class="swiss-partner-container">
+        <img src="Header(2nd).jpeg" alt="Institutional Accreditations &amp; Recognitions: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" />
+      </div>
+    </div>
 
-            <div class="hero-logo-wrapper">
-                <img src="xploitx_logo.png" alt="XPLOITX 2.0 BETA Logo" class="hero-logo-img">
-            </div>
-
-            <div class="hero-subtitle-format">
-                24-HOUR CYBERSECURITY CAPTURE THE FLAG
-            </div>
-
-            <div style="margin-top: 15px; margin-bottom: 20px;">
-                <span
-                    style="display: inline-flex; align-items: center; gap: 8px; background: rgba(0, 255, 102, 0.12); border: 1px solid var(--doom-green); color: var(--doom-green); font-family: var(--font-mono); font-weight: bold; padding: 6px 18px; border-radius: 20px; font-size: 0.9rem; letter-spacing: 1px; box-shadow: 0 0 15px rgba(0, 255, 102, 0.25);">
-                    <i class="fas fa-fire text-gold" style="color: #ffd700;"></i> EARLY BIRD OFFER IS LIVE: ₹150 / HEAD
-                </span>
-            </div>
-
-            <div class="hero-tagline">
-                "ENTER THE DIGITAL BATTLEFIELD."
-            </div>
-
-            <div class="hero-supporting-text">
-                24 hours. One battlefield. Hundreds of challenges. One leaderboard.
-            </div>
-
-            <p class="hero-description">
-                XPLOITX 2.0 BETA is a hands-on cybersecurity Capture The Flag competition designed to challenge
-                participants across multiple domains of offensive security, analysis, exploitation and problem solving.
-            </p>
-
-            <div class="hero-meta-bar">
-                <div class="meta-item">
-                    <i class="fas fa-calendar-alt"></i>
-                    <span>08 - 09 OCTOBER 2026</span>
-                </div>
-                <div class="meta-item">
-                    <i class="fas fa-hourglass-half text-gold"></i>
-                    <span class="text-gold">REGISTRATION DEADLINE: 07 OCT 2026</span>
-                </div>
-                <div class="meta-item">
-                    <i class="fas fa-stopwatch"></i>
-                    <span>24 HOURS CTF</span>
-                </div>
-                <div class="meta-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span>PRATHYUSHA ENGINEERING COLLEGE</span>
-                </div>
-            </div>
-
-            <div class="hero-actions">
-                <a href="register.html" class="btn btn-primary">[ REGISTER NOW ]</a>
-                <a href="about.html" class="btn btn-secondary">[ EXPLORE MISSION ]</a>
-            </div>
+    <!-- Tier 3: XPLOITX Event Ticker -->
+    <div class="swiss-event-ticker" role="region" aria-label="Event Announcements">
+      <div class="swiss-ticker-track">
+        <div class="swiss-ticker-group">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
         </div>
-    </section>
-    <section class="countdown-section" id="countdown">
-        <div class="container">
-            <div class="countdown-wrapper hud-panel">
-                <div class="countdown-heading">
-                    <i class="fas fa-satellite-dish"></i> THE BATTLE BEGINS IN
-                </div>
-                <div class="countdown-grid">
-                    <div class="countdown-box">
-                        <span class="countdown-val" id="cd-days">00</span>
-                        <span class="countdown-label">DAYS</span>
-                    </div>
-                    <div class="countdown-divider">:</div>
-                    <div class="countdown-box">
-                        <span class="countdown-val" id="cd-hours">00</span>
-                        <span class="countdown-label">HOURS</span>
-                    </div>
-                    <div class="countdown-divider">:</div>
-                    <div class="countdown-box">
-                        <span class="countdown-val" id="cd-minutes">00</span>
-                        <span class="countdown-label">MINUTES</span>
-                    </div>
-                    <div class="countdown-divider">:</div>
-                    <div class="countdown-box">
-                        <span class="countdown-val" id="cd-seconds">00</span>
-                        <span class="countdown-label">SECONDS</span>
-                    </div>
-                </div>
-            </div>
+        <div class="swiss-ticker-group" aria-hidden="true">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
         </div>
-    </section>
-    <section id="about">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-tag">[ MISSION BRIEFING ]</div>
-                <h2 class="section-title">THE BETA MISSION</h2>
-                <p class="section-subtitle">A high-stakes digital proving ground designed to test practical
-                    cybersecurity capabilities.</p>
-            </div>
-
-            <div class="mission-grid">
-                <div class="mission-text-card hud-panel">
-                    <p class="mission-paragraph">
-                        The Department of Cyber Security presents <strong>XPLOITX 2.0 BETA</strong>, a 24-hour
-                        Cybersecurity Capture The Flag competition for students.
-                    </p>
-                    <p class="mission-paragraph">
-                        The beta edition is designed as a preliminary version of XPLOITX 2.0, building the foundation
-                        for a larger-scale edition planned for 2027.
-                    </p>
-                    <p class="mission-paragraph">
-                        The competition focuses on practical cybersecurity skills, technical problem solving and
-                        hands-on challenge solving.
-                    </p>
-
-                    <div class="mission-vision-box">
-                        <i class="fas fa-shield-alt text-green"></i> <strong>2027 SCALE ROADMAP:</strong> This beta
-                        edition calibrates the core infrastructure, difficulty curve, and scoring algorithms for next
-                        year's full international deployment.
-                    </div>
-                </div>
-
-                <div class="stats-container">
-                    <div class="stat-card hud-panel">
-                        <div class="stat-number text-green">24</div>
-                        <div class="stat-info">
-                            <h4>HOURS</h4>
-                            <p>Continuous capture the flag warfare</p>
-                        </div>
-                    </div>
-
-                    <div class="stat-card hud-panel" style="border-left-color: var(--incursion-purple);">
-                        <div class="stat-number text-purple">CTF</div>
-                        <div class="stat-info">
-                            <h4>COMPETITION</h4>
-                            <p>Hands-on offensive security & defense</p>
-                        </div>
-                    </div>
-
-                    <div class="stat-card hud-panel" style="border-left-color: var(--doom-gold);">
-                        <div class="stat-number text-gold">2026</div>
-                        <div class="stat-info">
-                            <h4>BETA EDITION</h4>
-                            <p>Preliminary launch for 2027 expansion</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="swiss-ticker-group" aria-hidden="true">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
         </div>
-    </section>
+      </div>
+    </div>
+  </header>
 
-    <!-- A GLIMPSE INTO OUR LEGACY - HORIZONTAL INFINITE LOOP -->
-    <section id="legacy" class="legacy-gallery-section">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-tag">[ ARCHIVED CHRONICLES ]</div>
-                <h2 class="section-title">A GLIMPSE INTO OUR LEGACY</h2>
-                <p class="section-subtitle">A visual chronicle of groundbreaking cyber challenges, intense hackathon warfare, and triumph from our previous editions at Prathyusha Engineering College.</p>
-            </div>
+  <!-- SWISS LIGHT TOP NAVIGATION (RESPONSIVE WHITE NAVBAR) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.05)] py-2 sm:py-3 px-3 sm:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <!-- Left: XPLOITX Logo -->
+      <a href="index.html" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
+        <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
+      </a>
+
+      <!-- Center: Navigation Links to Separate Pages (Desktop) -->
+      <nav class="hidden lg:flex items-center bg-slate-50 border border-slate-200/90 rounded-full px-6 py-2 space-x-5 text-[13.5px] font-semibold text-slate-700">
+        <a href="index.html" class="relative text-slate-950 font-bold py-1">
+          Home
+          <span class="absolute bottom-0 left-0 right-0 h-[2.5px] bg-xGreen rounded-full shadow-[0_0_8px_#00E676]"></span>
+        </a>
+        <a href="about.html" class="hover:text-slate-950 transition-colors py-1">About</a>
+        <a href="challenges.html" class="hover:text-slate-950 transition-colors py-1">Challenges</a>
+        <a href="schedule.html" class="hover:text-slate-950 transition-colors py-1">Schedule</a>
+        <a href="rules.html" class="hover:text-slate-950 transition-colors py-1">Rulebook</a>
+        <a href="leaderboard.html" class="hover:text-slate-950 transition-colors py-1">Leaderboard</a>
+        <a href="gallery.html" class="hover:text-slate-950 transition-colors py-1">Gallery</a>
+        <a href="prizes.html" class="hover:text-slate-950 transition-colors py-1">Prizes</a>
+        <a href="faq.html" class="hover:text-slate-950 transition-colors py-1">FAQ</a>
+      </nav>
+
+      <!-- Right: Login, Register, & Mobile Hamburger -->
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <a href="attendance.html" class="hidden sm:inline-flex px-4 sm:px-5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm transition shadow-sm">
+          Login
+        </a>
+        <a href="register.html" class="px-3.5 sm:px-5 py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_6px_20px_rgba(0,230,118,0.4)] hover:shadow-[0_8px_25px_rgba(0,230,118,0.6)]">
+          Register
+        </a>
+        <!-- Mobile Hamburger Button -->
+        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none" aria-label="Toggle navigation menu">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-OUT NAVIGATION DRAWER -->
+  <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-nav-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
+    <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div class="flex items-center">
+            <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-10 sm:h-12 w-auto object-contain" />
+          </div>
+          <button id="mobile-nav-close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition">✕</button>
         </div>
 
-        <div class="legacy-marquee-wrapper" id="legacy-marquee-wrapper">
-            <div class="legacy-marquee-track">
-                <!-- Group 1 -->
-                <div class="legacy-marquee-group">
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0741.JPG" alt="Welcome to XploitX" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-shield-alt"></i> XPLOITX ARCHIVE</span>
-                            <h4 class="legacy-caption">Welcome to XploitX</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0770.JPG" alt="Dignitaries & Chief Guests" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-certificate"></i> INAUGURATION</span>
-                            <h4 class="legacy-caption">Dignitaries & Chief Guests</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0788.JPG" alt="Keynote Address" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-bullhorn"></i> MISSION BRIEFING</span>
-                            <h4 class="legacy-caption">Keynote Address</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0793.JPG" alt="Lighting the Sacred Lamp" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-fire"></i> COMMENCEMENT</span>
-                            <h4 class="legacy-caption">Lighting the Sacred Lamp</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0798.JPG" alt="Guest Felicitation" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-award"></i> HONORS</span>
-                            <h4 class="legacy-caption">Guest Felicitation</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0818.JPG" alt="Memento Presentation" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-medal"></i> RECOGNITION</span>
-                            <h4 class="legacy-caption">Memento Presentation</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0824.JPG" alt="Department Leadership" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-chalkboard-teacher"></i> LEADERSHIP</span>
-                            <h4 class="legacy-caption">Department Leadership</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0839.JPG" alt="CTF Arena Ribbon Cutting" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-cut"></i> GRAND OPENING</span>
-                            <h4 class="legacy-caption">CTF Arena Ribbon Cutting</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0862.JPG" alt="Live Cyber Warfare" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-laptop-code"></i> CTF ARENA</span>
-                            <h4 class="legacy-caption">Live Cyber Warfare</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0865.JPG" alt="24-Hour Problem Solving" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-network-wired"></i> HACK SPRINT</span>
-                            <h4 class="legacy-caption">24-Hour Problem Solving</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0981.JPG" alt="Mentor & Jury Review" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-user-check"></i> EVALUATION</span>
-                            <h4 class="legacy-caption">Mentor & Jury Review</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A1005.JPG" alt="Intense Late-Night Coding" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-users"></i> TEAM SYNERGY</span>
-                            <h4 class="legacy-caption">Intense Late-Night Coding</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A1034.JPG" alt="Grand Valedictory Ceremony" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-trophy"></i> VALEDICTORY</span>
-                            <h4 class="legacy-caption">Grand Valedictory Ceremony</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A1038.JPG" alt="Auditorium Group Photograph" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-camera"></i> THE LEGACY</span>
-                            <h4 class="legacy-caption">Auditorium Group Photograph</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A1045.JPG" alt="Victorious Champions" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-crown"></i> Coordinators</span>
-                            <h4 class="legacy-caption"> The Minds Behind the Mission</h4>
-                        </div>
-                    </div>
-                </div>
+        <nav class="mt-5 flex flex-col space-y-1.5 text-sm font-semibold">
+          <a href="index.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-950 font-bold">
+            <span class="flex items-center gap-2.5"><i class="fas fa-home text-blue-600 text-xs"></i> Home</span>
+            <span class="w-2 h-2 rounded-full bg-xGreen"></span>
+          </a>
+          <a href="about.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-info-circle text-slate-400 text-xs"></i> About Us
+          </a>
+          <a href="challenges.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-flag text-emerald-500 text-xs"></i> Challenges & Tracks
+          </a>
+          <a href="schedule.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-calendar-alt text-blue-500 text-xs"></i> 24h Schedule
+          </a>
+          <a href="rules.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-book text-red-500 text-xs"></i> Official Rulebook
+          </a>
+          <a href="leaderboard.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-chart-line text-blue-500 text-xs"></i> Live Leaderboard
+          </a>
+          <a href="gallery.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-images text-purple-500 text-xs"></i> Gallery Archives
+          </a>
+          <a href="prizes.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-trophy text-amber-500 text-xs"></i> Prizes & Bounties
+          </a>
+          <a href="faq.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-question-circle text-teal-500 text-xs"></i> FAQ & Support
+          </a>
+        </nav>
+      </div>
 
-                <!-- Group 2 (Identical duplicate for seamless continuous loop) -->
-                <div class="legacy-marquee-group" aria-hidden="true">
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0741.JPG" alt="Welcome to XploitX" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-shield-alt"></i> XPLOITX ARCHIVE</span>
-                            <h4 class="legacy-caption">Welcome to XploitX</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0770.JPG" alt="Dignitaries & Chief Guests" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-certificate"></i> INAUGURATION</span>
-                            <h4 class="legacy-caption">Dignitaries & Chief Guests</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0788.JPG" alt="Keynote Address" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-bullhorn"></i> MISSION BRIEFING</span>
-                            <h4 class="legacy-caption">Keynote Address</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0793.JPG" alt="Lighting the Sacred Lamp" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-fire"></i> COMMENCEMENT</span>
-                            <h4 class="legacy-caption">Lighting the Sacred Lamp</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0798.JPG" alt="Guest Felicitation" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-award"></i> HONORS</span>
-                            <h4 class="legacy-caption">Guest Felicitation</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0818.JPG" alt="Memento Presentation" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-medal"></i> RECOGNITION</span>
-                            <h4 class="legacy-caption">Memento Presentation</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0824.JPG" alt="Department Leadership" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-chalkboard-teacher"></i> LEADERSHIP</span>
-                            <h4 class="legacy-caption">Department Leadership</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0839.JPG" alt="CTF Arena Ribbon Cutting" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-cut"></i> GRAND OPENING</span>
-                            <h4 class="legacy-caption">CTF Arena Ribbon Cutting</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0862.JPG" alt="Live Cyber Warfare" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-laptop-code"></i> CTF ARENA</span>
-                            <h4 class="legacy-caption">Live Cyber Warfare</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0865.JPG" alt="24-Hour Problem Solving" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-network-wired"></i> HACK SPRINT</span>
-                            <h4 class="legacy-caption">24-Hour Problem Solving</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A0981.JPG" alt="Mentor & Jury Review" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-user-check"></i> EVALUATION</span>
-                            <h4 class="legacy-caption">Mentor & Jury Review</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A1005.JPG" alt="Intense Late-Night Coding" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-users"></i> TEAM SYNERGY</span>
-                            <h4 class="legacy-caption">Intense Late-Night Coding</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A1034.JPG" alt="Grand Valedictory Ceremony" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-trophy"></i> VALEDICTORY</span>
-                            <h4 class="legacy-caption">Grand Valedictory Ceremony</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A1038.JPG" alt="Auditorium Group Photograph" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-camera"></i> THE LEGACY</span>
-                            <h4 class="legacy-caption">Auditorium Group Photograph</h4>
-                        </div>
-                    </div>
-                    <div class="legacy-card">
-                        <img src="gallery/0D4A1045.JPG" alt="Victorious Champions" loading="lazy">
-                        <div class="legacy-card-overlay">
-                            <span class="legacy-badge"><i class="fas fa-crown"></i> CHAMPIONS</span>
-                            <h4 class="legacy-caption">Victorious Champions</h4>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <div class="pt-5 border-t border-slate-100 space-y-2">
+        <a href="attendance.html" class="block w-full py-2.5 text-center rounded-xl border border-slate-300 font-semibold text-slate-800 text-xs sm:text-sm hover:bg-slate-50 transition">
+          Team Portal Login
+        </a>
+        <a href="register.html" class="block w-full py-2.5 text-center rounded-xl bg-xGreen font-bold text-slate-950 text-xs sm:text-sm shadow-[0_4px_16px_rgba(0,230,118,0.35)] hover:bg-xGreenDark transition">
+          Register Now →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. HERO SECTION -->
+  <section id="home" class="relative max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-10">
+    <!-- Top Micro Labels Row -->
+    <div class="flex justify-between items-start mb-2 sm:mb-3">
+      <!-- Top-Left Micro Stack -->
+      <div class="font-mono text-[9.5px] sm:text-[11px] leading-[1.35] tracking-wider text-slate-600 uppercase">
+        <div>STUDENTS</div>
+        <div>SECURITY</div>
+        <div>COMMUNITY</div>
+        <div>INNOVATION</div>
+        <div class="mt-1 sm:mt-2 text-slate-400 font-semibold">// GLOBAL CTF</div>
+      </div>
+
+      <!-- Top-Right Micro Stack -->
+      <div class="font-mono text-[9.5px] sm:text-[11px] leading-[1.35] tracking-wider text-slate-600 uppercase text-right">
+        <div>CYBERSECURITY</div>
+        <div>BEYOND</div>
+        <div>BORDERS</div>
+      </div>
+    </div>
+
+    <!-- Main Hero Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-center">
+      <!-- Left Column: Typography & CTAs -->
+      <div class="md:col-span-7 z-10 pt-2 text-center md:text-left">
+        <!-- Event Brand Logo Hero Replacement -->
+        <div class="flex justify-center md:justify-start mb-2 sm:mb-3">
+          <img src="xploitx_logo.png" alt="XPLOITX 2.0" class="h-20 xs:h-24 sm:h-28 md:h-32 lg:h-36 w-auto object-contain drop-shadow-[0_12px_30px_rgba(0,230,118,0.22)] select-none" />
+          <h1 class="sr-only">XPLOITX 2.0</h1>
         </div>
-    </section>
 
-    <section id="how-to-play">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-tag">[ BATTLEGROUND PROTOCOL ]</div>
-                <h2 class="section-title">HOW TO PLAY</h2>
-                <p class="section-subtitle">Six phases to navigate from enlistment to the top of the leaderboard.</p>
-            </div>
+        <h2 class="font-display font-extrabold text-xl xs:text-2xl sm:text-4xl xl:text-[40px] tracking-tight text-blue-600 uppercase mt-2 sm:mt-3 leading-[1.12]">
+          INTERNATIONAL HYBRID
+        </h2>
+        <h2 class="font-display font-extrabold text-2xl xs:text-3xl sm:text-4xl xl:text-[43px] tracking-tight ctf-green-glow uppercase leading-[1.12]">
+          CAPTURE THE FLAG
+        </h2>
 
-            <div class="timeline-container">
+        <p class="mt-3 sm:mt-4 text-slate-700 text-sm xs:text-base sm:text-lg max-w-xl mx-auto md:mx-0 font-medium leading-relaxed">
+          A global cybersecurity competition for students.<br />
+          <span class="font-semibold text-slate-900">Think. Exploit. Defend.</span>
+        </p>
 
-                <div class="timeline-step-card hud-panel">
-                    <div class="step-number">STEP 01</div>
-                    <div class="step-icon-wrap"><i class="fas fa-user-plus"></i></div>
-                    <h3 class="step-title">REGISTER</h3>
-                    <p class="step-desc">Participants register for XPLOITX 2.0 BETA and form strike teams.</p>
-                </div>
-
-
-                <div class="timeline-step-card hud-panel">
-                    <div class="step-number">STEP 02</div>
-                    <div class="step-icon-wrap"><i class="fas fa-key"></i></div>
-                    <h3 class="step-title">JOIN THE CTF</h3>
-                    <p class="step-desc">Participants receive access to the competition platform.</p>
-                </div>
-
-
-                <div class="timeline-step-card hud-panel">
-                    <div class="step-number">STEP 03</div>
-                    <div class="step-icon-wrap"><i class="fas fa-terminal"></i></div>
-                    <h3 class="step-title">SOLVE</h3>
-                    <p class="step-desc">Identify vulnerabilities, analyze evidence and solve cybersecurity challenges.
-                    </p>
-                </div>
-
-
-                <div class="timeline-step-card hud-panel">
-                    <div class="step-number">STEP 04</div>
-                    <div class="step-icon-wrap"><i class="fas fa-flag"></i></div>
-                    <h3 class="step-title">CAPTURE</h3>
-                    <p class="step-desc">Submit valid flags in correct format (<code>XploitXβ{flag}</code>) to earn dynamic points.</p>
-                </div>
-
-
-                <div class="timeline-step-card hud-panel">
-                    <div class="step-number">STEP 05</div>
-                    <div class="step-icon-wrap"><i class="fas fa-chart-line"></i></div>
-                    <h3 class="step-title">CLIMB</h3>
-                    <p class="step-desc">Compete on the leaderboard throughout the 24-hour competition.</p>
-                </div>
-
-
-                <div class="timeline-step-card hud-panel">
-                    <div class="step-number">STEP 06</div>
-                    <div class="step-icon-wrap"><i class="fas fa-trophy"></i></div>
-                    <h3 class="step-title">CONQUER</h3>
-                    <p class="step-desc">Finish among the highest-scoring teams and claim victory.</p>
-                </div>
-            </div>
+        <!-- Hero CTA Buttons -->
+        <div class="mt-6 sm:mt-7 flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-4">
+          <a href="register.html" class="w-full xs:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-sm sm:text-base transition-all shadow-[0_10px_28px_rgba(0,230,118,0.45)] hover:-translate-y-0.5 active:translate-y-0 text-center">
+            Register Now
+          </a>
+          <a href="challenges.html" class="w-full xs:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-sm sm:text-base border-[1.5px] border-slate-800 transition-all shadow-sm hover:-translate-y-0.5 text-center">
+            Explore Challenges
+          </a>
         </div>
-    </section>
-    <section class="prizes-section" id="prizes">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-tag">[ SOVEREIGN TREASURY ]</div>
-                <h2 class="section-title">BATTLEGROUND BOUNTIES & PRIZES</h2>
-                <p class="section-subtitle">Supreme glory, cash bounties, and elite rewards await the top cybersecurity operatives.</p>
-            </div>
+      </div>
 
-            <div class="grand-prize-container">
-                <div class="grand-prize-card hud-panel">
-                    <div class="grand-prize-badge">
-                        <i class="fas fa-crown"></i> OFFICIAL BATTLEWORLD TREASURY POOL
-                    </div>
-                    <div class="grand-prize-icon-wrap">
-                        <i class="fas fa-trophy"></i>
-                    </div>
-                    <h3 class="grand-prize-title">CUMULATIVE PRIZE POOL</h3>
-                    <div class="grand-prize-amount">WORTH UP TO ₹1,00,000</div>
-                    <p class="grand-prize-desc">
-                        Grand prize pool combining sovereign cash rewards, premium cybersecurity tooling & certification vouchers, official institution trophies, and national distinction honors for top-scoring teams.
-                    </p>
-
-                    <div class="grand-prize-perks-grid">
-                        <div class="grand-prize-perk-item">
-                            <span class="grand-prize-perk-icon text-gold"><i class="fas fa-coins"></i></span>
-                            <h4 class="grand-prize-perk-title">CASH BOUNTIES</h4>
-                            <p class="grand-prize-perk-desc">Direct cash prizes awarded to the victorious top-performing strike teams.</p>
-                        </div>
-                        <div class="grand-prize-perk-item">
-                            <span class="grand-prize-perk-icon text-green"><i class="fas fa-ticket-alt"></i></span>
-                            <h4 class="grand-prize-perk-title">TECH VOUCHERS</h4>
-                            <p class="grand-prize-perk-desc">Premium cybersecurity tool access, course vouchers, and platform perks.</p>
-                        </div>
-                        <div class="grand-prize-perk-item">
-                            <span class="grand-prize-perk-icon text-cyan"><i class="fas fa-trophy"></i></span>
-                            <h4 class="grand-prize-perk-title">OFFICIAL TROPHIES</h4>
-                            <p class="grand-prize-perk-desc">Prestigious institution championship trophies and podium mementos.</p>
-                        </div>
-                        <div class="grand-prize-perk-item">
-                            <span class="grand-prize-perk-icon text-magenta"><i class="fas fa-certificate"></i></span>
-                            <h4 class="grand-prize-perk-title">MERIT HONORS</h4>
-                            <p class="grand-prize-perk-desc">Official certificates of distinction and exclusive Battleworld swag.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="prizes-cta-wrap">
-                <a href="prizes.html" class="btn btn-secondary"><i class="fas fa-external-link-alt"></i> [ VIEW FULL
-                    PRIZE & SPONSORS DOSSIER ]</a>
-            </div>
+      <!-- Right Column: Interactive 3D Cyber Globe & Diagonal Slashes (Visible on Tablets & Laptops, Hidden on Mobile) -->
+      <div class="hidden md:flex md:col-span-5 relative items-center justify-center min-h-[350px] md:min-h-[380px] lg:min-h-[420px] max-w-full overflow-hidden py-4">
+        <!-- Diagonal Cyber Geometric Bars (Exact Swiss Light Theme Accent) -->
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-visible">
+          <!-- Green Top-Left Slash Bars -->
+          <div class="cyber-bar animate-float-bar absolute -top-4 left-4 sm:left-12 w-36 sm:w-44 h-4 sm:h-5 bg-gradient-to-r from-xGreen to-emerald-300 opacity-90 rounded-sm shadow-[0_0_20px_rgba(0,230,118,0.4)]"></div>
+          <div class="cyber-bar absolute top-6 left-1 sm:left-4 w-24 sm:w-28 h-2.5 sm:h-3 bg-xGreen/70 rounded-sm"></div>
+          <!-- Dark Technical Slash -->
+          <div class="cyber-bar absolute -top-2 right-6 sm:right-16 w-20 sm:w-24 h-3 sm:h-3.5 bg-slate-900 rounded-sm"></div>
+          <!-- Red Right Triangle/Slash Accent -->
+          <div class="cyber-bar absolute bottom-16 sm:bottom-20 -right-2 w-24 sm:w-28 h-5 sm:h-6 bg-gradient-to-r from-red-500 to-rose-400 opacity-90 rounded-sm shadow-[0_0_18px_rgba(239,68,68,0.4)]"></div>
+          <!-- Blue Bottom-Left Slash Bars -->
+          <div class="cyber-bar absolute bottom-6 left-3 sm:left-6 w-36 sm:w-48 h-3.5 sm:h-4 bg-gradient-to-r from-blue-600 to-cyan-400 opacity-90 rounded-sm shadow-[0_0_18px_rgba(37,99,235,0.35)]"></div>
+          <div class="cyber-bar absolute bottom-14 left-1 sm:left-2 w-20 sm:w-24 h-2 sm:h-2.5 bg-blue-500/80 rounded-sm"></div>
+          <div class="cyber-bar absolute -bottom-2 left-16 sm:left-28 w-16 sm:w-20 h-3 sm:h-3.5 bg-slate-900 rounded-sm"></div>
         </div>
-    </section>
-    <section class="mou-section" id="partners">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-tag">[ ALLIANCES & COLLABORATIONS ]</div>
-                <h2 class="section-title">OUR MoU PARTNERS</h2>
-                <p class="section-subtitle">Strategic cybersecurity industry alliances empowering XPLOITX 2.0 BETA.</p>
-            </div>
 
+        <!-- Outer HUD Ring around 3D Globe -->
+        <div class="pointer-events-none absolute w-[260px] h-[260px] sm:w-[310px] sm:h-[310px] md:w-[355px] md:h-[355px] rounded-full border border-slate-300/80 shadow-[inset_0_0_30px_rgba(0,230,118,0.12)]"></div>
+        <div class="pointer-events-none absolute w-[280px] h-[280px] sm:w-[330px] sm:h-[330px] md:w-[378px] md:h-[378px] rounded-full border border-dashed border-slate-300/70 animate-[spin_50s_linear_infinite]"></div>
 
-            <div class="joint-org-wrapper">
-                <div class="org-unit-card">
-                    <img src="Ethical Hacking Logo.jpeg" alt="Ethical Hacking Club" class="joint-logo-img">
-                    <div class="joint-text-info">
-                        DEPARTMENT OF CYBER SECURITY<br>
-                        <span class="text-green">(ETHICAL HACKING CLUB)</span>
-                    </div>
-                </div>
+        <!-- Interactive Three.js 3D Globe Container -->
+        <div id="globe-container" class="relative z-10 w-[250px] h-[250px] xs:w-[280px] xs:h-[280px] sm:w-[340px] sm:h-[340px] md:w-[350px] md:h-[350px] cursor-grab active:cursor-grabbing select-none" style="touch-action: none;" title="Drag to rotate 3D Global CTF Network"></div>
 
-                <div class="joint-separator">&</div>
-
-                <div class="org-unit-card">
-                    <img src="Hackshield.jpeg" alt="Hackshield Student Association" class="joint-logo-img">
-                    <div class="joint-text-info">
-                        HACKSHIELD<br>
-                        <span class="text-gold">(STUDENT ASSOCIATION)</span>
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="partner-category-block">
-                <h3 class="partner-category-title"><i class="fas fa-crown text-gold"></i> OUR SPONSORS</h3>
-                <div class="partner-cards-grid">
-                    <a href="https://dragotool.shop/" target="_blank" rel="noopener noreferrer" class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="Dragoz.jpeg" alt="DragoZ" class="partner-logo-img">
-                        </div>
-                    </a>
-                    <div class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="learncorp.jpeg" alt="Learncorp" class="partner-logo-img">
-                        </div>
-                    </div>
-                    <div class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="CyberDefenders.png" alt="Cyber Defenders" class="partner-logo-img">
-                        </div>
-                    </div>
-                    <div class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="ThunderCipher.png" alt="ThunderCipher" class="partner-logo-img">
-                        </div>
-                    </div>
-                    <div class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="KnightSquad.png" alt="Knight Squad Academy" class="partner-logo-img">
-                        </div>
-                    </div>
-                    <a href="https://k7academy.com/" target="_blank" rel="noopener noreferrer" class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="K7.png" alt="K7 Academy" class="partner-logo-img">
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <div class="partner-category-block" style="margin-top: 40px;">
-                <h3 class="partner-category-title"><i class="fas fa-handshake"></i> INDUSTRY MoU PARTNERS</h3>
-                <div class="partner-cards-grid">
-                    <a href="https://tanmay.pro/" target="_blank" rel="noopener noreferrer" class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="cyber sanskar.jpg" alt="Cyber Sanskar" class="partner-logo-img">
-                        </div>
-                    </a>
-
-                    <a href="https://cyberheals.com/" target="_blank" rel="noopener noreferrer"
-                        class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="cyber heals.jpg" alt="Cyber Heals" class="partner-logo-img">
-                        </div>
-                    </a>
-
-                    <a href="https://junisys.in/" target="_blank" rel="noopener noreferrer" class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="Junisys.png" alt="Junisys" class="partner-logo-img">
-                        </div>
-                    </a>
-
-                    <a href="https://rocheston.com/" target="_blank" rel="noopener noreferrer"
-                        class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="Rocheston.png" alt="Rocheston" class="partner-logo-img">
-                        </div>
-                    </a>
-
-                    <a href="https://secureworldz.pro/" target="_blank" rel="noopener noreferrer"
-                        class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="Secure Worldz.jpg" alt="Secure Worldz" class="partner-logo-img">
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-
-            <div class="partner-category-block" style="margin-top: 40px;">
-                <h3 class="partner-category-title"><i class="fas fa-globe"></i> DIGITAL PARTNERS</h3>
-                <div class="partner-cards-grid">
-                    <a href="https://eventopia.in/" target="_blank" rel="noopener noreferrer"
-                        class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="Eventopia.jpeg" alt="Eventopia" class="partner-logo-img">
-                        </div>
-                    </a>
-
-                    <a href="https://www.knowafest.com/" target="_blank" rel="noopener noreferrer"
-                        class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="Knowafest.png" alt="Knowafest" class="partner-logo-img">
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <div class="partner-category-block" style="margin-top: 40px;">
-                <h3 class="partner-category-title"><i class="fas fa-users"></i> COMMUNITY PARTNERS</h3>
-                <div class="partner-cards-grid">
-                    <a href="https://whitehat-hub.vercel.app/partners" target="_blank" rel="noopener noreferrer" class="partner-card-link">
-                        <div class="partner-logo-box">
-                            <img src="White-Hub.jpeg" alt="White Hat Hub" class="partner-logo-img">
-                        </div>
-                    </a>
-                </div>
-            </div>
-
+        <!-- Bottom-Right "// 2.0" Marker -->
+        <div class="absolute bottom-1 right-2 font-mono font-bold text-xs sm:text-sm text-slate-700 tracking-wider">
+          // 2.0
         </div>
-    </section>
-    <section id="rules">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-tag">[ OPERATIONAL DIRECTIVES ]</div>
-                <h2 class="section-title">CTF RULEBOOK</h2>
-                <p class="section-subtitle">Strict compliance with fair-play directives is mandatory for all
-                    competitors.</p>
-            </div>
+      </div>
+    </div>
+  </section>
 
-            <div class="accordion-group">
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">◈ TEAM RULES</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <ul>
-                                <li>Participants may compete individually or in teams of up to 4 members [Placeholder].
-                                </li>
-                                <li>Cross-institutional teams are permitted.</li>
-                                <li>Team members cannot be swapped after the 24-hour competition begins.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">◈ FAIR PLAY</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <ul>
-                                <li>Sharing flags, writeups, or solutions between opposing teams during the event is
-                                    strictly prohibited.</li>
-                                <li>Do not solicit outside assistance during active challenge periods.</li>
-                                <li>Compete with technical honor and integrity.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">◈ FLAG SUBMISSION</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <ul>
-                                <li>All flags follow the standard format: <code>XploitXβ{flag}</code>
-                                    unless specified otherwise.</li>
-                                <li>Flags are case-sensitive and must be submitted through the official portal.</li>
-                                <li>Brute-forcing the flag submission box is disallowed and will trigger automated rate
-                                    limits.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">◈ SCORING</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <ul>
-                                <li>Scoring operates on dynamic challenge point values based on total number of solves.
-                                </li>
-                                <li>Ties are resolved based on the timestamp of the last valid flag submission.</li>
-                                <li>The scoreboard will freeze during the final stretch before closing ceremonies.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">◈ CHALLENGE INTEGRITY</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <ul>
-                                <li>Do not attack, alter, or sabotage challenges to prevent other participants from
-                                    solving them.</li>
-                                <li>Do not leave persistence or backdoors on challenge instances.</li>
-                                <li>Report any critical infrastructure bugs to the admin Discord/Telegram.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">◈ SERVER USAGE</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <ul>
-                                <li>Attacking the CTF hosting infrastructure, score server, or organizer networks is
-                                    strictly prohibited.</li>
-                                <li>Denial of Service (DoS/DDoS) attacks against any target will result in immediate
-                                    disqualification.</li>
-                                <li>Limit automated scanners to reasonable thread limits to prevent service degradation.
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">◈ DISQUALIFICATION</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <ul>
-                                <li>Any team caught cheating, flag-sharing, or exploiting scoreboard bugs will be
-                                    disqualified instantly.</li>
-                                <li>Organizers reserve the right to audit solution writeups from top-ranked teams prior
-                                    to prize disbursement.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">◈ PARTICIPANT CONDUCT</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <ul>
-                                <li>Maintain professional, respectful communication with fellow competitors, mentors,
-                                    and staff.</li>
-                                <li>Harassment or disruptive behavior will not be tolerated.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <!-- 3. 5-COLUMN FLOATING INFO STRIP -->
+  <section id="about" class="max-w-7xl mx-auto px-4 sm:px-8 mt-2">
+    <div class="bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 shadow-[0_12px_35px_rgba(15,23,42,0.06)] p-5 sm:p-6">
+      <div class="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 lg:gap-0 lg:divide-x divide-slate-200">
+        
+        <!-- Item 1: 24 Hours -->
+        <div class="flex items-start gap-3.5 lg:px-4 first:lg:pl-2">
+          <div class="w-10 h-10 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0 text-emerald-500 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-slate-900 text-sm sm:text-[15px]">24 Hours</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Non-stop competition</p>
+          </div>
         </div>
-    </section>
-    <section id="faq">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-tag">[ FREQUENTLY ASKED QUERIES ]</div>
-                <h2 class="section-title">FAQ</h2>
-                <p class="section-subtitle">Common questions regarding participation, structure, and technical
-                    requirements.</p>
-            </div>
 
-            <div class="accordion-group">
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">What is XPLOITX 2.0 BETA?</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <p>XPLOITX 2.0 BETA is a premier 24-hour cybersecurity Capture The Flag competition
-                                organized by the Department of Cyber Security at Prathyusha Engineering College. It
-                                serves as a preliminary beta edition paving the way for the larger-scale international
-                                edition in 2027.</p>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">What is a CTF?</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <p>A Capture The Flag (CTF) is an offensive cybersecurity competition where participants
-                                solve technical puzzles across domains like web exploitation, cryptography, reverse
-                                engineering, and forensics to discover hidden secret strings known as "flags".</p>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">Who can participate?</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <p>Undergraduate and postgraduate students, cybersecurity enthusiasts, and security
-                                researchers from recognized institutions are welcome to compete.</p>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">How long is the competition?</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <p>The competition runs for exactly <strong>24 hours</strong>.</p>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">When is XPLOITX 2.0 BETA?</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <p>The event is scheduled for <strong>08 - 09 OCTOBER 2026</strong> (8th October 10:00 AM to
-                                9th October 10:00 AM). The registration deadline has been extended to <strong>07 October 2026</strong>.</p>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">How does scoring work?</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <p>Challenges award points upon submitting a valid flag. The CTF uses a dynamic scoring
-                                model where point values scale based on the number of teams that solve a challenge.</p>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">Can participants compete as teams?</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <p>Yes. Participants can compete in teams (up to 4 members [Placeholder]). Cross-college
-                                teams are permitted.</p>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">What cybersecurity skills are useful?</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <p>Familiarity with Linux command line, Python/scripting, web application security (OWASP
-                                Top 10), basic assembly/disassembly (Ghidra, IDA), Wireshark packet analysis, and
-                                cryptanalysis tools will be valuable.</p>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">How are flags submitted?</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <p>Flags are submitted directly into the input field on the official CTF platform following the standard format <code>XploitXβ{flag}</code>. Once
-                                validated, your team's score updates immediately on the live scoreboard.</p>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">Where will the competition platform be provided?</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <p>All registered teams will receive secure platform login credentials and orientation
-                                instructions via email prior to the start of the competition.</p>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">What is the registration fee?</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <p>The registration fee is <strong>₹150 per head</strong> (Early Bird Offer). Teams can
-                                complete their registration securely through the online registration portal.</p>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="accordion-item hud-panel">
-                    <button class="accordion-header">
-                        <span class="accordion-title">Is the event Online or Offline?</span>
-                        <i class="fas fa-chevron-down accordion-icon"></i>
-                    </button>
-                    <div class="accordion-body">
-                        <div class="accordion-content">
-                            <p>XPLOITX 2.0 BETA is an <strong>OFFLINE (In-Person)</strong> 24-Hour continuous
-                                cybersecurity hackathon and CTF competition hosted physically on-campus at
-                                <strong>Prathyusha Engineering College</strong>.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <!-- Item 2: International -->
+        <div class="flex items-start gap-3.5 lg:px-4">
+          <div class="w-10 h-10 rounded-full bg-teal-50 border border-teal-200 flex items-center justify-center shrink-0 text-teal-600 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a15.3 15.3 0 014 9 15.3 15.3 0 01-4 9 15.3 15.3 0 01-4-9 15.3 15.3 0 014-9z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-slate-900 text-sm sm:text-[15px]">International</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Online participation</p>
+          </div>
         </div>
-    </section>
-    <section class="organizing-nodes-section" id="coordinators">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-tag">[ ARCHITECTS OF THE SIMULATION ]</div>
-                <h2 class="section-title">ORGANIZING NODES</h2>
-                <p class="section-subtitle">Connect directly with student command leads and faculty coordinators.</p>
-            </div>
 
-
-            <div class="organizers-table-grid">
-
-                <div class="organizer-section-block">
-                    <h3 class="organizer-category-title"><i class="fas fa-id-card-alt"></i> STAFF COORDINATORS</h3>
-
-                    <div class="organizer-vertical-list">
-
-                        <div class="organizer-person-box hod-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Anithalakshmi Mam.jpeg" alt="Mrs. Anithalakshmi"
-                                        class="organizer-person-avatar-img" style="border-color: var(--doom-gold);">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Mrs. Anithalakshmi</div>
-                                    <div class="organizer-person-role">Head of Department (HOD)</div>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Devi Mam.jpeg" alt="Mrs. Devi" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Mrs. Devi</div>
-                                    <div class="organizer-person-role">Staff Coordinator</div>
-                                </div>
-                            </div>
-                            <a href="tel:+919940592672" class="organizer-person-phone">
-                                <i class="fas fa-phone-alt"></i> +91 99405 92672
-                            </a>
-                        </div>
-
-
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Ramya Mam.jpeg" alt="Mrs. Ramya" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Mrs. Ramya</div>
-                                    <div class="organizer-person-role">Assistant Professor</div>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Rama Mam.jpeg" alt="Mrs. Rama Mathrasi"
-                                        class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Mrs. Rama Mathrasi</div>
-                                    <div class="organizer-person-role">Assistant Professor</div>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Aswini Mam.jpeg" alt="Mrs. Aswini" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Mrs. Aswini</div>
-                                    <div class="organizer-person-role">Assistant Professor</div>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Kalai.jpeg" alt="Mr. Kalaimani" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Mr. Kalaimani</div>
-                                    <div class="organizer-person-role">Assistant Professor</div>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Keerthana.jpeg" alt="Mrs. Keerthana" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Mrs. Keerthana</div>
-                                    <div class="organizer-person-role">Assistant Professor</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="organizer-section-block">
-                    <h3 class="organizer-category-title"><i class="fas fa-user-shield"></i> STUDENT COORDINATORS</h3>
-
-                    <div class="organizer-vertical-list">
-
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Ashish(1st).jpeg" alt="N Ashish" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">N Ashish</div>
-                                    <div class="organizer-person-role">Overall Coordinator</div>
-                                </div>
-                            </div>
-                            <a href="tel:+918122079494" class="organizer-person-phone">
-                                <i class="fas fa-phone-alt"></i> +91 81220 79494
-                            </a>
-                        </div>
-
-
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Madhu(2nd).jpeg" alt="Madhumitha Narayanan"
-                                        class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Madhumitha Narayanan</div>
-                                    <div class="organizer-person-role">Overall Coordinator</div>
-                                </div>
-                            </div>
-                            <a href="tel:+917305456171" class="organizer-person-phone">
-                                <i class="fas fa-phone-alt"></i> +91 73054 56171
-                            </a>
-                        </div>
-
-
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Amuthini.jpeg" alt="Amuthini K" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Amuthini K</div>
-                                    <div class="organizer-person-role">Overall CTF Tech Head</div>
-                                </div>
-                            </div>
-                            <a href="tel:+916383898745" class="organizer-person-phone">
-                                <i class="fas fa-phone-alt"></i> +91 63838 98745
-                            </a>
-                        </div>
-
-
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Nirajan.jpeg" alt="Niranjan M" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Niranjan M</div>
-                                    <div class="organizer-person-role">CTF Head</div>
-                                </div>
-                            </div>
-                            <a href="tel:+918667365915" class="organizer-person-phone">
-                                <i class="fas fa-phone-alt"></i> +91 86673 65915
-                            </a>
-                        </div>
-
-
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Jesin Milesh.png" alt="M Jesin Milesh"
-                                        class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">M Jesin Milesh</div>
-                                    <div class="organizer-person-role">Registration & Technical Head</div>
-                                </div>
-                            </div>
-                            <a href="tel:+917418431480" class="organizer-person-phone">
-                                <i class="fas fa-phone-alt"></i> +91 74184 31480
-                            </a>
-                        </div>
-
-
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Libinesh.png" alt="Libinesh R U" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Libinesh R U</div>
-                                    <div class="organizer-person-role">Marketing Head</div>
-                                </div>
-                            </div>
-                            <a href="tel:+919514159632" class="organizer-person-phone">
-                                <i class="fas fa-phone-alt"></i> +91 95141 59632
-                            </a>
-                        </div>
-
-
-                        <div class="organizer-person-box hud-panel">
-                            <div class="organizer-person-left">
-                                <div class="organizer-person-avatar-wrap">
-                                    <img src="Jeswanth.jpeg" alt="Jeshwanth V" class="organizer-person-avatar-img">
-                                </div>
-                                <div class="organizer-person-details">
-                                    <div class="organizer-person-name">Jeshwanth V</div>
-                                    <div class="organizer-person-role">Marketing Head</div>
-                                </div>
-                            </div>
-                            <a href="tel:+917200355299" class="organizer-person-phone">
-                                <i class="fas fa-phone-alt"></i> +91 72003 55299
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <!-- Item 3: National (Offline) -->
+        <div class="flex items-start gap-3.5 lg:px-4">
+          <div class="w-10 h-10 rounded-full bg-red-50 border border-red-200 flex items-center justify-center shrink-0 text-red-500 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.2-6-10a6 6 0 1112 0c0 4.8-6 10-6 10z"></path>
+              <circle cx="12" cy="11" r="2.5"></circle>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-slate-900 text-sm sm:text-[15px]">National (Offline)</h3>
+            <p class="text-[11.5px] leading-snug text-slate-600 mt-0.5">At Prathyusha Engineering College, Chennai</p>
+          </div>
         </div>
-    </section>
-    <section class="registration-cta-section" id="register">
-        <div class="container">
-            <div class="cta-battle-card hud-panel">
-                <div class="cta-tag">READY? THE CLOCK IS TICKING.</div>
-                <h2 class="cta-headline">"24 HOURS. ONE CHANCE. CAPTURE THE FLAG."</h2>
-                <div class="cta-subtext">ENLIST YOUR STRIKE TEAM FOR THE DIGITAL WARZONE</div>
 
-                <a href="register.html" class="btn btn-primary cta-btn-xl">
-                    <i class="fas fa-bolt"></i> [ REGISTER FOR XPLOITX 2.0 BETA ]
-                </a>
-
-                <div class="cta-meta-note">
-                    08 - 09 OCTOBER 2026 • REGISTRATION DEADLINE EXTENDED TO OCTOBER 07, 2026 • 24-HOUR CTF • PRATHYUSHA ENGINEERING COLLEGE
-                </div>
-            </div>
+        <!-- Item 4: Upto 4 Members -->
+        <div class="flex items-start gap-3.5 lg:px-4">
+          <div class="w-10 h-10 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0 text-emerald-500 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-slate-900 text-sm sm:text-[15px]">Upto 4 Members</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Per Team</p>
+          </div>
         </div>
-    </section>
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <h3>XPLOITX 2.0 <span class="text-green">BETA</span></h3>
-                    <p>24-HOUR CYBERSECURITY CAPTURE THE FLAG</p>
-                    <div class="org-info">
-                        Department of Cyber Security<br>
-                        Prathyusha Engineering College<br>
-                        (An Autonomous Institution)
-                    </div>
-                </div>
 
-                <div class="footer-col">
-                    <h4>NAVIGATION</h4>
-                    <ul class="footer-links">
-                        <li><a href="index.html">HOME</a></li>
-                        <li><a href="about.html">ABOUT US</a></li>
-                        <li><a href="rules.html">RULES</a></li>
-                        <li><a href="prizes.html">PRIZES</a></li>
-                        <li><a href="register.html">REGISTER</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>COMMUNICATIONS</h4>
-                    <div class="footer-social-links" style="margin-bottom: 20px;">
-                        <a href="https://instagram.com/xploitxctf.2k26" target="_blank" rel="noopener noreferrer"
-                            class="social-icon-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    </div>
-                    <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-dim);">
-                        Official communication channels open prior to competition launch.
-                    </p>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                &copy; 2026 XPLOITX 2.0 BETA • Department of Cyber Security • Prathyusha Engineering College. All rights
-                reserved.
-            </div>
+        <!-- Item 5: Students Worldwide -->
+        <div class="flex items-start gap-3.5 lg:px-4 xs:col-span-2 md:col-span-1">
+          <div class="w-10 h-10 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0 text-blue-600 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <circle cx="17.5" cy="17.5" r="3.5"></circle>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-slate-900 text-sm sm:text-[15px]">Students Worldwide</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Eligible to Participate</p>
+          </div>
         </div>
-    </footer>
 
+      </div>
+    </div>
+  </section>
 
-    <script src="script.js?v=2.7"></script>
+  <!-- 4. SECTION: CHALLENGE TRACKS (8 CATEGORIES) -->
+  <section id="challenges" class="max-w-7xl mx-auto px-4 sm:px-8 pt-12 sm:pt-14 pb-8">
+    <!-- Section Label -->
+    <div class="flex items-center gap-2 mb-2">
+      <span class="w-3.5 h-3.5 rounded-[3px] bg-red-500 flex items-center justify-center text-white text-[9px] font-bold shadow-sm">+</span>
+      <span class="font-mono font-bold text-[11px] tracking-widest uppercase text-blue-700">EXPLORE 8 CATEGORIES</span>
+    </div>
+
+    <!-- Heading + Link Row -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+      <div>
+        <h2 class="font-display font-extrabold text-2xl xs:text-3xl sm:text-4xl text-slate-950 tracking-tight uppercase">
+          CHALLENGE TRACKS
+        </h2>
+        <p class="text-slate-600 text-xs sm:text-sm md:text-[15px] mt-1.5 max-w-xl">
+          A wide range of challenges from beginner to advanced, designed to test and grow your cybersecurity skills.
+        </p>
+      </div>
+      <a href="challenges.html" class="inline-flex items-center gap-1.5 font-semibold text-sm text-blue-700 hover:text-blue-900 transition group shrink-0">
+        <span>View All Challenges</span>
+        <span class="group-hover:translate-x-1 transition-transform">→</span>
+      </a>
+    </div>
+
+    <!-- 8 Challenge Cards Grid (2 Rows of 4) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      
+      <!-- 1. WEB -->
+      <div onclick="openTrackModal('Web Exploitation')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(0,230,118,0.16)] hover:border-emerald-400/70 overflow-hidden min-h-[178px] h-full p-5 flex flex-col justify-between">
+        <!-- Right Angled 3D Cyber Graphic Window -->
+        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[48%] xs:w-[52%] lg:w-[56%] bg-slate-950 overflow-hidden pointer-events-none">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_35%,rgba(0,230,118,0.35),transparent_70%)]"></div>
+          <!-- 3D Isometric Browser Exploit Graphic -->
+          <svg class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" viewBox="0 0 200 180" fill="none">
+            <g transform="translate(35,18) skewY(-12)">
+              <rect x="10" y="15" width="130" height="90" rx="8" fill="#0F172A" stroke="#00E676" stroke-width="2"/>
+              <rect x="10" y="15" width="130" height="18" rx="4" fill="#1E293B"/>
+              <circle cx="22" cy="24" r="3" fill="#EF4444"/>
+              <circle cx="32" cy="24" r="3" fill="#F59E0B"/>
+              <circle cx="42" cy="24" r="3" fill="#00E676"/>
+              <path d="M28 52 L42 64 L28 76 M50 76 H85" stroke="#00E676" stroke-width="3" stroke-linecap="round"/>
+              <rect x="28" y="86" width="80" height="8" rx="4" fill="#38BDF8" fill-opacity="0.4"/>
+            </g>
+            <circle cx="145" cy="128" r="22" fill="#064E3B" stroke="#00E676" stroke-width="2"/>
+            <path d="M138 128h14M145 121v14" stroke="#00E676" stroke-width="2.5"/>
+          </svg>
+        </div>
+
+        <!-- Left Content -->
+        <div class="tilt-card-inner relative z-10 w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-500 shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7l4 10 4-7 4 7 4-10"></path>
+          </svg>
+        </div>
+        <div class="tilt-card-inner relative z-10 max-w-[55%] xs:max-w-[58%] lg:max-w-[62%]">
+          <h3 class="font-display font-extrabold text-base xs:text-lg text-slate-950 group-hover:text-emerald-600 transition-colors">Web</h3>
+          <p class="text-xs text-slate-600 leading-snug mt-0.5">Exploit web vulnerabilities</p>
+        </div>
+      </div>
+
+      <!-- 2. PWN -->
+      <div onclick="openTrackModal('PWN & Binary Exploitation')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(239,68,68,0.16)] hover:border-red-400/70 overflow-hidden min-h-[178px] h-full p-5 flex flex-col justify-between">
+        <!-- Right Angled 3D Cyber Graphic Window -->
+        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[48%] xs:w-[52%] lg:w-[56%] bg-slate-950 overflow-hidden pointer-events-none">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_40%,rgba(239,68,68,0.38),rgba(37,99,235,0.25),transparent_75%)]"></div>
+          <svg class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" viewBox="0 0 200 180" fill="none">
+            <circle cx="130" cy="88" r="52" fill="#090D16" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <circle cx="130" cy="88" r="38" fill="#1E1B4B" stroke="#EF4444" stroke-width="2"/>
+            <text x="112" y="96" fill="#38BDF8" font-family="JetBrains Mono" font-weight="bold" font-size="26">01</text>
+            <path d="M90 50 L170 130 M165 55 L95 125" stroke="#EF4444" stroke-width="2" stroke-opacity="0.7"/>
+          </svg>
+        </div>
+
+        <div class="tilt-card-inner relative z-10 w-10 h-10 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center text-red-500 shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"></path>
+          </svg>
+        </div>
+        <div class="tilt-card-inner relative z-10 max-w-[55%] xs:max-w-[58%] lg:max-w-[62%]">
+          <h3 class="font-display font-extrabold text-base xs:text-lg text-slate-950 group-hover:text-red-600 transition-colors">PWN</h3>
+          <p class="text-xs text-slate-600 leading-snug mt-0.5">Binary exploitation & reversing</p>
+        </div>
+      </div>
+
+      <!-- 3. NETWORK -->
+      <div onclick="openTrackModal('Network Security')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(37,99,235,0.16)] hover:border-blue-400/70 overflow-hidden min-h-[178px] h-full p-5 flex flex-col justify-between">
+        <!-- Right Angled 3D Cyber Router Graphic -->
+        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[48%] xs:w-[52%] lg:w-[56%] bg-slate-950 overflow-hidden pointer-events-none">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(56,189,248,0.32),transparent_70%)]"></div>
+          <svg class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" viewBox="0 0 200 180" fill="none">
+            <line x1="95" y1="88" x2="95" y2="28" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+            <line x1="130" y1="78" x2="138" y2="18" stroke="#00E676" stroke-width="4" stroke-linecap="round"/>
+            <line x1="162" y1="92" x2="172" y2="34" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="75,105 135,82 185,105 125,130" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+            <polygon points="75,105 125,130 125,148 75,122" fill="#0F172A" stroke="#0284C7" stroke-width="1.5"/>
+            <polygon points="125,130 185,105 185,122 125,148" fill="#090D16" stroke="#38BDF8" stroke-width="1.5"/>
+            <circle cx="95" cy="122" r="3" fill="#00E676"/>
+            <circle cx="106" cy="127" r="3" fill="#38BDF8"/>
+          </svg>
+        </div>
+
+        <div class="tilt-card-inner relative z-10 w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"></path>
+          </svg>
+        </div>
+        <div class="tilt-card-inner relative z-10 max-w-[55%] xs:max-w-[58%] lg:max-w-[62%]">
+          <h3 class="font-display font-extrabold text-base xs:text-lg text-slate-950 group-hover:text-blue-600 transition-colors">Network</h3>
+          <p class="text-xs text-slate-600 leading-snug mt-0.5">Protocols & traffic analysis</p>
+        </div>
+      </div>
+
+      <!-- 4. DIGITAL FORENSICS -->
+      <div onclick="openTrackModal('Digital Forensics')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(0,230,118,0.16)] hover:border-emerald-400/70 overflow-hidden min-h-[178px] h-full p-5 flex flex-col justify-between">
+        <!-- Right Angled 3D Forensics Magnifier Graphic -->
+        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[48%] xs:w-[52%] lg:w-[56%] bg-slate-950 overflow-hidden pointer-events-none">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_40%,rgba(56,189,248,0.3),rgba(0,230,118,0.2),transparent_70%)]"></div>
+          <svg class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" viewBox="0 0 200 180" fill="none">
+            <rect x="75" y="25" width="110" height="90" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <circle cx="122" cy="82" r="28" fill="#042F2E" fill-opacity="0.7" stroke="#00E676" stroke-width="3"/>
+            <line x1="142" y1="102" x2="175" y2="135" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+            <path d="M110 82h24M122 70v24" stroke="#00E676" stroke-width="1.8"/>
+          </svg>
+        </div>
+
+        <div class="tilt-card-inner relative z-10 w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-500 shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </div>
+        <div class="tilt-card-inner relative z-10 max-w-[55%] xs:max-w-[58%] lg:max-w-[62%]">
+          <h3 class="font-display font-extrabold text-base xs:text-lg text-slate-950 group-hover:text-emerald-600 transition-colors">Digital Forensics</h3>
+          <p class="text-xs text-slate-600 leading-snug mt-0.5">Investigate digital evidence</p>
+        </div>
+      </div>
+
+      <!-- 5. OSINT -->
+      <div onclick="openTrackModal('OSINT (Open Source Intelligence)')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(37,99,235,0.16)] hover:border-blue-400/70 overflow-hidden min-h-[178px] h-full p-5 flex flex-col justify-between">
+        <!-- Right Angled 3D Cyber Eye & Map Graphic -->
+        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[48%] xs:w-[52%] lg:w-[56%] bg-slate-900 overflow-hidden pointer-events-none">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(56,189,248,0.45),transparent_70%)]"></div>
+          <svg class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" viewBox="0 0 200 180" fill="none">
+            <polygon points="60,135 115,95 190,125 135,168" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+            <circle cx="128" cy="78" r="28" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
+            <circle cx="128" cy="78" r="12" fill="#00E676"/>
+            <circle cx="132" cy="74" r="4" fill="#FFFFFF"/>
+            <path d="M128 106 L128 132" stroke="#00E676" stroke-width="2.5" stroke-dasharray="4 3"/>
+          </svg>
+        </div>
+
+        <div class="tilt-card-inner relative z-10 w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </div>
+        <div class="tilt-card-inner relative z-10 max-w-[55%] xs:max-w-[58%] lg:max-w-[62%]">
+          <h3 class="font-display font-extrabold text-base xs:text-lg text-slate-950 group-hover:text-blue-600 transition-colors">OSINT</h3>
+          <p class="text-xs text-slate-600 leading-snug mt-0.5">Open source intelligence</p>
+        </div>
+      </div>
+
+      <!-- 6. CRYPTOGRAPHY -->
+      <div onclick="openTrackModal('Cryptography')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(239,68,68,0.16)] hover:border-red-400/70 overflow-hidden min-h-[178px] h-full p-5 flex flex-col justify-between">
+        <!-- Right Angled 3D Neon Padlock Matrix Graphic -->
+        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[48%] xs:w-[52%] lg:w-[56%] bg-slate-950 overflow-hidden pointer-events-none">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(0,230,118,0.4),transparent_70%)]"></div>
+          <svg class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" viewBox="0 0 200 180" fill="none">
+            <rect x="98" y="68" width="64" height="58" rx="10" fill="#064E3B" stroke="#00E676" stroke-width="3"/>
+            <path d="M112 68V50a18 18 0 0136 0v18" stroke="#00E676" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="130" cy="94" r="6" fill="#00E676"/>
+            <path d="M130 100v12" stroke="#00E676" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="tilt-card-inner relative z-10 w-10 h-10 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center text-red-500 shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0v4"></path>
+          </svg>
+        </div>
+        <div class="tilt-card-inner relative z-10 max-w-[55%] xs:max-w-[58%] lg:max-w-[62%]">
+          <h3 class="font-display font-extrabold text-base xs:text-lg text-slate-950 group-hover:text-red-600 transition-colors">Cryptography</h3>
+          <p class="text-xs text-slate-600 leading-snug mt-0.5">Break, analyse & build ciphers</p>
+        </div>
+      </div>
+
+      <!-- 7. STEGANOGRAPHY -->
+      <div onclick="openTrackModal('Steganography')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(0,230,118,0.16)] hover:border-emerald-400/70 overflow-hidden min-h-[178px] h-full p-5 flex flex-col justify-between">
+        <!-- Right Angled 3D Stego Layer Graphic -->
+        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[48%] xs:w-[52%] lg:w-[56%] bg-slate-950 overflow-hidden pointer-events-none">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_45%,rgba(239,68,68,0.3),rgba(0,230,118,0.25),transparent_70%)]"></div>
+          <svg class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" viewBox="0 0 200 180" fill="none">
+            <g transform="translate(75,25) rotate(12)">
+              <rect x="0" y="0" width="95" height="65" rx="6" fill="#1E293B" stroke="#EF4444" stroke-width="2"/>
+              <rect x="12" y="18" width="95" height="65" rx="6" fill="#0F172A" stroke="#00E676" stroke-width="2"/>
+              <path d="M28 50h60M28 64h40" stroke="#00E676" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="tilt-card-inner relative z-10 w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-500 shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+          </svg>
+        </div>
+        <div class="tilt-card-inner relative z-10 max-w-[55%] xs:max-w-[58%] lg:max-w-[62%]">
+          <h3 class="font-display font-extrabold text-base xs:text-lg text-slate-950 group-hover:text-emerald-600 transition-colors">Steganography</h3>
+          <p class="text-xs text-slate-600 leading-snug mt-0.5">Hidden payloads & deep analysis</p>
+        </div>
+      </div>
+
+      <!-- 8. MISC -->
+      <div onclick="openTrackModal('Miscellaneous')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(37,99,235,0.16)] hover:border-blue-400/70 overflow-hidden min-h-[178px] h-full p-5 flex flex-col justify-between">
+        <!-- Right Angled 3D Glowing Portal Core Graphic -->
+        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[48%] xs:w-[52%] lg:w-[56%] bg-slate-950 overflow-hidden pointer-events-none">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_55%,rgba(0,230,118,0.45),transparent_70%)]"></div>
+          <svg class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" viewBox="0 0 200 180" fill="none">
+            <ellipse cx="135" cy="95" rx="46" ry="28" fill="#0F172A" stroke="#00E676" stroke-width="3"/>
+            <ellipse cx="135" cy="95" rx="28" ry="16" fill="#064E3B" stroke="#38BDF8" stroke-width="2"/>
+            <circle cx="135" cy="92" r="9" fill="#00E676"/>
+          </svg>
+        </div>
+
+        <div class="tilt-card-inner relative z-10 w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="6" cy="6" r="3"></circle>
+            <circle cx="18" cy="6" r="3"></circle>
+            <circle cx="12" cy="18" r="3"></circle>
+            <path d="M8.5 7.5L11 15M15.5 7.5L13 15"></path>
+          </svg>
+        </div>
+        <div class="tilt-card-inner relative z-10 max-w-[55%] xs:max-w-[58%] lg:max-w-[62%]">
+          <h3 class="font-display font-extrabold text-base xs:text-lg text-slate-950 group-hover:text-blue-600 transition-colors">Misc</h3>
+          <p class="text-xs text-slate-600 leading-snug mt-0.5">Unexpected puzzles & AI hacks</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. SECTION: FIVE PHASES. ONE ULTIMATE TEST. -->
+  <section id="schedule" class="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-10">
+    <!-- Section Label -->
+    <div class="flex items-center gap-2 mb-2">
+      <span class="w-3.5 h-3.5 rounded-[3px] bg-red-500 flex items-center justify-center text-white text-[9px] font-bold shadow-sm">+</span>
+      <span class="font-mono font-bold text-[11px] tracking-widest uppercase text-blue-700">EVENT FORMAT</span>
+    </div>
+
+    <h2 class="font-display font-extrabold text-2xl xs:text-3xl sm:text-4xl text-slate-950 tracking-tight uppercase">
+      FIVE PHASES. ONE ULTIMATE TEST.
+    </h2>
+    <p class="text-slate-600 text-xs sm:text-sm md:text-[15px] mt-1.5 max-w-2xl mb-8">
+      Progress through five carefully designed phases with increasing difficulty, culminating in the final release before the event closes.
+    </p>
+
+    <!-- 5 Horizontal Phase Cards with Chevron Connectors -->
+    <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-5 gap-4 relative items-stretch">
+      
+      <!-- Phase 01 -->
+      <div data-tilt class="tilt-card relative bg-white rounded-2xl border border-slate-200/90 phase-bracket-green shadow-[0_8px_24px_rgba(15,23,42,0.04)] p-5 flex flex-col justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-500">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v9m6.364-6.364a9 9 0 11-12.728 0"></path>
+            </svg>
+          </span>
+          <span class="font-display font-extrabold text-xl text-emerald-500">01</span>
+        </div>
+        <div class="mt-4">
+          <h3 class="font-display font-bold text-slate-950 text-base">Phase 1</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Beginner Friendly</p>
+        </div>
+        <!-- Desktop Arrow Connector -->
+        <div class="hidden lg:flex absolute -right-3.5 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-swissBg items-center justify-center text-slate-800 font-bold">
+          ›
+        </div>
+      </div>
+
+      <!-- Phase 02 -->
+      <div data-tilt class="tilt-card relative bg-white rounded-2xl border border-slate-200/90 phase-bracket-blue shadow-[0_8px_24px_rgba(15,23,42,0.04)] p-5 flex flex-col justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" d="M12 8v4l2.5 2.5"></path>
+            </svg>
+          </span>
+          <span class="font-display font-extrabold text-xl text-blue-600">02</span>
+        </div>
+        <div class="mt-4">
+          <h3 class="font-display font-bold text-slate-950 text-base">Phase 2</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Building Up</p>
+        </div>
+        <div class="hidden lg:flex absolute -right-3.5 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-swissBg items-center justify-center text-slate-800 font-bold">
+          ›
+        </div>
+      </div>
+
+      <!-- Phase 03 -->
+      <div data-tilt class="tilt-card relative bg-white rounded-2xl border border-slate-200/90 phase-bracket-red shadow-[0_8px_24px_rgba(15,23,42,0.04)] p-5 flex flex-col justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-full bg-red-50 border border-red-200 flex items-center justify-center text-red-500">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </span>
+          <span class="font-display font-extrabold text-xl text-slate-900">03</span>
+        </div>
+        <div class="mt-4">
+          <h3 class="font-display font-bold text-slate-950 text-base">Phase 3</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Intermediate</p>
+        </div>
+        <div class="hidden lg:flex absolute -right-3.5 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-swissBg items-center justify-center text-slate-800 font-bold">
+          ›
+        </div>
+      </div>
+
+      <!-- Phase 04 -->
+      <div data-tilt class="tilt-card relative bg-white rounded-2xl border border-slate-200/90 phase-bracket-green shadow-[0_8px_24px_rgba(15,23,42,0.04)] p-5 flex flex-col justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-500">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </span>
+          <span class="font-display font-extrabold text-xl text-emerald-600">04</span>
+        </div>
+        <div class="mt-4">
+          <h3 class="font-display font-bold text-slate-950 text-base">Phase 4</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Advanced</p>
+        </div>
+        <div class="hidden lg:flex absolute -right-3.5 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-swissBg items-center justify-center text-slate-800 font-bold">
+          ›
+        </div>
+      </div>
+
+      <!-- Phase 05: Final Release -->
+      <div data-tilt class="tilt-card relative bg-white rounded-2xl border border-slate-200/90 phase-bracket-red shadow-[0_8px_24px_rgba(15,23,42,0.04)] p-5 flex flex-col justify-between xs:col-span-2 lg:col-span-1">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-full bg-red-50 border border-red-200 flex items-center justify-center text-red-500">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </span>
+          <span class="font-display font-extrabold text-xl text-red-500">05</span>
+        </div>
+        <div class="mt-4">
+          <h3 class="font-display font-bold text-slate-950 text-base">Final Release</h3>
+          <p class="text-xs text-slate-600 mt-0.5">The Ultimate Challenge</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6. BOTTOM 2 DARK 3D FEATURE CARDS (GALLERY, RULEBOOK) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-8 pb-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Dark Card 1: GALLERY -->
+      <a href="gallery.html" data-tilt class="tilt-card cursor-pointer group relative rounded-2xl bg-[#070B14] border border-slate-800 p-6 sm:p-7 overflow-hidden min-h-[210px] flex flex-col justify-between shadow-[0_18px_40px_rgba(7,11,20,0.28)]">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_55%,rgba(168,85,247,0.32),rgba(56,189,248,0.22),transparent_68%)] pointer-events-none"></div>
+
+        <!-- 3D Cyber Holographic Stage & Frames Visual -->
+        <div class="tilt-art-pop absolute right-2 bottom-2 w-40 sm:w-44 h-40 sm:h-44 pointer-events-none flex items-center justify-center">
+          <svg class="w-full h-full group-hover:scale-105 transition-transform duration-500" viewBox="0 0 180 170" fill="none">
+            <g transform="translate(22,22) rotate(-8)">
+              <rect x="20" y="15" width="110" height="78" rx="8" fill="#1E1B4B" stroke="#38BDF8" stroke-width="2"/>
+              <rect x="8" y="30" width="110" height="78" rx="8" fill="#0F172A" stroke="#A855F7" stroke-width="2.2"/>
+              <circle cx="38" cy="56" r="9" fill="#38BDF8"/>
+              <path d="M18 96 L48 68 L74 88 L92 74 L108 96 Z" fill="#00E676" fill-opacity="0.65"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="tilt-card-inner relative z-10 max-w-[62%]">
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide uppercase">GALLERY</h3>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">Moments that define XPLOITX.</p>
+        </div>
+
+        <div class="tilt-card-inner relative z-10 mt-6">
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/90 border border-xGreen/70 text-xGreen font-mono font-semibold text-xs group-hover:bg-xGreen group-hover:text-slate-950 transition shadow-[0_0_16px_rgba(0,230,118,0.25)]">
+            <span>Explore Gallery</span>
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Dark Card 2: RULEBOOK -->
+      <a href="rules.html" data-tilt class="tilt-card cursor-pointer group relative rounded-2xl bg-[#070B14] border border-slate-800 p-6 sm:p-7 overflow-hidden min-h-[210px] flex flex-col justify-between shadow-[0_18px_40px_rgba(7,11,20,0.28)]">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_82%_55%,rgba(239,68,68,0.28),rgba(0,230,118,0.22),transparent_68%)] pointer-events-none"></div>
+
+        <!-- 3D Cyber Ledger / Rulebook Visual -->
+        <div class="tilt-art-pop absolute right-2 bottom-2 w-40 sm:w-44 h-40 sm:h-44 pointer-events-none flex items-center justify-center">
+          <svg class="w-full h-full group-hover:scale-105 transition-transform duration-500" viewBox="0 0 180 170" fill="none">
+            <polygon points="35,115 95,85 160,115 100,148" fill="#1E293B" stroke="#EF4444" stroke-width="2"/>
+            <polygon points="45,92 98,64 152,92 99,122" fill="#0F172A" stroke="#00E676" stroke-width="2.2"/>
+            <path d="M78 88 L95 98 L122 82" stroke="#00E676" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="tilt-card-inner relative z-10 max-w-[62%]">
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide uppercase">RULEBOOK</h3>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">Fair play. Real challenges.</p>
+        </div>
+
+        <div class="tilt-card-inner relative z-10 mt-6">
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/90 border border-xGreen/70 text-xGreen font-mono font-semibold text-xs group-hover:bg-xGreen group-hover:text-slate-950 transition shadow-[0_0_16px_rgba(0,230,118,0.25)]">
+            <span>Read Rulebook</span>
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="bg-white border-t border-slate-200/90 py-10 sm:py-12 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      
+      <!-- Col 1: Brand + Socials -->
+      <div class="md:col-span-4">
+        <a href="index.html" class="inline-block group focus:outline-none" aria-label="XPLOITX Home">
+          <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-12 sm:h-14 md:h-16 w-auto object-contain transition-transform group-hover:scale-105" />
+        </a>
+        <p class="text-xs text-slate-600 mt-2.5 max-w-xs leading-relaxed">
+          A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
+        </p>
+        <!-- Social Icons -->
+        <div class="flex items-center gap-3.5 mt-4 text-slate-700">
+          <a href="#" onclick="showToast('Official XPLOITX 2.0 Discord invite link copied!')" class="hover:text-slate-950 transition" title="Discord">
+            <i class="fab fa-discord text-base"></i>
+          </a>
+          <a href="#" onclick="showToast('Opening XPLOITX Official GitHub Archives')" class="hover:text-slate-950 transition" title="GitHub">
+            <i class="fab fa-github text-base"></i>
+          </a>
+          <a href="#" onclick="showToast('Following @xploitxctf on Instagram')" class="hover:text-slate-950 transition" title="Instagram">
+            <i class="fab fa-instagram text-base"></i>
+          </a>
+          <a href="#" onclick="showToast('Opening Department of Cyber Security - PEC LinkedIn')" class="hover:text-slate-950 transition" title="LinkedIn">
+            <i class="fab fa-linkedin text-base"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Col 2: Quick Links -->
+      <div class="md:col-span-2 text-xs space-y-2">
+        <h4 class="font-display font-bold text-slate-950 text-sm mb-2.5">Quick Links</h4>
+        <div><a href="index.html" class="text-slate-600 hover:text-slate-950">Home</a></div>
+        <div><a href="about.html" class="text-slate-600 hover:text-slate-950">About</a></div>
+        <div><a href="challenges.html" class="text-slate-600 hover:text-slate-950">Challenges</a></div>
+        <div><a href="schedule.html" class="text-slate-600 hover:text-slate-950">Schedule</a></div>
+        <div><a href="prizes.html" class="text-slate-600 hover:text-slate-950">Prizes</a></div>
+      </div>
+
+      <!-- Col 3: Community & Directives -->
+      <div class="md:col-span-3 text-xs space-y-2 md:border-r border-slate-200">
+        <h4 class="font-display font-bold text-slate-950 text-sm mb-2.5">Directives</h4>
+        <div><a href="rules.html" class="text-slate-600 hover:text-slate-950">Rulebook & Ethics</a></div>
+        <div><a href="gallery.html" class="text-slate-600 hover:text-slate-950">Gallery Archives</a></div>
+        <div><a href="faq.html" class="text-slate-600 hover:text-slate-950">FAQ & Support</a></div>
+        <div><a href="attendance.html" class="text-slate-600 hover:text-slate-950">Portal Login</a></div>
+      </div>
+
+      <!-- Col 4: Organized By Prathyusha Engineering College -->
+      <div class="md:col-span-3">
+        <h4 class="font-display font-bold text-slate-950 text-sm mb-3">Organized By</h4>
+        <div class="flex items-center gap-3.5">
+          <img src="PEC Logo.png" alt="Prathyusha Engineering College" class="w-12 h-12 object-contain rounded-lg border border-slate-200 bg-white p-1 shadow-sm" />
+          <div>
+            <p class="font-display font-bold text-slate-900 text-xs sm:text-sm leading-snug">Prathyusha Engineering College</p>
+            <p class="text-xs text-slate-600 font-semibold">Department of Cyber Security</p>
+            <p class="text-[11px] text-slate-500"><i class="fas fa-map-marker-alt text-red-500 text-[10px] mr-1"></i>Chennai, India</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE MODALS (REGISTRATION, TRACK PREVIEW, LEADERBOARD, RULES)  -->
+  <!-- ===================================================================== -->
+
+  <!-- 1. HYBRID REGISTRATION MODAL -->
+  <div id="registerModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+      <button onclick="closeModal('registerModal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      
+      <div class="font-mono text-[11px] font-bold text-emerald-600 uppercase tracking-widest">// TEAM ENLISTMENT PORTAL</div>
+      <h3 class="font-display font-extrabold text-2xl text-slate-950 mt-1">Register for XPLOITX 2.0</h3>
+      <p class="text-xs text-slate-600 mt-1">Select your participation division (Up to 4 members per team).</p>
+
+      <!-- Division Switcher -->
+      <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl mt-5">
+        <button id="regTabIntl" onclick="switchRegDivision('international')" class="py-2.5 px-3 rounded-lg font-display font-bold text-xs transition bg-white text-slate-950 shadow-sm">
+          🌐 International (Online)
+        </button>
+        <button id="regTabNatl" onclick="switchRegDivision('national')" class="py-2.5 px-3 rounded-lg font-display font-bold text-xs transition text-slate-600 hover:text-slate-950">
+          🇮🇳 National (Offline - PEC)
+        </button>
+      </div>
+
+      <form onsubmit="submitRegistration(event)" class="mt-5 space-y-3.5 text-left">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Team Name *</label>
+          <input type="text" required placeholder="e.g., 0xROOT_Hunters" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Captain Email *</label>
+            <input type="email" required placeholder="leader@university.edu" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Team Size (1–4) *</label>
+            <select class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-slate-900 bg-white">
+              <option>4 Members (Full Squad)</option>
+              <option>3 Members</option>
+              <option>2 Members</option>
+              <option>1 Member (Solo)</option>
+            </select>
+          </div>
+        </div>
+        <div id="regExtraField">
+          <label class="block text-xs font-bold text-slate-700 mb-1">University & Country / CTFtime ID</label>
+          <input type="text" required placeholder="e.g., ETH Zurich / CTFtime #18492" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+        </div>
+        <div id="regVenueBadge" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-medium">
+          ✓ <strong>Global Online Track:</strong> Cloud instances & VPN credentials will be unlocked 1 hour before Wave 1.
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-xGreen hover:bg-xGreenDark text-slate-950 font-display font-bold text-sm shadow-[0_8px_22px_rgba(0,230,118,0.4)] transition">
+          Confirm Team Registration →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. CHALLENGE TRACK PREVIEW MODAL -->
+  <div id="trackModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal('trackModal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      <span class="font-mono text-[11px] font-bold text-blue-600 uppercase tracking-widest">// CHALLENGE DOMAIN BRIEFING</span>
+      <h3 id="trackModalTitle" class="font-display font-extrabold text-2xl text-slate-950 mt-1">Web Exploitation</h3>
+      <p id="trackModalDesc" class="text-sm text-slate-600 mt-2">
+        Test your skills against real-world containerized targets across all 5 progressive waves.
+      </p>
+      <div class="mt-5 p-4 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs space-y-2">
+        <div class="flex justify-between text-emerald-400">
+          <span>FLAG FORMAT:</span>
+          <span>XploitX{sha256_dynamic_flag}</span>
+        </div>
+        <div class="flex justify-between text-slate-400">
+          <span>SCORING:</span>
+          <span>Dynamic (500 pts → 100 pts decay)</span>
+        </div>
+        <div class="flex justify-between text-slate-400">
+          <span>ISOLATION:</span>
+          <span>Per-Team Docker / kCTF Pods</span>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-3">
+        <button onclick="closeModal('trackModal')" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-bold text-slate-700">Close</button>
+        <a href="register.html" class="px-5 py-2 rounded-lg bg-xGreen text-slate-950 text-xs font-bold flex items-center">Register to Compete →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. LIVE DUAL-TRACK LEADERBOARD MODAL -->
+  <div id="leaderboardModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0B101B] text-white rounded-2xl border border-slate-800 max-w-2xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal('leaderboardModal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300 font-bold">✕</button>
+      <div class="font-mono text-[11px] text-xGreen uppercase tracking-widest">// DUAL-DIVISION SCOREBOARD PREVIEW</div>
+      <h3 class="font-display font-extrabold text-2xl mt-1">LEADERBOARD PREVIEW</h3>
+      
+      <div class="flex flex-wrap gap-2 mt-4 mb-5">
+        <button onclick="switchLbTab('global')" id="lbBtnGlobal" class="px-4 py-1.5 rounded-lg bg-blue-600 text-white font-mono text-xs font-bold">Global Leaderboard (Online)</button>
+        <button onclick="switchLbTab('national')" id="lbBtnNational" class="px-4 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-mono text-xs font-bold">National Division (PEC Offline)</button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left font-mono text-xs">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400">
+              <th class="py-2.5">#</th>
+              <th class="py-2.5">Team</th>
+              <th class="py-2.5">Division</th>
+              <th class="py-2.5">Score</th>
+              <th class="py-2.5">Solves</th>
+            </tr>
+          </thead>
+          <tbody id="lbTableBody" class="divide-y divide-slate-800/70">
+            <tr><td class="py-3 text-amber-400 font-bold">01</td><td class="py-3 font-bold">0xROOT</td><td class="py-3 text-cyan-400">INTL-ONLINE</td><td class="py-3 font-bold text-xGreen">4820</td><td class="py-3">24</td></tr>
+            <tr><td class="py-3 text-slate-300 font-bold">02</td><td class="py-3 font-bold">ByteBandits</td><td class="py-3 text-emerald-400">IN-OFFLINE (PEC)</td><td class="py-3 font-bold text-xGreen">4670</td><td class="py-3">22</td></tr>
+            <tr><td class="py-3 text-amber-600 font-bold">03</td><td class="py-3 font-bold">CyberSyndicate</td><td class="py-3 text-cyan-400">INTL-ONLINE</td><td class="py-3 font-bold text-xGreen">4510</td><td class="py-3">21</td></tr>
+            <tr><td class="py-3 text-slate-400">04</td><td class="py-3 font-bold">pwned.exe</td><td class="py-3 text-emerald-400">IN-OFFLINE (PEC)</td><td class="py-3 font-bold text-xGreen">4380</td><td class="py-3">20</td></tr>
+            <tr><td class="py-3 text-slate-400">05</td><td class="py-3 font-bold">NullPointers</td><td class="py-3 text-cyan-400">INTL-ONLINE</td><td class="py-3 font-bold text-xGreen">4200</td><td class="py-3">19</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION TOAST -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden bg-slate-950 text-white border border-xGreen/60 px-5 py-3 rounded-xl shadow-2xl font-mono text-xs flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-xGreen animate-ping"></span>
+    <span id="toastText">Action completed</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: THREE.JS 3D CYBER GLOBE + 3D CARD TILT + MOBILE DRAWER    -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. MOBILE DRAWER NAVIGATION CONTROLLER
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+    const mobileNavClose = document.getElementById('mobile-nav-close');
+    const mobileNavBackdrop = document.getElementById('mobile-nav-backdrop');
+
+    function openMobileDrawer() {
+      if (mobileNavDrawer) mobileNavDrawer.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeMobileDrawer() {
+      if (mobileNavDrawer) mobileNavDrawer.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    if (hamburgerBtn) hamburgerBtn.addEventListener('click', openMobileDrawer);
+    if (mobileNavClose) mobileNavClose.addEventListener('click', closeMobileDrawer);
+    if (mobileNavBackdrop) mobileNavBackdrop.addEventListener('click', closeMobileDrawer);
+
+    // 2. INITIALIZE INTERACTIVE THREE.JS 3D DARK CYBER GLOBE (OBSIDIAN CLEARCOAT + FROSTED METALLIC CONTINENTS)
+    function initCyberGlobe() {
+      const container = document.getElementById('globe-container');
+      if (!container || typeof THREE === 'undefined') return;
+
+      container.style.touchAction = 'none';
+
+      let width = container.clientWidth || 340;
+      let height = container.clientHeight || 340;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 1000);
+      camera.position.z = 2.85;
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+
+      const globeGroup = new THREE.Group();
+      scene.add(globeGroup);
+
+      // --- A. PROCEDURAL HIGH-RESOLUTION WORLD TEXTURE (2048x1024) ---
+      const texCanvas = document.createElement('canvas');
+      texCanvas.width = 2048;
+      texCanvas.height = 1024;
+      const ctx = texCanvas.getContext('2d');
+
+      // 1. Deep Obsidian Ocean Base
+      const oceanGrad = ctx.createRadialGradient(1024, 512, 100, 1024, 512, 1200);
+      oceanGrad.addColorStop(0, '#090F1E');
+      oceanGrad.addColorStop(1, '#040711');
+      ctx.fillStyle = oceanGrad;
+      ctx.fillRect(0, 0, 2048, 1024);
+
+      // 2. Technical Cyber Coordinate Grid across Oceans
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= 2048; x += 128) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, 1024);
+        ctx.stroke();
+      }
+      for (let y = 0; y <= 1024; y += 128) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(2048, y);
+        ctx.stroke();
+      }
+
+      // Highlight Equator & Prime Meridian
+      ctx.strokeStyle = 'rgba(0, 230, 118, 0.18)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath(); ctx.moveTo(0, 512); ctx.lineTo(2048, 512); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(1024, 0); ctx.lineTo(1024, 1024); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Faint coordinate crosshairs (+) in ocean voids
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.22)';
+      ctx.font = '10px monospace';
+      for (let x = 256; x < 2048; x += 512) {
+        for (let y = 256; y < 1024; y += 512) {
+          ctx.fillText('+', x, y);
+        }
+      }
+
+      // 3. Render Real Geographic Continents from Pre-Bundled Polygon Data
+      ctx.fillStyle = '#CBD5E1';
+      ctx.strokeStyle = '#F1F5F9';
+      ctx.lineWidth = 1.4;
+
+      if (window.WORLD_LAND_POLYGONS && Array.isArray(window.WORLD_LAND_POLYGONS)) {
+        window.WORLD_LAND_POLYGONS.forEach(poly => {
+          poly.forEach(ring => {
+            if (!ring || ring.length < 3) return;
+            ctx.beginPath();
+            for (let i = 0; i < ring.length; i++) {
+              const lon = ring[i][0];
+              const lat = ring[i][1];
+              const x = ((lon + 180) / 360) * 2048;
+              const y = ((90 - lat) / 180) * 1024;
+              if (i === 0) {
+                ctx.moveTo(x, y);
+              } else {
+                const prevLon = ring[i - 1][0];
+                if (Math.abs(lon - prevLon) > 180) {
+                  ctx.moveTo(x, y);
+                } else {
+                  ctx.lineTo(x, y);
+                }
+              }
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          });
+        });
+      } else {
+        // High-definition procedural fallback if polygons unavailable
+        const drawPoly = (pts) => {
+          ctx.beginPath();
+          pts.forEach(([lon, lat], i) => {
+            const x = ((lon + 180) / 360) * 2048;
+            const y = ((90 - lat) / 180) * 1024;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        };
+        // North America
+        drawPoly([[-165,65],[-140,70],[-120,70],[-80,72],[-60,60],[-65,45],[-75,35],[-80,25],[-95,20],[-105,20],[-120,35],[-125,50],[-165,65]]);
+        // South America
+        drawPoly([[-80,10],[-60,10],[-35,-5],[-40,-20],[-55,-35],[-70,-55],[-75,-45],[-80,-20],[-80,10]]);
+        // Eurasia
+        drawPoly([[-10,35],[30,35],[60,40],[120,40],[140,60],[170,65],[140,70],[80,75],[30,70],[0,60],[-10,35]]);
+        // Africa
+        drawPoly([[-15,35],[30,32],[50,12],[40,-10],[20,-35],[15,-34],[10,-5],[-15,15],[-15,35]]);
+        // Australia
+        drawPoly([[115,-20],[150,-15],[150,-35],[130,-38],[115,-32],[115,-20]]);
+      }
+
+      const globeTexture = new THREE.CanvasTexture(texCanvas);
+      globeTexture.wrapS = THREE.RepeatWrapping;
+      globeTexture.wrapT = THREE.ClampToEdgeWrapping;
+
+      // --- B. CORE OBSIDIAN GLASS SPHERE ---
+      const sphereGeo = new THREE.SphereGeometry(1, 64, 64);
+      const sphereMat = new THREE.MeshPhysicalMaterial({
+        map: globeTexture,
+        roughness: 0.18,
+        metalness: 0.22,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.08,
+        reflectivity: 0.88,
+      });
+      const earthMesh = new THREE.Mesh(sphereGeo, sphereMat);
+      globeGroup.add(earthMesh);
+
+      // --- C. RADIAL GLOW & STARBURST FLARE TEXTURE GENERATOR ---
+      function makeFlareTexture(r, g, b) {
+        const fCan = document.createElement('canvas');
+        fCan.width = 128;
+        fCan.height = 128;
+        const fCtx = fCan.getContext('2d');
+        
+        // 1. Intense radial bloom halo
+        const grad = fCtx.createRadialGradient(64, 64, 0, 64, 64, 64);
+        grad.addColorStop(0, '#FFFFFF');
+        grad.addColorStop(0.18, `rgba(${r}, ${g}, ${b}, 1.0)`);
+        grad.addColorStop(0.48, `rgba(${r}, ${g}, ${b}, 0.55)`);
+        grad.addColorStop(0.82, `rgba(${r}, ${g}, ${b}, 0.18)`);
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        fCtx.fillStyle = grad;
+        fCtx.fillRect(0, 0, 128, 128);
+
+        // 2. Starburst flare cross rays
+        fCtx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.8)`;
+        fCtx.lineWidth = 1.6;
+        fCtx.beginPath();
+        fCtx.moveTo(64, 18); fCtx.lineTo(64, 110);
+        fCtx.moveTo(18, 64); fCtx.lineTo(110, 64);
+        fCtx.stroke();
+
+        fCtx.strokeStyle = '#FFFFFF';
+        fCtx.lineWidth = 1.2;
+        fCtx.beginPath();
+        fCtx.moveTo(64, 40); fCtx.lineTo(64, 88);
+        fCtx.moveTo(40, 64); fCtx.lineTo(88, 64);
+        fCtx.stroke();
+
+        return new THREE.CanvasTexture(fCan);
+      }
+
+      const flareGreen = makeFlareTexture(0, 230, 118);
+      const flareRed = makeFlareTexture(239, 68, 68);
+      const flareCyan = makeFlareTexture(56, 189, 248);
+
+      // --- D. GLOBAL NETWORK HUBS & FLARES ---
+      const hubs = [
+        { name: 'Chennai PEC HQ', lat: 13.08, lon: 80.27, color: 0xEF4444, flare: flareRed, scale: 0.58 },
+        { name: 'San Francisco',  lat: 37.77, lon: -122.41, color: 0x00E676, flare: flareGreen, scale: 0.52 },
+        { name: 'New York',       lat: 40.71, lon: -74.00,  color: 0xEF4444, flare: flareRed, scale: 0.50 },
+        { name: 'Washington DC',  lat: 38.90, lon: -77.03,  color: 0x38BDF8, flare: flareCyan, scale: 0.44 },
+        { name: 'Chicago',        lat: 41.87, lon: -87.62,  color: 0x00E676, flare: flareGreen, scale: 0.44 },
+        { name: 'Los Angeles',    lat: 34.05, lon: -118.24, color: 0x00E676, flare: flareGreen, scale: 0.46 },
+        { name: 'Zurich',         lat: 47.37, lon: 8.54,    color: 0x00E676, flare: flareGreen, scale: 0.52 },
+        { name: 'London',         lat: 51.50, lon: -0.12,   color: 0x00E676, flare: flareGreen, scale: 0.48 },
+        { name: 'Paris',          lat: 48.85, lon: 2.35,    color: 0xEF4444, flare: flareRed, scale: 0.46 },
+        { name: 'Frankfurt',      lat: 50.11, lon: 8.68,    color: 0x38BDF8, flare: flareCyan, scale: 0.46 },
+        { name: 'Tokyo',          lat: 35.67, lon: 139.65,  color: 0x38BDF8, flare: flareCyan, scale: 0.52 },
+        { name: 'Singapore',      lat: 1.35,  lon: 103.81,  color: 0x38BDF8, flare: flareCyan, scale: 0.46 },
+        { name: 'Sydney',         lat: -33.86, lon: 151.20, color: 0x00E676, flare: flareGreen, scale: 0.46 },
+        { name: 'Sao Paulo',      lat: -23.55, lon: -46.63, color: 0x00E676, flare: flareGreen, scale: 0.50 },
+        { name: 'Buenos Aires',   lat: -34.60, lon: -58.38, color: 0x38BDF8, flare: flareCyan, scale: 0.44 },
+        { name: 'Dubai',          lat: 25.20, lon: 55.27,   color: 0xEF4444, flare: flareRed, scale: 0.48 },
+        { name: 'Cairo',          lat: 30.04, lon: 31.23,   color: 0x38BDF8, flare: flareCyan, scale: 0.44 },
+        { name: 'Johannesburg',   lat: -26.20, lon: 28.04,  color: 0xEF4444, flare: flareRed, scale: 0.44 },
+      ];
+
+      const latLonToVec3 = (lat, lon, r = 1.018) => {
+        const phi = (90 - lat) * (Math.PI / 180);
+        const theta = (lon + 180) * (Math.PI / 180);
+        return new THREE.Vector3(
+          -r * Math.sin(phi) * Math.cos(theta),
+          r * Math.cos(phi),
+          r * Math.sin(phi) * Math.sin(theta)
+        );
+      };
+
+      const hubObjects = [];
+      const hubMap = {};
+
+      hubs.forEach((hub, idx) => {
+        const pos = latLonToVec3(hub.lat, hub.lon, 1.018);
+        hubMap[hub.name] = pos;
+
+        // Core Pinpoint Dot
+        const coreGeo = new THREE.SphereGeometry(0.016, 12, 12);
+        const coreMat = new THREE.MeshBasicMaterial({ color: hub.color });
+        const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        coreMesh.position.copy(pos);
+        globeGroup.add(coreMesh);
+
+        // Radiant Billboard Glow Sprite
+        const spriteMat = new THREE.SpriteMaterial({
+          map: hub.flare,
+          blending: THREE.AdditiveBlending,
+          transparent: true,
+          opacity: 0.96,
+          depthWrite: false
+        });
+        const sprite = new THREE.Sprite(spriteMat);
+        sprite.position.copy(pos.clone().multiplyScalar(1.008));
+        sprite.scale.set(hub.scale, hub.scale, 1);
+        globeGroup.add(sprite);
+
+        hubObjects.push({ sprite, baseScale: hub.scale, idx });
+      });
+
+      // --- E. 3D CYBER NETWORK ARCS & TRAVELING PACKETS ---
+      const connections = [
+        ['San Francisco', 'New York', 0x00E676],
+        ['New York', 'London', 0x00E676],
+        ['London', 'Zurich', 0x00E676],
+        ['Zurich', 'Chennai PEC HQ', 0xEF4444],
+        ['Chennai PEC HQ', 'Singapore', 0x38BDF8],
+        ['Singapore', 'Tokyo', 0x38BDF8],
+        ['Tokyo', 'Sydney', 0x00E676],
+        ['San Francisco', 'Tokyo', 0x00E676],
+        ['New York', 'Sao Paulo', 0xEF4444],
+        ['Sao Paulo', 'Buenos Aires', 0x38BDF8],
+        ['London', 'Paris', 0x00E676],
+        ['Paris', 'Frankfurt', 0x38BDF8],
+        ['Frankfurt', 'Dubai', 0xEF4444],
+        ['Dubai', 'Chennai PEC HQ', 0xEF4444],
+        ['London', 'Cairo', 0x38BDF8],
+        ['Cairo', 'Johannesburg', 0xEF4444],
+        ['Los Angeles', 'Chicago', 0x00E676],
+        ['Chicago', 'Washington DC', 0xEF4444],
+        ['Washington DC', 'London', 0x38BDF8],
+        ['Sydney', 'Chennai PEC HQ', 0x00E676]
+      ];
+
+      const packetParticles = [];
+
+      connections.forEach(([fromName, toName, hexColor]) => {
+        const p1 = hubMap[fromName];
+        const p2 = hubMap[toName];
+        if (!p1 || !p2) return;
+
+        const dist = p1.distanceTo(p2);
+        const mid = p1.clone().add(p2).multiplyScalar(0.5);
+        // Elevate mid-point along radial normal
+        mid.normalize().multiplyScalar(1.0 + Math.min(dist * 0.28, 0.35));
+
+        const curve = new THREE.QuadraticBezierCurve3(p1, mid, p2);
+        const pts = curve.getPoints(36);
+        const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+        const lineMat = new THREE.LineBasicMaterial({
+          color: hexColor,
+          transparent: true,
+          opacity: 0.85,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const arc = new THREE.Line(lineGeo, lineMat);
+        globeGroup.add(arc);
+
+        // Travelling glowing packet dot
+        const packetGeo = new THREE.SphereGeometry(0.015, 8, 8);
+        const packetMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
+        const packetMesh = new THREE.Mesh(packetGeo, packetMat);
+        globeGroup.add(packetMesh);
+        packetParticles.push({
+          mesh: packetMesh,
+          curve,
+          speed: 0.004 + Math.random() * 0.003,
+          progress: Math.random()
+        });
+      });
+
+      // --- F. SURFACE DEFENSE CHORDS (TRIANGULATION GRID) ---
+      const hubKeys = Object.keys(hubMap);
+      const chordGeoPts = [];
+      for (let i = 0; i < hubKeys.length; i++) {
+        for (let j = i + 1; j < hubKeys.length; j++) {
+          const v1 = hubMap[hubKeys[i]];
+          const v2 = hubMap[hubKeys[j]];
+          if (v1.distanceTo(v2) < 0.75) {
+            chordGeoPts.push(v1, v2);
+          }
+        }
+      }
+      const chordsGeo = new THREE.BufferGeometry().setFromPoints(chordGeoPts);
+      const chordsMat = new THREE.LineSegments(chordsGeo, new THREE.LineBasicMaterial({
+        color: 0x38BDF8,
+        transparent: true,
+        opacity: 0.32,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }));
+      globeGroup.add(chordsMat);
+
+      // --- G. SLEEK ORBITAL RINGS & FLOATING CYBER SHARDS ---
+      // Thin Orbital Ring 1
+      const ring1Geo = new THREE.BufferGeometry();
+      const ring1Pts = [];
+      for (let a = 0; a <= Math.PI * 2; a += 0.05) {
+        ring1Pts.push(new THREE.Vector3(Math.cos(a) * 1.18, 0, Math.sin(a) * 1.18));
+      }
+      ring1Geo.setFromPoints(ring1Pts);
+      const ring1 = new THREE.LineLoop(ring1Geo, new THREE.LineBasicMaterial({
+        color: 0x00E676,
+        transparent: true,
+        opacity: 0.45,
+        blending: THREE.AdditiveBlending
+      }));
+      ring1.rotation.x = Math.PI * 0.28;
+      ring1.rotation.y = Math.PI * 0.15;
+      globeGroup.add(ring1);
+
+      // Thin Orbital Ring 2 (Tilted dashed cyber ring)
+      const ring2Geo = new THREE.BufferGeometry();
+      const ring2Pts = [];
+      for (let a = 0; a <= Math.PI * 2; a += 0.08) {
+        ring2Pts.push(new THREE.Vector3(Math.cos(a) * 1.25, Math.sin(a) * 1.25, 0));
+      }
+      ring2Geo.setFromPoints(ring2Pts);
+      const ring2 = new THREE.Line(ring2Geo, new THREE.LineDashedMaterial({
+        color: 0x38BDF8,
+        dashSize: 0.05,
+        gapSize: 0.04,
+        transparent: true,
+        opacity: 0.35,
+        blending: THREE.AdditiveBlending
+      }));
+      ring2.computeLineDistances();
+      ring2.rotation.y = -Math.PI * 0.32;
+      ring2.rotation.z = Math.PI * 0.18;
+      globeGroup.add(ring2);
+
+      // Floating low-poly cyber shards orbiting above surface
+      const shardGroup = new THREE.Group();
+      globeGroup.add(shardGroup);
+      const shardColors = [0x00E676, 0xEF4444, 0x38BDF8, 0xE2E8F0];
+      for (let i = 0; i < 22; i++) {
+        const sGeo = new THREE.TetrahedronGeometry(0.018 + Math.random() * 0.014);
+        const sMat = new THREE.MeshBasicMaterial({
+          color: shardColors[i % shardColors.length],
+          wireframe: Math.random() > 0.4
+        });
+        const shard = new THREE.Mesh(sGeo, sMat);
+        const theta = Math.random() * Math.PI * 2;
+        const phi = (Math.random() - 0.5) * Math.PI;
+        const rad = 1.08 + Math.random() * 0.16;
+        shard.position.set(
+          rad * Math.cos(phi) * Math.cos(theta),
+          rad * Math.sin(phi),
+          rad * Math.cos(phi) * Math.sin(theta)
+        );
+        shard.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
+        shardGroup.add(shard);
+      }
+
+      // --- H. HIGH-CONTRAST STUDIO LIGHTING (SPECULAR CLEARCOAT SHEEN) ---
+      const ambientLight = new THREE.AmbientLight(0xFFFFFF, 0.95);
+      scene.add(ambientLight);
+
+      // Main Studio Key Light (Placed upper-left to create the curved specular highlight on obsidian clearcoat)
+      const keyLight = new THREE.DirectionalLight(0xFFFFFF, 2.8);
+      keyLight.position.set(-3.2, 4.2, 3.2);
+      scene.add(keyLight);
+
+      // Rim Light for Emerald Edge Glow (Upper Right)
+      const rimGreen = new THREE.DirectionalLight(0x00E676, 1.4);
+      rimGreen.position.set(3.5, 2.2, -2.5);
+      scene.add(rimGreen);
+
+      // Fill Light for Ruby Edge Glow (Bottom)
+      const fillRed = new THREE.DirectionalLight(0xEF4444, 1.1);
+      fillRed.position.set(-2.0, -3.2, 1.8);
+      scene.add(fillRed);
+
+      // Initial Camera Orientation (Framing Americas, Atlantic, and Europe/Africa edge exactly as in reference)
+      globeGroup.rotation.y = -0.72;
+      globeGroup.rotation.x = 0.14;
+
+      // --- I. SMOOTH DRAG & TOUCH PARALLAX INTERACTION ---
+      let isDragging = false;
+      let prevX = 0;
+      let prevY = 0;
+      let velX = 0;
+      let velY = 0;
+
+      container.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        velX = 0;
+        velY = 0;
+      });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        velX = dx * 0.007;
+        velY = dy * 0.007;
+        globeGroup.rotation.y += velX;
+        globeGroup.rotation.x = Math.max(-0.85, Math.min(0.85, globeGroup.rotation.x + velY));
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+
+      // Touch Dragging
+      container.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          isDragging = true;
+          prevX = e.touches[0].clientX;
+          prevY = e.touches[0].clientY;
+          velX = 0;
+          velY = 0;
+        }
+      }, { passive: true });
+      window.addEventListener('touchend', () => { isDragging = false; });
+      window.addEventListener('touchcancel', () => { isDragging = false; });
+      window.addEventListener('touchmove', (e) => {
+        if (!isDragging || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - prevX;
+        const dy = e.touches[0].clientY - prevY;
+        velX = dx * 0.007;
+        velY = dy * 0.007;
+        globeGroup.rotation.y += velX;
+        globeGroup.rotation.x = Math.max(-0.85, Math.min(0.85, globeGroup.rotation.x + velY));
+        prevX = e.touches[0].clientX;
+        prevY = e.touches[0].clientY;
+      }, { passive: true });
+
+      // Mobile Gyroscope / Orientation Parallax
+      if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+        window.addEventListener('deviceorientation', (e) => {
+          if (!isDragging && e.gamma !== null && e.beta !== null) {
+            const tiltY = Math.max(-25, Math.min(25, e.gamma)) * 0.003;
+            globeGroup.rotation.y += tiltY * 0.015;
+          }
+        }, { passive: true });
+      }
+
+      // Responsive Dynamic Resize
+      const resizeGlobe = () => {
+        if (!container.clientWidth || !container.clientHeight) return;
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        renderer.setSize(w, h);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      };
+      window.addEventListener('resize', resizeGlobe);
+      window.addEventListener('orientationchange', () => setTimeout(resizeGlobe, 200));
+
+      // --- J. ANIMATION LOOP ---
+      let clock = new THREE.Clock();
+      function animateGlobe() {
+        requestAnimationFrame(animateGlobe);
+        const elapsedTime = clock.getElapsedTime();
+
+        if (!isDragging) {
+          velX *= 0.94;
+          velY *= 0.94;
+          globeGroup.rotation.y += 0.0022 + velX;
+          globeGroup.rotation.x = Math.max(-0.85, Math.min(0.85, globeGroup.rotation.x + velY));
+        }
+
+        // Pulse flares
+        hubObjects.forEach(h => {
+          const pulse = 1.0 + 0.12 * Math.sin(elapsedTime * 3.5 + h.idx);
+          h.sprite.scale.set(h.baseScale * pulse, h.baseScale * pulse, 1);
+        });
+
+        // Move travelling cyber packets along arcs
+        packetParticles.forEach(pkt => {
+          pkt.progress = (pkt.progress + pkt.speed) % 1;
+          const pos = pkt.curve.getPointAt(pkt.progress);
+          pkt.mesh.position.copy(pos);
+        });
+
+        // Slow spin of orbital elements
+        ring1.rotation.y += 0.001;
+        ring2.rotation.x += 0.0015;
+        shardGroup.rotation.y += 0.0008;
+
+        renderer.render(scene, camera);
+      }
+      animateGlobe();
+    }
+
+    // 3. INITIALIZE 3D PERSPECTIVE TILT EFFECT ON CARDS
+    function init3DTiltCards() {
+      const cards = document.querySelectorAll('[data-tilt]');
+      cards.forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -6;
+          const rotateY = ((x - centerX) / centerX) * 6;
+          card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+    }
+
+    // 4. MODAL & INTERACTIVE UI CONTROLLERS
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+    }
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    function openRegisterModal(division) {
+      openModal('registerModal');
+      switchRegDivision(division);
+    }
+
+    function switchRegDivision(division) {
+      const tabIntl = document.getElementById('regTabIntl');
+      const tabNatl = document.getElementById('regTabNatl');
+      const badge = document.getElementById('regVenueBadge');
+      const extraLabel = document.querySelector('#regExtraField label');
+      const extraInput = document.querySelector('#regExtraField input');
+
+      if (division === 'national') {
+        if (tabNatl) tabNatl.className = 'py-2.5 px-3 rounded-lg font-display font-bold text-xs transition bg-white text-slate-950 shadow-sm';
+        if (tabIntl) tabIntl.className = 'py-2.5 px-3 rounded-lg font-display font-bold text-xs transition text-slate-600 hover:text-slate-950';
+        if (extraLabel) extraLabel.textContent = 'College Name & City (India) *';
+        if (extraInput) extraInput.placeholder = 'e.g., Prathyusha Engineering College, Chennai';
+        if (badge) {
+          badge.className = 'p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900 font-medium';
+          badge.innerHTML = '📍 <strong>National Offline Track:</strong> Physical 24-Hour Arena at Prathyusha Engineering College, Chennai. College ID card is mandatory.';
+        }
+      } else {
+        if (tabIntl) tabIntl.className = 'py-2.5 px-3 rounded-lg font-display font-bold text-xs transition bg-white text-slate-950 shadow-sm';
+        if (tabNatl) tabNatl.className = 'py-2.5 px-3 rounded-lg font-display font-bold text-xs transition text-slate-600 hover:text-slate-950';
+        if (extraLabel) extraLabel.textContent = 'University & Country / CTFtime ID *';
+        if (extraInput) extraInput.placeholder = 'e.g., TU Munich, Germany / CTFtime #18492';
+        if (badge) {
+          badge.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-medium';
+          badge.innerHTML = '🌐 <strong>Global Online Track:</strong> Cloud instances & VPN credentials will be unlocked 1 hour before Phase 1 kickoff.';
+        }
+      }
+    }
+
+    function openTrackModal(trackName) {
+      const title = document.getElementById('trackModalTitle');
+      if (title) title.textContent = trackName;
+      openModal('trackModal');
+    }
+
+    function switchLbTab(mode) {
+      const btnGlobal = document.getElementById('lbBtnGlobal');
+      const btnNational = document.getElementById('lbBtnNational');
+      const tbody = document.getElementById('lbTableBody');
+      if (!tbody) return;
+
+      if (mode === 'national') {
+        if (btnNational) btnNational.className = 'px-4 py-1.5 rounded-lg bg-blue-600 text-white font-mono text-xs font-bold';
+        if (btnGlobal) btnGlobal.className = 'px-4 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-mono text-xs font-bold';
+        tbody.innerHTML = `
+          <tr><td class="py-3 text-amber-400 font-bold">01</td><td class="py-3 font-bold">ByteBandits</td><td class="py-3 text-emerald-400">PEC-OFFLINE</td><td class="py-3 font-bold text-xGreen">4670</td><td class="py-3">22</td></tr>
+          <tr><td class="py-3 text-slate-300 font-bold">02</td><td class="py-3 font-bold">pwned.exe</td><td class="py-3 text-emerald-400">PEC-OFFLINE</td><td class="py-3 font-bold text-xGreen">4380</td><td class="py-3">20</td></tr>
+          <tr><td class="py-3 text-amber-600 font-bold">03</td><td class="py-3 font-bold">ChennaiRooters</td><td class="py-3 text-emerald-400">PEC-OFFLINE</td><td class="py-3 font-bold text-xGreen">4120</td><td class="py-3">19</td></tr>
+        `;
+      } else {
+        if (btnGlobal) btnGlobal.className = 'px-4 py-1.5 rounded-lg bg-blue-600 text-white font-mono text-xs font-bold';
+        if (btnNational) btnNational.className = 'px-4 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-mono text-xs font-bold';
+        tbody.innerHTML = `
+          <tr><td class="py-3 text-amber-400 font-bold">01</td><td class="py-3 font-bold">0xROOT</td><td class="py-3 text-cyan-400">INTL-ONLINE</td><td class="py-3 font-bold text-xGreen">4820</td><td class="py-3">24</td></tr>
+          <tr><td class="py-3 text-slate-300 font-bold">02</td><td class="py-3 font-bold">ByteBandits</td><td class="py-3 text-emerald-400">IN-OFFLINE (PEC)</td><td class="py-3 font-bold text-xGreen">4670</td><td class="py-3">22</td></tr>
+          <tr><td class="py-3 text-amber-600 font-bold">03</td><td class="py-3 font-bold">CyberSyndicate</td><td class="py-3 text-cyan-400">INTL-ONLINE</td><td class="py-3 font-bold text-xGreen">4510</td><td class="py-3">21</td></tr>
+          <tr><td class="py-3 text-slate-400">04</td><td class="py-3 font-bold">pwned.exe</td><td class="py-3 text-emerald-400">IN-OFFLINE (PEC)</td><td class="py-3 font-bold text-xGreen">4380</td><td class="py-3">20</td></tr>
+          <tr><td class="py-3 text-slate-400">05</td><td class="py-3 font-bold">NullPointers</td><td class="py-3 text-cyan-400">INTL-ONLINE</td><td class="py-3 font-bold text-xGreen">4200</td><td class="py-3">19</td></tr>
+        `;
+      }
+    }
+
+    function submitRegistration(e) {
+      e.preventDefault();
+      closeModal('registerModal');
+      showToast('Team Enlisted! Verification details sent to your captain email.');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastText');
+      if (text) text.textContent = msg;
+      if (box) {
+        box.classList.remove('hidden');
+        setTimeout(() => box.classList.add('hidden'), 3600);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      initCyberGlobe();
+      init3DTiltCards();
+    });
+  </script>
+
+  <script src="script.js?v=4.0"></script>
 </body>
-
 </html>

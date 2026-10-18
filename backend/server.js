@@ -332,7 +332,7 @@ async function sendEmail({ to, subject, text, html = null, attachments = [] }) {
     const resendApiKey = process.env.RESEND_API_KEY || (process.env.EMAIL_API_KEY && process.env.EMAIL_API_KEY.startsWith('re_') ? process.env.EMAIL_API_KEY : null);
     const sendgridApiKey = process.env.SENDGRID_API_KEY;
     const senderEmail = (process.env.BREVO_SENDER_EMAIL || process.env.EMAIL_FROM || process.env.SMTP_USER || process.env.EMAIL_USER || 'jeshwanthv751@gmail.com').trim();
-    const senderName = (process.env.BREVO_SENDER_NAME || 'XploitX 2.0 BETA').trim();
+    const senderName = (process.env.BREVO_SENDER_NAME || 'XPLOITX 2027').trim();
     const fromAddress = senderEmail.includes('<') ? senderEmail : `"${senderName}" <${senderEmail}>`;
 
 
@@ -400,7 +400,7 @@ async function sendEmail({ to, subject, text, html = null, attachments = [] }) {
             }));
 
             const payload = {
-                from: process.env.EMAIL_FROM || 'XploitX 2.0 <onboarding@resend.dev>',
+                from: process.env.EMAIL_FROM || 'XPLOITX 2027 <onboarding@resend.dev>',
                 to: Array.isArray(to) ? to : [to],
                 subject: subject,
                 html: html || `<p>${text}</p>`,
@@ -548,7 +548,7 @@ app.use(helmet({
     contentSecurityPolicy: {
         directives: {
             defaultSrc: ["'self'"],
-            scriptSrc: ["'self'", "'unsafe-inline'", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net", "https://unpkg.com"],
+            scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net", "https://unpkg.com", "https://cdn.tailwindcss.com"],
             styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com", "https://use.fontawesome.com"],
             fontSrc: ["'self'", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com", "https://use.fontawesome.com"],
             imgSrc: ["'self'", "data:", "https://raw.githubusercontent.com", "https://img.icons8.com", "https://api.qrserver.com", "https://quickchart.io", "blob:"],
@@ -731,7 +731,7 @@ const getJwtSecret = () => {
         console.error('[SECURITY GUARD] FATAL: JWT_SECRET environment variable must be explicitly defined in production!');
         throw new Error('JWT_SECRET configuration missing in production');
     }
-    return 'xploitx_dev_only_jwt_secret_key_2026';
+    return 'xploitx_dev_only_jwt_secret_key_2027';
 };
 
 const JWT_SECRET = getJwtSecret();
@@ -2024,8 +2024,8 @@ async function validateEmailDomain(email) {
 const verificationOtps = {};
 
 
-function wrapEmailHtml(innerContent, subjectTitle = 'XploitX 2.0 Beta CTF') {
-    const cleanTitle = (subjectTitle || 'XploitX 2.0 Beta CTF').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function wrapEmailHtml(innerContent, subjectTitle = 'XPLOITX 2027 CTF') {
+    const cleanTitle = (subjectTitle || 'XPLOITX 2027 CTF').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     return `<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
@@ -2192,11 +2192,11 @@ function getEmailHeaderHtml(subtitle = 'DEPARTMENT OF CYBER SECURITY') {
                     <div style="color: #ffffff; font-size: 15px; font-weight: bold; letter-spacing: 0.8px; line-height: 1.3; text-transform: uppercase; margin: 0;">PRATHYUSHA ENGINEERING COLLEGE</div>
                     <div style="color: #ffffff; font-size: 9.5px; letter-spacing: 0.5px; text-transform: uppercase; margin: 2px 0 3px 0; opacity: 0.85;">(AN AUTONOMOUS INSTITUTION)</div>
                     <div style="color: #ffffff; font-size: 12.5px; font-weight: bold; letter-spacing: 0.8px; text-transform: uppercase; margin: 0 0 4px 0;">${deptText}</div>
-                    <div style="color: #00ff66; font-size: 18px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin: 4px 0 0 0;">XPLOITX 2.0 BETA</div>
+                    <div style="color: #00ff66; font-size: 18px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin: 4px 0 0 0;">XPLOITX 2027</div>
                 </td>
                 <!-- XploitX Beta Logo on Right Side (Larger & Clearer) -->
                 <td align="right" valign="middle" style="width: 150px; min-width: 135px; padding-left: 8px;">
-                    <img src="https://raw.githubusercontent.com/ashish1207kh/XploitX-2026-beta-/main/public/xploitx_logo.png" alt="XploitX 2.0 Beta Logo" width="150" style="width: 150px; max-width: 155px; height: auto; display: block; border: 0; outline: none;" />
+                    <img src="https://raw.githubusercontent.com/ashish1207kh/XploitX-2026-beta-/main/public/xploitx_logo.png" alt="XPLOITX 2027 Logo" width="150" style="width: 150px; max-width: 155px; height: auto; display: block; border: 0; outline: none;" />
                 </td>
             </tr>
         </table>
@@ -2210,7 +2210,7 @@ function getEmailHeaderHtml(subtitle = 'DEPARTMENT OF CYBER SECURITY') {
                     <img src="https://raw.githubusercontent.com/ashish1207kh/XploitX-2026-beta-/main/public/PEC%20Logo.png" alt="Prathyusha Engineering College Logo" width="58" style="width: 58px; max-width: 58px; height: auto; display: block; border: 0; outline: none;" />
                 </td>
                 <td align="right" valign="middle" style="padding-bottom: 12px; width: 55%;">
-                    <img src="https://raw.githubusercontent.com/ashish1207kh/XploitX-2026-beta-/main/public/xploitx_logo.png" alt="XploitX 2.0 Beta Logo" width="112" style="width: 112px; max-width: 115px; height: auto; display: block; border: 0; outline: none;" />
+                    <img src="https://raw.githubusercontent.com/ashish1207kh/XploitX-2026-beta-/main/public/xploitx_logo.png" alt="XPLOITX 2027 Logo" width="112" style="width: 112px; max-width: 115px; height: auto; display: block; border: 0; outline: none;" />
                 </td>
             </tr>
             <!-- Row 2: College & Event Details centered across 100% width -->
@@ -2219,7 +2219,7 @@ function getEmailHeaderHtml(subtitle = 'DEPARTMENT OF CYBER SECURITY') {
                     <div style="color: #ffffff; font-size: 13.5px; font-weight: bold; letter-spacing: 0.6px; line-height: 1.35; text-transform: uppercase; margin: 0;">PRATHYUSHA ENGINEERING COLLEGE</div>
                     <div style="color: #ffffff; font-size: 9px; letter-spacing: 0.5px; text-transform: uppercase; margin: 2px 0 3px 0; opacity: 0.85;">(AN AUTONOMOUS INSTITUTION)</div>
                     <div style="color: #ffffff; font-size: 11.5px; font-weight: bold; letter-spacing: 0.6px; text-transform: uppercase; margin: 0 0 4px 0;">${deptText}</div>
-                    <div style="color: #00ff66; font-size: 16.5px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; margin: 3px 0 0 0;">XPLOITX 2.0 BETA</div>
+                    <div style="color: #00ff66; font-size: 16.5px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; margin: 3px 0 0 0;">XPLOITX 2027</div>
                 </td>
             </tr>
         </table>
@@ -2332,7 +2332,7 @@ async function generateQrWithLogo(qrData) {
 
 app.get('/api/qr', async (req, res) => {
     try {
-        const text = req.query.data || req.query.text || 'XPLOITX 2.0 BETA';
+        const text = req.query.data || req.query.text || 'XPLOITX 2027';
         const dataUrl = await generateQrWithLogo(text);
         const imgBuffer = Buffer.from(dataUrl.split('base64,')[1], 'base64');
         res.setHeader('Content-Type', 'image/png');
@@ -2391,7 +2391,7 @@ app.post('/api/auth/send-verification-otp', otpRequestLimiter, async (req, res) 
         verificationOtps[email] = otp;
         await saveOtp({ email, otp, durationMinutes: 10, isMongoConnected: isDbMongo(), OtpModel: Otp, db });
 
-        const subject = "Email Verification OTP - XPLOITX 2.0 BETA";
+        const subject = "Email Verification OTP - XPLOITX 2027";
         const recipientName = name ? name.trim() : "Team Leader";
 
         const innerHtml = `
@@ -2401,7 +2401,7 @@ app.post('/api/auth/send-verification-otp', otpRequestLimiter, async (req, res) 
             <div class="email-content-card" style="background: rgba(2, 6, 18, 0.85); padding: 22px; border-radius: 6px; border-left: 4px solid #00ff66; margin-bottom: 22px; box-sizing: border-box;">
                 <h2 style="color: #ffffff; font-size: 18px; margin-top: 0;">Verification Code</h2>
                 <p style="color: #d1d5db; font-size: 14px; line-height: 1.5;">Dear <b>${recipientName}</b>,</p>
-                <p style="color: #d1d5db; font-size: 14px; line-height: 1.5;">Your one-time verification code for registering in <b>XPLOITX 2.0 BETA</b> is:</p>
+                <p style="color: #d1d5db; font-size: 14px; line-height: 1.5;">Your one-time verification code for registering in <b>XPLOITX 2027</b> is:</p>
                 
                 <div class="otp-container" style="text-align: center; margin: 26px 0;">
                     <span class="otp-badge" style="display: inline-block; background: #02040a; color: #00ff66; border: 2px dashed #00ff66; padding: 14px 28px; font-size: 32px; font-weight: bold; letter-spacing: 8px; border-radius: 6px; box-shadow: 0 0 15px rgba(0, 255, 102, 0.3);">
@@ -2417,7 +2417,7 @@ app.post('/api/auth/send-verification-otp', otpRequestLimiter, async (req, res) 
         </div>`;
         const html = wrapEmailHtml(innerHtml, subject);
 
-        const text = `XPLOITX 2.0 BETA - Email Verification\n\nDear ${recipientName},\n\nUse the code below to verify your email address:\n\n${otp}\n\nThis OTP is valid for 10 minutes.\n\nPrathyusha Engineering College - Department of Cyber Security`;
+        const text = `XPLOITX 2027 - Email Verification\n\nDear ${recipientName},\n\nUse the code below to verify your email address:\n\n${otp}\n\nThis OTP is valid for 10 minutes.\n\nPrathyusha Engineering College - Department of Cyber Security`;
 
 
         const hasEmailProvider = !!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY || process.env.SENDGRID_API_KEY || (process.env.EMAIL_USER && !process.env.EMAIL_USER.includes('your-email')));
@@ -2481,9 +2481,9 @@ async function sendRegistrationVerificationEmail(leader, teamName) {
     const recipientEmail = leader.email;
     if (!recipientEmail || !recipientEmail.includes('@')) return;
 
-    const subject = "XploitX 2.0 Beta CTF - Registration Under Verification";
+    const subject = "XPLOITX 2027 - Registration Under Verification";
 
-    const textContent = `Dear ${leader.name},\n\nGreetings from Team XploitX!\n\nWe are pleased to inform you that your registration for XploitX 2.0 Beta CTF has been successfully received.\n\nWe have successfully received your registration and payment details. Your payment is currently under verification.\n\nOur team will verify your payment and confirm your registration within 1–2 working days.\n\nEVENT DETAILS\n\nEvent: XploitX 2.0 Beta CTF\nDate & Time: 8th October 2026, 10:00 AM to 9th October 2026, 10:00 AM\nVenue: Prathyusha Engineering College, Tiruvallur\n\nOnce your payment has been successfully verified, you will receive a separate confirmation email containing further event details and instructions.\n\nPlease do not make any duplicate payment while your payment is under verification.\n\nThank you for registering for XploitX 2.0 Beta CTF.\n\nWe look forward to seeing you at the event!\n\nRegards,\nTeam XploitX\nPrathyusha Engineering College\nDepartment of Cyber Security`;
+    const textContent = `Dear ${leader.name},\n\nGreetings from Team XploitX!\n\nWe are pleased to inform you that your registration for XPLOITX 2027 has been successfully received.\n\nWe have successfully received your registration and payment details. Your payment is currently under verification.\n\nOur team will verify your payment and confirm your registration within 1–2 working days.\n\nEVENT DETAILS\n\nEvent: XPLOITX 2027\nDate & Time: 15th February 2027, 10:00 AM to 16th February 2027, 10:00 AM\nVenue: Prathyusha Engineering College, Tiruvallur\n\nOnce your payment has been successfully verified, you will receive a separate confirmation email containing further event details and instructions.\n\nPlease do not make any duplicate payment while your payment is under verification.\n\nThank you for registering for XPLOITX 2027.\n\nWe look forward to seeing you at the event!\n\nRegards,\nTeam XploitX\nPrathyusha Engineering College\nDepartment of Cyber Security`;
 
     const innerHtml = `
     <div class="email-container" style="font-family: Arial, sans-serif; background-color: #050914; color: #ffffff; padding: 25px; border-radius: 8px; border: 1px solid #00ff66; max-width: 600px; width: 100%; margin: 0 auto; box-sizing: border-box;">
@@ -2494,7 +2494,7 @@ async function sendRegistrationVerificationEmail(leader, teamName) {
 
             <p>Greetings from Team XploitX!</p>
 
-            <p>We are pleased to inform you that your registration for <b>XploitX 2.0 Beta CTF</b> has been successfully received.</p>
+            <p>We are pleased to inform you that your registration for <b>XPLOITX 2027</b> has been successfully received.</p>
 
             <p>We have successfully received your registration and payment details. Your payment is currently under verification.</p>
 
@@ -2502,8 +2502,8 @@ async function sendRegistrationVerificationEmail(leader, teamName) {
 
             <div class="email-detail-box" style="background-color: #02040a; padding: 15px; border-radius: 5px; border: 1px solid #00ff66; margin: 20px 0; box-sizing: border-box;">
                 <h4 style="color: #ffd700; margin: 0 0 10px 0; font-size: 14px; letter-spacing: 1px;">EVENT DETAILS</h4>
-                <p style="margin: 3px 0;"><b>Event:</b> XploitX 2.0 Beta CTF</p>
-                <p style="margin: 3px 0;"><b>Date & Time:</b> 8th October 2026, 10:00 AM to 9th October 2026, 10:00 AM</p>
+                <p style="margin: 3px 0;"><b>Event:</b> XPLOITX 2027</p>
+                <p style="margin: 3px 0;"><b>Date & Time:</b> 15th February 2027, 10:00 AM to 16th February 2027, 10:00 AM</p>
                 <p style="margin: 3px 0;"><b>Venue:</b> Prathyusha Engineering College, Tiruvallur</p>
             </div>
 
@@ -2511,7 +2511,7 @@ async function sendRegistrationVerificationEmail(leader, teamName) {
 
             <p style="color: #ff9900; font-weight: bold;">Please do not make any duplicate payment while your payment is under verification.</p>
 
-            <p>Thank you for registering for XploitX 2.0 Beta CTF.</p>
+            <p>Thank you for registering for XPLOITX 2027.</p>
 
             <p>We look forward to seeing you at the event!</p>
 
@@ -2951,7 +2951,7 @@ app.post('/api/admin/verify_payment', verifyAdmin, async (req, res) => {
             const membersListText = members.map((m, i) => `${i + 1}. ${m.name} – ${m.college || leader.college || 'Prathyusha Engineering College'}`).join('\n');
             const membersListHtml = members.map(m => `<li><b>${escapeHtml(m.name)}</b> – ${escapeHtml(m.college || leader.college || 'Prathyusha Engineering College')}</li>`).join('');
 
-            const textContent = `Dear Participants,\n\nGreetings from Team XploitX!\n\nWe are pleased to inform you that your payment for XploitX 2.0 Beta CTF has been successfully verified.\n\nYour team’s registration is now officially confirmed for the event.\n\nTEAM & REGISTRATION DETAILS\n\nTeam ID: ${teamId}\nTeam Name: ${teamData.name}\nTeam Leader: ${leader.name}\nPayment Status: VERIFIED\nRegistration Status: CONFIRMED\n\nTEAM MEMBERS\n\n${membersListText}\n\nEVENT DETAILS\n\nEvent: XploitX 2.0 Beta CTF\nDate & Time: 8th October 2026, 10:00 AM to 9th October 2026, 10:00 AM\nVenue: Prathyusha Engineering College, Tiruvallur\nOrganized By: Department of Cybersecurity\nInstitution: Prathyusha Engineering College\n\nYour payment has been successfully verified, and your team is officially confirmed to participate in XploitX 2.0 Beta CTF.\n\nClick Here ( ${whatsappLink} ) to join the official participant WhatsApp group.\n\nPlease keep this email for your future reference and ensure that all team members are informed about the event details.\n\nThank you for participating in XploitX 2.0 Beta CTF.\n\nWe look forward to welcoming your team and wish you the very best for the competition!\n\nRegards,\nTeam XploitX\nPrathyusha Engineering College\nDepartment of Cyber Security`;
+            const textContent = `Dear Participants,\n\nGreetings from Team XploitX!\n\nWe are pleased to inform you that your payment for XPLOITX 2027 has been successfully verified.\n\nYour team’s registration is now officially confirmed for the event.\n\nTEAM & REGISTRATION DETAILS\n\nTeam ID: ${teamId}\nTeam Name: ${teamData.name}\nTeam Leader: ${leader.name}\nPayment Status: VERIFIED\nRegistration Status: CONFIRMED\n\nTEAM MEMBERS\n\n${membersListText}\n\nEVENT DETAILS\n\nEvent: XPLOITX 2027\nDate & Time: 15th February 2027, 10:00 AM to 16th February 2027, 10:00 AM\nVenue: Prathyusha Engineering College, Tiruvallur\nOrganized By: Department of Cybersecurity\nInstitution: Prathyusha Engineering College\n\nYour payment has been successfully verified, and your team is officially confirmed to participate in XPLOITX 2027.\n\nClick Here ( ${whatsappLink} ) to join the official participant WhatsApp group.\n\nPlease keep this email for your future reference and ensure that all team members are informed about the event details.\n\nThank you for participating in XPLOITX 2027.\n\nWe look forward to welcoming your team and wish you the very best for the competition!\n\nRegards,\nTeam XploitX\nPrathyusha Engineering College\nDepartment of Cyber Security`;
 
             const innerHtml = `
                 <div class="email-container" style="font-family: Arial, sans-serif; background-color: #050914; color: #ffffff; padding: 25px; border-radius: 8px; border: 1px solid #00ff66; max-width: 600px; width: 100%; margin: 0 auto; box-sizing: border-box;">
@@ -2962,7 +2962,7 @@ app.post('/api/admin/verify_payment', verifyAdmin, async (req, res) => {
 
                         <p>Greetings from Team XploitX!</p>
 
-                        <p>We are pleased to inform you that your payment for <b>XploitX 2.0 Beta CTF</b> has been successfully verified.</p>
+                        <p>We are pleased to inform you that your payment for <b>XPLOITX 2027</b> has been successfully verified.</p>
 
                         <p style="color: #00ff66; font-weight: bold;">Your team’s registration is now officially confirmed for the event.</p>
 
@@ -2984,8 +2984,8 @@ app.post('/api/admin/verify_payment', verifyAdmin, async (req, res) => {
 
                         <div class="email-detail-box" style="background-color: #02040a; padding: 15px; border-radius: 5px; border: 1px solid #00ff66; margin: 20px 0; box-sizing: border-box;">
                             <h4 style="color: #ffd700; margin: 0 0 10px 0; font-size: 14px; letter-spacing: 1px;">EVENT DETAILS</h4>
-                            <p style="margin: 3px 0;"><b>Event:</b> XploitX 2.0 Beta CTF</p>
-                            <p style="margin: 3px 0;"><b>Date & Time:</b> 8th October 2026, 10:00 AM to 9th October 2026, 10:00 AM</p>
+                            <p style="margin: 3px 0;"><b>Event:</b> XPLOITX 2027</p>
+                            <p style="margin: 3px 0;"><b>Date & Time:</b> 15th February 2027, 10:00 AM to 16th February 2027, 10:00 AM</p>
                             <p style="margin: 3px 0;"><b>Venue:</b> Prathyusha Engineering College, Tiruvallur</p>
                             <p style="margin: 3px 0;"><b>Organized By:</b> Department of Cybersecurity</p>
                             <p style="margin: 3px 0;"><b>Institution:</b> Prathyusha Engineering College</p>
@@ -3009,13 +3009,13 @@ app.post('/api/admin/verify_payment', verifyAdmin, async (req, res) => {
                             <p style="color: #d1d5db; font-size: 13px; margin: 0;">Your official <b>On-Duty (OD) Permission Letter PDF</b> is attached to this email (<b>${teamId}_OD_Letter.pdf</b>).</p>
                         </div>
 
-                        <p>Your payment has been successfully verified, and your team is officially confirmed to participate in XploitX 2.0 Beta CTF.</p>
+                        <p>Your payment has been successfully verified, and your team is officially confirmed to participate in XPLOITX 2027.</p>
 
                         <p style="color: #d1d5db; font-size: 14px;"><a href="${whatsappLink}" style="color: #00ff66; font-weight: bold; text-decoration: underline;">Click Here</a> to join the official participant WhatsApp group.</p>
 
                         <p>Please keep this email for your future reference and ensure that all team members are informed about the event details.</p>
 
-                        <p>Thank you for participating in XploitX 2.0 Beta CTF.</p>
+                        <p>Thank you for participating in XPLOITX 2027.</p>
 
                         <p>We look forward to welcoming your team and wish you the very best for the competition!</p>
 
@@ -3024,12 +3024,12 @@ app.post('/api/admin/verify_payment', verifyAdmin, async (req, res) => {
                     ${getEmailFooterHtml(true)}
                 </div>
             `;
-            const htmlContent = wrapEmailHtml(innerHtml, 'XploitX 2.0 Beta CTF - Payment Verified & Registration Confirmed');
+            const htmlContent = wrapEmailHtml(innerHtml, 'XPLOITX 2027 - Payment Verified & Registration Confirmed');
 
             const hasEmailProvider = !!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY || process.env.SENDGRID_API_KEY || (process.env.EMAIL_USER && !process.env.EMAIL_USER.includes('your-email')));
             if (hasEmailProvider) {
                 for (const emailAddr of recipientEmails) {
-                    await sendEmail({ to: emailAddr, subject: 'XploitX 2.0 Beta CTF - Payment Verified & Registration Confirmed', text: textContent, html: htmlContent, attachments });
+                    await sendEmail({ to: emailAddr, subject: 'XPLOITX 2027 - Payment Verified & Registration Confirmed', text: textContent, html: htmlContent, attachments });
                 }
                 await logActivity('EMAIL DISPATCHED', `Confirmation email with OD Letter PDF & Entry QR pass dispatched to ${recipientEmails.join(', ')} (Team [${teamId}])`);
             }
@@ -3159,12 +3159,12 @@ async function generateODPdfInternal(teamObj) {
             doc.font('Times-Roman').fontSize(9.5).fillColor('#000000');
 
             doc.text('This is to certify that the following students are permitted to participate in ', 35, currentY, { continued: true });
-            doc.font('Times-Bold').text('“ XploitX 2.0 Beta CTF ”', { continued: true });
+            doc.font('Times-Bold').text('“ XPLOITX 2027 ”', { continued: true });
             doc.font('Times-Roman').text(', organized by the Department of Cybersecurity, Prathyusha Engineering College, Tiruvallur.');
             currentY += 26;
 
             doc.font('Times-Roman').text('The event is scheduled to be conducted from ', 35, currentY, { continued: true });
-            doc.font('Times-Bold').text('8th October 2026, 10:00 AM to 9th October 2026, 10:00 AM', { continued: true });
+            doc.font('Times-Bold').text('15th February 2027, 10:00 AM to 16th February 2027, 10:00 AM', { continued: true });
             doc.font('Times-Roman').text(' at ', { continued: true });
             doc.font('Times-Bold').text('Prathyusha Engineering College, Tiruvallur.');
             currentY += 26;
@@ -3173,7 +3173,7 @@ async function generateODPdfInternal(teamObj) {
             const countWord = numWords[members.length - 1] || `${members.length}`;
 
             doc.font('Times-Roman').text(`The following ${countWord}-member team, including the Team Leader, may be granted On-Duty (OD) permission for the duration of the event to enable them to participate in the `, 35, currentY, { continued: true });
-            doc.font('Times-Bold').text('XploitX 2.0 Beta CTF.');
+            doc.font('Times-Bold').text('XPLOITX 2027.');
             currentY += 30;
 
 
@@ -3247,11 +3247,11 @@ async function generateODPdfInternal(teamObj) {
             currentY += 18;
 
             const evtDetails = [
-                { label: 'Event Name', val: 'XploitX 2.0 Beta CTF' },
+                { label: 'Event Name', val: 'XPLOITX 2027' },
                 { label: 'Organized By', val: 'Department of Cybersecurity, Prathyusha Engineering College' },
-                { label: 'Date & Time', val: '8th October 2026, 10:00 AM to 9th October 2026, 10:00 AM' },
+                { label: 'Date & Time', val: '15th February 2027, 10:00 AM to 16th February 2027, 10:00 AM' },
                 { label: 'Venue', val: 'Prathyusha Engineering College, Tiruvallur' },
-                { label: 'Purpose', val: 'Participation in XploitX 2.0 Beta CTF' }
+                { label: 'Purpose', val: 'Participation in XPLOITX 2027' }
             ];
 
             const labelX = 65;
@@ -3269,7 +3269,7 @@ async function generateODPdfInternal(teamObj) {
 
 
             doc.font('Times-Roman').fontSize(9.5).text('This letter is issued for the purpose of granting On-Duty permission to the above-mentioned participants for attending and participating in the ', 35, currentY, { continued: true });
-            doc.font('Times-Bold').text('XploitX 2.0 Beta CTF.');
+            doc.font('Times-Bold').text('XPLOITX 2027.');
 
 
             const sigY = 715;

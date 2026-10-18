@@ -1,3 +1,8 @@
+# XPLOITX 2027 Workspace Instructions
+
+> Project: **XPLOITX 2027** — 24-Hour International Cybersecurity Capture The Flag (CTF) & Hackathon (February 2027)  
+> Organized by the Department of Cyber Security & CSE, Prathyusha Engineering College.
+
 <!-- Use this file to provide workspace-specific custom instructions to Copilot. For more details, visit https://code.visualstudio.com/docs/copilot/copilot-customization#_use-a-githubcopilotinstructionsmd-file -->
 - [x] Verify that the copilot-instructions.md file in the .github directory is created. <!-- Created the file with initial content. -->
 

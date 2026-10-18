@@ -1,13 +1,13 @@
-# ⚡ XPLOITX 2.0 BETA — 24-Hour Cybersecurity CTF & National Hackathon
+# ⚡ XPLOITX 2027 — 24-Hour International Cybersecurity CTF & Hackathon
 
-> **Official Cyberpunk HUD Platform for XPLOITX 2.0 BETA**  
+> **Official Cyberpunk HUD Platform for XPLOITX 2027**  
 > Organized by the **Department of Computer Science & Engineering**, **Prathyusha Engineering College (Autonomous)**, Chennai, Tamil Nadu.
 
 ---
 
 ## 📑 Overview
 
-**XPLOITX 2.0 BETA** is a full-stack, cyberpunk-themed web application designed for managing a high-stakes 24-hour cybersecurity Capture The Flag (CTF) competition and national hackathon. 
+**XPLOITX 2027** is a full-stack, cyberpunk-themed web application designed for managing a premier, high-stakes 24-hour international cybersecurity Capture The Flag (CTF) competition and international hackathon in February 2027. 
 
 The platform provides a complete end-to-end event management experience—from cinematic user onboarding and secure squad registration with OTP email verification, to real-time payment screenshot verification, dynamic CAPTCHA validation, and live attendance tracking for staff and student coordinators.
 
@@ -65,8 +65,8 @@ Clone the repository and install the backend dependencies:
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/XploitX-2026-beta.git
-cd XploitX-2026-beta
+git clone https://github.com/your-username/xploitx-2027.git
+cd xploitx-2027
 
 # Install dependencies in root and backend
 npm install
@@ -86,7 +86,7 @@ NODE_ENV=development
 MONGODB_URI=mongodb+srv://<db_user>:<db_password>@your-cluster-url.mongodb.net/?appName=Cluster0
 
 # Authentication
-JWT_SECRET=your_super_secret_jwt_key_2026
+JWT_SECRET=your_super_secret_jwt_key_2027
 
 # Private API Access Key (Required for querying protected team endpoints like /api/team/:id)
 API_KEY=your_private_secret_api_key_here
@@ -94,7 +94,7 @@ API_KEY=your_private_secret_api_key_here
 # Email Infrastructure (Brevo REST API)
 BREVO_API_KEY=your_brevo_api_key_here
 BREVO_SENDER_EMAIL=your_verified_sender@domain.com
-BREVO_SENDER_NAME=XploitX 2.0 BETA
+BREVO_SENDER_NAME=XPLOITX 2027
 ```
 
 ### 4. Running the Application
@@ -118,7 +118,7 @@ The project is pre-configured for automated deployment to **Vercel**:
 2. Vercel automatically detects `vercel.json` and builds both static frontend assets from `public/` and serverless API endpoints from `backend/server.js`.
 3. Ensure environment variables (`MONGODB_URI`, `JWT_SECRET`, `BREVO_API_KEY`, `API_KEY`) are set in your Vercel Dashboard under **Project Settings → Environment Variables**.
 
-For detailed disaster recovery policies and production safety rules, refer to [DEPLOYMENT.md](file:///e:/Beta%202.0/XploitX-2026-beta-/DEPLOYMENT.md).
+For detailed disaster recovery policies and production safety rules, refer to [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ---
 
@@ -145,4 +145,4 @@ For detailed disaster recovery policies and production safety rules, refer to [D
 
 ## 📝 License
 
-Developed for **XPLOITX 2.0 BETA** @ Prathyusha Engineering College. All rights reserved.
+Developed for **XPLOITX 2027** — 24-Hour International Cybersecurity CTF & Hackathon @ Prathyusha Engineering College. All rights reserved.

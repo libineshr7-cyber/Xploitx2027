@@ -1,5 +1,5 @@
 /**
- * XploitX-2026 Frontend Configuration
+ * XploitX-2027 Frontend Configuration
  * 
  * When deploying backend to Render and frontend to Vercel:
  * 1. Default (Vercel Rewrites): API calls use relative paths ('/api/...'),

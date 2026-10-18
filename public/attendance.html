@@ -12,10 +12,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@400;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@400;600;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css?v=3.6">
     <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
     <link rel="apple-touch-icon" href="Favicon.jpeg">
 
@@ -26,17 +27,17 @@
 
     <style>
         :root {
-            --bg-deep: #03050c;
-            --doom-green: #00ff66;
-            --doom-gold: #ffd700;
-            --deep-magenta: #ff0055;
-            --electric-blue: #00f0ff;
-            --text-main: #f0f6fc;
-            --text-muted: #8b9bb4;
-            --border-glow: rgba(0, 255, 102, 0.35);
-            --card-bg: rgba(6, 12, 28, 0.92);
-            --font-brand: 'Orbitron', 'Space Grotesk', sans-serif;
-            --font-body: 'Rajdhani', sans-serif;
+            --bg-deep: #F8FAFC;
+            --doom-green: #10B981;
+            --doom-gold: #D97706;
+            --deep-magenta: #E11D48;
+            --electric-blue: #2563EB;
+            --text-main: #080A0D;
+            --text-muted: #64748B;
+            --border-glow: #E2E8F0;
+            --card-bg: #FFFFFF;
+            --font-brand: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-mono: 'Share Tech Mono', monospace;
         }
 
@@ -47,47 +48,34 @@
         }
 
         body {
-            background-color: var(--bg-deep);
-            color: var(--text-main);
+            background-color: #F6F8FB;
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+            background-size: 64px 64px;
+            color: #080A0D;
             font-family: var(--font-body);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
-            background-image:
-                linear-gradient(to right, rgba(0, 255, 102, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0, 255, 102, 0.03) 1px, transparent 1px);
-            background-size: 40px 40px;
         }
 
         body::before {
-            content: " ";
-            display: block;
-            position: fixed;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            right: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
-                linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
-            z-index: 999;
-            background-size: 100% 3px, 6px 100%;
-            pointer-events: none;
-            opacity: 0.6;
+            display: none !important;
         }
 
         .hud-nav {
-            background: rgba(4, 8, 18, 0.95);
-            border-bottom: 2px solid var(--border-glow);
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
             padding: 14px 28px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 25px rgba(0, 255, 102, 0.12);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
             position: sticky;
             top: 0;
             z-index: 100;
-            backdrop-filter: blur(10px);
         }
 
         .hud-brand {
@@ -98,13 +86,14 @@
 
         .hud-brand h1 {
             font-family: var(--font-brand);
-            font-size: 1.35rem;
-            color: #fff;
-            letter-spacing: 2px;
+            font-size: 1.25rem;
+            color: #080A0D;
+            font-weight: 700;
+            letter-spacing: 0.5px;
         }
 
         .hud-brand h1 span {
-            color: var(--doom-green);
+            color: #10B981;
         }
 
         .hud-status {
@@ -112,21 +101,21 @@
             align-items: center;
             font-family: var(--font-mono);
             font-size: 0.85rem;
-            color: var(--doom-green);
-            background: rgba(0, 255, 102, 0.08);
-            border: 1px solid var(--border-glow);
+            color: #065F46;
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
             padding: 6px 14px;
-            border-radius: 4px;
+            border-radius: 6px;
         }
 
         .status-dot {
             width: 8px;
             height: 8px;
-            background: var(--doom-green);
+            background: #10B981;
             border-radius: 50%;
             display: inline-block;
             margin-right: 8px;
-            box-shadow: 0 0 8px var(--doom-green);
+            box-shadow: 0 0 6px #10B981;
             animation: pulse 1.5s infinite;
         }
 
@@ -143,28 +132,25 @@
         }
 
         .nav-btn {
-            background: rgba(255, 215, 0, 0.1);
-            border: 1px solid rgba(255, 215, 0, 0.4);
-            color: var(--doom-gold);
+            background: #F1F5F9;
+            border: 1px solid #CBD5E1;
+            color: #334155;
             padding: 7px 14px;
             font-family: var(--font-mono);
             font-size: 0.85rem;
             text-decoration: none;
-            border-radius: 4px;
+            border-radius: 6px;
             transition: all 0.2s;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-        }
-
-        .nav-btn * {
-            pointer-events: none;
+            font-weight: 600;
         }
 
         .nav-btn:hover {
-            background: rgba(255, 215, 0, 0.25);
-            box-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
-            color: #fff;
+            background: #E2E8F0;
+            color: #0F172A;
+            border-color: #94A3B8;
         }
 
         .container {
@@ -184,67 +170,65 @@
         .tab-btn {
             flex: 1;
             padding: 14px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-glow);
-            color: #8b9bb4;
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            color: #64748B;
             font-family: var(--font-brand);
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 700;
-            letter-spacing: 2px;
+            letter-spacing: 0.5px;
             cursor: pointer;
-            border-radius: 6px;
-            transition: all 0.3s;
+            border-radius: 8px;
+            transition: all 0.2s;
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
 
         .tab-btn:hover {
-            border-color: var(--doom-green);
-            color: #fff;
-            box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+            border-color: #10B981;
+            color: #080A0D;
         }
 
         .tab-btn.active {
-            background: rgba(0, 255, 102, 0.15);
-            border-color: var(--doom-green);
-            color: var(--doom-green);
-            box-shadow: 0 0 20px rgba(0, 255, 102, 0.3);
+            background: #ECFDF5;
+            border-color: #10B981;
+            color: #065F46;
+            font-weight: 800;
         }
 
         .hud-panel {
-            background: var(--card-bg);
-            border: 1.5px solid var(--border-glow);
-            border-radius: 8px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
             padding: 24px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
             margin-bottom: 24px;
         }
 
         .hud-panel-title {
             font-family: var(--font-brand);
-            font-size: 1.15rem;
-            color: var(--doom-green);
-            border-bottom: 1px solid rgba(0, 255, 102, 0.2);
+            font-size: 1.1rem;
+            color: #080A0D;
+            border-bottom: 1px solid #E2E8F0;
             padding-bottom: 10px;
             margin-bottom: 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            letter-spacing: 1.5px;
+            font-weight: 700;
         }
 
         #scanner-wrapper {
             position: relative;
             max-width: 520px;
             margin: 0 auto;
-            border: 2px dashed rgba(0, 255, 102, 0.4);
-            border-radius: 8px;
+            border: 2px dashed #94A3B8;
+            border-radius: 10px;
             overflow: hidden;
-            background: #02040a;
-            box-shadow: 0 0 25px rgba(0, 255, 102, 0.15);
+            background: #F8FAFC;
         }
 
         #reader {
@@ -264,11 +248,11 @@
         #result {
             display: none;
             margin-top: 24px;
-            background: rgba(2, 6, 16, 0.95);
-            border: 1.5px solid var(--doom-gold);
-            border-radius: 8px;
+            background: #F8FAFC;
+            border: 1.5px solid #F59E0B;
+            border-radius: 10px;
             padding: 20px;
-            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.1);
             animation: fadeIn 0.3s ease-in-out;
         }
 
@@ -282,16 +266,16 @@
             align-items: center;
             justify-content: space-between;
             padding: 12px 14px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 6px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
             margin-bottom: 8px;
             transition: all 0.2s;
         }
 
         .member-check-row:hover {
-            background: rgba(0, 255, 102, 0.06);
-            border-color: rgba(0, 255, 102, 0.3);
+            background: #F8FAFC;
+            border-color: #CBD5E1;
         }
 
         .metrics-grid {
@@ -302,26 +286,28 @@
         }
 
         .metric-card {
-            background: rgba(4, 9, 22, 0.85);
-            border: 1px solid rgba(0, 255, 102, 0.25);
-            border-radius: 6px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
             padding: 16px;
             text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
         }
 
         .metric-value {
             font-family: var(--font-brand);
             font-size: 2.2rem;
             font-weight: 800;
-            color: var(--doom-green);
+            color: #10B981;
         }
 
         .metric-label {
             font-family: var(--font-mono);
             font-size: 0.8rem;
-            color: var(--text-muted);
-            letter-spacing: 1px;
+            color: #64748B;
+            letter-spacing: 0.5px;
             margin-top: 4px;
+            font-weight: 600;
         }
 
         .controls-bar {
@@ -336,30 +322,30 @@
         .search-input-hud {
             flex: 1;
             min-width: 250px;
-            background: rgba(2, 5, 14, 0.9);
-            border: 1px solid rgba(0, 255, 102, 0.3);
-            border-radius: 4px;
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
             padding: 10px 14px;
-            color: #fff;
+            color: #080A0D;
             font-family: var(--font-mono);
             outline: none;
             transition: border-color 0.2s;
         }
 
         .search-input-hud:focus {
-            border-color: var(--doom-green);
-            box-shadow: 0 0 12px rgba(0, 255, 102, 0.3);
+            border-color: #10B981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
         }
 
         .action-btn-hud {
-            background: rgba(0, 255, 102, 0.15);
-            border: 1px solid var(--doom-green);
-            color: var(--doom-green);
-            font-family: var(--font-mono);
+            background: #36F58B;
+            border: 1px solid #10B981;
+            color: #080A0D;
+            font-family: var(--font-brand);
             font-size: 0.9rem;
             font-weight: 700;
             padding: 10px 18px;
-            border-radius: 4px;
+            border-radius: 6px;
             cursor: pointer;
             transition: all 0.2s;
             display: inline-flex;
@@ -368,116 +354,113 @@
         }
 
         .action-btn-hud:hover {
-            background: rgba(0, 255, 102, 0.3);
-            box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
-            color: #fff;
+            background: #25d974;
+            transform: translateY(-1px);
         }
 
         .action-btn-gold {
-            border-color: var(--doom-gold);
-            color: var(--doom-gold);
-            background: rgba(255, 215, 0, 0.1);
+            border-color: #D97706;
+            color: #080A0D;
+            background: #FDE68A;
         }
 
         .action-btn-gold:hover {
-            border-color: var(--doom-gold);
-            color: #fff;
-            background: rgba(255, 215, 0, 0.25);
-            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+            background: #FCD34D;
         }
 
         .action-btn-green {
-            border-color: var(--doom-green);
-            color: var(--doom-green);
-            background: rgba(0, 255, 102, 0.15);
+            border-color: #10B981;
+            color: #080A0D;
+            background: #36F58B;
         }
 
         .action-btn-green:hover {
-            border-color: var(--doom-green);
-            color: #fff;
-            background: rgba(0, 255, 102, 0.3);
-            box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+            background: #25d974;
         }
 
         .camera-error-card {
-            background: rgba(26, 4, 12, 0.94);
-            border: 1.5px solid var(--deep-magenta);
+            background: #FFF1F2;
+            border: 1.5px solid #F43F5E;
             border-radius: 8px;
             padding: 16px 20px;
             margin: 15px auto;
             max-width: 520px;
-            box-shadow: 0 0 25px rgba(255, 0, 85, 0.25);
-            animation: fadeIn 0.3s ease-in-out;
             font-family: var(--font-mono);
             text-align: center;
+            color: #BE123C;
         }
 
         .table-wrapper {
             overflow-x: auto;
-            border: 1px solid rgba(0, 255, 102, 0.2);
-            border-radius: 6px;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            background: #FFFFFF;
         }
 
         .hud-table {
             width: 100%;
             border-collapse: collapse;
             font-family: var(--font-body);
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             text-align: left;
         }
 
         .hud-table th {
-            background: rgba(4, 10, 26, 0.95);
-            color: var(--doom-green);
+            background: #F8FAFC;
+            color: #0F172A;
             font-family: var(--font-brand);
             font-size: 0.8rem;
-            letter-spacing: 1px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
             padding: 14px 16px;
-            border-bottom: 2px solid rgba(0, 255, 102, 0.3);
+            border-bottom: 2px solid #E2E8F0;
         }
 
         .hud-table td {
             padding: 12px 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            color: #d1d5db;
+            border-bottom: 1px solid #F1F5F9;
+            color: #334155;
         }
 
         .hud-table tr:hover {
-            background: rgba(0, 255, 102, 0.04);
+            background: #F8FAFC;
         }
 
         .status-badge {
             display: inline-block;
-            padding: 3px 8px;
+            padding: 4px 10px;
             border-radius: 4px;
             font-family: var(--font-mono);
             font-size: 0.75rem;
             font-weight: bold;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
 
         .status-present {
-            background: rgba(0, 255, 102, 0.15);
-            color: var(--doom-green);
-            border: 1px solid var(--doom-green);
+            background: #ECFDF5;
+            color: #065F46;
+            border: 1px solid #A7F3D0;
         }
 
         .status-absent {
-            background: rgba(255, 0, 85, 0.15);
-            color: #ff4d79;
-            border: 1px solid var(--deep-magenta);
+            background: #FEF2F2;
+            color: #991B1B;
+            border: 1px solid #FECACA;
         }
 
         .role-badge {
-            font-size: 0.7rem;
-            padding: 2px 6px;
-            border-radius: 3px;
-            border: 1px solid rgba(255, 215, 0, 0.5);
-            color: var(--doom-gold);
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid #FDE68A;
+            color: #B45309;
+            background: #FFFBEB;
+            font-weight: 600;
         }
 
         .role-badge.leader {
-            background: rgba(255, 215, 0, 0.2);
+            background: #FEF3C7;
+            border-color: #FCD34D;
         }
 
         @media (max-width: 768px) {
@@ -499,9 +482,9 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: radial-gradient(circle at center, rgba(8, 16, 32, 0.97) 0%, rgba(2, 4, 10, 0.99) 100%);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -512,14 +495,14 @@
         }
 
         .login-card-hud {
-            background: linear-gradient(145deg, rgba(8, 18, 38, 0.98) 0%, rgba(4, 10, 22, 0.99) 100%);
-            border: 2px solid var(--doom-green);
-            border-radius: 12px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
             padding: 42px 34px;
             width: 100%;
             max-width: 450px;
             text-align: center;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95), 0 0 45px rgba(0, 255, 102, 0.3), inset 0 0 20px rgba(0, 255, 102, 0.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
             position: relative;
             animation: cardSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             box-sizing: border-box;
@@ -541,32 +524,30 @@
             height: 72px;
             margin: 0 auto 20px auto;
             border-radius: 50%;
-            background: rgba(0, 255, 102, 0.12);
-            border: 2px solid var(--doom-green);
+            background: #ECFDF5;
+            border: 2px solid #10B981;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 2.1rem;
-            color: var(--doom-green);
-            box-shadow: 0 0 25px rgba(0, 255, 102, 0.35);
+            color: #10B981;
         }
 
         .login-title-text {
             font-family: var(--font-brand);
-            font-size: 1.7rem;
-            font-weight: 900;
-            color: #ffffff;
-            letter-spacing: 3px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #080A0D;
+            letter-spacing: 0.5px;
             text-transform: uppercase;
             margin: 0 0 6px 0;
-            text-shadow: 0 0 15px rgba(0, 255, 102, 0.5);
         }
 
         .login-sub-text {
             font-family: var(--font-mono);
             font-size: 0.8rem;
-            color: #8b9bb4;
-            letter-spacing: 2px;
+            color: #64748B;
+            letter-spacing: 1px;
             margin-bottom: 26px;
         }
 
@@ -581,7 +562,7 @@
             left: 16px;
             top: 50%;
             transform: translateY(-50%);
-            color: var(--doom-green);
+            color: #64748B;
             font-size: 1rem;
             pointer-events: none;
             z-index: 2;
@@ -590,28 +571,27 @@
         .login-input-field {
             width: 100%;
             padding: 13px 16px 13px 44px;
-            background: rgba(3, 8, 22, 0.92);
-            border: 1.5px solid rgba(0, 255, 102, 0.3);
-            border-radius: 6px;
-            color: #ffffff;
+            background: #FFFFFF;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 8px;
+            color: #080A0D;
             font-family: var(--font-mono);
-            font-size: 0.98rem;
-            letter-spacing: 1.5px;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
             outline: none;
-            transition: all 0.25s ease;
+            transition: all 0.2s ease;
             box-sizing: border-box;
         }
 
         .login-input-field:focus {
-            border-color: var(--doom-green);
-            box-shadow: 0 0 18px rgba(0, 255, 102, 0.4);
-            background: rgba(6, 16, 38, 0.98);
+            border-color: #10B981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
         }
 
         .login-input-field::placeholder {
-            color: rgba(139, 155, 180, 0.7);
+            color: #94A3B8;
             font-size: 0.85rem;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
 
         .pwd-toggle-btn {
@@ -621,7 +601,7 @@
             transform: translateY(-50%);
             background: none;
             border: none;
-            color: #8b9bb4;
+            color: #64748B;
             cursor: pointer;
             font-size: 1.1rem;
             padding: 4px;
@@ -631,7 +611,7 @@
         }
 
         .pwd-toggle-btn:hover {
-            color: var(--doom-green);
+            color: #080A0D;
         }
 
         .login-submit-btn {
@@ -640,18 +620,18 @@
             width: 100%;
             padding: 14px;
             margin-top: 10px;
-            background: linear-gradient(135deg, rgba(0, 255, 102, 0.25) 0%, rgba(0, 180, 80, 0.45) 100%);
-            border: 1.5px solid var(--doom-green);
-            border-radius: 6px;
-            color: #ffffff;
+            background: #36F58B;
+            border: 1.5px solid #10B981;
+            border-radius: 8px;
+            color: #080A0D;
             font-family: var(--font-brand);
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: 800;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             text-transform: uppercase;
             cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 0 20px rgba(0, 255, 102, 0.25);
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(54, 245, 139, 0.3);
             outline: none;
             display: flex;
             align-items: center;
@@ -661,20 +641,14 @@
             -webkit-user-select: none;
         }
 
-        .login-submit-btn * {
-            pointer-events: none;
-        }
-
         .login-submit-btn:hover {
-            background: linear-gradient(135deg, rgba(0, 255, 102, 0.5) 0%, rgba(255, 215, 0, 0.4) 100%);
-            border-color: var(--doom-gold);
-            box-shadow: 0 0 28px rgba(0, 255, 102, 0.5), 0 0 15px rgba(255, 215, 0, 0.4);
+            background: #25d974;
             transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(54, 245, 139, 0.4);
         }
 
         .login-submit-btn:active {
-            transform: translateY(1px) scale(0.99);
-            box-shadow: 0 0 15px var(--doom-green);
+            transform: translateY(1px);
         }
 
         .login-submit-btn:disabled {
@@ -690,21 +664,21 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(2, 4, 8, 0.92);
-            backdrop-filter: blur(10px);
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(6px);
             z-index: 2147483647;
             justify-content: center;
             align-items: center;
         }
 
         .modal-content-hud {
-            background: rgba(7, 15, 30, 0.98);
-            border: 1.5px solid var(--doom-green);
-            border-radius: 8px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
             padding: 26px 28px;
             max-width: 440px;
             width: 90vw;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 255, 102, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
             animation: modalPop 0.2s ease-out;
         }
 
@@ -712,21 +686,90 @@
             from { opacity: 0; transform: scale(0.95); }
             to { opacity: 1; transform: scale(1); }
         }
-
-        .action-btn-green {
-            background: rgba(0, 255, 102, 0.2);
-            border-color: var(--doom-green);
-            color: #ffffff;
-        }
-
-        .action-btn-green:hover {
-            background: rgba(0, 255, 102, 0.4);
-            box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
-        }
     </style>
+  <script src="tailwind.min.js"></script>
 </head>
 
 <body>
+<!-- TOP INSTITUTIONAL COLLEGE HEADER (CLEAN SWISS LIGHT 3-TIER ARCHITECTURE) -->
+  <header class="swiss-institutional-header" role="banner">
+    <!-- Tier 1: College Branding Strip -->
+    <div class="swiss-college-branding">
+      <div class="swiss-branding-container">
+        <a href="https://prathyusha.edu.in" target="_blank" rel="noopener noreferrer" class="swiss-college-seal-link" title="Prathyusha Engineering College - Estd. 2001">
+          <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="64" height="64" />
+        </a>
+        <div class="swiss-college-details">
+          <div class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</div>
+          <div class="swiss-college-autonomous">(AN AUTONOMOUS INSTITUTION)</div>
+          <div class="swiss-college-accreditation">
+            <span class="accred-line">Approved by AICTE &amp; Affiliated to Anna University, NAAC "A" Grade Accredited Institution</span>
+            <span class="accred-line-sep">•</span>
+            <span class="accred-line">National Board of Accreditation (NBA) Accredited Programmes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tier 2: Institutional & Partner Logo Strip -->
+    <div class="swiss-partner-strip">
+      <div class="swiss-partner-container">
+        <img src="Header(2nd).jpeg" alt="Institutional Accreditations &amp; Recognitions: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" />
+      </div>
+    </div>
+
+    <!-- Tier 3: XPLOITX Event Ticker -->
+    <div class="swiss-event-ticker" role="region" aria-label="Event Announcements">
+      <div class="swiss-ticker-track">
+        <div class="swiss-ticker-group">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+        <div class="swiss-ticker-group" aria-hidden="true">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+        <div class="swiss-ticker-group" aria-hidden="true">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+    <!-- TOP INSTITUTIONAL HEADER BAR -->
+    <div class="swiss-top-bar">
+        <div class="swiss-top-bar-container">
+            <div class="swiss-header-org-block">
+                <div class="swiss-header-org-title">Organized By</div>
+                <div class="swiss-header-org-card">
+                    <img src="PEC Logo.png" alt="Prathyusha Engineering College" class="swiss-header-org-logo">
+                    <div class="swiss-header-org-info">
+                        <div class="swiss-header-dept">Department of Cyber Security</div>
+                        <div class="swiss-header-college">Prathyusha Engineering College</div>
+                        <div class="swiss-header-loc">Chennai, India</div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiss-top-meta">
+                <span class="swiss-top-badge badge-green"><i class="fas fa-award"></i> NAAC "A" GRADE</span>
+                <span class="swiss-top-badge badge-blue"><i class="fas fa-university"></i> AUTONOMOUS</span>
+                <span class="swiss-top-badge badge-red"><i class="fas fa-globe"></i> HYBRID CTF 2027</span>
+            </div>
+        </div>
+    </div>
 
     
     <div id="login-overlay">
