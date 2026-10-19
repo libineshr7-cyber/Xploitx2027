@@ -59,10 +59,10 @@
   <style>
     /* Swiss Technical Grid & Crosshair Aesthetics */
     body {
-      background-color: #F6F8FB !important;
+      background-color: #FFFFFF !important;
       background-image: 
-        linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px) !important;
+        linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px) !important;
       background-size: 64px 64px !important;
       color: #0F172A;
       overflow-x: hidden;
@@ -212,6 +212,57 @@
 
 <body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
 
+  <!-- ==================== XPLOITX DETERMINISTIC 4-SECOND INTRO TRANSITION ==================== -->
+  <div id="xploitx-intro-overlay" class="xploitx-intro-overlay" role="dialog" aria-label="XPLOITX Intro" aria-modal="true">
+    <canvas id="intro-canvas" class="intro-canvas"></canvas>
+
+    <!-- Subtle X-shaped Light Effect -->
+    <div class="intro-x-light" id="intro-x-light">
+      <div class="intro-x-beam intro-x-beam-1"></div>
+      <div class="intro-x-beam intro-x-beam-2"></div>
+      <div class="intro-x-glow"></div>
+    </div>
+
+    <!-- Central Stage: Logo, Title, Event -->
+    <div class="intro-stage" id="intro-stage">
+      <div class="intro-logo-wrap" id="intro-logo-wrap">
+        <div class="intro-logo-box">
+          <img src="xploitx_logo.png" alt="XPLOITX 2.0" class="intro-logo-img" id="intro-logo-img" />
+          <div class="intro-light-sweep" id="intro-light-sweep"></div>
+        </div>
+      </div>
+
+      <div class="intro-event-wrap" id="intro-event-wrap">
+        <div class="intro-event-hybrid" id="intro-event-hybrid">INTERNATIONAL HYBRID</div>
+        <div class="intro-event-ctf" id="intro-event-ctf">CAPTURE THE FLAG</div>
+      </div>
+    </div>
+
+    <!-- Skip Button (Visible at 0ms) -->
+    <button type="button" class="intro-skip-btn" id="intro-skip-btn" aria-label="Skip Intro Animation">
+      <span>SKIP INTRO</span>
+      <span class="intro-skip-arrow">→</span>
+    </button>
+  </div>
+  <script>
+    (function() {
+      try {
+        var forceIntro = sessionStorage.getItem('xploitx_force_intro') === 'true' || 
+                         (window.location.search && window.location.search.indexOf('intro=1') !== -1);
+        if (!forceIntro) {
+          if (sessionStorage.getItem('xploitx_intro_seen') === 'true' || 
+              (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+            var intro = document.getElementById('xploitx-intro-overlay');
+            if (intro) {
+              intro.style.display = 'none';
+              intro.remove();
+            }
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- DECORATIVE SWISS GRID CROSSHAIRS (+) -->
   <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
     <span class="absolute top-28 left-6 sm:left-10 text-slate-300 font-mono text-sm select-none">+</span>
@@ -295,19 +346,16 @@
         <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
       </a>
 
-      <!-- Center: Navigation Links to Separate Pages (Desktop) -->
-      <nav class="hidden lg:flex items-center bg-slate-50 border border-slate-200/90 rounded-full px-6 py-2 space-x-5 text-[13.5px] font-semibold text-slate-700">
-        <a href="index.html" class="relative text-slate-950 font-bold py-1">
-          Home
-          <span class="absolute bottom-0 left-0 right-0 h-[2.5px] bg-xGreen rounded-full shadow-[0_0_8px_#00E676]"></span>
-        </a>
-        <a href="about.html" class="hover:text-slate-950 transition-colors py-1">About</a>
-        <a href="challenges.html" class="hover:text-slate-950 transition-colors py-1">Challenges</a>
-        <a href="schedule.html" class="hover:text-slate-950 transition-colors py-1">Schedule</a>
-        <a href="rules.html" class="hover:text-slate-950 transition-colors py-1">Rulebook</a>
-        <a href="gallery.html" class="hover:text-slate-950 transition-colors py-1">Gallery</a>
-        <a href="prizes.html" class="hover:text-slate-950 transition-colors py-1">Prizes</a>
-        <a href="faq.html" class="hover:text-slate-950 transition-colors py-1">FAQ</a>
+            <!-- Center: Navigation Links to Separate Pages (Desktop) -->
+      <nav class="hidden lg:flex items-center bg-slate-50 border border-slate-200/90 rounded-full px-6 py-2 space-x-5 text-[13.5px] font-semibold text-slate-700" id="desktop-navbar-links" aria-label="Main Navigation">
+        <a href="index.html" class="swiss-nav-pill active" aria-current="page">Home<span class="nav-active-indicator"></span></a>
+        <a href="about.html" class="swiss-nav-pill">About<span class="nav-active-indicator"></span></a>
+        <a href="challenges.html" class="swiss-nav-pill">Challenges<span class="nav-active-indicator"></span></a>
+        <a href="schedule.html" class="swiss-nav-pill">Schedule<span class="nav-active-indicator"></span></a>
+        <a href="rules.html" class="swiss-nav-pill">Rulebook<span class="nav-active-indicator"></span></a>
+        <a href="gallery.html" class="swiss-nav-pill">Gallery<span class="nav-active-indicator"></span></a>
+        <a href="prizes.html" class="swiss-nav-pill">Prizes<span class="nav-active-indicator"></span></a>
+        <a href="faq.html" class="swiss-nav-pill">FAQ<span class="nav-active-indicator"></span></a>
       </nav>
 
       <!-- Right: Login, Register, & Mobile Hamburger -->
