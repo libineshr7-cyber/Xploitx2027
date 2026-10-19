@@ -256,7 +256,6 @@
         <a href="challenges.html" class="hover:text-slate-950 transition-colors py-1">Challenges</a>
         <a href="schedule.html" class="hover:text-slate-950 transition-colors py-1">Schedule</a>
         <a href="rules.html" class="hover:text-slate-950 transition-colors py-1">Rulebook</a>
-        <a href="leaderboard.html" class="hover:text-slate-950 transition-colors py-1">Leaderboard</a>
         <a href="gallery.html" class="hover:text-slate-950 transition-colors py-1">Gallery</a>
         <a href="prizes.html" class="hover:text-slate-950 transition-colors py-1">Prizes</a>
         <a href="faq.html" class="hover:text-slate-950 transition-colors py-1">FAQ</a>
@@ -308,9 +307,6 @@
           </a>
           <a href="rules.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
             <i class="fas fa-book text-red-500 text-xs"></i> Official Rulebook
-          </a>
-          <a href="leaderboard.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
-            <i class="fas fa-chart-line text-blue-500 text-xs"></i> Live Leaderboard
           </a>
           <a href="gallery.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
             <i class="fas fa-images text-purple-500 text-xs"></i> Gallery Archives
@@ -1064,41 +1060,6 @@
     </div>
   </div>
 
-  <!-- 3. LIVE DUAL-TRACK LEADERBOARD MODAL -->
-  <div id="leaderboardModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#0B101B] text-white rounded-2xl border border-slate-800 max-w-2xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
-      <button onclick="closeModal('leaderboardModal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300 font-bold">✕</button>
-      <div class="font-mono text-[11px] text-xGreen uppercase tracking-widest">// DUAL-DIVISION SCOREBOARD PREVIEW</div>
-      <h3 class="font-display font-extrabold text-2xl mt-1">LEADERBOARD PREVIEW</h3>
-      
-      <div class="flex flex-wrap gap-2 mt-4 mb-5">
-        <button onclick="switchLbTab('global')" id="lbBtnGlobal" class="px-4 py-1.5 rounded-lg bg-blue-600 text-white font-mono text-xs font-bold">Global Leaderboard (Online)</button>
-        <button onclick="switchLbTab('national')" id="lbBtnNational" class="px-4 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-mono text-xs font-bold">National Division (PEC Offline)</button>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left font-mono text-xs">
-          <thead>
-            <tr class="border-b border-slate-800 text-slate-400">
-              <th class="py-2.5">#</th>
-              <th class="py-2.5">Team</th>
-              <th class="py-2.5">Division</th>
-              <th class="py-2.5">Score</th>
-              <th class="py-2.5">Solves</th>
-            </tr>
-          </thead>
-          <tbody id="lbTableBody" class="divide-y divide-slate-800/70">
-            <tr><td class="py-3 text-amber-400 font-bold">01</td><td class="py-3 font-bold">0xROOT</td><td class="py-3 text-cyan-400">INTL-ONLINE</td><td class="py-3 font-bold text-xGreen">4820</td><td class="py-3">24</td></tr>
-            <tr><td class="py-3 text-slate-300 font-bold">02</td><td class="py-3 font-bold">ByteBandits</td><td class="py-3 text-emerald-400">IN-OFFLINE (PEC)</td><td class="py-3 font-bold text-xGreen">4670</td><td class="py-3">22</td></tr>
-            <tr><td class="py-3 text-amber-600 font-bold">03</td><td class="py-3 font-bold">CyberSyndicate</td><td class="py-3 text-cyan-400">INTL-ONLINE</td><td class="py-3 font-bold text-xGreen">4510</td><td class="py-3">21</td></tr>
-            <tr><td class="py-3 text-slate-400">04</td><td class="py-3 font-bold">pwned.exe</td><td class="py-3 text-emerald-400">IN-OFFLINE (PEC)</td><td class="py-3 font-bold text-xGreen">4380</td><td class="py-3">20</td></tr>
-            <tr><td class="py-3 text-slate-400">05</td><td class="py-3 font-bold">NullPointers</td><td class="py-3 text-cyan-400">INTL-ONLINE</td><td class="py-3 font-bold text-xGreen">4200</td><td class="py-3">19</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
   <!-- NOTIFICATION TOAST -->
   <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden bg-slate-950 text-white border border-xGreen/60 px-5 py-3 rounded-xl shadow-2xl font-mono text-xs flex items-center gap-2.5">
     <span class="w-2.5 h-2.5 rounded-full bg-xGreen animate-ping"></span>
@@ -1750,33 +1711,6 @@
       const title = document.getElementById('trackModalTitle');
       if (title) title.textContent = trackName;
       openModal('trackModal');
-    }
-
-    function switchLbTab(mode) {
-      const btnGlobal = document.getElementById('lbBtnGlobal');
-      const btnNational = document.getElementById('lbBtnNational');
-      const tbody = document.getElementById('lbTableBody');
-      if (!tbody) return;
-
-      if (mode === 'national') {
-        if (btnNational) btnNational.className = 'px-4 py-1.5 rounded-lg bg-blue-600 text-white font-mono text-xs font-bold';
-        if (btnGlobal) btnGlobal.className = 'px-4 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-mono text-xs font-bold';
-        tbody.innerHTML = `
-          <tr><td class="py-3 text-amber-400 font-bold">01</td><td class="py-3 font-bold">ByteBandits</td><td class="py-3 text-emerald-400">PEC-OFFLINE</td><td class="py-3 font-bold text-xGreen">4670</td><td class="py-3">22</td></tr>
-          <tr><td class="py-3 text-slate-300 font-bold">02</td><td class="py-3 font-bold">pwned.exe</td><td class="py-3 text-emerald-400">PEC-OFFLINE</td><td class="py-3 font-bold text-xGreen">4380</td><td class="py-3">20</td></tr>
-          <tr><td class="py-3 text-amber-600 font-bold">03</td><td class="py-3 font-bold">ChennaiRooters</td><td class="py-3 text-emerald-400">PEC-OFFLINE</td><td class="py-3 font-bold text-xGreen">4120</td><td class="py-3">19</td></tr>
-        `;
-      } else {
-        if (btnGlobal) btnGlobal.className = 'px-4 py-1.5 rounded-lg bg-blue-600 text-white font-mono text-xs font-bold';
-        if (btnNational) btnNational.className = 'px-4 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-mono text-xs font-bold';
-        tbody.innerHTML = `
-          <tr><td class="py-3 text-amber-400 font-bold">01</td><td class="py-3 font-bold">0xROOT</td><td class="py-3 text-cyan-400">INTL-ONLINE</td><td class="py-3 font-bold text-xGreen">4820</td><td class="py-3">24</td></tr>
-          <tr><td class="py-3 text-slate-300 font-bold">02</td><td class="py-3 font-bold">ByteBandits</td><td class="py-3 text-emerald-400">IN-OFFLINE (PEC)</td><td class="py-3 font-bold text-xGreen">4670</td><td class="py-3">22</td></tr>
-          <tr><td class="py-3 text-amber-600 font-bold">03</td><td class="py-3 font-bold">CyberSyndicate</td><td class="py-3 text-cyan-400">INTL-ONLINE</td><td class="py-3 font-bold text-xGreen">4510</td><td class="py-3">21</td></tr>
-          <tr><td class="py-3 text-slate-400">04</td><td class="py-3 font-bold">pwned.exe</td><td class="py-3 text-emerald-400">IN-OFFLINE (PEC)</td><td class="py-3 font-bold text-xGreen">4380</td><td class="py-3">20</td></tr>
-          <tr><td class="py-3 text-slate-400">05</td><td class="py-3 font-bold">NullPointers</td><td class="py-3 text-cyan-400">INTL-ONLINE</td><td class="py-3 font-bold text-xGreen">4200</td><td class="py-3">19</td></tr>
-        `;
-      }
     }
 
     function submitRegistration(e) {

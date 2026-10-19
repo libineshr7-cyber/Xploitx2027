@@ -4757,7 +4757,7 @@ body.loader-locked .register-floating-btn {
     width: 100%;
     background: #FFFFFF;
     border-bottom: 1px solid #E2E8F0;
-    padding: 6px 0;
+    padding: 3px 0;
     overflow: hidden;
 }
 
@@ -4779,7 +4779,7 @@ body.loader-locked .register-floating-btn {
 }
 
 .swiss-partner-logos-img {
-    height: 36px;
+    height: 22px;
     width: auto;
     max-width: none;
     object-fit: contain;
@@ -4857,7 +4857,7 @@ body.loader-locked .register-floating-btn {
         height: 54px;
     }
     .swiss-partner-logos-img {
-        height: 32px;
+        height: 20px;
     }
 }
 
@@ -4921,12 +4921,15 @@ body.loader-locked .register-floating-btn {
         word-break: normal;
         overflow-wrap: break-word;
     }
+    .swiss-partner-strip {
+        padding: 3px 0;
+    }
     .swiss-partner-container {
         justify-content: flex-start;
         padding: 0 10px;
     }
     .swiss-partner-logos-img {
-        height: 28px;
+        height: 17px;
     }
     .swiss-event-ticker {
         padding: 5px 0;
@@ -4962,7 +4965,7 @@ body.loader-locked .register-floating-btn {
         line-height: 1.35;
     }
     .swiss-partner-logos-img {
-        height: 24px;
+        height: 15px;
     }
     .swiss-ticker-group {
         font-size: 9.5px;
