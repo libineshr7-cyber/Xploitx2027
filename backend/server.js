@@ -552,12 +552,14 @@ app.use(helmet({
             styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com", "https://use.fontawesome.com"],
             fontSrc: ["'self'", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com", "https://use.fontawesome.com"],
             imgSrc: ["'self'", "data:", "https://raw.githubusercontent.com", "https://img.icons8.com", "https://api.qrserver.com", "https://quickchart.io", "blob:"],
-            connectSrc: ["'self'", "https://xploitx-backend.onrender.com", "https://quickchart.io"],
+            connectSrc: ["'self'", "blob:", "data:", "https://xploitx-backend.onrender.com", "https://quickchart.io"],
             frameAncestors: ["'none'"],
             objectSrc: ["'none'"],
             baseUri: ["'self'"]
         }
     },
+    crossOriginEmbedderPolicy: false,
+    crossOriginResourcePolicy: false,
     frameguard: { action: 'deny' },
     hsts: {
         maxAge: 100,

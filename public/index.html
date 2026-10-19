@@ -12,6 +12,8 @@
   <script src="tailwind.min.js"></script>
   <!-- Three.js for Interactive 3D Cyber Globe (Local) -->
   <script src="three.min.js"></script>
+  <!-- Three.js GLTF/GLB Loader (Local) -->
+  <script src="GLTFLoader.js"></script>
   <!-- World Landmass Data for High-Definition Cyber Globe Continents -->
   <script src="world_land.js"></script>
   <!-- FontAwesome -->
@@ -1256,7 +1258,7 @@
       globeTexture.wrapS = THREE.RepeatWrapping;
       globeTexture.wrapT = THREE.ClampToEdgeWrapping;
 
-      // --- B. CORE OBSIDIAN GLASS SPHERE ---
+      // --- B. CORE GLOBE (GLB 3D MODEL + PROCEDURAL HIGH-RESOLUTION FALLBACK) ---
       const sphereGeo = new THREE.SphereGeometry(1, 64, 64);
       const sphereMat = new THREE.MeshPhysicalMaterial({
         map: globeTexture,
@@ -1268,6 +1270,34 @@
       });
       const earthMesh = new THREE.Mesh(sphereGeo, sphereMat);
       globeGroup.add(earthMesh);
+
+      // Load official 3D GLB Earth model
+      if (typeof THREE.GLTFLoader !== 'undefined') {
+        const gltfLoader = new THREE.GLTFLoader();
+        gltfLoader.load('earth_globe.glb', (gltf) => {
+          const box = new THREE.Box3().setFromObject(gltf.scene);
+          const center = new THREE.Vector3();
+          box.getCenter(center);
+          const size = new THREE.Vector3();
+          box.getSize(size);
+          const maxDim = Math.max(size.x, size.y, size.z);
+          const targetDiameter = 2.0;
+          const scale = targetDiameter / (maxDim || 1);
+
+          const glbWrapper = new THREE.Group();
+          gltf.scene.position.set(-center.x, -center.y, -center.z);
+          glbWrapper.add(gltf.scene);
+          glbWrapper.scale.setScalar(scale);
+          // Orient upright (North pole up)
+          glbWrapper.rotation.z = Math.PI;
+
+          globeGroup.add(glbWrapper);
+          // Smoothly hide procedural fallback sphere once GLB 3D model is active
+          earthMesh.visible = false;
+        }, undefined, (err) => {
+          console.warn('GLB load failed, maintaining procedural fallback:', err);
+        });
+      }
 
       // --- C. RADIAL GLOW & STARBURST FLARE TEXTURE GENERATOR ---
       function makeFlareTexture(r, g, b) {
