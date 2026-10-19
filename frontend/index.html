@@ -358,12 +358,9 @@
         <a href="faq.html" class="swiss-nav-pill">FAQ<span class="nav-active-indicator"></span></a>
       </nav>
 
-      <!-- Right: Login, Register, & Mobile Hamburger -->
+      <!-- Right: Register & Mobile Hamburger -->
       <div class="flex items-center space-x-2 sm:space-x-3">
-        <a href="attendance.html" class="hidden sm:inline-flex px-4 sm:px-5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm transition shadow-sm">
-          Login
-        </a>
-        <a href="register.html" class="hidden sm:inline-flex px-4 sm:px-6 py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)]">
+        <a href="register.html" class="inline-flex px-3.5 sm:px-6 py-1.5 sm:py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)] flex-shrink-0">
           Register
         </a>
         <!-- Mobile Hamburger Button -->
@@ -418,9 +415,6 @@
       </div>
 
       <div class="pt-5 border-t border-slate-100 space-y-2">
-        <a href="attendance.html" class="block w-full py-2.5 text-center rounded-xl border border-slate-300 font-semibold text-slate-800 text-xs sm:text-sm hover:bg-slate-50 transition">
-          Team Portal Login
-        </a>
         <a href="register.html" class="block w-full py-2.5 text-center rounded-xl bg-xGreen font-bold text-slate-950 text-xs sm:text-sm shadow-[0_4px_16px_rgba(0,230,118,0.35)] hover:bg-xGreenDark transition">
           Register Now →
         </a>
@@ -429,9 +423,9 @@
   </div>
 
   <!-- 2. HERO SECTION -->
-  <section id="home" class="relative max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-10">
-    <!-- Top Micro Labels Row -->
-    <div class="flex justify-between items-start mb-2 sm:mb-3">
+  <section id="home" class="relative max-w-7xl mx-auto px-4 sm:px-8 pt-3 sm:pt-8 pb-8 sm:pb-10">
+    <!-- Top Micro Labels Row (Desktop/Tablet) -->
+    <div class="hidden sm:flex justify-between items-start mb-2 sm:mb-3">
       <!-- Top-Left Micro Stack -->
       <div class="font-mono text-[9.5px] sm:text-[11px] leading-[1.35] tracking-wider text-slate-600 uppercase">
         <div>STUDENTS</div>
@@ -450,34 +444,35 @@
     </div>
 
     <!-- Main Hero Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-center">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
       <!-- Left Column: Typography & CTAs -->
-      <div class="md:col-span-7 z-10 pt-2 text-center md:text-left">
+      <div class="md:col-span-7 z-10 pt-1 sm:pt-2 text-center md:text-left">
         <!-- Event Brand Logo Hero Replacement -->
-        <div class="flex justify-center md:justify-start mb-2 sm:mb-3">
-          <img src="xploitx_logo.png" alt="XPLOITX 2.0" class="h-20 xs:h-24 sm:h-28 md:h-32 lg:h-36 w-auto object-contain drop-shadow-[0_12px_30px_rgba(0,230,118,0.22)] select-none" />
+        <div class="flex justify-center md:justify-start mb-1.5 sm:mb-3">
+          <img src="xploitx_logo.png" alt="XPLOITX 2.0" class="h-16 xs:h-20 sm:h-28 md:h-32 lg:h-36 w-auto object-contain drop-shadow-[0_12px_30px_rgba(0,230,118,0.22)] select-none" />
           <h1 class="sr-only">XPLOITX 2.0</h1>
         </div>
 
-        <h2 class="font-display font-extrabold text-xl xs:text-2xl sm:text-4xl xl:text-[40px] tracking-tight text-blue-600 uppercase mt-2 sm:mt-3 leading-[1.12]">
-          INTERNATIONAL HYBRID
-        </h2>
-        <h2 class="font-display font-extrabold text-2xl xs:text-3xl sm:text-4xl xl:text-[43px] tracking-tight ctf-green-glow uppercase leading-[1.12]">
-          CAPTURE THE FLAG
+        <h1 class="font-display font-extrabold text-2xl xs:text-3xl sm:text-4xl xl:text-[42px] tracking-tight text-slate-950 uppercase mt-1 sm:mt-2 leading-[1.12]">
+          THINK. EXPLOIT. CONQUER.
+        </h1>
+        <h2 class="font-display font-bold text-base xs:text-lg sm:text-xl xl:text-2xl tracking-wide text-blue-600 uppercase mt-1.5 sm:mt-2 leading-snug">
+          XPLOITX 2.0 — INTERNATIONAL HYBRID CTF
         </h2>
 
-        <p class="mt-3 sm:mt-4 text-slate-700 text-sm xs:text-base sm:text-lg max-w-xl mx-auto md:mx-0 font-medium leading-relaxed">
-          A global cybersecurity competition for students.<br />
-          <span class="font-semibold text-slate-900">Think. Exploit. Defend.</span>
+        <p class="mt-2.5 sm:mt-4 text-slate-700 text-xs xs:text-sm sm:text-base max-w-xl mx-auto md:mx-0 font-medium leading-relaxed">
+          A 24-hour cybersecurity competition bringing students together to solve challenges, investigate vulnerabilities, and compete through practical security skills.
         </p>
 
         <!-- Hero CTA Buttons -->
-        <div class="mt-6 sm:mt-7 flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-4">
-          <a href="register.html" class="w-full xs:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-sm sm:text-base transition-all shadow-[0_10px_28px_rgba(0,230,118,0.45)] hover:-translate-y-0.5 active:translate-y-0 text-center">
-            Register Now
+        <div class="mt-4 sm:mt-7 flex flex-col xs:flex-row items-stretch xs:items-center justify-center md:justify-start gap-2.5 sm:gap-4 w-full max-w-sm xs:max-w-none mx-auto md:mx-0">
+          <a href="register.html" class="w-full xs:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-[#36F58B] hover:bg-[#28df77] text-slate-950 font-bold text-sm sm:text-base transition-all shadow-[0_8px_24px_rgba(54,245,139,0.35)] hover:-translate-y-0.5 active:translate-y-0 text-center flex items-center justify-center gap-2">
+            <span>Register Your Team</span>
+            <span class="font-bold">→</span>
           </a>
-          <a href="challenges.html" class="w-full xs:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-sm sm:text-base border-[1.5px] border-slate-800 transition-all shadow-sm hover:-translate-y-0.5 text-center">
-            Explore Challenges
+          <a href="challenges.html" class="w-full xs:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-white hover:bg-blue-50/60 text-[#3985FF] font-bold text-sm sm:text-base border-2 border-[#3985FF] transition-all shadow-sm hover:-translate-y-0.5 text-center flex items-center justify-center gap-2">
+            <span>Explore Challenges</span>
+            <i class="fas fa-flag text-xs text-[#3985FF]"></i>
           </a>
         </div>
       </div>
@@ -520,8 +515,8 @@
             </svg>
           </div>
           <div>
-            <h3 class="font-display font-bold text-slate-900 text-sm sm:text-[15px]">24 Hours</h3>
-            <p class="text-xs text-slate-600 mt-0.5">Non-stop competition</p>
+            <h3 class="font-display font-bold text-slate-950 text-sm sm:text-[15px]">24 Hours</h3>
+            <p class="text-xs text-slate-600 mt-0.5">24-hour competition</p>
           </div>
         </div>
 
@@ -534,12 +529,12 @@
             </svg>
           </div>
           <div>
-            <h3 class="font-display font-bold text-slate-900 text-sm sm:text-[15px]">International</h3>
+            <h3 class="font-display font-bold text-slate-950 text-sm sm:text-[15px]">International</h3>
             <p class="text-xs text-slate-600 mt-0.5">Online participation</p>
           </div>
         </div>
 
-        <!-- Item 3: National (Offline) -->
+        <!-- Item 3: National Offline -->
         <div class="flex items-start gap-3.5 lg:px-4">
           <div class="w-10 h-10 rounded-full bg-red-50 border border-red-200 flex items-center justify-center shrink-0 text-red-500 shadow-sm">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
@@ -548,12 +543,12 @@
             </svg>
           </div>
           <div>
-            <h3 class="font-display font-bold text-slate-900 text-sm sm:text-[15px]">National (Offline)</h3>
+            <h3 class="font-display font-bold text-slate-950 text-sm sm:text-[15px]">National Offline</h3>
             <p class="text-[11.5px] leading-snug text-slate-600 mt-0.5">At Prathyusha Engineering College, Chennai</p>
           </div>
         </div>
 
-        <!-- Item 4: Upto 4 Members -->
+        <!-- Item 4: Teams of up to 4 -->
         <div class="flex items-start gap-3.5 lg:px-4">
           <div class="w-10 h-10 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0 text-emerald-500 shadow-sm">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -561,8 +556,8 @@
             </svg>
           </div>
           <div>
-            <h3 class="font-display font-bold text-slate-900 text-sm sm:text-[15px]">Upto 4 Members</h3>
-            <p class="text-xs text-slate-600 mt-0.5">Per Team</p>
+            <h3 class="font-display font-bold text-slate-950 text-sm sm:text-[15px]">Teams up to 4</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Subject to approved rules</p>
           </div>
         </div>
 
@@ -577,8 +572,8 @@
             </svg>
           </div>
           <div>
-            <h3 class="font-display font-bold text-slate-900 text-sm sm:text-[15px]">Students Worldwide</h3>
-            <p class="text-xs text-slate-600 mt-0.5">Eligible to Participate</p>
+            <h3 class="font-display font-bold text-slate-950 text-sm sm:text-[15px]">Students Worldwide</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Subject to eligibility requirements</p>
           </div>
         </div>
 
@@ -840,13 +835,13 @@
       FIVE PHASES. ONE ULTIMATE TEST.
     </h2>
     <p class="text-slate-600 text-xs sm:text-sm md:text-[15px] mt-1.5 max-w-2xl mb-8">
-      Progress through five carefully designed phases with increasing difficulty, culminating in the final release before the event closes.
+      Five scheduled waves of CTF challenges released throughout the 24-hour competition, increasing in complexity until the final drop.
     </p>
 
     <!-- 5 Horizontal Phase Cards with Chevron Connectors -->
     <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-5 gap-4 relative items-stretch">
       
-      <!-- Phase 01 -->
+      <!-- Phase 01: First Signal -->
       <div data-tilt class="tilt-card relative bg-white rounded-2xl border border-slate-200/90 phase-bracket-green shadow-[0_8px_24px_rgba(15,23,42,0.04)] p-5 flex flex-col justify-between">
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-500">
@@ -857,8 +852,8 @@
           <span class="font-display font-extrabold text-xl text-emerald-500">01</span>
         </div>
         <div class="mt-4">
-          <h3 class="font-display font-bold text-slate-950 text-base">Phase 1</h3>
-          <p class="text-xs text-slate-600 mt-0.5">Beginner Friendly</p>
+          <h3 class="font-display font-bold text-slate-950 text-base">First Signal</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Initial Challenge Release</p>
         </div>
         <!-- Desktop Arrow Connector -->
         <div class="hidden lg:flex absolute -right-3.5 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-swissBg items-center justify-center text-slate-800 font-bold">
@@ -866,7 +861,7 @@
         </div>
       </div>
 
-      <!-- Phase 02 -->
+      <!-- Phase 02: Breach Point -->
       <div data-tilt class="tilt-card relative bg-white rounded-2xl border border-slate-200/90 phase-bracket-blue shadow-[0_8px_24px_rgba(15,23,42,0.04)] p-5 flex flex-col justify-between">
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
@@ -878,15 +873,15 @@
           <span class="font-display font-extrabold text-xl text-blue-600">02</span>
         </div>
         <div class="mt-4">
-          <h3 class="font-display font-bold text-slate-950 text-base">Phase 2</h3>
-          <p class="text-xs text-slate-600 mt-0.5">Building Up</p>
+          <h3 class="font-display font-bold text-slate-950 text-base">Breach Point</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Wave 2 Challenge Drop</p>
         </div>
         <div class="hidden lg:flex absolute -right-3.5 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-swissBg items-center justify-center text-slate-800 font-bold">
           ›
         </div>
       </div>
 
-      <!-- Phase 03 -->
+      <!-- Phase 03: Deep Access -->
       <div data-tilt class="tilt-card relative bg-white rounded-2xl border border-slate-200/90 phase-bracket-red shadow-[0_8px_24px_rgba(15,23,42,0.04)] p-5 flex flex-col justify-between">
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-full bg-red-50 border border-red-200 flex items-center justify-center text-red-500">
@@ -898,15 +893,15 @@
           <span class="font-display font-extrabold text-xl text-slate-900">03</span>
         </div>
         <div class="mt-4">
-          <h3 class="font-display font-bold text-slate-950 text-base">Phase 3</h3>
-          <p class="text-xs text-slate-600 mt-0.5">Intermediate</p>
+          <h3 class="font-display font-bold text-slate-950 text-base">Deep Access</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Wave 3 Challenge Drop</p>
         </div>
         <div class="hidden lg:flex absolute -right-3.5 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-swissBg items-center justify-center text-slate-800 font-bold">
           ›
         </div>
       </div>
 
-      <!-- Phase 04 -->
+      <!-- Phase 04: Critical Vector -->
       <div data-tilt class="tilt-card relative bg-white rounded-2xl border border-slate-200/90 phase-bracket-green shadow-[0_8px_24px_rgba(15,23,42,0.04)] p-5 flex flex-col justify-between">
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-500">
@@ -917,15 +912,15 @@
           <span class="font-display font-extrabold text-xl text-emerald-600">04</span>
         </div>
         <div class="mt-4">
-          <h3 class="font-display font-bold text-slate-950 text-base">Phase 4</h3>
-          <p class="text-xs text-slate-600 mt-0.5">Advanced</p>
+          <h3 class="font-display font-bold text-slate-950 text-base">Critical Vector</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Wave 4 Challenge Drop</p>
         </div>
         <div class="hidden lg:flex absolute -right-3.5 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-swissBg items-center justify-center text-slate-800 font-bold">
           ›
         </div>
       </div>
 
-      <!-- Phase 05: Final Release -->
+      <!-- Phase 05: Final Drop -->
       <div data-tilt class="tilt-card relative bg-white rounded-2xl border border-slate-200/90 phase-bracket-red shadow-[0_8px_24px_rgba(15,23,42,0.04)] p-5 flex flex-col justify-between xs:col-span-2 lg:col-span-1">
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-full bg-red-50 border border-red-200 flex items-center justify-center text-red-500">
@@ -936,8 +931,8 @@
           <span class="font-display font-extrabold text-xl text-red-500">05</span>
         </div>
         <div class="mt-4">
-          <h3 class="font-display font-bold text-slate-950 text-base">Final Release</h3>
-          <p class="text-xs text-slate-600 mt-0.5">The Ultimate Challenge</p>
+          <h3 class="font-display font-bold text-slate-950 text-base">Final Drop</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Final Challenge Release</p>
         </div>
       </div>
 
@@ -1054,16 +1049,45 @@
         <div><a href="attendance.html" class="text-slate-600 hover:text-slate-950">Portal Login</a></div>
       </div>
 
-      <!-- Col 4: Organized By Prathyusha Engineering College -->
+      <!-- Col 4: Organized By Prathyusha Engineering College & Campus Location -->
       <div class="md:col-span-3">
         <h4 class="font-display font-bold text-slate-950 text-sm mb-3">Organized By</h4>
         <div class="flex items-center gap-3.5">
-          <img src="PEC Logo.png" alt="Prathyusha Engineering College" class="w-12 h-12 object-contain rounded-lg border border-slate-200 bg-white p-1 shadow-sm" />
+          <img src="PEC Logo.png" alt="Prathyusha Engineering College" class="w-12 h-12 object-contain rounded-lg border border-slate-200 bg-white p-1 shadow-sm flex-shrink-0" />
           <div>
             <p class="font-display font-bold text-slate-900 text-xs sm:text-sm leading-snug">Prathyusha Engineering College</p>
             <p class="text-xs text-slate-600 font-semibold">Department of Cyber Security</p>
-            <p class="text-[11px] text-slate-500"><i class="fas fa-map-marker-alt text-red-500 text-[10px] mr-1"></i>Chennai, India</p>
+            <a href="https://maps.google.com/?q=Prathyusha+Engineering+College,+Poonamallee+-+Thiruvallur+High+Road,+Aranvoyalkuppam,+Tamil+Nadu+602025" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-[11px] text-blue-600 hover:text-blue-800 font-medium hover:underline mt-0.5">
+              <i class="fas fa-map-marker-alt text-red-500 text-[10px] mr-1"></i>Chennai, India
+            </a>
           </div>
+        </div>
+
+        <!-- College Location Map Card -->
+        <div class="mt-3.5 rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-white hover:border-slate-300 transition-colors">
+          <div class="relative w-full h-[140px] bg-slate-100">
+            <iframe 
+              src="https://maps.google.com/maps?q=Prathyusha+Engineering+College,+Poonamallee+-+Thiruvallur+High+Road,+Aranvoyalkuppam,+Tamil+Nadu+602025&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+              class="w-full h-full border-0 block" 
+              loading="lazy" 
+              allowfullscreen="" 
+              referrerpolicy="no-referrer-when-downgrade" 
+              title="Prathyusha Engineering College Location Map">
+            </iframe>
+          </div>
+          <a href="https://maps.google.com/?q=Prathyusha+Engineering+College,+Poonamallee+-+Thiruvallur+High+Road,+Aranvoyalkuppam,+Tamil+Nadu+602025" 
+             target="_blank" 
+             rel="noopener noreferrer" 
+             class="flex items-center justify-between px-3 py-2 bg-slate-50 hover:bg-slate-100/90 border-t border-slate-200 text-[11px] font-semibold text-slate-700 hover:text-blue-600 transition group">
+            <span class="flex items-center gap-1.5">
+              <i class="fas fa-directions text-emerald-500 group-hover:scale-110 transition-transform"></i>
+              <span>Get Directions</span>
+            </span>
+            <span class="flex items-center gap-1 text-[10px] text-slate-400 group-hover:text-blue-600">
+              <span>View Map</span>
+              <i class="fas fa-external-link-alt text-[9px]"></i>
+            </span>
+          </a>
         </div>
       </div>
 

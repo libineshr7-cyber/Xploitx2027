@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Portal | XPLOITX 2.0 - International 24-Hour Cybersecurity CTF</title>
+  <meta name="description" content="Official Team Portal for XPLOITX 2.0. Manage team roster, track change requests with admin approval, and view verified team registration details.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="styles.css?v=3.7">
+  <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
+  <link rel="apple-touch-icon" href="Favicon.jpeg">
+  <script src="tailwind.min.js"></script>
+
+  <style>
+    /* Swiss Light Custom Tokens */
+    :root {
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-display: 'Space Grotesk', sans-serif;
+      --c-green: #00e659;
+      --c-green-dark: #00c84d;
+      --c-blue: #2563eb;
+      --c-cyan: #0284c7;
+      --c-red: #ef4444;
+      --c-amber: #f59e0b;
+      --c-dark: #0f172a;
+      --c-muted: #64748b;
+      --c-border: #e2e8f0;
+      --c-bg-subtle: #f8fafc;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* Swiss Tab Active Underline */
+    .tab-pill {
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .tab-pill.active {
+      background-color: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+      font-weight: 700;
+    }
+
+    /* Status Badges */
+    .badge-pending {
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+    .badge-approved {
+      background-color: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .badge-rejected {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    /* Printable Dossier Styles */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-dossier, #printable-dossier * {
+        visibility: visible;
+      }
+      #printable-dossier {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen antialiased selection:bg-[#00e659] selection:text-slate-950 flex flex-col justify-between">
+
+  <!-- ==================== TOP INSTITUTIONAL COLLEGE HEADER (3-TIER ARCHITECTURE) ==================== -->
+  <header class="swiss-institutional-header no-print" role="banner">
+    <!-- Tier 1: College Branding Strip -->
+    <div class="swiss-college-branding">
+      <div class="swiss-branding-container">
+        <a href="https://prathyusha.edu.in" target="_blank" rel="noopener noreferrer" class="swiss-college-seal-link" title="Prathyusha Engineering College - Estd. 2001">
+          <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="105" height="105" />
+        </a>
+        <div class="swiss-college-details">
+          <h1 class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</h1>
+          <div class="swiss-college-autonomous">(AN AUTONOMOUS INSTITUTION)</div>
+          <div class="swiss-college-accreditation">
+            <span class="accred-line">Approved by AICTE &amp; Affiliated to Anna University, NAAC "A" Grade Accredited Institution</span>
+            <span class="accred-line-sep">•</span>
+            <span class="accred-line">National Board of Accreditation (NBA) Accredited Programmes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tier 2: Institutional & Partner Logo Strip -->
+    <div class="swiss-partner-strip">
+      <div class="swiss-partner-container">
+        <img src="Header(2nd).jpeg" alt="Institutional Accreditations: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" />
+      </div>
+    </div>
+
+    <!-- Tier 3: XPLOITX Event Ticker -->
+    <div class="swiss-event-ticker" role="region" aria-label="Event Announcements">
+      <div class="swiss-ticker-track">
+        <div class="swiss-ticker-group">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>OFFICIAL PARTICIPANT TEAM PORTAL</span>
+          <span class="ticker-dot">•</span>
+          <span>ROSTER MANAGEMENT WITH ADMIN APPROVAL</span>
+          <span class="ticker-dot">•</span>
+        </div>
+        <div class="swiss-ticker-group" aria-hidden="true">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>OFFICIAL PARTICIPANT TEAM PORTAL</span>
+          <span class="ticker-dot">•</span>
+          <span>ROSTER MANAGEMENT WITH ADMIN APPROVAL</span>
+          <span class="ticker-dot">•</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SWISS LIGHT TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_2px_12px_rgba(15,23,42,0.04)] py-2 sm:py-3 px-3 sm:px-8 no-print">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <!-- Left: Brand Logo -->
+      <a href="index.html" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
+        <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-9 sm:h-12 md:h-14 lg:h-[58px] w-auto object-contain transition-transform group-hover:scale-105" />
+      </a>
+
+      <!-- Center: Navigation Links -->
+      <nav class="hidden lg:flex items-center bg-slate-50 border border-slate-200/90 rounded-full px-5 py-1.5 space-x-4 text-[13px] font-semibold text-slate-700" id="desktop-navbar-links" aria-label="Main Navigation">
+        <a href="index.html" class="swiss-nav-pill">Home<span class="nav-active-indicator"></span></a>
+        <a href="about.html" class="swiss-nav-pill">About<span class="nav-active-indicator"></span></a>
+        <a href="challenges.html" class="swiss-nav-pill">Challenges<span class="nav-active-indicator"></span></a>
+        <a href="schedule.html" class="swiss-nav-pill">Schedule<span class="nav-active-indicator"></span></a>
+        <a href="rules.html" class="swiss-nav-pill">Rulebook<span class="nav-active-indicator"></span></a>
+        <a href="portal.html" class="swiss-nav-pill active" aria-current="page">Team Portal<span class="nav-active-indicator"></span></a>
+        <a href="faq.html" class="swiss-nav-pill">FAQ<span class="nav-active-indicator"></span></a>
+      </nav>
+
+      <!-- Right: User Auth Status & Buttons -->
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <div id="nav-unauth-actions" class="flex items-center space-x-2">
+          <a href="register.html" class="hidden sm:inline-flex px-4 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition">
+            Register Team
+          </a>
+          <button onclick="scrollToLogin()" class="inline-flex px-4 py-1.5 rounded-lg bg-[#00e659] hover:bg-[#00c84d] text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_0_12px_rgba(0,230,89,0.25)]">
+            Sign In
+          </button>
+        </div>
+
+        <div id="nav-auth-actions" class="hidden flex items-center space-x-2 sm:space-x-3">
+          <div class="hidden sm:flex flex-col text-right">
+            <span class="text-xs font-bold text-slate-900 leading-tight" id="nav-user-name">Participant</span>
+            <span class="text-[11px] font-mono text-emerald-600 font-semibold" id="nav-user-role">LEADER</span>
+          </div>
+          <button onclick="handleLogout()" class="px-3 sm:px-3.5 py-1.5 rounded-lg border border-rose-200 hover:bg-rose-50 text-rose-600 font-semibold text-xs transition flex items-center gap-1.5">
+            <i class="fas fa-sign-out-alt"></i>
+            <span class="hidden sm:inline">Logout</span>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-toggle" onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 focus:outline-none" aria-label="Toggle navigation menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-nav-menu" class="hidden lg:hidden border-t border-slate-200 mt-2 pt-3 pb-2 space-y-1">
+      <a href="index.html" class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-slate-100">Home</a>
+      <a href="about.html" class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-slate-100">About</a>
+      <a href="challenges.html" class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-slate-100">Challenges</a>
+      <a href="schedule.html" class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-slate-100">Schedule</a>
+      <a href="rules.html" class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-slate-100">Rulebook</a>
+      <a href="portal.html" class="block px-3 py-2 rounded-md text-sm font-bold text-emerald-600 bg-emerald-50">Team Portal</a>
+      <a href="register.html" class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-slate-100">Register</a>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow">
+
+    <!-- Toast / Alert System -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+    <!-- 1. SIGN IN SECTION (Visible when not authenticated) -->
+    <section id="login-section" class="max-w-lg mx-auto py-10">
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_30px_rgba(15,23,42,0.06)] p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-50 text-[#00c84d] mb-3">
+            <i class="fas fa-shield-alt text-xl"></i>
+          </div>
+          <h2 class="text-2xl font-display font-extrabold text-slate-900 tracking-tight">Team Portal Sign In</h2>
+          <p class="text-sm text-slate-500 mt-1">Access your verified team dossier, manage teammates, and submit roster change requests.</p>
+        </div>
+
+        <div id="login-error-banner" class="hidden mb-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-medium flex items-start gap-2.5">
+          <i class="fas fa-exclamation-circle text-rose-500 mt-0.5 flex-shrink-0"></i>
+          <span id="login-error-text">Authentication failed. Please verify your credentials.</span>
+        </div>
+
+        <form id="portal-login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5" for="login-team-id">
+              Team ID <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <i class="fas fa-id-badge text-sm"></i>
+              </span>
+              <input type="text" id="login-team-id" required placeholder="e.g. XCTF-26-0001"
+                class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#00c84d] focus:ring-2 focus:ring-[#00e659]/20 font-mono text-sm uppercase text-slate-900 placeholder:text-slate-400 transition"
+                autocomplete="off" />
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">Provided upon initial registration and verification email.</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5" for="login-email">
+              Registered Email Address <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <i class="fas fa-envelope text-sm"></i>
+              </span>
+              <input type="email" id="login-email" required placeholder="leader@example.com or member@example.com"
+                class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#00c84d] focus:ring-2 focus:ring-[#00e659]/20 text-sm text-slate-900 placeholder:text-slate-400 transition"
+                autocomplete="email" />
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">Both Team Leaders and registered Squad Members can sign in.</p>
+          </div>
+
+          <button type="submit" id="login-submit-btn"
+            class="w-full py-3 px-4 rounded-xl bg-[#00e659] hover:bg-[#00c84d] active:scale-[0.99] text-slate-950 font-bold text-sm transition shadow-[0_4px_16px_rgba(0,230,89,0.3)] flex items-center justify-center gap-2 mt-6">
+            <span>Enter Team Portal</span>
+            <i class="fas fa-arrow-right text-xs"></i>
+          </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+          <p class="text-xs text-slate-500">
+            Need to register a new team?
+            <a href="register.html" class="text-blue-600 font-semibold hover:underline">Register for XPLOITX 2.0</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. AUTHENTICATED DASHBOARD (Visible when logged in) -->
+    <section id="dashboard-section" class="hidden space-y-6">
+
+      <!-- Team Overview Banner -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.03)] p-5 sm:p-7">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="dash-team-id" class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white font-mono font-bold text-xs tracking-wider">XCTF-26-0000</span>
+              <span id="dash-mode-badge" class="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 font-semibold text-xs">National Offline • Chennai</span>
+              <span id="dash-payment-badge" class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold text-xs">Ready / Verified</span>
+            </div>
+            <h2 id="dash-team-name" class="text-2xl sm:text-3xl font-display font-extrabold text-slate-950 tracking-tight">Team Dossier</h2>
+            <p id="dash-event-subtitle" class="text-sm text-slate-500 font-medium">Department of Cyber Security • Prathyusha Engineering College</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="switchTab('confirmation')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition">
+              <i class="fas fa-print text-slate-500"></i>
+              <span>Print Confirmation</span>
+            </button>
+            <button id="add-member-header-btn" onclick="openAddMemberModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#00e659] hover:bg-[#00c84d] text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_2px_10px_rgba(0,230,89,0.25)]">
+              <i class="fas fa-user-plus text-xs"></i>
+              <span>Add Teammate</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Metric Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-6 pt-6 border-t border-slate-100">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Squad Capacity</span>
+            <div class="flex items-baseline gap-1.5 mt-1">
+              <span id="stat-squad-size" class="text-xl sm:text-2xl font-mono font-extrabold text-slate-950">0</span>
+              <span class="text-xs text-slate-500 font-mono">/ 4 members</span>
+            </div>
+            <div class="w-full bg-slate-200 h-1.5 rounded-full mt-2 overflow-hidden">
+              <div id="stat-squad-progress" class="bg-[#00c84d] h-full rounded-full transition-all" style="width: 50%;"></div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Participation Track</span>
+            <span id="stat-participation-type" class="text-sm sm:text-base font-bold text-slate-900 mt-1 block truncate">National Offline</span>
+            <span class="text-[11px] text-slate-500 mt-0.5 block truncate">PEC Campus, Chennai</span>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Roster Change Status</span>
+            <div class="flex items-center gap-2 mt-1">
+              <span id="stat-pending-requests" class="text-xl sm:text-2xl font-mono font-extrabold text-amber-600">0</span>
+              <span class="text-xs text-slate-500">Pending Review</span>
+            </div>
+            <span class="text-[11px] text-slate-400 mt-0.5 block">Requires Admin Approval</span>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Competition Dates</span>
+            <span class="text-sm sm:text-base font-bold text-slate-900 mt-1 block">15 - 16 Feb 2027</span>
+            <span class="text-[11px] text-slate-500 mt-0.5 block">24-Hour Non-stop CTF</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex items-center justify-between border-b border-slate-200 no-print">
+        <div class="flex items-center space-x-1 sm:space-x-2 bg-slate-100 p-1 rounded-xl">
+          <button onclick="switchTab('roster')" id="tab-btn-roster" class="tab-pill active px-3.5 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2">
+            <i class="fas fa-users text-slate-500"></i>
+            <span>Official Roster</span>
+            <span id="badge-roster-count" class="px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[10px] font-mono">0</span>
+          </button>
+          <button onclick="switchTab('requests')" id="tab-btn-requests" class="tab-pill px-3.5 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 text-slate-600 hover:text-slate-900">
+            <i class="fas fa-clipboard-list text-slate-500"></i>
+            <span>Change Requests</span>
+            <span id="badge-pending-count" class="hidden px-1.5 py-0.2 rounded-full bg-amber-200 text-amber-800 text-[10px] font-mono font-bold">0</span>
+          </button>
+          <button onclick="switchTab('rules')" id="tab-btn-rules" class="tab-pill px-3.5 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 text-slate-600 hover:text-slate-900">
+            <i class="fas fa-book text-slate-500"></i>
+            <span class="hidden sm:inline">Event</span> Instructions
+          </button>
+          <button onclick="switchTab('confirmation')" id="tab-btn-confirmation" class="tab-pill px-3.5 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 text-slate-600 hover:text-slate-900">
+            <i class="fas fa-file-invoice text-slate-500"></i>
+            <span class="hidden sm:inline">Official</span> Confirmation
+          </button>
+        </div>
+
+        <button onclick="refreshDashboard()" title="Refresh Dashboard" class="p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition">
+          <i class="fas fa-sync-alt text-sm"></i>
+        </button>
+      </div>
+
+      <!-- TAB 1: OFFICIAL ROSTER -->
+      <div id="tab-content-roster" class="space-y-4">
+        <!-- Security Notice -->
+        <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200 text-blue-900 text-xs sm:text-sm flex items-start gap-3">
+          <i class="fas fa-info-circle text-blue-600 text-base mt-0.5 flex-shrink-0"></i>
+          <div>
+            <span class="font-bold">Administrative Approval Policy:</span>
+            To maintain strict competitive integrity, all roster changes (member additions, removals, or credential updates) are logged as pending requests and require explicit administrator approval before they take effect. The official squad roster shown below reflects only verified members.
+          </div>
+        </div>
+
+        <!-- Members Table / Cards -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-[0_2px_12px_rgba(15,23,42,0.02)] overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Verified Squad Members</h3>
+            <span class="text-xs text-slate-500 font-mono">Max 4 Members Allowed</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 px-4 sm:px-6">Role &amp; Name</th>
+                  <th class="py-3 px-4">Contact Info</th>
+                  <th class="py-3 px-4">Institution &amp; Department</th>
+                  <th class="py-3 px-4">Year / Country</th>
+                  <th class="py-3 px-4 sm:px-6 text-right">Roster Actions</th>
+                </tr>
+              </thead>
+              <tbody id="members-table-body" class="divide-y divide-slate-100">
+                <tr>
+                  <td colspan="5" class="py-8 text-center text-slate-500">
+                    <i class="fas fa-circle-notch fa-spin text-emerald-600 mr-2"></i> Loading verified team roster...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CHANGE REQUESTS -->
+      <div id="tab-content-requests" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-[0_2px_12px_rgba(15,23,42,0.02)] p-4 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Roster Change Requests History</h3>
+              <p class="text-xs text-slate-500">Track the verification status of your submitted additions, removals, and detail updates.</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg text-xs self-start sm:self-auto">
+              <button onclick="filterRequestsList('ALL')" id="rf-all" class="px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-xs">All</button>
+              <button onclick="filterRequestsList('PENDING')" id="rf-pending" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900">Pending</button>
+              <button onclick="filterRequestsList('APPROVED')" id="rf-approved" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900">Approved</button>
+              <button onclick="filterRequestsList('REJECTED')" id="rf-rejected" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900">Rejected</button>
+            </div>
+          </div>
+
+          <div id="requests-list-container" class="space-y-3">
+            <div class="py-8 text-center text-slate-500 text-xs">
+              <i class="fas fa-circle-notch fa-spin text-emerald-600 mr-2"></i> Loading change requests...
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: EVENT RULES & INSTRUCTIONS -->
+      <div id="tab-content-rules" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-[0_2px_12px_rgba(15,23,42,0.02)] p-6 space-y-6">
+          <div>
+            <h3 class="font-display font-extrabold text-xl text-slate-950">Competition Information &amp; Instructions</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Official rules and logistics for the XPLOITX 2.0 International Hybrid CTF.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+              <div class="flex items-center gap-2 text-slate-900 font-bold text-sm">
+                <i class="fas fa-map-marker-alt text-rose-500"></i>
+                <span>National Offline Track • Chennai</span>
+              </div>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                <li><b>Venue:</b> Cyber Security Research Labs, Prathyusha Engineering College.</li>
+                <li><b>Reporting Time:</b> 15th February 2027 by 08:30 AM IST.</li>
+                <li><b>Required:</b> Physical College ID card and printed Team Confirmation Slip.</li>
+                <li><b>Amenities:</b> High-speed gigabit LAN, power strips, and full 24-hr refreshments provided.</li>
+              </ul>
+              <!-- Campus Location Map Embed -->
+              <div class="rounded-lg overflow-hidden border border-slate-200 shadow-sm bg-white mt-2">
+                <div class="h-[120px] w-full bg-slate-100">
+                  <iframe 
+                    src="https://maps.google.com/maps?q=Prathyusha+Engineering+College,+Poonamallee+-+Thiruvallur+High+Road,+Aranvoyalkuppam,+Tamil+Nadu+602025&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+                    class="w-full h-full border-0 block" 
+                    loading="lazy" 
+                    allowfullscreen="" 
+                    referrerpolicy="no-referrer-when-downgrade" 
+                    title="Prathyusha Engineering College Campus Location">
+                  </iframe>
+                </div>
+                <a href="https://maps.google.com/?q=Prathyusha+Engineering+College,+Poonamallee+-+Thiruvallur+High+Road,+Aranvoyalkuppam,+Tamil+Nadu+602025" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="flex items-center justify-between px-3 py-1.5 bg-white hover:bg-slate-50 border-t border-slate-200 text-[11px] font-semibold text-slate-700 hover:text-blue-600 transition">
+                  <span class="flex items-center gap-1.5"><i class="fas fa-directions text-emerald-500"></i>Get Directions to Campus</span>
+                  <i class="fas fa-external-link-alt text-[9px] text-slate-400"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+              <div class="flex items-center gap-2 text-slate-900 font-bold text-sm">
+                <i class="fas fa-globe text-blue-500"></i>
+                <span>International Online Track</span>
+              </div>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                <li><b>Platform:</b> Official XPLOITX CTF Cloud Arena &amp; Discord Server.</li>
+                <li><b>Access:</b> VPN configurations and arena credentials dispatched 24h prior.</li>
+                <li><b>Proctoring:</b> Automated flag submission entropy analysis and bot checks.</li>
+                <li><b>Support:</b> 24/7 dedicated organizer support channel on Discord.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-3">
+            <a href="rules.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+              <i class="fas fa-file-pdf"></i> Read Full Rulebook
+            </a>
+            <a href="challenges.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+              <i class="fas fa-crosshairs"></i> View Challenge Categories
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: OFFICIAL TEAM CONFIRMATION (PRINTABLE) -->
+      <div id="tab-content-confirmation" class="space-y-4">
+        <div class="flex justify-end no-print">
+          <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-md transition">
+            <i class="fas fa-print"></i>
+            <span>Print / Save as PDF</span>
+          </button>
+        </div>
+
+        <div id="printable-dossier" class="bg-white rounded-2xl border border-slate-300 p-8 sm:p-10 shadow-sm max-w-4xl mx-auto text-slate-900">
+          <!-- Institutional Header on Confirmation Slip -->
+          <div class="flex items-center justify-between border-b-2 border-slate-900 pb-5 mb-6">
+            <div class="flex items-center gap-4">
+              <img src="PEC Logo.png" alt="PEC Crest" class="h-16 w-auto object-contain" />
+              <div>
+                <h2 class="text-lg font-bold uppercase tracking-wider text-slate-950">PRATHYUSHA ENGINEERING COLLEGE</h2>
+                <p class="text-xs text-slate-600 font-semibold">(AN AUTONOMOUS INSTITUTION)</p>
+                <p class="text-[11px] text-slate-500">Approved by AICTE &amp; Affiliated to Anna University | NAAC "A" Grade | NBA Accredited</p>
+                <p class="text-xs font-bold text-emerald-700 mt-0.5">DEPARTMENT OF CYBER SECURITY</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">EVENT CODE</span>
+              <span class="text-xl font-mono font-extrabold text-slate-950">XPLOITX 2.0</span>
+              <span class="text-[11px] text-slate-500 block">15 - 16 FEB 2027</span>
+            </div>
+          </div>
+
+          <!-- Team Confirmation Title -->
+          <div class="text-center my-6">
+            <h3 class="text-xl font-display font-extrabold text-slate-950 uppercase tracking-wide">Official Team Registration Dossier</h3>
+            <p class="text-xs text-slate-500 mt-1">Authorized Entry Pass &amp; Verified Participant Roster</p>
+          </div>
+
+          <!-- Dossier Metadata Table -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200 mb-6 text-xs font-mono">
+            <div>
+              <span class="text-slate-400 block text-[10px] uppercase">TEAM ID</span>
+              <span id="print-team-id" class="font-bold text-slate-900 text-sm">XCTF-26-0000</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[10px] uppercase">TEAM NAME</span>
+              <span id="print-team-name" class="font-bold text-slate-900 text-sm truncate block">Team Name</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[10px] uppercase">TRACK</span>
+              <span id="print-track" class="font-bold text-slate-900 text-sm">Offline</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[10px] uppercase">STATUS</span>
+              <span id="print-status" class="font-bold text-emerald-700 text-sm">VERIFIED</span>
+            </div>
+          </div>
+
+          <!-- Official Roster Table for Print -->
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-800 mb-2">Verified Squad Members</h4>
+          <table class="w-full text-left border-collapse border border-slate-300 text-xs mb-8">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-300 font-bold uppercase text-slate-700">
+                <th class="p-2 border-r border-slate-300">#</th>
+                <th class="p-2 border-r border-slate-300">Role</th>
+                <th class="p-2 border-r border-slate-300">Member Name</th>
+                <th class="p-2 border-r border-slate-300">Email</th>
+                <th class="p-2 border-r border-slate-300">Phone</th>
+                <th class="p-2">College / Institution</th>
+              </tr>
+            </thead>
+            <tbody id="print-members-table-body" class="divide-y divide-slate-200 font-mono">
+              <!-- Dynamically rendered -->
+            </tbody>
+          </table>
+
+          <!-- Footer Seals & Signatures -->
+          <div class="grid grid-cols-2 pt-10 border-t border-slate-200 text-xs text-slate-600">
+            <div>
+              <p class="font-bold text-slate-900">Important Instructions:</p>
+              <p class="text-[11px] text-slate-500 mt-1">Carry this printed confirmation slip along with a valid College Student ID to the registration desk on 15th February 2027.</p>
+            </div>
+            <div class="text-right space-y-8">
+              <div class="text-[11px] text-slate-400">ORGANIZING COMMITTEE</div>
+              <div class="font-bold text-slate-900">Head of Cyber Security &amp; CTF Convener</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. ADD MEMBER MODAL -->
+  <div id="modal-add-member" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 sm:p-7 overflow-y-auto max-h-[90vh]">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Request to Add Squad Member</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Submitted to Administrators for verification.</p>
+        </div>
+        <button onclick="closeModal('modal-add-member')" class="text-slate-400 hover:text-slate-600 p-1">
+          <i class="fas fa-times text-base"></i>
+        </button>
+      </div>
+
+      <form id="form-add-member" onsubmit="submitAddMemberRequest(event)" class="space-y-3.5 mt-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Full Name <span class="text-rose-500">*</span></label>
+          <input type="text" id="add-mem-name" required placeholder="e.g. Rahul Sharma"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Email Address <span class="text-rose-500">*</span></label>
+            <input type="email" id="add-mem-email" required placeholder="member@gmail.com"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Phone Number <span class="text-rose-500">*</span></label>
+            <input type="tel" id="add-mem-phone" required pattern="[0-9]{10}" placeholder="10-digit mobile"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">College / University <span class="text-rose-500">*</span></label>
+          <input type="text" id="add-mem-college" required placeholder="e.g. Prathyusha Engineering College"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Department</label>
+            <input type="text" id="add-mem-dept" placeholder="e.g. Cyber Security"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Year of Study</label>
+            <select id="add-mem-year" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500">
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year" selected>2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year</option>
+              <option value="Postgraduate">Postgraduate</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Country</label>
+            <input type="text" id="add-mem-country" value="India"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Age</label>
+            <input type="number" id="add-mem-age" value="20" min="15" max="99"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs">
+          <i class="fas fa-exclamation-triangle mr-1"></i>
+          This request will be placed in PENDING state until an Administrator verifies and approves it. The official squad capacity is capped at 4.
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3">
+          <button type="button" onclick="closeModal('modal-add-member')" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm">
+            Cancel
+          </button>
+          <button type="submit" id="submit-add-btn" class="px-4 py-2 rounded-xl bg-[#00e659] hover:bg-[#00c84d] text-slate-950 font-bold text-xs sm:text-sm transition shadow-sm">
+            Submit for Approval
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. EDIT MEMBER DETAILS MODAL -->
+  <div id="modal-edit-member" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 sm:p-7 overflow-y-auto max-h-[90vh]">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Request Detail Corrections</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Target: <span id="edit-target-label" class="font-bold text-slate-800">Member</span></p>
+        </div>
+        <button onclick="closeModal('modal-edit-member')" class="text-slate-400 hover:text-slate-600 p-1">
+          <i class="fas fa-times text-base"></i>
+        </button>
+      </div>
+
+      <form id="form-edit-member" onsubmit="submitEditMemberRequest(event)" class="space-y-3.5 mt-4">
+        <input type="hidden" id="edit-mem-id" />
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Full Name</label>
+          <input type="text" id="edit-mem-name" required
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Phone Number</label>
+            <input type="tel" id="edit-mem-phone" required pattern="[0-9]{10}"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">WhatsApp Number</label>
+            <input type="tel" id="edit-mem-whatsapp"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">College / University</label>
+          <input type="text" id="edit-mem-college" required
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Department</label>
+            <input type="text" id="edit-mem-dept"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Year of Study</label>
+            <input type="text" id="edit-mem-year"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 text-xs">
+          <i class="fas fa-info-circle mr-1"></i>
+          Roster corrections must be approved by an administrator before appearing on the official team record.
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3">
+          <button type="button" onclick="closeModal('modal-edit-member')" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm">
+            Cancel
+          </button>
+          <button type="submit" id="submit-edit-btn" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm transition shadow-sm">
+            Submit Correction Request
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. REMOVE MEMBER MODAL -->
+  <div id="modal-remove-member" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="font-display font-bold text-lg text-slate-900">Request Member Removal</h3>
+        <button onclick="closeModal('modal-remove-member')" class="text-slate-400 hover:text-slate-600 p-1">
+          <i class="fas fa-times text-base"></i>
+        </button>
+      </div>
+
+      <div class="py-4 space-y-3">
+        <p class="text-xs sm:text-sm text-slate-600">
+          Are you sure you want to request the removal of <b id="remove-mem-name" class="text-slate-950 font-bold">Member</b> from your squad roster?
+        </p>
+        <input type="hidden" id="remove-mem-id" />
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Reason for Removal</label>
+          <textarea id="remove-mem-reason" rows="2" placeholder="e.g. Member unable to attend due to scheduling conflict"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-rose-500 focus:ring-1 focus:ring-rose-500"></textarea>
+        </div>
+
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs">
+          <i class="fas fa-shield-alt mr-1"></i>
+          This member remains in your squad roster until an administrator approves the removal. The Team Leader cannot be removed.
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+        <button type="button" onclick="closeModal('modal-remove-member')" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm">
+          Cancel
+        </button>
+        <button type="button" onclick="submitRemoveMemberRequest()" id="submit-remove-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition shadow-sm">
+          Submit Removal Request
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SWISS FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500 no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-900">XPLOITX 2.0</span>
+        <span>•</span>
+        <span>Department of Cyber Security, Prathyusha Engineering College</span>
+      </div>
+      <div>
+        <span>Authorized Administrative CTF Portal</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CLIENT LOGIC SCRIPT ==================== -->
+  <script>
+    // State management
+    let state = {
+      token: localStorage.getItem('xploitx_portal_token') || null,
+      team: null,
+      members: [],
+      changeRequests: [],
+      notifications: [],
+      currentUser: null,
+      allowedCapacity: 4,
+      currentFilter: 'ALL'
+    };
+
+    // Mobile nav toggle
+    function toggleMobileNav() {
+      const menu = document.getElementById('mobile-nav-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function scrollToLogin() {
+      const el = document.getElementById('login-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Toast notification
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-900 text-white border-emerald-700',
+        error: 'bg-rose-900 text-white border-rose-700',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+      toast.className = `px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-semibold pointer-events-auto transition-all transform duration-300 translate-y-2 opacity-0 flex items-center gap-2 ${colors[type] || colors.info}`;
+      
+      const icon = type === 'success' ? 'fa-check-circle text-emerald-400' : (type === 'error' ? 'fa-exclamation-circle text-rose-400' : 'fa-info-circle text-blue-400');
+      toast.innerHTML = `<i class="fas ${icon}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // Modal controls
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.remove('hidden');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.add('hidden');
+    }
+
+    // Tab switching
+    function switchTab(tabId) {
+      const tabs = ['roster', 'requests', 'rules', 'confirmation'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const content = document.getElementById(`tab-content-${t}`);
+        if (btn && content) {
+          if (t === tabId) {
+            btn.classList.add('active');
+            btn.classList.remove('text-slate-600');
+            content.classList.remove('hidden');
+          } else {
+            btn.classList.remove('active');
+            btn.classList.add('text-slate-600');
+            content.classList.add('hidden');
+          }
+        }
+      });
+    }
+
+    // On Page Load
+    document.addEventListener('DOMContentLoaded', () => {
+      if (state.token) {
+        fetchDashboardData();
+      } else {
+        showLoginView();
+      }
+    });
+
+    function showLoginView() {
+      document.getElementById('login-section').classList.remove('hidden');
+      document.getElementById('dashboard-section').classList.add('hidden');
+      document.getElementById('nav-unauth-actions').classList.remove('hidden');
+      document.getElementById('nav-auth-actions').classList.add('hidden');
+    }
+
+    function showDashboardView() {
+      document.getElementById('login-section').classList.add('hidden');
+      document.getElementById('dashboard-section').classList.remove('hidden');
+      document.getElementById('nav-unauth-actions').classList.add('hidden');
+      document.getElementById('nav-auth-actions').classList.remove('hidden');
+    }
+
+    // Login Handler
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const teamId = document.getElementById('login-team-id').value.trim();
+      const email = document.getElementById('login-email').value.trim();
+      const errBanner = document.getElementById('login-error-banner');
+      const errText = document.getElementById('login-error-text');
+      const submitBtn = document.getElementById('login-submit-btn');
+
+      errBanner.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Authenticating...';
+
+      try {
+        const res = await fetch('/api/portal/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ teamId, email })
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'Login failed. Please check your credentials.');
+        }
+
+        state.token = data.token;
+        localStorage.setItem('xploitx_portal_token', data.token);
+        showToast('Successfully authenticated into Team Portal!', 'success');
+        await fetchDashboardData();
+      } catch (err) {
+        errText.textContent = err.message;
+        errBanner.classList.remove('hidden');
+        showToast(err.message, 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Enter Team Portal</span><i class="fas fa-arrow-right text-xs"></i>';
+      }
+    }
+
+    // Logout
+    function handleLogout() {
+      state.token = null;
+      localStorage.removeItem('xploitx_portal_token');
+      showToast('Logged out of Team Portal.', 'info');
+      showLoginView();
+    }
+
+    // Fetch Dashboard Data
+    async function fetchDashboardData() {
+      if (!state.token) {
+        showLoginView();
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/portal/team', {
+          headers: { 'Authorization': `Bearer ${state.token}` }
+        });
+
+        if (res.status === 401) {
+          handleLogout();
+          return;
+        }
+
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'Failed to retrieve team details.');
+        }
+
+        state.team = data.team;
+        state.members = data.members || [];
+        state.changeRequests = data.changeRequests || [];
+        state.notifications = data.notifications || [];
+        state.currentUser = data.currentUser || {};
+        state.allowedCapacity = data.allowedCapacity || 4;
+
+        renderDashboard();
+        showDashboardView();
+      } catch (err) {
+        console.error('Fetch dashboard error:', err);
+        showToast(err.message, 'error');
+      }
+    }
+
+    function refreshDashboard() {
+      fetchDashboardData().then(() => showToast('Dashboard refreshed.', 'info'));
+    }
+
+    // Render Dashboard
+    function renderDashboard() {
+      const { team, members, changeRequests, currentUser, allowedCapacity } = state;
+
+      // Nav user badge
+      document.getElementById('nav-user-name').textContent = currentUser.name || 'Participant';
+      document.getElementById('nav-user-role').textContent = currentUser.role || 'MEMBER';
+
+      // Team Header
+      document.getElementById('dash-team-id').textContent = team.team_id || 'XCTF-26-0000';
+      document.getElementById('dash-team-name').textContent = team.name || 'Team Dossier';
+      
+      const isOffline = (team.participation_type === 'offline') || (team.event && team.event.toLowerCase().includes('offline'));
+      const modeBadge = document.getElementById('dash-mode-badge');
+      modeBadge.textContent = isOffline ? 'National Offline • Chennai' : 'International Online';
+      modeBadge.className = isOffline 
+        ? 'px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-semibold text-xs'
+        : 'px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 font-semibold text-xs';
+
+      const paymentBadge = document.getElementById('dash-payment-badge');
+      if (team.payment_verified === 1) {
+        paymentBadge.textContent = 'Verified / Confirmed';
+        paymentBadge.className = 'px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold text-xs';
+      } else if (team.payment_verified === -1) {
+        paymentBadge.textContent = 'Wrong Details / Flagged';
+        paymentBadge.className = 'px-2.5 py-0.5 rounded-md bg-rose-50 text-rose-800 border border-rose-200 font-semibold text-xs';
+      } else {
+        paymentBadge.textContent = 'Standby / Under Verification';
+        paymentBadge.className = 'px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-xs';
+      }
+
+      // Metrics
+      document.getElementById('stat-squad-size').textContent = members.length;
+      document.getElementById('stat-participation-type').textContent = isOffline ? 'National Offline' : 'International Online';
+      const pct = Math.min(100, Math.round((members.length / allowedCapacity) * 100));
+      document.getElementById('stat-squad-progress').style.width = `${pct}%`;
+
+      const pendingReqs = changeRequests.filter(r => r.status === 'PENDING');
+      document.getElementById('stat-pending-requests').textContent = pendingReqs.length;
+      
+      // Tabs badges
+      document.getElementById('badge-roster-count').textContent = members.length;
+      const pendingBadge = document.getElementById('badge-pending-count');
+      if (pendingReqs.length > 0) {
+        pendingBadge.textContent = pendingReqs.length;
+        pendingBadge.classList.remove('hidden');
+      } else {
+        pendingBadge.classList.add('hidden');
+      }
+
+      // Add Member Header Button state
+      const addBtn = document.getElementById('add-member-header-btn');
+      const isLeader = currentUser.role === 'LEADER';
+      if (!isLeader || members.length >= allowedCapacity) {
+        addBtn.disabled = true;
+        addBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        addBtn.title = !isLeader ? 'Only Team Leader can request teammate additions.' : 'Team has reached maximum capacity of 4 members.';
+      } else {
+        addBtn.disabled = false;
+        addBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        addBtn.title = 'Request to add a squad member';
+      }
+
+      // Render Roster
+      renderRosterTable();
+
+      // Render Requests
+      renderRequestsList();
+
+      // Render Printable Confirmation
+      renderPrintableDossier();
+    }
+
+    // Render Roster Table
+    function renderRosterTable() {
+      const tbody = document.getElementById('members-table-body');
+      const { members, currentUser, allowedCapacity } = state;
+      const isLeader = currentUser.role === 'LEADER';
+
+      if (!members || members.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500">No members found in official roster.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = members.map((m, idx) => {
+        const isSelf = m.id === currentUser.member_id;
+        const isMemLeader = m.role === 'LEADER';
+        const canEdit = isLeader || isSelf;
+        const canRemove = isLeader && !isMemLeader;
+
+        return `
+          <tr class="hover:bg-slate-50/70 transition">
+            <td class="py-3.5 px-4 sm:px-6">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full ${isMemLeader ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'} flex items-center justify-center font-bold text-xs">
+                  ${isMemLeader ? '<i class="fas fa-crown text-[11px]"></i>' : (idx + 1)}
+                </div>
+                <div>
+                  <div class="font-bold text-slate-900 flex items-center gap-1.5">
+                    <span>${escapeHtml(m.name)}</span>
+                    ${isSelf ? '<span class="px-1.5 py-0.2 rounded bg-blue-100 text-blue-800 text-[10px] font-semibold">You</span>' : ''}
+                  </div>
+                  <span class="inline-block mt-0.5 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider ${isMemLeader ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-600'}">
+                    ${isMemLeader ? 'TEAM LEADER' : 'SQUAD MEMBER'}
+                  </span>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="text-xs text-slate-800">${escapeHtml(m.email)}</div>
+              <div class="text-[11px] font-mono text-slate-500">${escapeHtml(m.phone || '—')}</div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="font-medium text-slate-800 truncate max-w-[200px]" title="${escapeHtml(m.college || '')}">${escapeHtml(m.college || '—')}</div>
+              <div class="text-[11px] text-slate-500">${escapeHtml(m.department || '—')}</div>
+            </td>
+            <td class="py-3.5 px-4 font-mono text-xs text-slate-700">
+              <div>${escapeHtml(m.year || '—')}</div>
+              <div class="text-[11px] text-slate-500">${escapeHtml(m.country || 'India')}</div>
+            </td>
+            <td class="py-3.5 px-4 sm:px-6 text-right">
+              <div class="inline-flex items-center gap-1.5">
+                ${canEdit ? `
+                  <button onclick="openEditMemberModal(${m.id})" class="px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition" title="Submit correction request">
+                    <i class="fas fa-pen text-[10px] mr-1"></i> Edit
+                  </button>
+                ` : `
+                  <span class="text-[11px] text-slate-400 italic">Leader access</span>
+                `}
+                ${canRemove ? `
+                  <button onclick="openRemoveMemberModal(${m.id}, '${escapeHtml(m.name)}')" class="px-2 py-1 rounded-lg border border-rose-200 hover:bg-rose-50 text-rose-600 text-xs font-semibold transition" title="Request member removal">
+                    <i class="fas fa-user-minus text-[10px]"></i>
+                  </button>
+                ` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Render Requests List
+    function renderRequestsList() {
+      const container = document.getElementById('requests-list-container');
+      const { changeRequests, currentFilter } = state;
+
+      let filtered = changeRequests;
+      if (currentFilter !== 'ALL') {
+        filtered = changeRequests.filter(r => r.status === currentFilter);
+      }
+
+      if (!filtered || filtered.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 text-center border-2 border-dashed border-slate-200 rounded-xl">
+            <i class="fas fa-inbox text-slate-300 text-3xl mb-2"></i>
+            <p class="text-xs text-slate-500">No change requests found in this view.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(r => {
+        let badgeClass = 'badge-pending';
+        let icon = 'fa-clock';
+        if (r.status === 'APPROVED') {
+          badgeClass = 'badge-approved';
+          icon = 'fa-check-circle';
+        } else if (r.status === 'REJECTED') {
+          badgeClass = 'badge-rejected';
+          icon = 'fa-times-circle';
+        }
+
+        const typeLabels = {
+          'ADD_MEMBER': 'Add Teammate',
+          'REMOVE_MEMBER': 'Remove Teammate',
+          'UPDATE_MEMBER': 'Update Details'
+        };
+
+        const typeLabel = typeLabels[r.request_type] || r.request_type;
+
+        // Details summary
+        let detailsHtml = '';
+        if (r.request_type === 'ADD_MEMBER') {
+          const req = r.requested_data || {};
+          detailsHtml = `
+            <div class="text-xs text-slate-700 mt-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
+              <span class="font-bold">Requested Candidate:</span> ${escapeHtml(req.name)} (${escapeHtml(req.email)}) • Phone: ${escapeHtml(req.phone)} • ${escapeHtml(req.college)} (${escapeHtml(req.department || '')})
+            </div>
+          `;
+        } else if (r.request_type === 'REMOVE_MEMBER') {
+          const req = r.requested_data || {};
+          detailsHtml = `
+            <div class="text-xs text-slate-700 mt-2 bg-rose-50/50 p-2.5 rounded-lg border border-rose-100">
+              <span class="font-bold text-rose-800">Target Teammate:</span> ${escapeHtml(r.target_member_name || 'Member')} 
+              <span class="text-slate-500">• Reason: ${escapeHtml(req.reason || 'Not specified')}</span>
+            </div>
+          `;
+        } else if (r.request_type === 'UPDATE_MEMBER') {
+          const req = r.requested_data || {};
+          const cur = r.current_data || {};
+          detailsHtml = `
+            <div class="text-xs text-slate-700 mt-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80 space-y-1">
+              <span class="font-bold text-slate-900">Target: ${escapeHtml(r.target_member_name || 'Member')}</span>
+              <div class="grid grid-cols-2 gap-2 text-[11px] font-mono mt-1">
+                <div class="text-slate-500">Current: ${escapeHtml(cur.phone || '')} | ${escapeHtml(cur.college || '')}</div>
+                <div class="text-blue-700 font-semibold">Requested: ${escapeHtml(req.phone || '')} | ${escapeHtml(req.college || '')}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        let adminDecisionHtml = '';
+        if (r.status !== 'PENDING') {
+          adminDecisionHtml = `
+            <div class="mt-2.5 pt-2 border-t border-slate-100 text-xs flex flex-wrap items-center justify-between text-slate-600">
+              <div>
+                <span class="font-semibold text-slate-800">Decision by ${escapeHtml(r.reviewed_by || 'Admin')}:</span> 
+                <span>${escapeHtml(r.admin_notes || 'No review notes provided.')}</span>
+              </div>
+              <span class="text-[11px] font-mono text-slate-400">${r.reviewed_at ? new Date(r.reviewed_at).toLocaleString() : ''}</span>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-white shadow-xs space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md font-mono text-xs font-bold bg-slate-100 text-slate-800">#REQ-${r.id}</span>
+                <span class="font-bold text-slate-900 text-sm">${typeLabel}</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 ${badgeClass}">
+                <i class="fas ${icon}"></i>
+                <span>${r.status}</span>
+              </span>
+            </div>
+
+            <div class="text-[11px] text-slate-500 font-mono">
+              Submitted by <b class="text-slate-700">${escapeHtml(r.requester_name)}</b> (${escapeHtml(r.requester_role)}) on ${new Date(r.created_at).toLocaleString()}
+            </div>
+
+            ${detailsHtml}
+            ${adminDecisionHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterRequestsList(status) {
+      state.currentFilter = status;
+      const btns = ['ALL', 'PENDING', 'APPROVED', 'REJECTED'];
+      btns.forEach(b => {
+        const el = document.getElementById(`rf-${b.toLowerCase()}`);
+        if (el) {
+          if (b === status) {
+            el.className = 'px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-xs';
+          } else {
+            el.className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900';
+          }
+        }
+      });
+      renderRequestsList();
+    }
+
+    // Render Printable Dossier
+    function renderPrintableDossier() {
+      const { team, members } = state;
+      if (!team) return;
+
+      document.getElementById('print-team-id').textContent = team.team_id || 'XCTF-26-0000';
+      document.getElementById('print-team-name').textContent = team.name || 'Team';
+      const isOffline = (team.participation_type === 'offline') || (team.event && team.event.toLowerCase().includes('offline'));
+      document.getElementById('print-track').textContent = isOffline ? 'National Offline (Chennai)' : 'International Online';
+      document.getElementById('print-status').textContent = team.payment_verified === 1 ? 'CONFIRMED' : 'REGISTERED';
+
+      const tbody = document.getElementById('print-members-table-body');
+      tbody.innerHTML = members.map((m, i) => `
+        <tr>
+          <td class="p-2 border-r border-slate-300 font-bold">${i + 1}</td>
+          <td class="p-2 border-r border-slate-300 font-bold ${m.role === 'LEADER' ? 'text-emerald-800' : 'text-slate-700'}">${escapeHtml(m.role || 'MEMBER')}</td>
+          <td class="p-2 border-r border-slate-300 font-semibold">${escapeHtml(m.name)}</td>
+          <td class="p-2 border-r border-slate-300">${escapeHtml(m.email)}</td>
+          <td class="p-2 border-r border-slate-300">${escapeHtml(m.phone || '—')}</td>
+          <td class="p-2">${escapeHtml(m.college || '—')}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Modal Operations
+    function openAddMemberModal() {
+      if (state.members.length >= state.allowedCapacity) {
+        showToast('Team capacity limit of 4 members reached.', 'error');
+        return;
+      }
+      openModal('modal-add-member');
+    }
+
+    async function submitAddMemberRequest(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submit-add-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      const payload = {
+        name: document.getElementById('add-mem-name').value.trim(),
+        email: document.getElementById('add-mem-email').value.trim(),
+        phone: document.getElementById('add-mem-phone').value.trim(),
+        college: document.getElementById('add-mem-college').value.trim(),
+        department: document.getElementById('add-mem-dept').value.trim(),
+        year: document.getElementById('add-mem-year').value,
+        country: document.getElementById('add-mem-country').value.trim(),
+        age: parseInt(document.getElementById('add-mem-age').value) || 20
+      };
+
+      try {
+        const res = await fetch('/api/portal/change-requests', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${state.token}`
+          },
+          body: JSON.stringify({
+            requestType: 'ADD_MEMBER',
+            data: payload
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Failed to submit add member request.');
+
+        showToast(data.message || 'Request submitted successfully!', 'success');
+        closeModal('modal-add-member');
+        document.getElementById('form-add-member').reset();
+        await fetchDashboardData();
+        switchTab('requests');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit for Approval';
+      }
+    }
+
+    function openEditMemberModal(memberId) {
+      const target = state.members.find(m => m.id === memberId);
+      if (!target) return;
+
+      document.getElementById('edit-mem-id').value = target.id;
+      document.getElementById('edit-target-label').textContent = `${target.name} (${target.role})`;
+      document.getElementById('edit-mem-name').value = target.name || '';
+      document.getElementById('edit-mem-phone').value = target.phone || '';
+      document.getElementById('edit-mem-whatsapp').value = target.whatsapp || target.phone || '';
+      document.getElementById('edit-mem-college').value = target.college || '';
+      document.getElementById('edit-mem-dept').value = target.department || '';
+      document.getElementById('edit-mem-year').value = target.year || '';
+
+      openModal('modal-edit-member');
+    }
+
+    async function submitEditMemberRequest(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submit-edit-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      const targetMemberId = document.getElementById('edit-mem-id').value;
+      const payload = {
+        name: document.getElementById('edit-mem-name').value.trim(),
+        phone: document.getElementById('edit-mem-phone').value.trim(),
+        whatsapp: document.getElementById('edit-mem-whatsapp').value.trim(),
+        college: document.getElementById('edit-mem-college').value.trim(),
+        department: document.getElementById('edit-mem-dept').value.trim(),
+        year: document.getElementById('edit-mem-year').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/portal/change-requests', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${state.token}`
+          },
+          body: JSON.stringify({
+            requestType: 'UPDATE_MEMBER',
+            targetMemberId,
+            data: payload
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Failed to submit correction request.');
+
+        showToast(data.message || 'Correction request submitted for admin review.', 'success');
+        closeModal('modal-edit-member');
+        await fetchDashboardData();
+        switchTab('requests');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Correction Request';
+      }
+    }
+
+    function openRemoveMemberModal(memberId, memberName) {
+      document.getElementById('remove-mem-id').value = memberId;
+      document.getElementById('remove-mem-name').textContent = memberName;
+      document.getElementById('remove-mem-reason').value = '';
+      openModal('modal-remove-member');
+    }
+
+    async function submitRemoveMemberRequest() {
+      const submitBtn = document.getElementById('submit-remove-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      const targetMemberId = document.getElementById('remove-mem-id').value;
+      const reason = document.getElementById('remove-mem-reason').value.trim();
+
+      try {
+        const res = await fetch('/api/portal/change-requests', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${state.token}`
+          },
+          body: JSON.stringify({
+            requestType: 'REMOVE_MEMBER',
+            targetMemberId,
+            data: { reason: reason || 'Removal requested by Team Leader' }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Failed to submit removal request.');
+
+        showToast(data.message || 'Removal request submitted for admin review.', 'success');
+        closeModal('modal-remove-member');
+        await fetchDashboardData();
+        switchTab('requests');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Removal Request';
+      }
+    }
+
+    // Helper: Escape HTML
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>

@@ -4,26 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registration | XPLOITX 2027 - International 24-Hour Cybersecurity CTF</title>
+    <title>Registration | XPLOITX 2.0 - International 24-Hour Cybersecurity CTF</title>
     <meta name="description" content="Register your team for XPLOITX 2027, International 24-Hour Cybersecurity Capture The Flag competition at Prathyusha Engineering College in February 2027.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <link rel="stylesheet" href="styles.css?v=3.6">
-    <link rel="stylesheet" href="register.css?v=2.6">
+    <link rel="stylesheet" href="styles.css?v=3.7">
+    <link rel="stylesheet" href="register.css?v=3.0">
     <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
     <link rel="apple-touch-icon" href="Favicon.jpeg">
-  <script src="tailwind.min.js"></script>
+    <script src="tailwind.min.js"></script>
 </head>
 
-<body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
+<body class="reg-page-body antialiased selection:bg-xGreen selection:text-slate-950 relative">
 
-            <!-- TOP INSTITUTIONAL COLLEGE HEADER (CLEAN SWISS LIGHT 3-TIER ARCHITECTURE) -->
+  <!-- ==================== TOP INSTITUTIONAL COLLEGE HEADER (3-TIER ARCHITECTURE) ==================== -->
   <header class="swiss-institutional-header" role="banner">
     <!-- Tier 1: College Branding Strip -->
     <div class="swiss-college-branding">
@@ -81,7 +79,7 @@
     </div>
   </header>
 
-  <!-- SWISS LIGHT TOP NAVIGATION (RESPONSIVE WHITE NAVBAR) -->
+  <!-- ==================== SWISS LIGHT TOP NAVIGATION (RESPONSIVE WHITE NAVBAR) ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.05)] py-2 sm:py-3 px-3 sm:px-8">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       <!-- Left: XPLOITX Logo -->
@@ -89,7 +87,7 @@
         <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
       </a>
 
-            <!-- Center: Navigation Links to Separate Pages (Desktop) -->
+      <!-- Center: Navigation Links to Separate Pages (Desktop) -->
       <nav class="hidden lg:flex items-center bg-slate-50 border border-slate-200/90 rounded-full px-6 py-2 space-x-5 text-[13.5px] font-semibold text-slate-700" id="desktop-navbar-links" aria-label="Main Navigation">
         <a href="index.html" class="swiss-nav-pill">Home<span class="nav-active-indicator"></span></a>
         <a href="about.html" class="swiss-nav-pill">About<span class="nav-active-indicator"></span></a>
@@ -101,12 +99,9 @@
         <a href="faq.html" class="swiss-nav-pill">FAQ<span class="nav-active-indicator"></span></a>
       </nav>
 
-      <!-- Right: Login, Register, & Mobile Hamburger -->
+      <!-- Right: Register & Mobile Hamburger -->
       <div class="flex items-center space-x-2 sm:space-x-3">
-        <a href="attendance.html" class="hidden sm:inline-flex px-4 sm:px-5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm transition shadow-sm">
-          Login
-        </a>
-        <a href="register.html" class="hidden sm:inline-flex px-4 sm:px-6 py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)]">
+        <a href="register.html" class="inline-flex px-3.5 sm:px-6 py-1.5 sm:py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)] flex-shrink-0">
           Register
         </a>
         <!-- Mobile Hamburger Button -->
@@ -160,636 +155,806 @@
       </div>
 
       <div class="pt-5 border-t border-slate-100 space-y-2">
-        <a href="attendance.html" class="block w-full py-2.5 text-center rounded-xl border border-slate-300 font-semibold text-slate-800 text-xs sm:text-sm hover:bg-slate-50 transition">
-          Team Portal Login
-        </a>
-        <a href="register.html" class="block w-full py-2.5 text-center rounded-xl bg-xGreen font-bold text-slate-950 text-xs sm:text-sm shadow-[0_4px_16px_rgba(0,230,118,0.35)] hover:bg-xGreenDark transition">
+        <a href="register.html" class="block w-full py-2.5 text-center rounded-xl bg-[#36F58B] font-bold text-slate-950 text-xs sm:text-sm shadow-[0_4px_16px_rgba(54,245,139,0.35)] hover:bg-[#2ED878] transition">
           Register Now →
         </a>
       </div>
     </div>
   </div>
 
-    <div class="registration-wrapper">
+  <!-- ==================== CENTRED HERO SECTION ==================== -->
+  <section class="reg-hero" aria-label="Registration Introduction">
+    <div class="max-w-4xl mx-auto">
+      <div class="reg-pill-tag">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>24-HOUR • INTERNATIONAL • HYBRID • CAPTURE THE FLAG</span>
+      </div>
+      <h1 class="reg-hero-title">
+        <span class="title-black">REGISTER</span> <span class="title-green">FOR THE BATTLE</span>
+      </h1>
+      <p class="reg-hero-subtitle">
+        Join the 24-hour international hybrid CTF and put your skills to the test. Solve. Exploit. Capture. Conquer.
+      </p>
+    </div>
+  </section>
 
-        
-        <div class="hud-hero-brand">
-            <div class="hero-logo-container">
-                <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="hud-main-logo">
-            </div>
-            <div class="hud-event-subtitle">
-                24-HOUR INTERNATIONAL HYBRID CYBERSECURITY CTF
-            </div>
-        </div>
+  <!-- ==================== MAIN REGISTRATION LAYOUT ==================== -->
+  <main class="reg-main-container">
 
-        
-        <main class="hud-main-grid">
-            
-            
-            <aside class="hud-col hud-col-left">
-                
-                
-                <div class="hud-card mission-status-card">
-                    <div class="hud-card-corner top-left"></div>
-                    <div class="hud-card-corner top-right"></div>
-                    <div class="hud-card-corner bottom-left"></div>
-                    <div class="hud-card-corner bottom-right"></div>
-                    
-                    <h3 class="hud-card-title"><i class="fas fa-crosshairs"></i> MISSION BRIEF</h3>
-                    
-                    <div class="mission-item">
-                        <div class="mission-key">TARGET</div>
-                        <div class="mission-val">24-HOUR HYBRID CTF</div>
-                    </div>
-                    
-                    <div class="mission-item">
-                        <div class="mission-key">DURATION</div>
-                        <div class="mission-val">24 HOURS CTF</div>
-                    </div>
-
-                    <div class="mission-item">
-                        <div class="mission-key">ARENA</div>
-                        <div class="mission-val text-gold">ONLINE + PEC CHENNAI</div>
-                    </div>
-                    
-                    <div class="mission-item">
-                        <div class="mission-key">OBJECTIVE</div>
-                        <div class="mission-val text-green">SOLVE. EXPLOIT. CAPTURE. CONQUER.</div>
-                    </div>
-
-                    
-                    <div class="hazard-stripe-bar"></div>
-                </div>
-
-                
-                <div class="hud-card fee-summary-card">
-                    <div class="hud-card-corner top-left"></div>
-                    <div class="hud-card-corner top-right"></div>
-                    <div class="hud-card-corner bottom-left"></div>
-                    <div class="hud-card-corner bottom-right"></div>
-
-                    <h4 class="hud-card-title" style="font-size: 0.9rem; margin-bottom: 10px;"><i class="fas fa-calculator"></i> TICKET SUMMARY</h4>
-                    <div class="fee-row">
-                        <span id="summary-fee-label">EARLY BIRD FEE:</span>
-                        <strong class="text-green"><span id="summary-per-head-fee">₹150</span> <span id="summary-fee-note" style="font-size: 0.72rem; color: var(--doom-gold); font-weight: normal;"></span></strong>
-                    </div>
-                    <div class="fee-row">
-                        <span>ACTIVE MEMBERS:</span>
-                        <strong id="summary-member-count" class="text-gold">1</strong>
-                    </div>
-                    <div class="fee-divider"></div>
-                    <div class="fee-row total-row">
-                        <span>TOTAL PAYABLE:</span>
-                        <strong id="summary-total-fee" class="text-green">₹150</strong>
-                    </div>
-                </div>
-
-            </aside>
-
-            
-            <div class="hud-col hud-col-center">
-                <div class="hud-card registration-form-card">
-                    <div class="hud-card-corner top-left"></div>
-                    <div class="hud-card-corner top-right"></div>
-                    <div class="hud-card-corner bottom-left"></div>
-                    <div class="hud-card-corner bottom-right"></div>
-
-                    <h2 class="form-main-heading">TEAM REGISTRATION</h2>
-
-                    
-                    <div class="form-step-tracker">
-                        <div class="step-item active">
-                            <span class="step-num">1</span>
-                            <span class="step-text">TEAM INFO</span>
-                        </div>
-                        <div class="step-line active"></div>
-                        <div class="step-item active">
-                            <span class="step-num">2</span>
-                            <span class="step-text">LEADER</span>
-                        </div>
-                        <div class="step-line active"></div>
-                        <div class="step-item active">
-                            <span class="step-num">3</span>
-                            <span class="step-text">MEMBERS</span>
-                        </div>
-                        <div class="step-line active"></div>
-                        <div class="step-item active">
-                            <span class="step-num">4</span>
-                            <span class="step-text">PAYMENT</span>
-                        </div>
-                    </div>
-
-                    
-                    <form id="ctf-registration-form" enctype="multipart/form-data" novalidate>
-                        
-                        
-                        <div class="form-section-block">
-                            <div class="section-badge-title">
-                                <i class="fas fa-users-cog"></i> TEAM DETAILS
-                            </div>
-
-                            <div class="form-row-2col">
-                                
-                                <div class="form-group-hud">
-                                    <label for="teamName" class="form-label-hud">
-                                        <i class="fas fa-users form-icon-hud"></i> TEAM NAME <span class="req">*</span>
-                                    </label>
-                                    <div class="input-wrapper-hud">
-                                        <input type="text" id="teamName" name="teamName" placeholder="e.g. CyberDoomsday" required autocomplete="off">
-                                    </div>
-                                </div>
-
-                                
-                                <div class="form-group-hud">
-                                    <label for="eventName" class="form-label-hud">
-                                        <i class="fas fa-flag form-icon-hud"></i> EVENT FORMAT <span class="req">*</span>
-                                    </label>
-                                    <div class="input-wrapper-hud">
-                                        <input type="text" id="eventName" name="event" value="XPLOITX 2027 - International Hybrid CTF" readonly class="readonly-input">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        
-                        <div class="form-section-block">
-                            <div class="section-badge-title">
-                                <i class="fas fa-user-shield"></i> 01 // TEAM LEADER (PRIMARY CONTACT)
-                            </div>
-
-                            <div class="form-row-2col">
-                                
-                                <div class="form-group-hud">
-                                    <label for="leaderName" class="form-label-hud">
-                                        <i class="fas fa-user form-icon-hud"></i> FULL NAME <span class="req">*</span>
-                                    </label>
-                                    <div class="input-wrapper-hud">
-                                        <input type="text" id="leaderName" placeholder="Leader full name" required autocomplete="off">
-                                    </div>
-                                </div>
-
-                                
-                                <div class="form-group-hud">
-                                    <label for="leaderAge" class="form-label-hud">
-                                        <i class="fas fa-birthday-cake form-icon-hud"></i> AGE <span class="req">*</span>
-                                    </label>
-                                    <div class="input-wrapper-hud">
-                                        <input type="text" id="leaderAge" placeholder="e.g. 20" inputmode="numeric" maxlength="2" required autocomplete="off">
-                                    </div>
-                                </div>
-                            </div>
-
-                            
-                            <div class="form-group-hud">
-                                <label for="leaderEmail" class="form-label-hud">
-                                    <i class="fas fa-envelope form-icon-hud"></i> EMAIL ADDRESS <span class="req">*</span>
-                                </label>
-                                <div class="input-otp-group">
-                                    <div class="input-wrapper-hud" style="flex-grow: 1;">
-                                        <input type="email" id="leaderEmail" placeholder="Leader email (used for communications)" required autocomplete="off">
-                                    </div>
-                                    <button type="button" id="btn-send-otp" class="btn-otp-action">
-                                        <i class="fas fa-paper-plane"></i> SEND OTP
-                                    </button>
-                                </div>
-                                <div id="otp-feedback-outer" class="otp-feedback-msg" style="margin-top: 6px;"></div>
-                            </div>
-
-                            
-                            <div class="otp-verification-box" id="otp-box" style="display: none;">
-                                <div class="otp-instruction">
-                                    <i class="fas fa-info-circle text-green"></i> Enter the OTP send to your mail
-                                </div>
-                                <div class="input-otp-group">
-                                    <div class="input-wrapper-hud" style="max-width: 200px;">
-                                        <input type="text" id="otpCode" placeholder="6-digit OTP" inputmode="numeric" maxlength="6" autocomplete="off">
-                                    </div>
-                                    <button type="button" id="btn-verify-otp" class="btn-otp-action btn-verify">
-                                        <i class="fas fa-check"></i> VERIFY CODE
-                                    </button>
-                                </div>
-                                <div id="otp-feedback" class="otp-feedback-msg"></div>
-                            </div>
-
-                            <div class="form-row-2col">
-                                
-                                <div class="form-group-hud">
-                                    <label for="leaderPhone" class="form-label-hud">
-                                        <i class="fas fa-phone form-icon-hud"></i> PHONE NUMBER <span class="req">*</span>
-                                    </label>
-                                    <div class="input-wrapper-hud">
-                                        <input type="tel" id="leaderPhone" placeholder="10-digit mobile number" inputmode="numeric" maxlength="10" required autocomplete="off">
-                                    </div>
-                                </div>
-
-                                
-                                <div class="form-group-hud">
-                                    <label for="leaderWhatsapp" class="form-label-hud">
-                                        <i class="fab fa-whatsapp form-icon-hud" style="color: #25d366;"></i> WHATSAPP NUMBER <span class="req">*</span>
-                                    </label>
-                                    <div class="input-wrapper-hud">
-                                        <input type="tel" id="leaderWhatsapp" placeholder="10-digit WhatsApp number" inputmode="numeric" maxlength="10" required autocomplete="off">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="form-row-2col">
-                                
-                                <div class="form-group-hud">
-                                    <label for="leaderCollege" class="form-label-hud">
-                                        <i class="fas fa-university form-icon-hud"></i> COLLEGE / INSTITUTION <span class="req">*</span>
-                                    </label>
-                                    <div class="input-wrapper-hud">
-                                        <input type="text" id="leaderCollege" placeholder="Your college name" required autocomplete="off">
-                                    </div>
-                                </div>
-
-                                
-                                <div class="form-group-hud">
-                                    <label for="leaderDistrict" class="form-label-hud">
-                                        <i class="fas fa-map-marker-alt form-icon-hud"></i> DISTRICT / DEPARTMENT <span class="req">*</span>
-                                    </label>
-                                    <div class="input-wrapper-hud">
-                                        <input type="text" id="leaderDistrict" placeholder="e.g. Chennai / Cyber Security" required autocomplete="off">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        
-                        <div class="form-section-block">
-                            <div class="section-badge-title-between">
-                                <span><i class="fas fa-user-plus"></i> ADDITIONAL SQUAD MEMBERS <span style="font-size: 0.72rem; color: var(--neon-gold); font-weight: normal;">(OPTIONAL • 1 TO 4 MEMBERS)</span></span>
-                                <button type="button" id="btn-add-member" class="btn-add-member-hud">
-                                    <i class="fas fa-plus"></i> ADD MEMBER (<span id="member-slot-count">1</span>/4)
-                                </button>
-                            </div>
-
-                            
-                            <div id="additional-members-container" class="additional-members-list">
-                                
-                            </div>
-                        </div>
-
-                        
-                        <div class="form-section-block payment-section-block">
-                            <div class="section-badge-title">
-                                <i class="fas fa-credit-card"></i> PAYMENT VERIFICATION (<span id="payment-fee-badge">EARLY BIRD: ₹150 / HEAD</span>)
-                            </div>
-
-                            <div class="payment-grid-hud">
-                                
-                                <div class="payment-qr-box">
-                                    <a id="qr-code-link" href="upi://pay?pa=8122079494@pthdfc&pn=XploitX%202027%20CTF%20Registration&am=150&cu=INR" title="Click or Tap to open UPI App directly" style="display: inline-block; cursor: pointer;">
-                                         <div class="qr-code-wrapper">
-                                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&ecc=H&data=upi%3A%2F%2Fpay%3Fpa%3D8122079494%40pthdfc%26pn%3DXploitX%25202027%2520CTF%2520Registration%26am%3D150%26cu%3DINR" id="qr-code-img" alt="Scan or Click to Pay" class="payment-qr-display">
-                                            <div class="qr-center-logo">
-                                                <img src="xploitx_logo.png" alt="XploitX" class="qr-center-logo-img">
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <div class="amount-payable-badge">
-                                        AMOUNT: <strong id="payment-amount-display" class="text-gold">₹150</strong>
-                                    </div>
-                                    <a id="btn-pay-upi" href="upi://pay?pa=8122079494@pthdfc&pn=XploitX%202027%20CTF%20Registration&am=150&cu=INR" class="btn-pay-upi-hud" style="margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 8px 10px; background: linear-gradient(135deg, rgba(0,255,102,0.2), rgba(0,180,216,0.2)); border: 1px solid var(--border-green); color: #00ff66; font-family: var(--font-mono); font-size: 0.78rem; font-weight: bold; border-radius: 4px; text-decoration: none; transition: all 0.25s ease;">
-                                        <i class="fas fa-mobile-alt"></i> PAY VIA UPI APP
-                                    </a>
-                                </div>
-
-                                
-                                <div class="payment-inputs-col">
-                                    
-                                    <div class="form-group-hud">
-                                        <label for="utrNumber" class="form-label-hud">
-                                            <i class="fas fa-receipt form-icon-hud"></i> UTR ID <span class="req">*</span>
-                                        </label>
-                                        <div class="input-wrapper-hud">
-                                            <input type="text" id="utrNumber" name="utrNumber" placeholder="Enter UTR ID" inputmode="numeric" maxlength="30" required autocomplete="off">
-                                        </div>
-                                    </div>
-
-                                    
-                                    <div class="form-group-hud" style="margin-top: 16px;">
-                                        <label class="form-label-hud">
-                                            <i class="fas fa-file-upload form-icon-hud"></i> PAYMENT SCREENSHOT <span class="req">*</span>
-                                            <span style="font-size: 0.76rem; color: var(--doom-gold); font-weight: normal; margin-left: auto;">(&lt; 3 MB | JPG, JPEG, PNG)</span>
-                                        </label>
-                                        <div class="input-wrapper-hud">
-                                            
-                                            <input type="file" id="paymentProof" name="paymentProof" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required style="display: none;">
-
-                                            
-                                            <label for="paymentProof" class="hud-file-dropzone" id="hud-file-dropzone">
-                                                <div class="dropzone-corners">
-                                                    <span class="corner top-left"></span>
-                                                    <span class="corner top-right"></span>
-                                                    <span class="corner bottom-left"></span>
-                                                    <span class="corner bottom-right"></span>
-                                                </div>
-
-                                                
-                                                <div class="dropzone-default-content" id="dropzone-default">
-                                                    <div class="dropzone-icon-ring">
-                                                        <i class="fas fa-cloud-upload-alt"></i>
-                                                    </div>
-                                                    <div class="dropzone-text-primary">CHOOSE SCREENSHOT OR DRAG &amp; DROP HERE</div>
-                                                    <div class="dropzone-text-sub">SUPPORTED FORMATS: JPG, JPEG, PNG | MAX SIZE: 3 MB</div>
-                                                    <span class="btn-browse-hud">[ SELECT FILE ]</span>
-                                                </div>
-
-                                                
-                                                <div class="dropzone-preview-content" id="dropzone-preview" style="display: none;">
-                                                    <div class="preview-thumbnail-wrapper">
-                                                        <img id="preview-thumbnail-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Payment Screenshot Preview">
-                                                    </div>
-                                                    <div class="preview-info-col">
-                                                        <div class="preview-badge-status"><i class="fas fa-check-circle"></i> SCREENSHOT ATTACHED</div>
-                                                        <div class="preview-filename" id="preview-filename">screenshot.png</div>
-                                                        <div class="preview-filesize" id="preview-filesize">0 KB / 1.00 MB</div>
-                                                    </div>
-                                                    <button type="button" class="btn-remove-file" id="btn-remove-file" title="Remove Screenshot">
-                                                        <i class="fas fa-trash-alt"></i> REMOVE
-                                                    </button>
-                                                </div>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- MISSION READINESS & CAPTCHA UNLOCK STATUS -->
-                        <div class="form-section-block" id="mission-readiness-block" style="background: rgba(4, 12, 28, 0.7); border: 1px dashed rgba(255, 215, 0, 0.4); padding: 14px 18px; border-radius: 6px; margin-bottom: 20px; transition: all 0.3s ease;">
-                            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 8px;">
-                                <div style="font-family: var(--font-mono); font-size: 0.86rem; font-weight: 800; color: #ffd700; display: flex; align-items: center; gap: 8px;">
-                                    <i class="fas fa-tasks text-gold"></i>
-                                    <span id="readiness-title">REGISTRATION CHECKLIST (COMPLETE TO UNLOCK CAPTCHA)</span>
-                                </div>
-                                <div id="readiness-badge" style="font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 3px; background: rgba(255, 71, 87, 0.15); border: 1px solid #ff4757; color: #ff4757;">
-                                    PENDING REQUIREMENTS
-                                </div>
-                            </div>
-                            <div id="readiness-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px; font-family: var(--font-mono); font-size: 0.78rem;">
-                                <!-- Items rendered dynamically by register.js -->
-                            </div>
-                        </div>
-
-                        <!-- CAPTCHA VERIFICATION BLOCK (Revealed when all details are complete) -->
-                        <div class="form-section-block captcha-section-block" id="captcha-section-block" style="display: none; animation: fadeIn 0.4s ease;">
-                            <div class="section-badge-title">
-                                <i class="fas fa-shield-alt"></i> CAPTCHA VERIFICATION <span class="req">*</span>
-                            </div>
-
-                            <div class="captcha-container-hud" style="margin-top: 14px; display: flex; flex-direction: column; gap: 14px;">
-                                
-                                <div id="robot-check-card" class="robot-check-box-hud" style="background: rgba(0, 255, 102, 0.08); border: 1px dashed var(--doom-green); padding: 14px 18px; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; transition: all 0.3s ease;">
-                                    <div style="display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 0.92rem; font-weight: 700; color: #00ff66;">
-                                        <i class="fas fa-user-check" style="font-size: 1.1rem; color: #00ff66;"></i>
-                                        <span>AUTOMATIC ROBOT VERIFICATION: HUMAN DETECTED ✓</span>
-                                    </div>
-                                    <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #00ff66; display: flex; align-items: center; gap: 6px;">
-                                        <i class="fas fa-check-circle"></i> VERIFIED HUMAN • CAPTCHA UNLOCKED
-                                    </div>
-                                </div>
-
-                                
-                                <div style="display: flex; flex-direction: column; gap: 14px; padding: 16px; background: rgba(0, 20, 10, 0.4); border: 1px solid rgba(0, 255, 102, 0.25); border-radius: 6px;">
-                                    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-                                        
-                                        <div class="captcha-box" id="captchaBox" style="background: rgba(0, 20, 10, 0.9); border: 1.5px dashed var(--doom-green); padding: 10px 22px; border-radius: 6px; font-family: 'Share Tech Mono', monospace; font-size: 1.4rem; font-weight: 900; color: #00ff66; letter-spacing: 5px; text-shadow: 0 0 12px var(--doom-green-glow); display: inline-flex; align-items: center; justify-content: center; user-select: none; box-shadow: inset 0 0 15px rgba(0, 255, 102, 0.15);">
-                                            <span id="captchaCodeDisplay">XXXXXX</span>
-                                        </div>
-
-                                        <button type="button" id="btnRefreshCaptcha" class="btn-refresh-captcha" style="background: rgba(255, 215, 0, 0.1); border: 1px solid var(--doom-gold); color: #ffd700; padding: 10px 16px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; letter-spacing: 1px; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s ease;">
-                                            <i class="fas fa-sync-alt"></i> REFRESH CAPTCHA
-                                        </button>
-                                    </div>
-
-                                    <div class="form-group-hud" style="max-width: 380px; margin-bottom: 0;">
-                                        <label for="captchaInput" class="form-label-hud">
-                                            <i class="fas fa-keyboard form-icon-hud"></i> ENTER CAPTCHA CODE <span class="req">*</span>
-                                        </label>
-                                        <div class="input-wrapper-hud">
-                                            <input type="text" id="captchaInput" placeholder="Enter the code shown above" maxlength="6" autocomplete="off" required style="letter-spacing: 3px; text-transform: uppercase; font-weight: 700; font-family: 'Share Tech Mono', monospace;">
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div id="captchaStatusMessage" style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: #ff4757; display: flex; align-items: center; gap: 8px; transition: all 0.25s ease;">
-                                    <i class="fas fa-lock" id="captchaStatusIcon"></i> <span id="captchaStatusText">VERIFY CAPTCHA CODE TO UNLOCK SUBMIT BUTTON</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        
-                        <div class="form-action-hud">
-                            <button type="submit" class="hud-register-btn" id="submit-btn" disabled style="opacity: 0.4; cursor: not-allowed; filter: grayscale(0.8);">
-                                <span class="btn-glow-layer"></span>
-                                <span class="btn-text">SUBMIT REGISTRATION</span>
-                                <i class="fas fa-arrow-right btn-arrow-icon"></i>
-                            </button>
-                        </div>
-
-                    </form>
-                </div>
-            </div>
-
-            
-            <aside class="hud-col hud-col-right">
-
-                
-                <div class="hud-card event-details-card">
-                    <div class="hud-card-corner top-left"></div>
-                    <div class="hud-card-corner top-right"></div>
-                    <div class="hud-card-corner bottom-left"></div>
-                    <div class="hud-card-corner bottom-right"></div>
-
-                    <h3 class="hud-card-title"><i class="fas fa-info-circle"></i> EVENT INTEL</h3>
-
-                    
-                    <div class="event-meta-row">
-                        <div class="meta-icon-box">
-                            <i class="fas fa-calendar-alt"></i>
-                        </div>
-                        <div class="meta-text-box">
-                            <div class="meta-label">EVENT DATE</div>
-                            <div class="meta-value">FEBRUARY 2027</div>
-                        </div>
-                    </div>
-
-                    
-                    <div class="event-meta-row">
-                        <div class="meta-icon-box text-gold">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div class="meta-text-box">
-                            <div class="meta-label">MODE</div>
-                            <div class="meta-value text-gold">OFFLINE (IN-PERSON)</div>
-                        </div>
-                    </div>
-
-                    
-                    <div class="event-meta-row">
-                        <div class="meta-icon-box text-green">
-                            <i class="fas fa-ticket-alt"></i>
-                        </div>
-                        <div class="meta-text-box">
-                            <div class="meta-label">ENTRY FEE (EARLY BIRD)</div>
-                            <div class="meta-value text-green">₹150 / HEAD</div>
-                        </div>
-                    </div>
-
-                    
-                    <div class="event-meta-row">
-                        <div class="meta-icon-box text-green">
-                            <i class="fas fa-shield-alt"></i>
-                        </div>
-                        <div class="meta-text-box">
-                            <div class="meta-label">STATUS</div>
-                            <div class="meta-value text-green">REGISTRATION OPEN</div>
-                        </div>
-                    </div>
-
-                    <div class="event-meta-row">
-                        <div class="meta-icon-box text-gold">
-                            <i class="fas fa-hourglass-end"></i>
-                        </div>
-                        <div class="meta-text-box">
-                            <div class="meta-label">REGISTRATION DEADLINE</div>
-                            <div class="meta-value text-gold">FEBRUARY 2027</div>
-                        </div>
-                    </div>
-                </div>
-
-                
-                <div class="hud-card support-info-card" style="border: 1px solid rgba(0, 240, 255, 0.4); box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);">
-                    <div class="hud-card-corner top-left"></div>
-                    <div class="hud-card-corner top-right"></div>
-                    <div class="hud-card-corner bottom-left"></div>
-                    <div class="hud-card-corner bottom-right"></div>
-
-                    <h3 class="hud-card-title" style="font-size: 0.95rem; color: #00f0ff;"><i class="fas fa-headset text-cyan"></i> NEED ASSISTANCE?</h3>
-
-                    <div style="font-family: var(--font-mono); font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">
-                        Have queries regarding registration, payments, or event guidelines? Reach out directly to our student and faculty coordinators:
-                    </div>
-
-                    <a href="about.html" class="action-btn-hud action-btn-cyan" style="width: 100%; justify-content: center; text-decoration: none; padding: 12px 16px; font-size: 0.88rem; font-weight: bold; letter-spacing: 1px; display: inline-flex; align-items: center; gap: 10px; border-radius: 4px; box-shadow: 0 0 12px rgba(0, 240, 255, 0.3); transition: all 0.3s ease;">
-                        <i class="fas fa-address-book" style="font-size: 1.1rem;"></i> [ VIEW EVENT COORDINATORS ]
-                    </a>
-                </div>
-
-            </aside>
-
-        </main>
-
-        
-        <footer class="swiss-footer">
-            <div class="container">
-                <div class="swiss-footer-grid">
-                    <!-- Brand Column -->
-                    <div class="swiss-footer-brand">
-                        <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="swiss-footer-logo">
-                        <p class="swiss-footer-tagline">
-                            A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
-                        </p>
-                        <div class="swiss-social-icons">
-                            <a href="https://instagram.com/xploitxctf" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                            <a href="about.html" aria-label="About Us"><i class="fas fa-info-circle"></i></a>
-                            <a href="rules.html" aria-label="Rules"><i class="fas fa-gavel"></i></a>
-                            <a href="register.html" aria-label="Register"><i class="fas fa-user-plus"></i></a>
-                        </div>
-                    </div>
-
-                    <!-- Quick Links -->
-                    <div class="swiss-footer-links-col">
-                        <h4>Quick Links</h4>
-                        <ul>
-                            <li><a href="index.html">Home</a></li>
-                            <li><a href="about.html">About</a></li>
-                            <li><a href="challenges.html">Challenges</a></li>
-                            <li><a href="schedule.html">Schedule</a></li>
-                            <li><a href="rules.html">Rulebook</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- Community -->
-                    <div class="swiss-footer-links-col">
-                        <h4>Community</h4>
-                        <ul>
-                            <li><a href="gallery.html">Gallery</a></li>
-                            <li><a href="faq.html">FAQ</a></li>
-                            <li><a href="prizes.html">Prizes</a></li>
-                            <li><a href="register.html">Register</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- Organized By -->
-                    <div class="swiss-footer-org-col">
-                        <h4>Organized By</h4>
-                        <div class="swiss-org-card">
-                            <img src="PEC Logo.png" alt="Prathyusha Engineering College" class="swiss-org-logo">
-                            <div class="swiss-org-text">
-                                <strong>Department of Cyber Security</strong>
-                                <span>Prathyusha Engineering College</span>
-                                <span>Chennai, India</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="swiss-footer-bottom">
-                    <span>&copy; 2027 XPLOITX 2.0 • Department of Cyber Security • Prathyusha Engineering College. All rights reserved.</span>
-                    <div class="swiss-footer-bottom-links">
-                        <a href="rules.html">Rules of Engagement</a>
-                        <a href="rules.html">Code of Conduct</a>
-                        <a href="faq.html">FAQ</a>
-                    </div>
-                </div>
-            </div>
-        </footer>
-
+    <!-- System Alert Banner for Feedback -->
+    <div id="reg-alert-banner" class="reg-alert-banner" role="alert">
+      <i id="reg-alert-icon" class="fas fa-exclamation-circle text-lg"></i>
+      <span id="reg-alert-text"></span>
     </div>
 
-    
-    <div class="hud-modal-overlay" id="success-modal">
-        <div class="hud-modal-card">
-            <div class="modal-icon-glow">
-                <i class="fas fa-check-circle"></i>
-            </div>
-            <h3 class="modal-title">MISSION REGISTRATION CONFIRMED</h3>
-            <p class="modal-msg">Your strike team <strong id="modal-team-name" class="text-green"></strong> is now enrolled for <strong>XPLOITX 2027</strong> in February 2027.</p>
-            <div class="modal-details-hud">
-                <div><span>TEAM ID:</span> <strong id="modal-team-id" class="text-gold">XCTF-27-0001</strong></div>
-                <div><span>TEAM LEADER:</span> <strong id="modal-leader-name"></strong></div>
-                <div><span>LEADER EMAIL:</span> <strong id="modal-email"></strong></div>
-                <div><span>MODE & VENUE:</span> <strong class="text-gold">OFFLINE @ Prathyusha Engineering College</strong></div>
-                <div><span>PAYMENT STATUS:</span> <strong class="text-green">VERIFIED (CONFIRMATION SENT TO EMAIL)</strong></div>
-            </div>
-            <div class="modal-actions">
-                <a href="index.html" class="btn-modal-return">[ RETURN TO BRIEFING ]</a>
-                <button type="button" class="btn-modal-close" onclick="closeModal()">[ CLOSE ]</button>
-            </div>
+    <!-- 4-STEP PROGRESS INDICATOR -->
+    <div class="reg-stepper-wrap" aria-label="Registration Steps">
+      <div class="reg-stepper-track">
+        <!-- Step 1 -->
+        <div class="reg-step-node active" id="step-node-1" onclick="navigateToStep(1)">
+          <div class="reg-step-circle" id="step-circle-1">1</div>
+          <span class="reg-step-label">Participation</span>
         </div>
+        <div class="reg-step-line" id="step-line-1"></div>
+
+        <!-- Step 2 -->
+        <div class="reg-step-node" id="step-node-2" onclick="navigateToStep(2)">
+          <div class="reg-step-circle" id="step-circle-2">2</div>
+          <span class="reg-step-label">Team Details</span>
+        </div>
+        <div class="reg-step-line" id="step-line-2"></div>
+
+        <!-- Step 3 -->
+        <div class="reg-step-node" id="step-node-3" onclick="navigateToStep(3)">
+          <div class="reg-step-circle" id="step-circle-3">3</div>
+          <span class="reg-step-label">Members</span>
+        </div>
+        <div class="reg-step-line" id="step-line-3"></div>
+
+        <!-- Step 4 -->
+        <div class="reg-step-node" id="step-node-4" onclick="navigateToStep(4)">
+          <div class="reg-step-circle" id="step-circle-4">4</div>
+          <span class="reg-step-label">Review</span>
+        </div>
+      </div>
     </div>
 
-    
-    <div class="hud-modal-overlay" id="custom-alert-modal">
-        <div class="hud-modal-card alert-modal-card">
-            <div class="modal-icon-glow alert-icon-glow" style="color: #ffd700; text-shadow: 0 0 25px rgba(255, 215, 0, 0.6);">
-                <i class="fas fa-exclamation-triangle" id="custom-alert-icon"></i>
-            </div>
-            <h3 class="modal-title" id="custom-alert-title" style="letter-spacing: 2px;">SYSTEM ALERT</h3>
-            <p class="modal-msg" id="custom-alert-msg" style="font-family: var(--font-body); font-weight: 600; line-height: 1.5; color: var(--text-muted);"></p>
-            <div class="modal-actions">
-                <button type="button" class="btn-modal-close" onclick="closeCustomAlert()" style="background: var(--neon-gold, #ffd700); color: #000; font-weight: 900; border: none; padding: 11px 28px;">[ ACKNOWLEDGE ]</button>
-            </div>
-        </div>
-    </div>
+    <!-- TWO-COLUMN GRID: LEFT = FORM (70%), RIGHT = INTEL (30%) -->
+    <div class="reg-grid-layout">
 
-    
-    <script src="script.js"></script>
-    <script src="register.js?v=2.7"></script>
+      <!-- LEFT COLUMN: REGISTRATION FORM WIZARD -->
+      <div class="reg-form-col">
+        <div class="reg-card">
+          <form id="ctf-registration-form" novalidate onsubmit="return false;">
+
+            <!-- ==================== STEP 1: PARTICIPATION SELECTOR ==================== -->
+            <div id="step-1-content" class="reg-step-pane">
+              <div class="reg-card-header">
+                <div>
+                  <div class="text-[11px] font-mono font-bold tracking-wider text-blue-600 uppercase mb-1">Step 1 of 4 • Track Selection</div>
+                  <h2 class="reg-card-title">
+                    <i class="fas fa-layer-group text-blue-600"></i> SELECT PARTICIPATION MODE
+                  </h2>
+                  <p class="reg-card-subtitle">Choose how your team will engage in the XPLOITX 2027 arena</p>
+                </div>
+              </div>
+
+              <!-- Two Selectable Mode Cards -->
+              <div class="part-selector-grid">
+                <!-- Card 1: International - Online -->
+                <div class="part-card online selected" id="part-card-online" tabindex="0" role="radio" aria-checked="true" onclick="selectParticipation('online')">
+                  <div class="part-card-top">
+                    <div class="flex items-center gap-2.5">
+                      <div class="part-icon-box">
+                        <i class="fas fa-globe-americas"></i>
+                      </div>
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold font-mono bg-blue-100 text-blue-700 border border-blue-200">
+                        100% ONLINE
+                      </span>
+                    </div>
+                    <div class="part-radio-indicator">
+                      <div class="part-radio-dot"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 class="part-card-title">International — Online</h3>
+                    <p class="part-card-desc">Participate from anywhere in the world. 24 hours of non-stop remote CTF.</p>
+                  </div>
+
+                  <!-- Ordered Quick Specs -->
+                  <div class="part-spec-box">
+                    <div class="part-spec-grid">
+                      <div class="part-spec-item">
+                        <span class="part-spec-label">Format</span>
+                        <span class="part-spec-val">100% Remote / Virtual</span>
+                      </div>
+                      <div class="part-spec-item">
+                        <span class="part-spec-label">Platform</span>
+                        <span class="part-spec-val">CTFd + Wireguard</span>
+                      </div>
+                      <div class="part-spec-item">
+                        <span class="part-spec-label">Eligibility</span>
+                        <span class="part-spec-val">Worldwide (Global Teams)</span>
+                      </div>
+                      <div class="part-spec-item">
+                        <span class="part-spec-label">Recognition</span>
+                        <span class="part-spec-val">Verified e-Certificate</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <ul class="part-card-perks">
+                    <li><i class="fas fa-check text-blue-500 text-xs"></i> 24-Hour continuous remote CTF access</li>
+                    <li><i class="fas fa-check text-blue-500 text-xs"></i> Global real-time scoreboard &amp; Discord</li>
+                    <li><i class="fas fa-check text-blue-500 text-xs"></i> International verified digital certificates</li>
+                  </ul>
+                </div>
+
+                <!-- Card 2: National - Offline • Chennai -->
+                <div class="part-card offline" id="part-card-offline" tabindex="0" role="radio" aria-checked="false" onclick="selectParticipation('offline')">
+                  <div class="part-card-top">
+                    <div class="flex items-center gap-2.5">
+                      <div class="part-icon-box">
+                        <i class="fas fa-building-columns"></i>
+                      </div>
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold font-mono bg-emerald-100 text-emerald-800 border border-emerald-200">
+                        ON-CAMPUS
+                      </span>
+                    </div>
+                    <div class="part-radio-indicator">
+                      <div class="part-radio-dot"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 class="part-card-title">National — Offline • Chennai</h3>
+                    <p class="part-card-desc">Participate on-campus at Prathyusha Engineering College, Chennai.</p>
+                  </div>
+
+                  <!-- Ordered Quick Specs -->
+                  <div class="part-spec-box">
+                    <div class="part-spec-grid">
+                      <div class="part-spec-item">
+                        <span class="part-spec-label">Format</span>
+                        <span class="part-spec-val">On-Campus Physical</span>
+                      </div>
+                      <div class="part-spec-item">
+                        <span class="part-spec-label">Venue</span>
+                        <span class="part-spec-val">Prathyusha Engg College</span>
+                      </div>
+                      <div class="part-spec-item">
+                        <span class="part-spec-label">Food &amp; Lounge</span>
+                        <span class="part-spec-val">24-Hr Meals Included</span>
+                      </div>
+                      <div class="part-spec-item">
+                        <span class="part-spec-label">Recognition</span>
+                        <span class="part-spec-val">OD Letters + Trophies</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <ul class="part-card-perks">
+                    <li><i class="fas fa-check text-emerald-500 text-xs"></i> High-speed physical LAN environment</li>
+                    <li><i class="fas fa-check text-emerald-500 text-xs"></i> Meals, refreshments &amp; hacker lounge</li>
+                    <li><i class="fas fa-check text-emerald-500 text-xs"></i> In-person awards, trophies &amp; networking</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Hidden Form Input for controlled value -->
+              <input type="hidden" name="participationType" id="participationType" value="online" />
+
+              <!-- Step 1 Actions -->
+              <div class="reg-actions-row flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-slate-100">
+                <div class="text-xs font-semibold text-slate-500 flex items-center gap-1.5" id="step1-selection-summary">
+                  <i class="fas fa-check-circle text-blue-600" id="step1-summary-icon"></i>
+                  <span>Track: <b class="text-slate-900" id="step1-selected-label">International Track (Online)</b></span>
+                </div>
+                <button type="button" id="btn-step1-next" class="btn-reg-primary" onclick="goToStep(2)">
+                  <span id="btn-step1-next-text">CONTINUE TO TEAM DETAILS</span>
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- ==================== STEP 2: TEAM DETAILS ==================== -->
+            <div id="step-2-content" class="reg-step-pane" style="display: none;">
+              <div class="reg-card-header">
+                <div>
+                  <h2 class="reg-card-title">
+                    <i class="fas fa-users-cog text-blue-600"></i> TEAM &amp; LEADER INFORMATION
+                  </h2>
+                  <p class="reg-card-subtitle">Primary point of contact for team verification and credentials</p>
+                </div>
+              </div>
+
+              <!-- Row 1: Team Name & Team Size -->
+              <div class="reg-form-row two-col">
+                <div class="reg-field-group">
+                  <label for="teamName" class="reg-label">
+                    <span>Team Name</span> <span class="req">*</span>
+                  </label>
+                  <div class="reg-input-wrap">
+                    <i class="fas fa-users reg-input-icon"></i>
+                    <input type="text" id="teamName" name="teamName" class="reg-input" placeholder="e.g. CyberStrike" required autocomplete="off" />
+                  </div>
+                  <span class="reg-error-msg" id="err-teamName">Please enter a valid team name (2-50 characters)</span>
+                </div>
+
+                <div class="reg-field-group">
+                  <label for="teamSize" class="reg-label">
+                    <span>Team Size</span> <span class="req">*</span>
+                  </label>
+                  <div class="reg-input-wrap">
+                    <i class="fas fa-user-group reg-input-icon"></i>
+                    <select id="teamSize" name="teamSize" class="reg-select" onchange="handleTeamSizeChange(this.value)">
+                      <option value="2">2 Members (1 Leader + 1 Member)</option>
+                      <option value="3">3 Members (1 Leader + 2 Members)</option>
+                      <option value="4" selected>4 Members (1 Leader + 3 Members)</option>
+                    </select>
+                  </div>
+                  <span class="reg-error-msg" id="err-teamSize">Select team size</span>
+                </div>
+              </div>
+
+              <!-- Row 2: Team Leader Full Name & Leader Age -->
+              <div class="reg-form-row two-col">
+                <div class="reg-field-group">
+                  <label for="leaderName" class="reg-label">
+                    <span>Team Leader Full Name</span> <span class="req">*</span>
+                  </label>
+                  <div class="reg-input-wrap">
+                    <i class="fas fa-user-shield reg-input-icon"></i>
+                    <input type="text" id="leaderName" name="leaderName" class="reg-input" placeholder="Leader full name" required autocomplete="off" />
+                  </div>
+                  <span class="reg-error-msg" id="err-leaderName">Please enter leader's full name</span>
+                </div>
+
+                <div class="reg-field-group">
+                  <label for="leaderAge" class="reg-label">
+                    <span>Age</span> <span class="req">*</span>
+                  </label>
+                  <div class="reg-input-wrap">
+                    <i class="fas fa-birthday-cake reg-input-icon"></i>
+                    <input type="text" id="leaderAge" name="leaderAge" class="reg-input" placeholder="e.g. 20" inputmode="numeric" maxlength="2" required autocomplete="off" />
+                  </div>
+                  <span class="reg-error-msg" id="err-leaderAge">Please enter a valid age (16-99)</span>
+                </div>
+              </div>
+
+              <!-- Row 3: Leader Email Address with OTP -->
+              <div class="reg-form-row">
+                <div class="reg-field-group">
+                  <label for="leaderEmail" class="reg-label">
+                    <span>Email Address (Primary Contact)</span> <span class="req">*</span>
+                  </label>
+                  <div class="reg-email-action-wrap">
+                    <div class="reg-input-wrap">
+                      <i class="fas fa-envelope reg-input-icon"></i>
+                      <input type="email" id="leaderEmail" name="leaderEmail" class="reg-input" placeholder="leader@example.com" required autocomplete="off" />
+                    </div>
+                    <button type="button" id="btn-send-otp" class="btn-send-otp" onclick="handleSendOTP()">
+                      <i class="fas fa-paper-plane"></i>
+                      <span>SEND OTP</span>
+                    </button>
+                  </div>
+                  <span class="reg-error-msg" id="err-leaderEmail">Please enter a valid email address</span>
+
+                  <!-- Collapsible OTP Verification Box -->
+                  <div id="otp-box" class="otp-box-swiss" style="display: none;">
+                    <div class="otp-header">
+                      <i class="fas fa-shield-halved text-emerald-600"></i>
+                      <span>Enter the 6-digit OTP code sent to your email address:</span>
+                    </div>
+                    <div class="otp-inputs-row">
+                      <input type="text" id="otpCode" class="otp-code-input" placeholder="XXXXXX" maxlength="6" inputmode="numeric" autocomplete="off" />
+                      <button type="button" id="btn-verify-otp" class="btn-verify-otp" onclick="handleVerifyOTP()">
+                        <i class="fas fa-check"></i> VERIFY
+                      </button>
+                    </div>
+                    <div id="otp-feedback-msg" class="text-xs font-semibold mt-2"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 4: Phone Number with Country Code & WhatsApp Number -->
+              <div class="reg-form-row two-col">
+                <div class="reg-field-group">
+                  <label for="leaderPhone" class="reg-label">
+                    <span>Phone Number</span> <span class="req">*</span>
+                  </label>
+                  <div class="reg-phone-group">
+                    <select id="leaderCountryCode" name="leaderCountryCode" class="reg-country-code-select">
+                      <option value="+91" selected>🇮🇳 +91 (IN)</option>
+                      <option value="+1">🇺🇸 +1 (US)</option>
+                      <option value="+44">🇬🇧 +44 (UK)</option>
+                      <option value="+65">🇸🇬 +65 (SG)</option>
+                      <option value="+61">🇦🇺 +61 (AU)</option>
+                      <option value="+971">🇦🇪 +971 (AE)</option>
+                      <option value="+49">🇩🇪 +49 (DE)</option>
+                      <option value="+81">🇯🇵 +81 (JP)</option>
+                      <option value="+60">🇲🇾 +60 (MY)</option>
+                      <option value="+880">🇧🇩 +880 (BD)</option>
+                    </select>
+                    <div class="reg-input-wrap flex-1">
+                      <i class="fas fa-phone reg-input-icon"></i>
+                      <input type="tel" id="leaderPhone" name="leaderPhone" class="reg-input" placeholder="10-digit mobile number" inputmode="numeric" maxlength="15" required autocomplete="off" />
+                    </div>
+                  </div>
+                  <span class="reg-error-msg" id="err-leaderPhone">Please enter a valid phone number</span>
+                </div>
+
+                <div class="reg-field-group">
+                  <label for="leaderWhatsapp" class="reg-label">
+                    <span>WhatsApp Number</span> <span class="req">*</span>
+                  </label>
+                  <div class="reg-input-wrap">
+                    <i class="fab fa-whatsapp reg-input-icon text-emerald-500"></i>
+                    <input type="tel" id="leaderWhatsapp" name="leaderWhatsapp" class="reg-input" placeholder="10-digit WhatsApp number" inputmode="numeric" maxlength="10" required autocomplete="off" />
+                  </div>
+                  <span class="reg-error-msg" id="err-leaderWhatsapp">Please enter a valid 10-digit WhatsApp number</span>
+                </div>
+              </div>
+
+              <!-- Row 5: Country & College / Institution -->
+              <div class="reg-form-row two-col">
+                <div class="reg-field-group">
+                  <label for="leaderCountry" class="reg-label">
+                    <span>Country</span> <span class="req">*</span>
+                  </label>
+                  <div class="reg-input-wrap">
+                    <i class="fas fa-earth-asia reg-input-icon"></i>
+                    <input type="text" id="leaderCountry" name="leaderCountry" class="reg-input" placeholder="e.g. India" value="India" required autocomplete="off" />
+                  </div>
+                  <span class="reg-error-msg" id="err-leaderCountry">Please specify your country</span>
+                </div>
+
+                <div class="reg-field-group">
+                  <label for="leaderCollege" class="reg-label">
+                    <span>College / Institution</span> <span class="req">*</span>
+                  </label>
+                  <div class="reg-input-wrap">
+                    <i class="fas fa-university reg-input-icon"></i>
+                    <input type="text" id="leaderCollege" name="leaderCollege" class="reg-input" placeholder="Your college or university" required autocomplete="off" />
+                  </div>
+                  <span class="reg-error-msg" id="err-leaderCollege">Please enter college name</span>
+                </div>
+              </div>
+
+              <!-- Row 6: Department & Year of Study -->
+              <div class="reg-form-row two-col">
+                <div class="reg-field-group">
+                  <label for="leaderDepartment" class="reg-label">
+                    <span>Department / Branch</span> <span class="req">*</span>
+                  </label>
+                  <div class="reg-input-wrap">
+                    <i class="fas fa-graduation-cap reg-input-icon"></i>
+                    <input type="text" id="leaderDepartment" name="leaderDepartment" class="reg-input" placeholder="e.g. Cyber Security / CSE" required autocomplete="off" />
+                  </div>
+                  <span class="reg-error-msg" id="err-leaderDepartment">Please enter department</span>
+                </div>
+
+                <div class="reg-field-group">
+                  <label for="leaderYear" class="reg-label">
+                    <span>Year of Study</span> <span class="req">*</span>
+                  </label>
+                  <div class="reg-input-wrap">
+                    <i class="fas fa-calendar-check reg-input-icon"></i>
+                    <select id="leaderYear" name="leaderYear" class="reg-select">
+                      <option value="1st Year">1st Year</option>
+                      <option value="2nd Year">2nd Year</option>
+                      <option value="3rd Year" selected>3rd Year</option>
+                      <option value="4th Year">4th Year</option>
+                      <option value="Postgraduate">Postgraduate</option>
+                    </select>
+                  </div>
+                  <span class="reg-error-msg" id="err-leaderYear">Select year</span>
+                </div>
+              </div>
+
+              <!-- Step 2 Actions -->
+              <div class="reg-actions-row">
+                <button type="button" id="btn-step2-back" class="btn-reg-back" onclick="goToStep(1)">
+                  <i class="fas fa-arrow-left"></i>
+                  <span>BACK</span>
+                </button>
+                <button type="button" id="btn-step2-next" class="btn-reg-primary" onclick="goToStep(3)">
+                  <span>CONTINUE TO MEMBERS</span>
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- ==================== STEP 3: ADDITIONAL TEAM MEMBERS ==================== -->
+            <div id="step-3-content" class="reg-step-pane" style="display: none;">
+              <div class="reg-card-header">
+                <div>
+                  <h2 class="reg-card-title">
+                    <i class="fas fa-user-plus text-blue-600"></i> ADDITIONAL TEAM MEMBERS (OPTIONAL)
+                  </h2>
+                  <p class="reg-card-subtitle">Register 1 to 3 additional squad members (maximum 4 members total including leader)</p>
+                </div>
+              </div>
+
+              <!-- Members Control Bar -->
+              <div class="members-header-bar">
+                <div class="flex items-center gap-3">
+                  <span class="text-sm font-semibold text-slate-700">Team Roster:</span>
+                  <span class="members-counter-badge" id="member-counter-badge">Active: 2 / 4 Members</span>
+                </div>
+                <button type="button" id="btn-add-member" class="btn-add-member-swiss" onclick="handleAddMember()">
+                  <i class="fas fa-plus"></i>
+                  <span>Add Member</span>
+                </button>
+              </div>
+
+              <!-- Container for Dynamically Added Member Cards -->
+              <div id="members-list-container">
+                <!-- Dynamically populated via JS -->
+              </div>
+
+              <!-- Terms & Privacy Consent Checkbox -->
+              <div class="reg-consent-box">
+                <input type="checkbox" id="termsConsent" class="reg-consent-checkbox" required />
+                <label for="termsConsent" class="reg-consent-label">
+                  I agree to the <a href="rules.html" target="_blank" rel="noopener">Competition Rules</a>, <a href="rules.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>, and Privacy Policy. I confirm that all member details entered are accurate and each operative has consented to participate. <span class="req">*</span>
+                </label>
+              </div>
+              <span class="reg-error-msg" id="err-termsConsent" style="margin-left: 32px;">You must agree to the competition rules and terms to proceed</span>
+
+              <!-- Step 3 Actions -->
+              <div class="reg-actions-row">
+                <button type="button" id="btn-step3-back" class="btn-reg-back" onclick="goToStep(2)">
+                  <i class="fas fa-arrow-left"></i>
+                  <span>BACK</span>
+                </button>
+                <button type="button" id="btn-step3-next" class="btn-reg-primary" onclick="goToStep(4)">
+                  <span>CONTINUE TO REVIEW →</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ==================== STEP 4: REVIEW & SUBMISSION ==================== -->
+            <div id="step-4-content" class="reg-step-pane" style="display: none;">
+              <div class="reg-card-header">
+                <div>
+                  <h2 class="reg-card-title">
+                    <i class="fas fa-clipboard-check text-emerald-600"></i> REVIEW REGISTRATION DETAILS
+                  </h2>
+                  <p class="reg-card-subtitle">Please verify your squad information before final submission</p>
+                </div>
+              </div>
+
+              <div class="review-section">
+                <!-- Summary 1: Participation Mode -->
+                <div class="review-card-item">
+                  <div class="review-card-header">
+                    <span class="review-card-title"><i class="fas fa-globe text-blue-500"></i> Participation Arena</span>
+                    <button type="button" id="rev-edit-step1" class="review-edit-link" onclick="goToStep(1)">Edit</button>
+                  </div>
+                  <div class="review-data-grid">
+                    <div class="review-data-point">
+                      <span class="review-data-label">Selected Mode</span>
+                      <span class="review-data-val text-blue-600 font-bold" id="rev-part-mode">International — Online</span>
+                    </div>
+                    <div class="review-data-point">
+                      <span class="review-data-label">Venue</span>
+                      <span class="review-data-val" id="rev-part-venue">Remote (Global Online)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Summary 2: Team Identity & Leader Details -->
+                <div class="review-card-item">
+                  <div class="review-card-header">
+                    <span class="review-card-title"><i class="fas fa-shield text-emerald-600"></i> Team &amp; Leader Info</span>
+                    <button type="button" id="rev-edit-step2" class="review-edit-link" onclick="goToStep(2)">Edit</button>
+                  </div>
+                  <div class="review-data-grid">
+                    <div class="review-data-point">
+                      <span class="review-data-label">Team Name</span>
+                      <span class="review-data-val" id="rev-team-name">-</span>
+                    </div>
+                    <div class="review-data-point">
+                      <span class="review-data-label">Team Leader</span>
+                      <span class="review-data-val" id="rev-leader-name">-</span>
+                    </div>
+                    <div class="review-data-point">
+                      <span class="review-data-label">Primary Email</span>
+                      <span class="review-data-val" id="rev-leader-email">-</span>
+                    </div>
+                    <div class="review-data-point">
+                      <span class="review-data-label">Phone &amp; WhatsApp</span>
+                      <span class="review-data-val" id="rev-leader-phone">-</span>
+                    </div>
+                    <div class="review-data-point">
+                      <span class="review-data-label">College / Institution</span>
+                      <span class="review-data-val" id="rev-leader-college">-</span>
+                    </div>
+                    <div class="review-data-point">
+                      <span class="review-data-label">Department / Year</span>
+                      <span class="review-data-val" id="rev-leader-dept">-</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Summary 3: Squad Members -->
+                <div class="review-card-item">
+                  <div class="review-card-header">
+                    <span class="review-card-title"><i class="fas fa-users text-blue-500"></i> Squad Operatives</span>
+                    <button type="button" id="rev-edit-step3" class="review-edit-link" onclick="goToStep(3)">Edit</button>
+                  </div>
+                  <div id="rev-members-list" class="space-y-2 text-sm text-slate-700">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+
+                <!-- Summary 4: Payment Verification & UTR -->
+                <div class="payment-review-card">
+                  <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                    <span class="font-bold text-slate-900 flex items-center gap-2">
+                      <i class="fas fa-credit-card text-emerald-600"></i> Registration Fee Verification
+                    </span>
+                    <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      ₹150 / MEMBER
+                    </span>
+                  </div>
+
+                  <div class="payment-qr-container">
+                    <!-- UPI QR Display -->
+                    <div class="flex flex-col items-center">
+                      <a id="qr-code-link" href="upi://pay?pa=8122079494@pthdfc&pn=XploitX%202027%20CTF%20Registration&am=300&cu=INR" title="Scan or Click to Pay via UPI" target="_blank">
+                        <div class="payment-qr-img-box">
+                          <img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&ecc=H&data=upi%3A%2F%2Fpay%3Fpa%3D8122079494%40pthdfc%26pn%3DXploitX%25202027%2520CTF%2520Registration%26am%3D300%26cu%3DINR" id="qr-code-img" alt="Scan to pay" />
+                        </div>
+                      </a>
+                      <a id="btn-pay-upi" href="upi://pay?pa=8122079494@pthdfc&pn=XploitX%202027%20CTF%20Registration&am=300&cu=INR" class="mt-2 text-xs font-bold text-blue-600 hover:underline inline-flex items-center gap-1">
+                        <i class="fas fa-mobile-screen-button"></i> Pay via UPI App
+                      </a>
+                    </div>
+
+                    <!-- UTR & Screenshot Inputs -->
+                    <div class="flex-1 space-y-4 w-full">
+                      <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <span class="text-sm font-semibold text-slate-700">Total Payable Amount:</span>
+                        <span class="text-lg font-extrabold text-emerald-600 font-mono" id="rev-total-fee">₹300</span>
+                      </div>
+
+                      <div class="reg-field-group">
+                        <label for="utrNumber" class="reg-label">
+                          <span>UPI Transaction ID / UTR Number</span> <span class="req">*</span>
+                        </label>
+                        <div class="reg-input-wrap">
+                          <i class="fas fa-receipt reg-input-icon"></i>
+                          <input type="text" id="utrNumber" name="utrNumber" class="reg-input" placeholder="e.g. 308412948210 (Min 6 digits)" maxlength="40" required autocomplete="off" />
+                        </div>
+                        <span class="reg-error-msg" id="err-utrNumber">Please enter a valid Transaction / UTR ID</span>
+                      </div>
+
+                      <div class="reg-field-group">
+                        <label class="reg-label">
+                          <span>Payment Screenshot</span> <span class="req">*</span>
+                          <span class="text-xs text-slate-400 font-normal ml-auto">(JPG, PNG &lt; 3 MB)</span>
+                        </label>
+                        <input type="file" id="paymentProof" name="paymentProof" accept=".jpg,.jpeg,.png,image/jpeg,image/png" style="display: none;" onchange="handlePaymentFileSelect(this)" />
+                        <label for="paymentProof" class="swiss-dropzone" id="swiss-dropzone">
+                          <i class="fas fa-cloud-arrow-up text-2xl text-slate-400" id="dropzone-icon"></i>
+                          <div class="text-xs font-semibold text-slate-700" id="dropzone-text">Click or Drag &amp; Drop Payment Screenshot</div>
+                          <span class="text-[11px] text-slate-400">Supported: JPG, JPEG, PNG (Max 3MB)</span>
+                        </label>
+                        <span class="reg-error-msg" id="err-paymentProof">Please upload your payment screenshot</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 4 Actions -->
+              <div class="reg-actions-row">
+                <button type="button" id="btn-step4-back" class="btn-reg-back" onclick="goToStep(3)">
+                  <i class="fas fa-arrow-left"></i>
+                  <span>EDIT DETAILS</span>
+                </button>
+                <button type="button" class="btn-reg-primary" id="submit-btn" onclick="handleFinalSubmit()">
+                  <i class="fas fa-shield-halved"></i>
+                  <span>SUBMIT REGISTRATION</span>
+                </button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: EVENT INTEL & INFORMATION PANELS (30%) -->
+      <aside class="reg-sidebar-col" aria-label="Event Details and Support">
+
+        <!-- Panel 1: EVENT DETAILS -->
+        <div class="reg-sidebar-card">
+          <h3 class="side-panel-title">
+            <i class="fas fa-circle-info text-blue-600"></i> EVENT DETAILS
+          </h3>
+          <div class="event-details-list">
+            <div class="event-detail-item">
+              <div class="event-detail-icon"><i class="fas fa-clock text-blue-600"></i></div>
+              <div class="event-detail-content">
+                <span class="event-detail-label">Duration</span>
+                <span class="event-detail-val">24 Hours Continuous</span>
+              </div>
+            </div>
+
+            <div class="event-detail-item">
+              <div class="event-detail-icon"><i class="fas fa-users text-emerald-600"></i></div>
+              <div class="event-detail-content">
+                <span class="event-detail-label">Team Size</span>
+                <span class="event-detail-val">Up to 4 Members (2 to 4)</span>
+              </div>
+            </div>
+
+            <div class="event-detail-item">
+              <div class="event-detail-icon"><i class="fas fa-network-wired text-purple-600"></i></div>
+              <div class="event-detail-content">
+                <span class="event-detail-label">Format</span>
+                <span class="event-detail-val">Hybrid (Online &amp; In-Person)</span>
+              </div>
+            </div>
+
+            <div class="event-detail-item">
+              <div class="event-detail-icon"><i class="fas fa-trophy text-amber-500"></i></div>
+              <div class="event-detail-content">
+                <span class="event-detail-label">Challenge Tracks</span>
+                <span class="event-detail-val">Web, Crypto, Reverse, Forensics, Pwn, OSINT</span>
+              </div>
+            </div>
+
+            <div class="event-detail-item">
+              <div class="event-detail-icon"><i class="fas fa-location-dot text-red-500"></i></div>
+              <div class="event-detail-content">
+                <span class="event-detail-label">Venue</span>
+                <span class="event-detail-val">Prathyusha Engg. College, Chennai</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: NEED HELP? -->
+        <div class="reg-sidebar-card">
+          <h3 class="side-panel-title">
+            <i class="fas fa-headset text-blue-600"></i> NEED HELP?
+          </h3>
+          <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+            Have queries regarding team eligibility, registration rules, or payments? Connect with our coordinators:
+          </p>
+          <div class="space-y-2">
+            <a href="mailto:pecctf@prathyusha.edu.in" class="support-link-item">
+              <i class="fas fa-envelope"></i>
+              <span>pecctf@prathyusha.edu.in</span>
+            </a>
+            <a href="about.html" class="support-link-item">
+              <i class="fas fa-user-tie"></i>
+              <span>Event Coordinators &amp; Faculty</span>
+            </a>
+            <a href="faq.html" class="support-link-item">
+              <i class="fas fa-circle-question"></i>
+              <span>Frequently Asked Questions</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Panel 3: REGISTRATION TIP -->
+        <div class="tip-card-swiss">
+          <div class="tip-card-header">
+            <i class="fas fa-lightbulb text-emerald-600"></i>
+            <span>Registration Tip</span>
+          </div>
+          <p class="tip-card-body">
+            Double-check your team leader's email and phone number before submission. Official competition connection strings, VPN access credentials, and live briefing links will be dispatched directly to your registered contacts.
+          </p>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ==================== SWISS LIGHT FOOTER ==================== -->
+  <footer class="swiss-footer">
+    <div class="container">
+      <div class="swiss-footer-grid">
+        <!-- Brand Column -->
+        <div class="swiss-footer-brand">
+          <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="swiss-footer-logo">
+          <p class="swiss-footer-tagline">
+            A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
+          </p>
+          <div class="swiss-social-icons">
+            <a href="https://instagram.com/xploitxctf" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="about.html" aria-label="About Us"><i class="fas fa-info-circle"></i></a>
+            <a href="rules.html" aria-label="Rules"><i class="fas fa-gavel"></i></a>
+            <a href="register.html" aria-label="Register"><i class="fas fa-user-plus"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="swiss-footer-links-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="challenges.html">Challenges</a></li>
+            <li><a href="schedule.html">Schedule</a></li>
+            <li><a href="rules.html">Rulebook</a></li>
+          </ul>
+        </div>
+
+        <!-- Community -->
+        <div class="swiss-footer-links-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="prizes.html">Prizes</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+
+        <!-- Organized By -->
+        <div class="swiss-footer-org-col">
+          <h4>Organized By</h4>
+          <div class="swiss-org-card">
+            <img src="PEC Logo.png" alt="Prathyusha Engineering College" class="swiss-org-logo">
+            <div class="swiss-org-text">
+              <strong>Department of Cyber Security</strong>
+              <span>Prathyusha Engineering College</span>
+              <span>Chennai, India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="swiss-footer-bottom">
+        <span>&copy; 2027 XPLOITX 2.0 • Department of Cyber Security • Prathyusha Engineering College. All rights reserved.</span>
+        <div class="swiss-footer-bottom-links">
+          <a href="rules.html">Rules of Engagement</a>
+          <a href="rules.html">Code of Conduct</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CONFIRMATION SUCCESS MODAL ==================== -->
+  <div class="swiss-modal-backdrop" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-modal-title">
+    <div class="swiss-modal-card">
+      <div class="modal-success-icon">
+        <i class="fas fa-check"></i>
+      </div>
+      <h3 class="modal-title-swiss" id="success-modal-title">REGISTRATION CONFIRMED!</h3>
+      <p class="modal-body-swiss">
+        Your strike team <strong id="modal-team-name" class="text-emerald-600 font-bold"></strong> has successfully enrolled in <strong>XPLOITX 2027</strong>.
+      </p>
+      <div>
+        <span class="text-xs text-slate-500 font-semibold uppercase block mb-1">Your Strike Team ID:</span>
+        <span class="modal-badge-id" id="modal-team-id">XCTF-27-0001</span>
+      </div>
+      <div class="p-3 bg-slate-50 rounded-xl text-left text-xs space-y-1.5 text-slate-600 mb-5 border border-slate-200">
+        <div><strong>Team Leader:</strong> <span id="modal-leader-name">-</span></div>
+        <div><strong>Primary Contact:</strong> <span id="modal-leader-email">-</span></div>
+        <div><strong>Participation Mode:</strong> <span id="modal-part-mode" class="text-blue-600 font-bold">-</span></div>
+        <div><strong>Status:</strong> <span class="text-emerald-600 font-bold">Payment Under Verification</span></div>
+      </div>
+      <div class="flex items-center justify-center gap-3">
+        <a href="index.html" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+          Return to Home
+        </a>
+        <button type="button" id="btn-modal-close" class="px-6 py-2.5 rounded-xl bg-[#36F58B] hover:bg-[#2ED878] text-slate-950 font-bold text-xs shadow-sm transition" onclick="closeSuccessModal()">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  <script src="register.js?v=3.2"></script>
 </body>
-
 </html>

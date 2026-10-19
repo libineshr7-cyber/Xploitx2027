@@ -1,1675 +1,899 @@
+/**
+ * XPLOITX 2.0 — Clean Swiss Light Registration Flow
+ * 
+ * Multi-step form implementation:
+ * Step 1: Participation Mode (Online / Offline)
+ * Step 2: Team Details & Leader Info (with OTP verification & duplicate check)
+ * Step 3: Additional Team Members (dynamic add/remove, max 4 members total)
+ * Step 4: Review & Payment Submission (calculates fee, validates UTR & proof, submits to API)
+ */
 
+(function () {
+    'use strict';
 
+    // Application State
+    let currentStep = 1;
+    let maxStepReached = 1;
+    let selectedParticipation = 'online';
+    let teamMembers = []; // Member objects { name, email, phone, college, department, year }
+    let uploadedPaymentFile = null;
+    let isEmailVerified = false;
 
+    const API_BASE_URL = window.location.origin;
 
+    // DOM Elements Cache
+    let stepNodes = [];
+    let stepLines = [];
+    let stepPanes = [];
 
-function showCyberAlert(msg, title = 'SYSTEM ALERT') {
-    let alertModal = document.getElementById('custom-alert-modal');
-    if (!alertModal) {
-        alertModal = document.createElement('div');
-        alertModal.className = 'hud-modal-overlay';
-        alertModal.id = 'custom-alert-modal';
-        alertModal.innerHTML = `
-            <div class="hud-modal-card alert-modal-card" style="border: 2px solid #ffd700; box-shadow: 0 15px 45px rgba(0,0,0,0.8), 0 0 30px rgba(255, 215, 0, 0.4); max-width: 480px; width: 92%; background: rgba(4, 10, 26, 0.93); backdrop-filter: blur(8px); border-radius: 8px; padding: 32px 24px; text-align: center; margin: auto; animation: modalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
-                <div class="modal-icon-glow alert-icon-glow" style="color: #ffd700; font-size: 3.2rem; text-shadow: 0 0 25px rgba(255, 215, 0, 0.6); margin-bottom: 14px;">
-                    <i class="fas fa-exclamation-triangle" id="custom-alert-icon"></i>
-                </div>
-                <h3 class="modal-title" id="custom-alert-title" style="font-size: 1.3rem; font-weight: 900; letter-spacing: 2px; color: #ffffff; margin-bottom: 12px; font-family: 'Orbitron', 'Share Tech Mono', sans-serif;">${title}</h3>
-                <p class="modal-msg" id="custom-alert-msg" style="font-size: 1.05rem; color: #d1d5db; margin-bottom: 24px; font-family: 'Rajdhani', 'Space Grotesk', sans-serif; line-height: 1.5; font-weight: 600;"></p>
-                <div class="modal-actions" style="display: flex; justify-content: center;">
-                    <button type="button" class="btn-modal-close" onclick="closeCustomAlert()" style="background: #ffd700; color: #000000; font-weight: 900; border: none; padding: 11px 28px; border-radius: 4px; cursor: pointer; font-family: 'Orbitron', sans-serif; letter-spacing: 1.5px; font-size: 0.95rem; transition: all 0.2s ease; box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);">[ ACKNOWLEDGE ]</button>
-                </div>
-            </div>
-        `;
-        document.body.appendChild(alertModal);
+    function initApp() {
+        const bodyMode = (document.body.getAttribute('data-mode') || '').toLowerCase();
+        const formMode = (document.getElementById('ctf-registration-form')?.getAttribute('data-mode') || '').toLowerCase();
+        const path = (window.location.pathname || '').toLowerCase();
+        const urlParams = new URLSearchParams(window.location.search);
+        const queryTrack = (urlParams.get('track') || urlParams.get('mode') || '').toLowerCase();
+
+        const detectedMode = bodyMode || formMode || queryTrack;
+        if (detectedMode === 'international' || path.includes('international')) {
+            selectedParticipation = 'online';
+        } else if (detectedMode === 'national' || path.includes('national')) {
+            selectedParticipation = 'offline';
+        }
+
+        initDOMElements();
+        initDefaultMembers();
+        selectParticipation(selectedParticipation);
+        updateUIForStep(1);
+        bindNavigationEvents();
+        bindRealtimeValidation();
     }
-    
-    const msgEl = document.getElementById('custom-alert-msg');
-    const titleEl = document.getElementById('custom-alert-title');
-    if (titleEl) titleEl.textContent = title;
-    if (msgEl) msgEl.textContent = msg;
-    
-    alertModal.classList.add('active');
-}
 
-function closeCustomAlert() {
-    const alertModal = document.getElementById('custom-alert-modal');
-    if (alertModal) {
-        alertModal.classList.remove('active');
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+        initApp();
     }
-}
 
-window.closeCustomAlert = closeCustomAlert;
-window.showCyberAlert = showCyberAlert;
-window.alert = function (msg) {
-    showCyberAlert(msg);
-};
+    function initDOMElements() {
+        stepNodes = [
+            document.getElementById('step-node-1'),
+            document.getElementById('step-node-2'),
+            document.getElementById('step-node-3'),
+            document.getElementById('step-node-4')
+        ];
 
+        stepLines = [
+            document.getElementById('step-line-1'),
+            document.getElementById('step-line-2'),
+            document.getElementById('step-line-3')
+        ];
 
+        stepPanes = [
+            document.getElementById('step-1-content'),
+            document.getElementById('step-2-content'),
+            document.getElementById('step-3-content'),
+            document.getElementById('step-4-content')
+        ];
+    }
 
+    // Default to 1 additional member (Team size 2 total: Leader + 1 member)
+    function initDefaultMembers() {
+        teamMembers = [
+            {
+                name: '',
+                email: '',
+                phone: '',
+                college: '',
+                department: '',
+                year: '3rd Year'
+            }
+        ];
+        renderMemberCards();
+    }
 
-let API_BASE_URL = '';
-const currentHostname = window.location.hostname;
-const currentProtocol = window.location.protocol;
-const currentPort = window.location.port;
+    // ==========================================
+    // STEP NAVIGATION
+    // ==========================================
 
-if (currentProtocol === 'file:') {
-    API_BASE_URL = 'http://localhost:3000';
-} else if (currentHostname === 'localhost' || currentHostname === '127.0.0.1') {
-    API_BASE_URL = currentPort === '3000' ? '' : 'http://localhost:3000';
-} else if (currentHostname.startsWith('192.168.') || currentHostname.startsWith('10.') || currentHostname.startsWith('172.')) {
-    API_BASE_URL = currentPort === '3000' ? '' : `http://${currentHostname}:3000`;
-} else {
-    API_BASE_URL = '';
-}
+    window.navigateToStep = function (targetStep) {
+        if (targetStep === currentStep) return;
+        // Only allow jumping forward if previous steps were validated
+        if (targetStep > currentStep) {
+            goToStep(targetStep);
+        } else {
+            // Can always go backward to an earlier step
+            updateUIForStep(targetStep);
+        }
+    };
 
-let memberCount = 1; 
-const MIN_MEMBERS = 1;
-const MAX_MEMBERS = 4;
-let PER_HEAD_FEE = 150;
-let isEmailVerified = false;
-let currentCaptchaCode = '';
-let isCaptchaVerified = false;
-let uploadedPaymentProofFile = null;
+    window.goToStep = function (targetStep) {
+        if (targetStep < 1 || targetStep > 4) return;
 
-function checkIsEmailVerified() {
-    if (isEmailVerified) return true;
-    const leaderEmailInput = document.getElementById('leaderEmail');
-    const email = (leaderEmailInput?.value || '').trim().toLowerCase();
-    try {
-        const saved = (sessionStorage.getItem('xploitx_verified_email') || '').trim().toLowerCase();
-        if (saved && email && saved === email) {
-            isEmailVerified = true;
-            window.isEmailVerified = true;
+        // If advancing forward, validate the current step first
+        if (targetStep > currentStep) {
+            const isValid = validateStep(currentStep);
+            if (!isValid) return;
+
+            // If jumping from Step 1 to Step 3 or 4, check intermediate steps
+            if (currentStep === 1 && targetStep > 2) {
+                targetStep = 2;
+            } else if (currentStep === 2 && targetStep > 3) {
+                targetStep = 3;
+            }
+        }
+
+        if (targetStep > maxStepReached) {
+            maxStepReached = targetStep;
+        }
+
+        if (targetStep === 4) {
+            populateReviewSummary();
+        }
+
+        updateUIForStep(targetStep);
+        window.scrollTo({ top: 120, behavior: 'smooth' });
+    };
+
+    function updateUIForStep(step) {
+        currentStep = step;
+
+        // Update Progress Tracker Nodes
+        stepNodes.forEach((node, idx) => {
+            if (!node) return;
+            const nodeStep = idx + 1;
+            const circle = document.getElementById(`step-circle-${nodeStep}`);
+
+            node.classList.remove('active', 'completed');
+            if (nodeStep < currentStep) {
+                node.classList.add('completed');
+                if (circle) circle.innerHTML = '<i class="fas fa-check text-xs"></i>';
+            } else if (nodeStep === currentStep) {
+                node.classList.add('active');
+                if (circle) circle.textContent = nodeStep;
+            } else {
+                if (circle) circle.textContent = nodeStep;
+            }
+        });
+
+        // Update Progress Connecting Lines
+        stepLines.forEach((line, idx) => {
+            if (!line) return;
+            if (idx + 1 < currentStep) {
+                line.classList.add('completed');
+            } else {
+                line.classList.remove('completed');
+            }
+        });
+
+        // Switch Active Step Pane
+        stepPanes.forEach((pane, idx) => {
+            if (!pane) return;
+            if (idx + 1 === currentStep) {
+                pane.style.display = 'block';
+            } else {
+                pane.style.display = 'none';
+            }
+        });
+
+        hideAlertBanner();
+    }
+
+    // ==========================================
+    // STEP 1: PARTICIPATION SELECTOR
+    // ==========================================
+
+    window.selectParticipation = function (mode, autoAdvance = false) {
+        const previousMode = selectedParticipation;
+        selectedParticipation = mode;
+        const hiddenInput = document.getElementById('participationType');
+        if (hiddenInput) hiddenInput.value = mode;
+
+        const onlineCard = document.getElementById('part-card-online');
+        const offlineCard = document.getElementById('part-card-offline');
+
+        if (mode === 'online') {
+            if (onlineCard) {
+                onlineCard.classList.add('selected');
+                onlineCard.setAttribute('aria-checked', 'true');
+            }
+            if (offlineCard) {
+                offlineCard.classList.remove('selected');
+                offlineCard.setAttribute('aria-checked', 'false');
+            }
+        } else {
+            if (offlineCard) {
+                offlineCard.classList.add('selected');
+                offlineCard.setAttribute('aria-checked', 'true');
+            }
+            if (onlineCard) {
+                onlineCard.classList.remove('selected');
+                onlineCard.setAttribute('aria-checked', 'false');
+            }
+        }
+
+        // Auto-adapt Country field
+        const countryInput = document.getElementById('leaderCountry');
+        if (countryInput) {
+            if (mode === 'offline') {
+                countryInput.value = 'India';
+            }
+        }
+
+        // Update Step 1 summary indicator
+        const summaryLabel = document.getElementById('step1-selected-label');
+        const summaryIcon = document.getElementById('step1-summary-icon');
+        const nextBtnText = document.getElementById('btn-step1-next-text');
+
+        if (summaryLabel) {
+            summaryLabel.textContent = mode === 'online' ? 'International Track (Online)' : 'National Track (On-Campus Chennai)';
+        }
+        if (summaryIcon) {
+            summaryIcon.className = mode === 'online' ? 'fas fa-check-circle text-blue-600' : 'fas fa-check-circle text-emerald-600';
+        }
+        if (nextBtnText) {
+            nextBtnText.textContent = mode === 'online' ? 'CONTINUE TO TEAM DETAILS' : 'CONTINUE TO TEAM DETAILS';
+        }
+
+        // Highlight/pulse the Next button so the participant sees the clear action
+        const nextBtn = document.getElementById('btn-step1-next') || document.querySelector('#step-1-content button.btn-reg-primary');
+        if (nextBtn) {
+            nextBtn.classList.remove('btn-pulse-active');
+            void nextBtn.offsetWidth;
+            nextBtn.classList.add('btn-pulse-active');
+        }
+    };
+
+    // ==========================================
+    // STEP 2: TEAM DETAILS VALIDATION
+    // ==========================================
+
+    function validateStep(step) {
+        hideAlertBanner();
+
+        if (step === 1) {
+            // Participation type is always selected (default 'online')
             return true;
         }
-    } catch (_) {}
-    return false;
-}
-window.checkIsEmailVerified = checkIsEmailVerified;
 
-document.addEventListener('DOMContentLoaded', () => {
-    initCyberBackground();
-    initWireframeGlobe();
-    initWaveformVisualizer();
-    initMemberManagement();
-    initOtpFlow();
-    initCaptchaLogic();
-    initFormSubmission();
-    initRealtimeInputSanitizers();
-    updateFeeCalculations();
-    if (window.updateSubmitButtonState) window.updateSubmitButtonState();
-});
+        if (step === 2) {
+            let isValid = true;
+            let firstInvalidEl = null;
 
-
-
-
-function initCyberBackground() {
-    const canvas = document.getElementById('cyber-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    
-    let width, height;
-    let particles = [];
-
-    function resize() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-    }
-    resize();
-    window.addEventListener('resize', resize);
-
-    const count = window.innerWidth < 768 ? 20 : 45;
-    for (let i = 0; i < count; i++) {
-        particles.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.4,
-            vy: (Math.random() - 0.5) * 0.4,
-            radius: Math.random() * 1.5 + 0.5,
-            color: Math.random() > 0.2 ? '#00ff66' : '#ffd700',
-            alpha: Math.random() * 0.5 + 0.2
-        });
-    }
-
-    function animate() {
-        ctx.clearRect(0, 0, width, height);
-
-        for (let i = 0; i < particles.length; i++) {
-            for (let j = i + 1; j < particles.length; j++) {
-                const dx = particles[i].x - particles[j].x;
-                const dy = particles[i].y - particles[j].y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-
-                if (dist < 100) {
-                    ctx.beginPath();
-                    ctx.strokeStyle = `rgba(0, 255, 102, ${0.12 * (1 - dist / 100)})`;
-                    ctx.lineWidth = 0.5;
-                    ctx.moveTo(particles[i].x, particles[i].y);
-                    ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.stroke();
-                }
-            }
-        }
-
-        particles.forEach(p => {
-            p.x += p.vx;
-            p.y += p.vy;
-
-            if (p.x < 0 || p.x > width) p.vx *= -1;
-            if (p.y < 0 || p.y > height) p.vy *= -1;
-
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fillStyle = p.color;
-            ctx.globalAlpha = p.alpha;
-            ctx.fill();
-            ctx.globalAlpha = 1.0;
-        });
-
-        requestAnimationFrame(animate);
-    }
-    animate();
-}
-
-
-
-
-function initWireframeGlobe() {
-    const canvas = document.getElementById('globe-wireframe-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const cx = canvas.width / 2;
-    const cy = canvas.height / 2;
-    const radius = 48;
-    let angle = 0;
-
-    function renderGlobe() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(0, 255, 102, 0.4)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        for (let lat = -2; lat <= 2; lat++) {
-            const yOffset = (lat / 3) * (radius * 0.85);
-            const rLat = Math.sqrt(radius * radius - yOffset * yOffset);
-            ctx.beginPath();
-            ctx.ellipse(cx, cy + yOffset, rLat, rLat * 0.35, 0, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(0, 255, 102, 0.22)';
-            ctx.lineWidth = 0.75;
-            ctx.stroke();
-        }
-
-        for (let i = 0; i < 4; i++) {
-            const rot = angle + (i * Math.PI / 4);
-            const rx = Math.abs(Math.sin(rot)) * radius;
-            ctx.beginPath();
-            ctx.ellipse(cx, cy, rx, radius, 0, 0, Math.PI * 2);
-            ctx.strokeStyle = `rgba(0, 255, 102, ${0.15 + 0.2 * Math.abs(Math.cos(rot))})`;
-            ctx.lineWidth = 0.8;
-            ctx.stroke();
-        }
-
-        const sweepX = cx + Math.cos(angle * 1.5) * radius;
-        const sweepY = cy + Math.sin(angle * 1.5) * radius;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(sweepX, sweepY);
-        ctx.strokeStyle = 'rgba(0, 255, 102, 0.6)';
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-
-        angle += 0.025;
-        requestAnimationFrame(renderGlobe);
-    }
-    renderGlobe();
-}
-
-
-
-
-function initWaveformVisualizer() {
-    const canvas = document.getElementById('waveform-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let phase = 0;
-
-    function renderWaveform() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        const w = canvas.width;
-        const h = canvas.height;
-        const midY = h / 2;
-
-        ctx.beginPath();
-        ctx.moveTo(0, midY);
-
-        for (let x = 0; x < w; x++) {
-            const normX = x / w;
-            const y1 = Math.sin(normX * 12 + phase) * (h * 0.28);
-            const y2 = Math.sin(normX * 24 - phase * 1.8) * (h * 0.12);
-            const y3 = (Math.random() - 0.5) * (h * 0.06);
-            const y = midY + y1 + y2 + y3;
-            ctx.lineTo(x, y);
-        }
-
-        ctx.strokeStyle = '#00ff66';
-        ctx.lineWidth = 1.4;
-        ctx.shadowColor = 'rgba(0, 255, 102, 0.8)';
-        ctx.shadowBlur = 6;
-        ctx.stroke();
-        ctx.shadowBlur = 0;
-
-        phase += 0.08;
-        requestAnimationFrame(renderWaveform);
-    }
-    renderWaveform();
-}
-
-
-
-
-function initRealtimeInputSanitizers() {
-    
-    // Mobile / WhatsApp Numbers (Handles +91 or leading 0 if pasted)
-    document.querySelectorAll('#leaderPhone, #leaderWhatsapp, .m-phone, #otpCode').forEach(input => {
-        if (!input.dataset.sanitizerAttached) {
-            input.dataset.sanitizerAttached = 'true';
-            input.addEventListener('input', function () {
-                let val = this.value.replace(/[^0-9]/g, '');
-                if (this.id !== 'otpCode') {
-                    if (val.length === 12 && val.startsWith('91')) {
-                        val = val.slice(2);
-                    } else if (val.length === 11 && val.startsWith('0')) {
-                        val = val.slice(1);
-                    }
-                    if (val.length > 10) val = val.slice(0, 10);
-                } else if (val.length > 6) {
-                    val = val.slice(0, 6);
-                }
-                this.value = val;
-            });
-            input.addEventListener('keydown', function (e) {
-                if (e.key && e.key.length === 1 && !/[0-9]/.test(e.key) && !e.ctrlKey && !e.metaKey) {
-                    e.preventDefault();
-                }
-            });
-        }
-    });
-
-    // Age Sanitizer (2 digits, numeric)
-    document.querySelectorAll('#leaderAge, .m-age').forEach(input => {
-        if (!input.dataset.sanitizerAttached) {
-            input.dataset.sanitizerAttached = 'true';
-            input.addEventListener('input', function () {
-                this.value = this.value.replace(/[^0-9]/g, '').slice(0, 2);
-            });
-            input.addEventListener('keydown', function (e) {
-                if (e.key && e.key.length === 1 && !/[0-9]/.test(e.key) && !e.ctrlKey && !e.metaKey) {
-                    e.preventDefault();
-                }
-            });
-        }
-    });
-
-    // Full Name Sanitizer (letters, numbers, spaces, dots, apostrophes, hyphens)
-    document.querySelectorAll('#leaderName, .m-name').forEach(input => {
-        if (!input.dataset.sanitizerAttached) {
-            input.dataset.sanitizerAttached = 'true';
-            input.addEventListener('input', function () {
-                this.value = this.value.replace(/[^a-zA-Z0-9\s.'-]/g, '');
-            });
-        }
-    });
-
-    // Email Sanitizer (no spaces)
-    document.querySelectorAll('#leaderEmail, .m-email').forEach(input => {
-        if (!input.dataset.sanitizerAttached) {
-            input.dataset.sanitizerAttached = 'true';
-            input.addEventListener('input', function () {
-                this.value = this.value.replace(/\s/g, '');
-            });
-        }
-    });
-
-    // UTR / Transaction ID (alphanumeric, hyphens, underscores up to 30 chars)
-    document.querySelectorAll('#utrNumber').forEach(input => {
-        if (!input.dataset.sanitizerAttached) {
-            input.dataset.sanitizerAttached = 'true';
-            input.addEventListener('input', function () {
-                this.value = this.value.replace(/[^a-zA-Z0-9\-_]/g, '').slice(0, 30);
-            });
-        }
-    });
-
-    // College & District Sanitizer (alphanumeric, spaces, punctuation allowed)
-    document.querySelectorAll('#leaderCollege, #leaderDistrict, .m-college, .m-district').forEach(input => {
-        if (!input.dataset.sanitizerAttached) {
-            input.dataset.sanitizerAttached = 'true';
-            input.addEventListener('input', function () {
-                this.value = this.value.replace(/[^a-zA-Z0-9\s.'&\/(),-]/g, '');
-            });
-        }
-    });
-
-    
-    ['leaderCollege', 'leaderDistrict'].forEach(id => {
-        const leaderInput = document.getElementById(id);
-        if (leaderInput && !leaderInput.dataset.syncAttached) {
-            leaderInput.dataset.syncAttached = 'true';
-            leaderInput.addEventListener('input', function () {
-                document.querySelectorAll('.member-card-hud').forEach(card => {
-                    const checkbox = card.querySelector('.m-same-as-leader');
-                    if (checkbox && checkbox.checked) {
-                        const collegeInput = card.querySelector('.m-college');
-                        const districtInput = card.querySelector('.m-district');
-                        if (collegeInput) collegeInput.value = document.getElementById('leaderCollege')?.value || '';
-                        if (districtInput) districtInput.value = document.getElementById('leaderDistrict')?.value || '';
-                    }
-                });
-                updateFeeCalculations();
-                if (window.updateSubmitButtonState) window.updateSubmitButtonState();
-            });
-        }
-    });
-}
-
-
-
-
-function createMemberCard(memberIndex) {
-    const memberCard = document.createElement('div');
-    memberCard.className = 'member-card-hud';
-    memberCard.id = `member-card-${memberIndex}`;
-
-    memberCard.innerHTML = `
-        <div class="member-card-header">
-            <span>◈ OPERATIVE 0${memberIndex} // SQUAD MEMBER</span>
-            <button type="button" class="btn-remove-member" onclick="removeMember(${memberIndex})">
-                <i class="fas fa-trash-alt"></i> REMOVE
-            </button>
-        </div>
-        <div class="form-row-2col">
-            <div class="form-group-hud">
-                <label class="form-label-hud"><i class="fas fa-user form-icon-hud"></i> FULL NAME <span class="req">*</span></label>
-                <div class="input-wrapper-hud">
-                    <input type="text" class="m-name" placeholder="Member full name" required autocomplete="off">
-                </div>
-            </div>
-            <div class="form-group-hud">
-                <label class="form-label-hud"><i class="fas fa-birthday-cake form-icon-hud"></i> AGE <span class="req">*</span></label>
-                <div class="input-wrapper-hud">
-                    <input type="text" class="m-age" placeholder="Age" inputmode="numeric" maxlength="2" required autocomplete="off">
-                </div>
-            </div>
-        </div>
-        <div class="form-row-2col">
-            <div class="form-group-hud">
-                <label class="form-label-hud"><i class="fas fa-envelope form-icon-hud"></i> EMAIL ADDRESS <span class="req">*</span></label>
-                <div class="input-wrapper-hud">
-                    <input type="email" class="m-email" placeholder="Member email" required autocomplete="off">
-                </div>
-            </div>
-            <div class="form-group-hud">
-                <label class="form-label-hud"><i class="fas fa-phone form-icon-hud"></i> PHONE NUMBER <span class="req">*</span></label>
-                <div class="input-wrapper-hud">
-                    <input type="tel" class="m-phone" placeholder="10-digit mobile number" inputmode="numeric" maxlength="10" required autocomplete="off">
-                </div>
-            </div>
-        </div>
-        
-        <div class="same-as-leader-row" style="margin-top: 4px; margin-bottom: 12px; padding: 8px 12px; background: rgba(0, 255, 102, 0.04); border: 1px dashed rgba(0, 255, 102, 0.25); border-radius: 4px;">
-            <label style="display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--neon-gold); cursor: pointer; user-select: none; width: 100%;">
-                <input type="checkbox" class="m-same-as-leader" checked style="width: 16px; height: 16px; accent-color: var(--neon-green); cursor: pointer;">
-                <span><i class="fas fa-copy" style="color: var(--neon-green);"></i> SAME AS TEAM LEADER (COLLEGE &amp; DISTRICT)</span>
-            </label>
-        </div>
-        <div class="form-row-2col">
-            <div class="form-group-hud">
-                <label class="form-label-hud"><i class="fas fa-university form-icon-hud"></i> COLLEGE / INSTITUTION <span class="req">*</span></label>
-                <div class="input-wrapper-hud">
-                    <input type="text" class="m-college readonly-input" placeholder="Your college name" readonly required autocomplete="off">
-                </div>
-            </div>
-            <div class="form-group-hud">
-                <label class="form-label-hud"><i class="fas fa-map-marker-alt form-icon-hud"></i> DISTRICT / DEPARTMENT <span class="req">*</span></label>
-                <div class="input-wrapper-hud">
-                    <input type="text" class="m-district readonly-input" placeholder="e.g. Chennai / Cyber Security" readonly required autocomplete="off">
-                </div>
-            </div>
-        </div>
-    `;
-
-    
-    const checkbox = memberCard.querySelector('.m-same-as-leader');
-    const collegeInput = memberCard.querySelector('.m-college');
-    const districtInput = memberCard.querySelector('.m-district');
-
-    if (checkbox && collegeInput && districtInput) {
-        const syncLeaderData = () => {
-            if (checkbox.checked) {
-                const leaderCollege = document.getElementById('leaderCollege')?.value || '';
-                const leaderDistrict = document.getElementById('leaderDistrict')?.value || '';
-                collegeInput.value = leaderCollege;
-                districtInput.value = leaderDistrict;
-                collegeInput.readOnly = true;
-                districtInput.readOnly = true;
-                collegeInput.classList.add('readonly-input');
-                districtInput.classList.add('readonly-input');
+            // 1. Team Name
+            const teamNameInput = document.getElementById('teamName');
+            const teamNameVal = (teamNameInput ? teamNameInput.value : '').trim();
+            if (teamNameVal.length < 2 || teamNameVal.length > 50) {
+                setFieldError('teamName', 'Team name must be between 2 and 50 characters');
+                if (!firstInvalidEl) firstInvalidEl = teamNameInput;
+                isValid = false;
             } else {
-                collegeInput.readOnly = false;
-                districtInput.readOnly = false;
-                collegeInput.classList.remove('readonly-input');
-                districtInput.classList.remove('readonly-input');
+                clearFieldError('teamName');
             }
-            updateFeeCalculations();
-            if (window.updateSubmitButtonState) window.updateSubmitButtonState();
-        };
 
-        // Sync right away if leader info is already present
-        syncLeaderData();
+            // 2. Leader Name
+            const leaderNameInput = document.getElementById('leaderName');
+            const leaderNameVal = (leaderNameInput ? leaderNameInput.value : '').trim();
+            if (leaderNameVal.length < 2 || leaderNameVal.length > 60) {
+                setFieldError('leaderName', "Leader full name must be at least 2 characters");
+                if (!firstInvalidEl) firstInvalidEl = leaderNameInput;
+                isValid = false;
+            } else {
+                clearFieldError('leaderName');
+            }
 
-        checkbox.addEventListener('change', syncLeaderData);
+            // 3. Leader Age
+            const leaderAgeInput = document.getElementById('leaderAge');
+            const leaderAgeVal = parseInt((leaderAgeInput ? leaderAgeInput.value : '').trim(), 10);
+            if (isNaN(leaderAgeVal) || leaderAgeVal < 15 || leaderAgeVal > 90) {
+                setFieldError('leaderAge', 'Please enter a valid age between 15 and 90');
+                if (!firstInvalidEl) firstInvalidEl = leaderAgeInput;
+                isValid = false;
+            } else {
+                clearFieldError('leaderAge');
+            }
 
-        collegeInput.addEventListener('input', function () {
-            updateFeeCalculations();
-            if (window.updateSubmitButtonState) window.updateSubmitButtonState();
-        });
-    }
+            // 4. Leader Email
+            const leaderEmailInput = document.getElementById('leaderEmail');
+            const leaderEmailVal = (leaderEmailInput ? leaderEmailInput.value : '').trim().toLowerCase();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(leaderEmailVal)) {
+                setFieldError('leaderEmail', 'Please enter a valid email address');
+                if (!firstInvalidEl) firstInvalidEl = leaderEmailInput;
+                isValid = false;
+            } else {
+                clearFieldError('leaderEmail');
+            }
 
-    
-    const mEmailInput = memberCard.querySelector('.m-email');
-    if (mEmailInput) {
-        mEmailInput.addEventListener('blur', async function () {
-            const emailVal = this.value.trim().toLowerCase();
-            if (!emailVal || !emailVal.includes('@') || !validateEmail(emailVal)) return;
+            // 5. Leader Phone
+            const leaderPhoneInput = document.getElementById('leaderPhone');
+            const leaderPhoneVal = (leaderPhoneInput ? leaderPhoneInput.value : '').trim();
+            const phoneDigits = leaderPhoneVal.replace(/[^0-9]/g, '');
+            if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+                setFieldError('leaderPhone', 'Phone number must be between 7 and 15 digits');
+                if (!firstInvalidEl) firstInvalidEl = leaderPhoneInput;
+                isValid = false;
+            } else {
+                clearFieldError('leaderPhone');
+            }
 
-            
+            // 6. Leader WhatsApp
+            const leaderWhatsappInput = document.getElementById('leaderWhatsapp');
+            const leaderWhatsappVal = (leaderWhatsappInput ? leaderWhatsappInput.value : '').trim();
+            const whatsappDigits = leaderWhatsappVal.replace(/[^0-9]/g, '');
+            if (whatsappDigits.length !== 10) {
+                setFieldError('leaderWhatsapp', 'Leader WhatsApp number is required and must be exactly 10 digits');
+                if (!firstInvalidEl) firstInvalidEl = leaderWhatsappInput;
+                isValid = false;
+            } else {
+                clearFieldError('leaderWhatsapp');
+            }
+
+            // 7. Country
+            const leaderCountryInput = document.getElementById('leaderCountry');
+            const leaderCountryVal = (leaderCountryInput ? leaderCountryInput.value : '').trim();
+            if (leaderCountryVal.length < 2) {
+                setFieldError('leaderCountry', 'Please enter country');
+                if (!firstInvalidEl) firstInvalidEl = leaderCountryInput;
+                isValid = false;
+            } else {
+                clearFieldError('leaderCountry');
+            }
+
+            // 8. College
+            const leaderCollegeInput = document.getElementById('leaderCollege');
+            const leaderCollegeVal = (leaderCollegeInput ? leaderCollegeInput.value : '').trim();
+            if (leaderCollegeVal.length < 2) {
+                setFieldError('leaderCollege', 'College or Institution name is required');
+                if (!firstInvalidEl) firstInvalidEl = leaderCollegeInput;
+                isValid = false;
+            } else {
+                clearFieldError('leaderCollege');
+            }
+
+            // 9. Department
+            const leaderDeptInput = document.getElementById('leaderDepartment');
+            const leaderDeptVal = (leaderDeptInput ? leaderDeptInput.value : '').trim();
+            if (leaderDeptVal.length < 2) {
+                setFieldError('leaderDepartment', 'Department or Branch is required');
+                if (!firstInvalidEl) firstInvalidEl = leaderDeptInput;
+                isValid = false;
+            } else {
+                clearFieldError('leaderDepartment');
+            }
+
+            if (!isValid) {
+                showAlertBanner('Please resolve the highlighted errors in Team Details before continuing.', 'error');
+                if (firstInvalidEl) {
+                    firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstInvalidEl.focus();
+                }
+            }
+
+            return isValid;
+        }
+
+        if (step === 3) {
+            let isValid = true;
+            let firstInvalidEl = null;
+
+            // Save entered member values to state
+            saveMemberInputValues();
+
+            // Total squad size must be at least 2 (Leader + at least 1 member)
+            if (teamMembers.length < 1) {
+                showAlertBanner('A strike squad must have at least 2 members (1 Team Leader + 1 Member). Click "+ Add Member" to register your squad.', 'error');
+                return false;
+            }
+
+            // Check each member form
+            const squadEmails = new Set();
             const leaderEmailVal = (document.getElementById('leaderEmail')?.value || '').trim().toLowerCase();
-            if (emailVal === leaderEmailVal) {
-                showCyberAlert(`Duplicate email address! Operative email cannot be the same as Team Leader email (${emailVal}).`, 'DUPLICATE EMAIL DETECTED');
-                markInputError(this, 'Cannot be same as Team Leader email');
-                this.value = '';
-                return;
-            }
-
-            
-            const allMemberInputs = Array.from(document.querySelectorAll('.m-email'));
-            const isDuplicateInForm = allMemberInputs.some(inp => inp !== this && inp.value.trim().toLowerCase() === emailVal);
-            if (isDuplicateInForm) {
-                showCyberAlert(`Duplicate email address! Another squad member has already entered "${emailVal}". Every participant must have a unique email address.`, 'DUPLICATE EMAIL DETECTED');
-                markInputError(this, 'Duplicate email in squad');
-                this.value = '';
-                return;
-            }
-
-            
-            try {
-                const resp = await fetch(`${API_BASE_URL}/api/auth/check-email?email=${encodeURIComponent(emailVal)}`);
-                if (resp.ok) {
-                    const checkData = await resp.json();
-                    if (checkData.exists) {
-                        showCyberAlert(checkData.message || `The email "${emailVal}" already exists. Please use another email ID for registration.`, 'EMAIL ALREADY REGISTERED');
-                        markInputError(this, 'Email already exists');
-                        this.value = '';
-                    }
-                }
-            } catch (e) {
-                console.warn('Background member email check error:', e);
-            }
-        });
-    }
-
-    return memberCard;
-}
-
-function reindexMembers() {
-    const cards = document.querySelectorAll('.member-card-hud');
-    cards.forEach((card, idx) => {
-        const memberNum = idx + 2;
-        card.id = `member-card-${memberNum}`;
-        const headerSpan = card.querySelector('.member-card-header span');
-        if (headerSpan) {
-            headerSpan.textContent = `◈ OPERATIVE 0${memberNum} // SQUAD MEMBER`;
-        }
-        const removeBtn = card.querySelector('.btn-remove-member');
-        if (removeBtn) {
-            removeBtn.setAttribute('onclick', `removeMember(${memberNum})`);
-        }
-    });
-}
-window.reindexMembers = reindexMembers;
-
-function addMemberSlot() {
-    const container = document.getElementById('additional-members-container');
-    if (!container) return;
-
-    if (memberCount >= MAX_MEMBERS) {
-        showCyberAlert(`Maximum team capacity reached (${MAX_MEMBERS} members max).`, 'CAPACITY REACHED');
-        return;
-    }
-
-    memberCount++;
-    const card = createMemberCard(memberCount);
-    container.appendChild(card);
-    reindexMembers();
-    initRealtimeInputSanitizers();
-    updateFeeCalculations();
-    if (window.updateSubmitButtonState) window.updateSubmitButtonState();
-}
-
-function initMemberManagement() {
-    const btnAdd = document.getElementById('btn-add-member');
-    const container = document.getElementById('additional-members-container');
-
-    if (!btnAdd || !container) return;
-
-    btnAdd.addEventListener('click', addMemberSlot);
-}
-
-function removeMember(index) {
-    if (memberCount <= MIN_MEMBERS) {
-        showCyberAlert(`Minimum team size requirement is ${MIN_MEMBERS} member (Solo).`, 'ROSTER REQUIREMENT');
-        return;
-    }
-    const card = document.getElementById(`member-card-${index}`);
-    if (card) {
-        card.remove();
-        memberCount--;
-        reindexMembers();
-        updateFeeCalculations();
-        if (window.updateSubmitButtonState) window.updateSubmitButtonState();
-    }
-}
-window.removeMember = removeMember;
-
-function updateFeeCalculations() {
-    PER_HEAD_FEE = 150;
-    const totalFee = memberCount * PER_HEAD_FEE;
-    
-    const summaryCount = document.getElementById('summary-member-count');
-    const summaryFee = document.getElementById('summary-total-fee');
-    const summaryFeeLabel = document.getElementById('summary-fee-label');
-    const summaryPerHead = document.getElementById('summary-per-head-fee');
-    const summaryFeeNote = document.getElementById('summary-fee-note');
-    const paymentAmount = document.getElementById('payment-amount-display');
-    const slotCount = document.getElementById('member-slot-count');
-    const paymentBadge = document.getElementById('payment-fee-badge');
-
-    if (summaryCount) summaryCount.textContent = memberCount;
-    if (summaryFee) summaryFee.textContent = `₹${totalFee}`;
-    if (paymentAmount) paymentAmount.textContent = `₹${totalFee}`;
-    if (slotCount) slotCount.textContent = memberCount;
-
-    if (summaryFeeLabel) {
-        summaryFeeLabel.textContent = 'EARLY BIRD FEE:';
-    }
-    if (summaryPerHead) {
-        summaryPerHead.textContent = `₹${PER_HEAD_FEE}`;
-    }
-    if (summaryFeeNote) {
-        summaryFeeNote.textContent = '';
-    }
-    if (paymentBadge) {
-        paymentBadge.textContent = 'EARLY BIRD: ₹150 / HEAD';
-    }
-
-    const upiId = "8122079494@pthdfc";
-    const payeeName = "XploitX 2.0 CTF Registration";
-    const upiUri = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${totalFee}&cu=INR`;
-    const dynamicQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&ecc=H&data=${encodeURIComponent(upiUri)}`;
-
-    const qrImg = document.getElementById('qr-code-img');
-    if (qrImg) {
-        qrImg.src = dynamicQrUrl;
-    }
-
-    const payBtn = document.getElementById('btn-pay-upi');
-    if (payBtn) {
-        payBtn.href = upiUri;
-    }
-
-    const qrLink = document.getElementById('qr-code-link');
-    if (qrLink) {
-        qrLink.href = upiUri;
-    }
-}
-
-
-
-
-function initOtpFlow() {
-    const btnSendOtp = document.getElementById('btn-send-otp');
-    const btnVerifyOtp = document.getElementById('btn-verify-otp');
-    const emailInput = document.getElementById('leaderEmail');
-    const otpBox = document.getElementById('otp-box');
-    const otpCodeInput = document.getElementById('otpCode');
-    const feedback = document.getElementById('otp-feedback');
-    const outerFeedback = document.getElementById('otp-feedback-outer');
-
-    if (!btnSendOtp || !emailInput) return;
-
-    function setFeedback(msg, isSuccess = false) {
-        const color = isSuccess ? '#00ff66' : '#ff4757';
-        if (outerFeedback) {
-            outerFeedback.style.color = color;
-            outerFeedback.textContent = msg;
-        }
-        if (feedback) {
-            feedback.style.color = color;
-            feedback.textContent = msg;
-        }
-    }
-
-    function markEmailAsVerifiedInUI() {
-        isEmailVerified = true;
-        emailInput.readOnly = true;
-        btnSendOtp.style.display = 'none';
-        if (otpBox) otpBox.style.display = 'none';
-        setFeedback('✓ Email verified successfully!', true);
-
-        if (!emailInput.parentElement.parentElement.querySelector('.btn-otp-verified-badge')) {
-            const verifiedBadge = document.createElement('span');
-            verifiedBadge.className = 'btn-otp-action btn-otp-verified-badge';
-            verifiedBadge.style.background = 'rgba(0, 255, 102, 0.2)';
-            verifiedBadge.style.borderColor = '#00ff66';
-            verifiedBadge.style.color = '#00ff66';
-            verifiedBadge.style.display = 'inline-flex';
-            verifiedBadge.style.alignItems = 'center';
-            verifiedBadge.style.gap = '6px';
-            verifiedBadge.innerHTML = '<i class="fas fa-check-circle"></i> VERIFIED ✓';
-            emailInput.parentElement.parentElement.appendChild(verifiedBadge);
-        }
-    }
-
-    function checkIsEmailVerified() {
-        if (isEmailVerified) return true;
-        const currentEmail = (emailInput?.value || '').trim().toLowerCase();
-        try {
-            const savedVerifiedEmail = (sessionStorage.getItem('xploitx_verified_email') || '').trim().toLowerCase();
-            if (savedVerifiedEmail && currentEmail && currentEmail === savedVerifiedEmail) {
-                markEmailAsVerifiedInUI();
-                return true;
-            }
-        } catch (_) {}
-        return false;
-    }
-    window.checkIsEmailVerified = checkIsEmailVerified;
-
-    // Restore verified state on page load if email was already verified in this session
-    try {
-        const savedVerifiedEmail = sessionStorage.getItem('xploitx_verified_email');
-        if (savedVerifiedEmail) {
-            if (!emailInput.value) {
-                emailInput.value = savedVerifiedEmail;
-            }
-            if (emailInput.value.trim().toLowerCase() === savedVerifiedEmail.toLowerCase()) {
-                markEmailAsVerifiedInUI();
-            }
-        }
-    } catch (_) {}
-
-    // Auto-recognize verified email when typed/pasted/autofilled
-    const onEmailInputChange = () => {
-        try {
-            const savedVerifiedEmail = (sessionStorage.getItem('xploitx_verified_email') || '').trim().toLowerCase();
-            const currentEmail = emailInput.value.trim().toLowerCase();
-            if (savedVerifiedEmail && currentEmail === savedVerifiedEmail) {
-                markEmailAsVerifiedInUI();
-            } else if (isEmailVerified && savedVerifiedEmail && currentEmail !== savedVerifiedEmail) {
-                isEmailVerified = false;
-                emailInput.readOnly = false;
-                const badge = emailInput.parentElement.parentElement.querySelector('.btn-otp-verified-badge');
-                if (badge) badge.remove();
-                btnSendOtp.style.display = 'inline-flex';
-                setFeedback('Email modified. Please verify this email via OTP.', false);
-            }
-        } catch (_) {}
-        if (window.updateSubmitButtonState) window.updateSubmitButtonState();
-    };
-
-    emailInput.addEventListener('input', onEmailInputChange);
-    emailInput.addEventListener('change', onEmailInputChange);
-
-    btnSendOtp.addEventListener('click', async () => {
-        const email = emailInput.value.trim().toLowerCase();
-        const leaderName = document.getElementById('leaderName').value.trim() || 'Team Leader';
-
-        if (!email || !email.includes('@')) {
-            setFeedback('Please enter a valid Team Leader email address.');
-            return;
-        }
-
-        btnSendOtp.disabled = true;
-        btnSendOtp.innerHTML = '<i class="fas fa-spinner fa-spin"></i> SENDING...';
-        setFeedback('', true);
-        otpBox.style.display = 'none';
-
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 25000);
-
-        try {
-            const res = await fetch(`${API_BASE_URL}/api/auth/send-verification-otp`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: email, name: leaderName }),
-                signal: controller.signal
-            });
-            clearTimeout(timeoutId);
-
-            let data = {};
-            let rawText = '';
-            try {
-                rawText = await res.text();
-                try {
-                    data = JSON.parse(rawText);
-                } catch (jsonErr) {
-                    console.warn('Non-JSON response from server:', rawText);
-                }
-            } catch (readErr) {
-                console.warn('Failed to read response body:', readErr);
-            }
-
-            if (res.ok && (data.success || data.message === 'OTP sent')) {
-                otpBox.style.display = 'block';
-                setFeedback('✓ Enter the 6-digit OTP sent to your email', true);
-                btnSendOtp.innerHTML = '<i class="fas fa-redo"></i> RESEND OTP';
-                if (otpCodeInput) {
-                    otpCodeInput.value = '';
-                    setTimeout(() => otpCodeInput.focus(), 100);
-                }
-            } else {
-                otpBox.style.display = 'none';
-                let errorMsg = data.error;
-                if (!errorMsg) {
-                    if (res.status === 429) {
-                        errorMsg = 'Too many OTP requests. Please wait a few minutes.';
-                    } else if (res.status === 404) {
-                        errorMsg = 'API endpoint not found. Please ensure backend server is running on port 3000.';
-                    } else if (res.status === 405) {
-                        errorMsg = 'Method Not Allowed. Please open the registration page via http://localhost:3000/register.html';
-                    } else if (res.status >= 500) {
-                        errorMsg = `Server error (${res.status}). Ensure backend is running with "npm start".`;
-                    } else {
-                        errorMsg = `Unable to send OTP (HTTP ${res.status || 'unknown'}). Check server settings.`;
-                    }
-                }
-                setFeedback(`Error: ${errorMsg}`, false);
-                btnSendOtp.innerHTML = '<i class="fas fa-paper-plane"></i> SEND OTP';
-
-                
-                if (errorMsg.toLowerCase().includes('already') || errorMsg.toLowerCase().includes('exist') || errorMsg.toLowerCase().includes('registered')) {
-                    showCyberAlert(errorMsg, 'EMAIL ALREADY REGISTERED');
-                }
-            }
-        } catch (err) {
-            clearTimeout(timeoutId);
-            console.error('Error sending OTP:', err);
-            otpBox.style.display = 'none';
-            if (err.name === 'AbortError') {
-                setFeedback('Server response timeout. Please try again.', false);
-            } else {
-                setFeedback('Failed to connect to server. Please ensure the backend is running (run "npm start" on port 3000).', false);
-            }
-            btnSendOtp.innerHTML = '<i class="fas fa-paper-plane"></i> SEND OTP';
-        } finally {
-            btnSendOtp.disabled = false;
-        }
-    });
-
-    
-    emailInput.addEventListener('blur', async () => {
-        const email = emailInput.value.trim().toLowerCase();
-        if (!email || !email.includes('@') || !validateEmail(email)) return;
-
-        
-        const memberEmails = Array.from(document.querySelectorAll('.m-email'))
-            .map(inp => inp.value.trim().toLowerCase())
-            .filter(e => e.length > 0);
-
-        if (memberEmails.includes(email)) {
-            showCyberAlert(`Duplicate email address! Team Leader email cannot be the same as any squad member email.`, 'DUPLICATE EMAIL DETECTED');
-            markInputError(emailInput, 'Cannot be same as squad member email');
-            setFeedback('Cannot be same as squad member email', false);
-            return;
-        }
-
-        
-        try {
-            const resp = await fetch(`${API_BASE_URL}/api/auth/check-email?email=${encodeURIComponent(email)}`);
-            if (resp.ok) {
-                const checkData = await resp.json();
-                if (checkData.exists) {
-                    showCyberAlert(checkData.message || `The email "${email}" already exists. Please use another email ID for registration.`, 'EMAIL ALREADY REGISTERED');
-                    markInputError(emailInput, 'Email already exists');
-                    setFeedback('Email already exists. Please use another email ID.', false);
-                }
-            }
-        } catch (e) {
-            console.warn('Background check email error:', e);
-        }
-    });
-
-    btnVerifyOtp.addEventListener('click', async () => {
-        const email = emailInput.value.trim().toLowerCase();
-        const otp = otpCodeInput.value.trim();
-
-        if (!otp) {
-            setFeedback('Please enter the 6-digit OTP sent to your email.', false);
-            return;
-        }
-
-        btnVerifyOtp.disabled = true;
-        btnVerifyOtp.innerHTML = '<i class="fas fa-spinner fa-spin"></i> VERIFYING...';
-
-        try {
-            const res = await fetch(`${API_BASE_URL}/api/auth/verify-email-otp`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: email, otp: otp })
-            });
-            let data = {};
-            try {
-                data = await res.json();
-            } catch (e) {
-                console.error('Non-JSON response from server:', e);
-            }
-
-            if (res.ok && data.success) {
-                try {
-                    sessionStorage.setItem('xploitx_verified_email', email);
-                } catch (_) {}
-                markEmailAsVerifiedInUI();
-                if (window.updateSubmitButtonState) window.updateSubmitButtonState();
-            } else {
-                setFeedback(data.error || 'Invalid OTP code! Please check and enter the correct code.', false);
-            }
-        } catch (err) {
-            console.error('Error verifying OTP:', err);
-            setFeedback('Server verification error. Please try again.', false);
-        } finally {
-            btnVerifyOtp.disabled = false;
-            btnVerifyOtp.innerHTML = '<i class="fas fa-check"></i> VERIFY CODE';
-        }
-    });
-}
-
-
-function initFileUploadPreview() {
-    const fileInput = document.getElementById('paymentProof');
-    const labelText = document.getElementById('file-chosen-text');
-
-    if (!fileInput || !labelText) return;
-
-    fileInput.addEventListener('change', () => {
-        if (fileInput.files && fileInput.files[0]) {
-            const fileName = fileInput.files[0].name;
-            const fileSize = (fileInput.files[0].size / 1024 / 1024).toFixed(2);
-            labelText.innerHTML = `<strong class="text-green">✓ SELECTED:</strong> ${fileName} (${fileSize} MB)`;
-        } else {
-            labelText.textContent = 'Click or drag screenshot (JPEG/PNG, Max 5MB)';
-        }
-    });
-}
-
-
-
-
-function generateCaptchaCode() {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    let code = '';
-    for (let i = 0; i < 6; i++) {
-        code += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-    return code;
-}
-
-function cleanPhoneNumber(phone) {
-    let cleaned = (phone || '').replace(/[\s\-()+]/g, '');
-    if (cleaned.startsWith('91') && cleaned.length === 12) {
-        cleaned = cleaned.slice(2);
-    } else if (cleaned.startsWith('0') && cleaned.length === 11) {
-        cleaned = cleaned.slice(1);
-    }
-    return cleaned;
-}
-
-function validateTextLength(text, minLen = 2) {
-    return typeof text === 'string' && text.trim().length >= minLen;
-}
-
-function validateEmail(email) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-function validatePhone(phone) {
-    const cleaned = cleanPhoneNumber(phone);
-    return /^\d{10}$/.test(cleaned);
-}
-
-function validateName(name) {
-    return typeof name === 'string' && name.trim().length >= 2 && /^[a-zA-Z0-9\s.'-]+$/.test(name.trim());
-}
-
-function validateAge(ageStr) {
-    const age = parseInt(ageStr, 10);
-    return !isNaN(age) && age >= 15 && age <= 40;
-}
-
-function validateUTR(utr) {
-    const cleaned = (utr || '').trim();
-    return /^[a-zA-Z0-9\s\-_]{6,30}$/.test(cleaned);
-}
-
-function getPendingRequirements() {
-    const pending = [];
-
-    // 1. Team Name
-    const teamNameInput = document.getElementById('teamName');
-    const teamName = teamNameInput ? teamNameInput.value.trim() : '';
-    if (teamName.length < 2) {
-        pending.push({ id: 'teamName', label: 'Team Name (min 2 chars)', done: false });
-    } else {
-        pending.push({ id: 'teamName', label: 'Team Name', done: true });
-    }
-
-    // 2. Leader Name
-    const leaderNameInput = document.getElementById('leaderName');
-    const leaderName = leaderNameInput ? leaderNameInput.value.trim() : '';
-    if (!validateName(leaderName)) {
-        pending.push({ id: 'leaderName', label: 'Team Leader Full Name', done: false });
-    } else {
-        pending.push({ id: 'leaderName', label: 'Team Leader Name', done: true });
-    }
-
-    // 3. Leader Age
-    const leaderAgeInput = document.getElementById('leaderAge');
-    const leaderAge = leaderAgeInput ? leaderAgeInput.value.trim() : '';
-    if (!validateAge(leaderAge)) {
-        pending.push({ id: 'leaderAge', label: 'Leader Age (15-40)', done: false });
-    } else {
-        pending.push({ id: 'leaderAge', label: 'Leader Age', done: true });
-    }
-
-    // 4. Leader Email & OTP
-    const leaderEmailInput = document.getElementById('leaderEmail');
-    const leaderEmail = leaderEmailInput ? leaderEmailInput.value.trim().toLowerCase() : '';
-    const emailVerified = typeof checkIsEmailVerified === 'function' ? checkIsEmailVerified() : isEmailVerified;
-    if (!validateEmail(leaderEmail)) {
-        pending.push({ id: 'leaderEmail', label: 'Valid Leader Email', done: false });
-    } else if (!emailVerified) {
-        pending.push({ id: 'leaderEmail', label: 'Verify Leader Email via OTP', done: false });
-    } else {
-        pending.push({ id: 'leaderEmail', label: 'Leader Email Verified', done: true });
-    }
-
-    // 5. Leader Phone
-    const leaderPhoneInput = document.getElementById('leaderPhone');
-    const leaderPhone = leaderPhoneInput ? leaderPhoneInput.value.trim() : '';
-    if (!validatePhone(leaderPhone)) {
-        pending.push({ id: 'leaderPhone', label: 'Leader 10-digit Mobile', done: false });
-    } else {
-        pending.push({ id: 'leaderPhone', label: 'Leader Mobile', done: true });
-    }
-
-    // 5b. Leader WhatsApp
-    const leaderWhatsappInput = document.getElementById('leaderWhatsapp');
-    const leaderWhatsapp = leaderWhatsappInput ? leaderWhatsappInput.value.trim() : '';
-    if (!validatePhone(leaderWhatsapp)) {
-        pending.push({ id: 'leaderWhatsapp', label: 'Leader 10-digit WhatsApp', done: false });
-    } else {
-        pending.push({ id: 'leaderWhatsapp', label: 'Leader WhatsApp', done: true });
-    }
-
-    // 6. Leader College & District
-    const leaderCollegeInput = document.getElementById('leaderCollege');
-    const leaderDistrictInput = document.getElementById('leaderDistrict');
-    const leaderCollege = leaderCollegeInput ? leaderCollegeInput.value.trim() : '';
-    const leaderDistrict = leaderDistrictInput ? leaderDistrictInput.value.trim() : '';
-    if (leaderCollege.length < 2 || leaderDistrict.length < 2) {
-        pending.push({ id: 'leaderCollegeDistrict', label: 'Leader College & District', done: false });
-    } else {
-        pending.push({ id: 'leaderCollegeDistrict', label: 'Leader College & District', done: true });
-    }
-
-    // 7. Squad Members (Operative 02, etc.)
-    const extraCards = document.querySelectorAll('.member-card-hud');
-    let membersDone = true;
-    let memberDetail = '';
-    for (let i = 0; i < extraCards.length; i++) {
-        const card = extraCards[i];
-        const isSameAsLeader = card.querySelector('.m-same-as-leader')?.checked;
-        const mName = card.querySelector('.m-name')?.value.trim() || '';
-        const mAge = card.querySelector('.m-age')?.value.trim() || '';
-        const mEmail = card.querySelector('.m-email')?.value.trim() || '';
-        const mPhone = card.querySelector('.m-phone')?.value.trim() || '';
-        let mCollege = card.querySelector('.m-college')?.value.trim() || '';
-        let mDistrict = card.querySelector('.m-district')?.value.trim() || '';
-
-        if (isSameAsLeader) {
-            if (!mCollege) mCollege = leaderCollege;
-            if (!mDistrict) mDistrict = leaderDistrict;
-        }
-
-        const role = `Operative 0${i + 2}`;
-        if (!validateName(mName)) {
-            membersDone = false;
-            memberDetail = `${role}: Full Name`;
-            break;
-        }
-        if (mAge && !validateAge(mAge)) {
-            membersDone = false;
-            memberDetail = `${role}: Age (15-40)`;
-            break;
-        }
-        if (!validateEmail(mEmail)) {
-            membersDone = false;
-            memberDetail = `${role}: Valid Email`;
-            break;
-        }
-        if (!validatePhone(mPhone)) {
-            membersDone = false;
-            memberDetail = `${role}: 10-digit Mobile`;
-            break;
-        }
-        if (!validateTextLength(mCollege, 2) || !validateTextLength(mDistrict, 2)) {
-            membersDone = false;
-            memberDetail = `${role}: College & District`;
-            break;
-        }
-    }
-    if (!membersDone) {
-        pending.push({ id: 'squadMembers', label: memberDetail || 'Squad Members Complete', done: false });
-    } else {
-        pending.push({ id: 'squadMembers', label: extraCards.length > 0 ? 'Squad Members Complete' : 'Squad Details Verified (Solo Operative)', done: true });
-    }
-
-    // 8. UTR ID
-    const utrInput = document.getElementById('utrNumber');
-    const utr = utrInput ? utrInput.value.trim() : '';
-    if (!validateUTR(utr)) {
-        pending.push({ id: 'utrNumber', label: 'UTR ID (min 6 chars)', done: false });
-    } else {
-        pending.push({ id: 'utrNumber', label: 'UTR Transaction ID', done: true });
-    }
-
-    // 9. Payment Screenshot
-    const paymentProofInput = document.getElementById('paymentProof');
-    const file = uploadedPaymentProofFile || (typeof window !== 'undefined' && window.uploadedPaymentProofFile) || (paymentProofInput && paymentProofInput.files && paymentProofInput.files[0]);
-    if (!file) {
-        pending.push({ id: 'paymentProof', label: 'Upload Screenshot (< 3 MB, JPG/PNG)', done: false });
-    } else {
-        const allowedExtensions = ['jpg', 'jpeg', 'png'];
-        const fileExt = (file.name || '').split('.').pop().toLowerCase();
-        if (!allowedExtensions.includes(fileExt)) {
-            pending.push({ id: 'paymentProof', label: 'Screenshot: JPG, JPEG, PNG only', done: false });
-        } else if (file.size > 3 * 1024 * 1024) {
-            pending.push({ id: 'paymentProof', label: 'Screenshot exceeds 3 MB', done: false });
-        } else {
-            pending.push({ id: 'paymentProof', label: 'Payment Screenshot Attached', done: true });
-        }
-    }
-
-    return pending;
-}
-
-function updateReadinessUI(requirements, allDone) {
-    const container = document.getElementById('mission-readiness-block');
-    const titleEl = document.getElementById('readiness-title');
-    const badgeEl = document.getElementById('readiness-badge');
-    const listEl = document.getElementById('readiness-list');
-
-    if (!container || !listEl) return;
-
-    if (allDone) {
-        container.style.borderColor = '#00ff66';
-        container.style.background = 'rgba(0, 255, 102, 0.06)';
-        container.style.boxShadow = '0 0 15px rgba(0, 255, 102, 0.15)';
-        if (badgeEl) {
-            badgeEl.textContent = 'ALL REQUIREMENTS MET ✓';
-            badgeEl.style.color = '#00ff66';
-            badgeEl.style.borderColor = '#00ff66';
-            badgeEl.style.background = 'rgba(0, 255, 102, 0.15)';
-        }
-        if (titleEl) {
-            titleEl.innerHTML = '<i class="fas fa-check-circle" style="color: #00ff66;"></i> MISSION READINESS: VERIFIED • CAPTCHA UNLOCKED BELOW';
-        }
-        listEl.innerHTML = `
-            <div style="grid-column: 1 / -1; color: #00ff66; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.84rem;">
-                <i class="fas fa-unlock-alt"></i> All details &amp; payment screenshot verified! Please enter the 6-character CAPTCHA below to unlock the submit button.
-            </div>
-        `;
-    } else {
-        container.style.borderColor = 'rgba(255, 215, 0, 0.4)';
-        container.style.background = 'rgba(4, 12, 28, 0.7)';
-        container.style.boxShadow = 'none';
-        const pendingCount = requirements.filter(r => !r.done).length;
-        if (badgeEl) {
-            badgeEl.textContent = `${pendingCount} ACTION${pendingCount > 1 ? 'S' : ''} PENDING`;
-            badgeEl.style.color = '#ff4757';
-            badgeEl.style.borderColor = '#ff4757';
-            badgeEl.style.background = 'rgba(255, 71, 87, 0.15)';
-        }
-        if (titleEl) {
-            titleEl.innerHTML = '<i class="fas fa-tasks text-gold"></i> REGISTRATION CHECKLIST (COMPLETE TO UNLOCK CAPTCHA)';
-        }
-        listEl.innerHTML = requirements.map(r => {
-            if (r.done) {
-                return `<div style="color: #00ff66; display: flex; align-items: center; gap: 6px;"><i class="fas fa-check-circle" style="font-size: 0.75rem;"></i> <span style="text-decoration: line-through; opacity: 0.75;">${r.label}</span></div>`;
-            } else {
-                return `<div style="color: #ffd700; display: flex; align-items: center; gap: 6px; font-weight: 700;"><i class="fas fa-exclamation-circle" style="font-size: 0.75rem; color: #ff4757;"></i> <span style="color: #ffffff;">${r.label}</span></div>`;
-            }
-        }).join('');
-    }
-}
-
-function isFormDetailsComplete() {
-    const requirements = getPendingRequirements();
-    return requirements.every(r => r.done === true);
-}
-
-function updateSubmitButtonState() {
-    const submitBtn = document.getElementById('submit-btn');
-    const captchaSection = document.getElementById('captcha-section-block');
-    const captchaInput = document.getElementById('captchaInput');
-    const statusMsg = document.getElementById('captchaStatusMessage');
-    const statusIcon = document.getElementById('captchaStatusIcon');
-    const statusText = document.getElementById('captchaStatusText');
-
-    if (!submitBtn) return;
-
-    const requirements = getPendingRequirements();
-    const detailsComplete = requirements.every(r => r.done === true);
-
-    updateReadinessUI(requirements, detailsComplete);
-
-    if (!detailsComplete) {
-        if (captchaSection) captchaSection.style.display = 'none';
-
-        submitBtn.disabled = true;
-        submitBtn.style.opacity = '0.4';
-        submitBtn.style.cursor = 'not-allowed';
-        submitBtn.style.filter = 'grayscale(0.8)';
-        submitBtn.style.boxShadow = 'none';
-        isCaptchaVerified = false;
-        return;
-    }
-
-    // Details are complete! Reveal CAPTCHA section
-    const wasHidden = captchaSection && (captchaSection.style.display === 'none' || getComputedStyle(captchaSection).display === 'none');
-    if (captchaSection) {
-        captchaSection.style.display = 'block';
-    }
-
-    // Ensure CAPTCHA code is generated and displayed
-    const displayEl = document.getElementById('captchaCodeDisplay');
-    if (!currentCaptchaCode || currentCaptchaCode === 'XXXXXX') {
-        currentCaptchaCode = generateCaptchaCode();
-        if (displayEl) displayEl.textContent = currentCaptchaCode;
-    }
-
-    // Smooth scroll to captcha if it just appeared
-    if (wasHidden && captchaSection) {
-        try {
-            captchaSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        } catch (_) {}
-    }
-
-    // Check CAPTCHA code verification
-    const captchaVal = (captchaInput?.value || '').trim().toUpperCase();
-    isCaptchaVerified = (captchaVal.length === 6 && captchaVal === currentCaptchaCode.toUpperCase());
-
-    if (isCaptchaVerified) {
-        submitBtn.disabled = false;
-        submitBtn.style.opacity = '1';
-        submitBtn.style.cursor = 'pointer';
-        submitBtn.style.filter = 'none';
-        submitBtn.style.boxShadow = '0 0 25px rgba(0, 255, 102, 0.4)';
-
-        if (statusMsg) {
-            statusMsg.style.color = '#00ff66';
-            if (statusIcon) statusIcon.className = 'fas fa-check-circle';
-            if (statusText) statusText.textContent = '✓ CAPTCHA VERIFIED! SUBMIT BUTTON UNLOCKED';
-        }
-    } else {
-        submitBtn.disabled = true;
-        submitBtn.style.opacity = '0.4';
-        submitBtn.style.cursor = 'not-allowed';
-        submitBtn.style.filter = 'grayscale(0.8)';
-        submitBtn.style.boxShadow = 'none';
-
-        if (statusMsg) {
-            statusMsg.style.color = '#ff4757';
-            if (statusIcon) statusIcon.className = 'fas fa-lock';
-            if (statusText) {
-                if (captchaVal.length > 0) {
-                    statusText.textContent = 'INCORRECT CAPTCHA CODE';
+            squadEmails.add(leaderEmailVal);
+
+            for (let i = 0; i < teamMembers.length; i++) {
+                const m = teamMembers[i];
+                const memberNum = i + 2;
+
+                const nameInput = document.getElementById(`member-${i}-name`);
+                const emailInput = document.getElementById(`member-${i}-email`);
+                const phoneInput = document.getElementById(`member-${i}-phone`);
+                const collegeInput = document.getElementById(`member-${i}-college`);
+
+                // Name
+                if (!m.name || m.name.trim().length < 2) {
+                    setFieldError(`member-${i}-name`, `Member #${memberNum} full name is required`);
+                    if (!firstInvalidEl) firstInvalidEl = nameInput;
+                    isValid = false;
                 } else {
-                    statusText.textContent = 'VERIFY CAPTCHA CODE TO UNLOCK SUBMIT BUTTON';
+                    clearFieldError(`member-${i}-name`);
+                }
+
+                // Email
+                const emailVal = (m.email || '').trim().toLowerCase();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(emailVal)) {
+                    setFieldError(`member-${i}-email`, `Member #${memberNum} valid email is required`);
+                    if (!firstInvalidEl) firstInvalidEl = emailInput;
+                    isValid = false;
+                } else if (squadEmails.has(emailVal)) {
+                    setFieldError(`member-${i}-email`, `Duplicate email detected! Member #${memberNum} cannot share an email with another squad member.`);
+                    if (!firstInvalidEl) firstInvalidEl = emailInput;
+                    isValid = false;
+                } else {
+                    squadEmails.add(emailVal);
+                    clearFieldError(`member-${i}-email`);
+                }
+
+                // Phone
+                const phoneDigits = (m.phone || '').replace(/[^0-9]/g, '');
+                if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+                    setFieldError(`member-${i}-phone`, `Member #${memberNum} phone must be between 7 and 15 digits`);
+                    if (!firstInvalidEl) firstInvalidEl = phoneInput;
+                    isValid = false;
+                } else {
+                    clearFieldError(`member-${i}-phone`);
+                }
+
+                // College
+                if (!m.college || m.college.trim().length < 2) {
+                    setFieldError(`member-${i}-college`, `Member #${memberNum} college is required`);
+                    if (!firstInvalidEl) firstInvalidEl = collegeInput;
+                    isValid = false;
+                } else {
+                    clearFieldError(`member-${i}-college`);
                 }
             }
+
+            // Check Consent Checkbox
+            const termsConsent = document.getElementById('termsConsent');
+            if (termsConsent && !termsConsent.checked) {
+                setFieldError('termsConsent', 'You must agree to the Competition Rules and Terms to proceed');
+                if (!firstInvalidEl) firstInvalidEl = termsConsent;
+                isValid = false;
+            } else {
+                clearFieldError('termsConsent');
+            }
+
+            if (!isValid) {
+                showAlertBanner('Please complete all squad member requirements and accept competition rules before proceeding to review.', 'error');
+                if (firstInvalidEl) {
+                    firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstInvalidEl.focus();
+                }
+            }
+
+            return isValid;
         }
-    }
-}
-window.updateSubmitButtonState = updateSubmitButtonState;
 
-function initCaptchaLogic() {
-    const displayEl = document.getElementById('captchaCodeDisplay');
-    const inputEl = document.getElementById('captchaInput');
-    const btnRefresh = document.getElementById('btnRefreshCaptcha');
-    const submitBtn = document.getElementById('submit-btn');
-
-    if (!displayEl || !inputEl || !submitBtn) return;
-
-    window.refreshCaptcha = function() {
-        currentCaptchaCode = generateCaptchaCode();
-        displayEl.textContent = currentCaptchaCode;
-        inputEl.value = '';
-        isCaptchaVerified = false;
-        updateSubmitButtonState();
-    };
-
-    currentCaptchaCode = generateCaptchaCode();
-    displayEl.textContent = currentCaptchaCode;
-
-    if (btnRefresh) {
-        btnRefresh.addEventListener('click', () => {
-            window.refreshCaptcha();
-            inputEl.focus();
-        });
+        return true;
     }
 
-    inputEl.addEventListener('input', () => {
-        const userVal = inputEl.value.trim().toUpperCase();
-        inputEl.value = userVal;
-        updateSubmitButtonState();
-    });
-}
+    // ==========================================
+    // STEP 3: DYNAMIC MEMBER MANAGEMENT
+    // ==========================================
 
-
-function markInputError(inputEl, msg) {
-    if (!inputEl) return;
-    inputEl.classList.add('input-error');
-    let parent = inputEl.closest('.form-group-hud') || inputEl.parentElement;
-    let existingMsg = parent.querySelector('.input-error-msg');
-    if (!existingMsg) {
-        existingMsg = document.createElement('small');
-        existingMsg.className = 'input-error-msg';
-        parent.appendChild(existingMsg);
-    }
-    existingMsg.textContent = msg;
-}
-
-function clearInputError(inputEl) {
-    if (!inputEl) return;
-    inputEl.classList.remove('input-error');
-    let parent = inputEl.closest('.form-group-hud') || inputEl.parentElement;
-    let existingMsg = parent.querySelector('.input-error-msg');
-    if (existingMsg) {
-        existingMsg.remove();
-    }
-}
-
-function initFormSubmission() {
-    const form = document.getElementById('ctf-registration-form');
-    if (!form) return;
-
-    
-    form.addEventListener('input', (e) => {
-        if (e.target && e.target.tagName === 'INPUT') {
-            clearInputError(e.target);
-        }
-        if (window.updateSubmitButtonState) window.updateSubmitButtonState();
-    });
-
-    form.addEventListener('change', () => {
-        if (window.updateSubmitButtonState) window.updateSubmitButtonState();
-    });
-
-    const paymentProofInputEl = document.getElementById('paymentProof');
-    const dropzoneEl = document.getElementById('hud-file-dropzone');
-    const dropzoneDefault = document.getElementById('dropzone-default');
-    const dropzonePreview = document.getElementById('dropzone-preview');
-    const previewImg = document.getElementById('preview-thumbnail-img');
-    const previewFilename = document.getElementById('preview-filename');
-    const previewFilesize = document.getElementById('preview-filesize');
-    const btnRemoveFile = document.getElementById('btn-remove-file');
-
-    function resetDropzoneUI() {
-        uploadedPaymentProofFile = null;
-        window.uploadedPaymentProofFile = null;
-        if (paymentProofInputEl) paymentProofInputEl.value = '';
-        if (dropzoneEl) {
-            dropzoneEl.classList.remove('has-file', 'has-error', 'dragover');
-        }
-        if (dropzoneDefault) dropzoneDefault.style.display = 'block';
-        if (dropzonePreview) dropzonePreview.style.display = 'none';
-        if (previewImg) previewImg.src = '';
-        if (window.updateSubmitButtonState) window.updateSubmitButtonState();
-    }
-
-    function processSelectedFile(file) {
-        if (!file) {
-            resetDropzoneUI();
+    window.handleAddMember = function () {
+        saveMemberInputValues();
+        const totalSquadCount = 1 + teamMembers.length; // 1 Leader + extra members
+        if (totalSquadCount >= 4) {
+            showAlertBanner('Maximum team limit reached! An XPLOITX squad cannot exceed 4 total members (1 Leader + 3 Squad Members).', 'error');
             return;
         }
 
-        const allowedExtensions = ['jpg', 'jpeg', 'png'];
-        const fileExt = (file.name || '').split('.').pop().toLowerCase();
-        const maxSize = 3 * 1024 * 1024; // Strictly 3 MB
+        // Prepopulate college and department from leader for convenience
+        const leaderCollege = document.getElementById('leaderCollege')?.value || '';
+        const leaderDept = document.getElementById('leaderDepartment')?.value || '';
 
-        if (!allowedExtensions.includes(fileExt)) {
-            showCyberAlert('Invalid file format! Only JPG, JPEG, and PNG images are allowed. (WebP is not permitted).', 'INVALID FILE FORMAT');
-            resetDropzoneUI();
-            if (dropzoneEl) dropzoneEl.classList.add('has-error');
-            markInputError(paymentProofInputEl, 'Only JPG, JPEG, and PNG images allowed.');
+        teamMembers.push({
+            name: '',
+            email: '',
+            phone: '',
+            college: leaderCollege,
+            department: leaderDept,
+            year: '3rd Year'
+        });
+
+        renderMemberCards();
+        updateMemberCounterBadge();
+    };
+
+    window.handleRemoveMember = function (index) {
+        saveMemberInputValues();
+        if (teamMembers.length <= 1) {
+            showAlertBanner('A strike squad must have at least 2 members (1 Team Leader + 1 Squad Member).', 'error');
+            return;
+        }
+
+        teamMembers.splice(index, 1);
+        renderMemberCards();
+        updateMemberCounterBadge();
+    };
+
+    window.handleTeamSizeChange = function (newSize) {
+        saveMemberInputValues();
+        const targetMembers = parseInt(newSize, 10) - 1; // excluding leader
+        
+        while (teamMembers.length < targetMembers && teamMembers.length < 3) {
+            const leaderCollege = document.getElementById('leaderCollege')?.value || '';
+            const leaderDept = document.getElementById('leaderDepartment')?.value || '';
+            teamMembers.push({
+                name: '',
+                email: '',
+                phone: '',
+                college: leaderCollege,
+                department: leaderDept,
+                year: '3rd Year'
+            });
+        }
+
+        while (teamMembers.length > targetMembers && teamMembers.length > 1) {
+            teamMembers.pop();
+        }
+
+        renderMemberCards();
+        updateMemberCounterBadge();
+    };
+
+    function saveMemberInputValues() {
+        teamMembers.forEach((m, i) => {
+            const nameEl = document.getElementById(`member-${i}-name`);
+            const emailEl = document.getElementById(`member-${i}-email`);
+            const phoneEl = document.getElementById(`member-${i}-phone`);
+            const collegeEl = document.getElementById(`member-${i}-college`);
+            const deptEl = document.getElementById(`member-${i}-dept`);
+            const yearEl = document.getElementById(`member-${i}-year`);
+
+            if (nameEl) m.name = nameEl.value;
+            if (emailEl) m.email = emailEl.value;
+            if (phoneEl) m.phone = phoneEl.value;
+            if (collegeEl) m.college = collegeEl.value;
+            if (deptEl) m.department = deptEl.value;
+            if (yearEl) m.year = yearEl.value;
+        });
+    }
+
+    function renderMemberCards() {
+        const container = document.getElementById('members-list-container');
+        if (!container) return;
+
+        container.innerHTML = '';
+
+        teamMembers.forEach((m, idx) => {
+            const memberNum = idx + 2;
+            const canRemove = teamMembers.length > 1;
+
+            const card = document.createElement('div');
+            card.className = 'member-item-card';
+            card.id = `member-card-${idx}`;
+            card.innerHTML = `
+                <div class="member-item-header">
+                    <span class="member-badge-title">
+                        <i class="fas fa-user-astronaut text-blue-500"></i>
+                        <span>Operative #${memberNum} Details</span>
+                    </span>
+                    ${canRemove ? `
+                        <button type="button" class="btn-remove-member" onclick="handleRemoveMember(${idx})">
+                            <i class="fas fa-trash-can"></i> Remove
+                        </button>
+                    ` : ''}
+                </div>
+
+                <div class="reg-form-row two-col">
+                    <div class="reg-field-group">
+                        <label for="member-${idx}-name" class="reg-label">
+                            <span>Full Name</span> <span class="req">*</span>
+                        </label>
+                        <div class="reg-input-wrap">
+                            <i class="fas fa-user reg-input-icon"></i>
+                            <input type="text" id="member-${idx}-name" class="reg-input" placeholder="Operative full name" value="${escapeHtml(m.name)}" required autocomplete="off" />
+                        </div>
+                        <span class="reg-error-msg" id="err-member-${idx}-name">Full name is required</span>
+                    </div>
+
+                    <div class="reg-field-group">
+                        <label for="member-${idx}-email" class="reg-label">
+                            <span>Email Address</span> <span class="req">*</span>
+                        </label>
+                        <div class="reg-input-wrap">
+                            <i class="fas fa-envelope reg-input-icon"></i>
+                            <input type="email" id="member-${idx}-email" class="reg-input" placeholder="operative@example.com" value="${escapeHtml(m.email)}" required autocomplete="off" />
+                        </div>
+                        <span class="reg-error-msg" id="err-member-${idx}-email">Valid unique email is required</span>
+                    </div>
+                </div>
+
+                <div class="reg-form-row two-col">
+                    <div class="reg-field-group">
+                        <label for="member-${idx}-phone" class="reg-label">
+                            <span>Phone Number</span> <span class="req">*</span>
+                        </label>
+                        <div class="reg-input-wrap">
+                            <i class="fas fa-phone reg-input-icon"></i>
+                            <input type="tel" id="member-${idx}-phone" class="reg-input" placeholder="10-digit mobile number" value="${escapeHtml(m.phone)}" inputmode="numeric" maxlength="15" required autocomplete="off" />
+                        </div>
+                        <span class="reg-error-msg" id="err-member-${idx}-phone">Valid phone number is required</span>
+                    </div>
+
+                    <div class="reg-field-group">
+                        <label for="member-${idx}-college" class="reg-label">
+                            <span>College / Institution</span> <span class="req">*</span>
+                        </label>
+                        <div class="reg-input-wrap">
+                            <i class="fas fa-university reg-input-icon"></i>
+                            <input type="text" id="member-${idx}-college" class="reg-input" placeholder="College name" value="${escapeHtml(m.college)}" required autocomplete="off" />
+                        </div>
+                        <span class="reg-error-msg" id="err-member-${idx}-college">College name is required</span>
+                    </div>
+                </div>
+
+                <div class="reg-form-row two-col" style="margin-bottom: 0;">
+                    <div class="reg-field-group">
+                        <label for="member-${idx}-dept" class="reg-label">
+                            <span>Department / Branch</span>
+                        </label>
+                        <div class="reg-input-wrap">
+                            <i class="fas fa-graduation-cap reg-input-icon"></i>
+                            <input type="text" id="member-${idx}-dept" class="reg-input" placeholder="e.g. Cyber Security" value="${escapeHtml(m.department)}" autocomplete="off" />
+                        </div>
+                    </div>
+
+                    <div class="reg-field-group">
+                        <label for="member-${idx}-year" class="reg-label">
+                            <span>Year of Study</span>
+                        </label>
+                        <div class="reg-input-wrap">
+                            <i class="fas fa-calendar-check reg-input-icon"></i>
+                            <select id="member-${idx}-year" class="reg-select">
+                                <option value="1st Year" ${m.year === '1st Year' ? 'selected' : ''}>1st Year</option>
+                                <option value="2nd Year" ${m.year === '2nd Year' ? 'selected' : ''}>2nd Year</option>
+                                <option value="3rd Year" ${m.year === '3rd Year' ? 'selected' : ''}>3rd Year</option>
+                                <option value="4th Year" ${m.year === '4th Year' ? 'selected' : ''}>4th Year</option>
+                                <option value="Postgraduate" ${m.year === 'Postgraduate' ? 'selected' : ''}>Postgraduate</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        updateMemberCounterBadge();
+    }
+
+    function updateMemberCounterBadge() {
+        const total = 1 + teamMembers.length;
+        const badge = document.getElementById('member-counter-badge');
+        if (badge) {
+            badge.textContent = `Active: ${total} / 4 Members`;
+        }
+
+        const addBtn = document.getElementById('btn-add-member');
+        if (addBtn) {
+            addBtn.disabled = total >= 4;
+        }
+
+        // Sync with team size dropdown
+        const sizeSelect = document.getElementById('teamSize');
+        if (sizeSelect && sizeSelect.value !== String(total)) {
+            sizeSelect.value = String(total);
+        }
+    }
+
+    // ==========================================
+    // STEP 4: REVIEW SUMMARY & PAYMENT
+    // ==========================================
+
+    function populateReviewSummary() {
+        saveMemberInputValues();
+
+        // 1. Participation Mode
+        const modeEl = document.getElementById('rev-part-mode');
+        const venueEl = document.getElementById('rev-part-venue');
+        if (modeEl) {
+            modeEl.textContent = selectedParticipation === 'online' ? 'International — Online' : 'National — Offline • Chennai';
+        }
+        if (venueEl) {
+            venueEl.textContent = selectedParticipation === 'online' ? 'Remote (Global Online Arena)' : 'Prathyusha Engineering College, Chennai';
+        }
+
+        // 2. Team & Leader Details
+        const teamName = document.getElementById('teamName')?.value || '-';
+        const leaderName = document.getElementById('leaderName')?.value || '-';
+        const leaderEmail = document.getElementById('leaderEmail')?.value || '-';
+        const leaderPhone = document.getElementById('leaderPhone')?.value || '-';
+        const leaderCollege = document.getElementById('leaderCollege')?.value || '-';
+        const leaderDept = document.getElementById('leaderDepartment')?.value || '-';
+        const leaderYear = document.getElementById('leaderYear')?.value || '';
+
+        setSafeText('rev-team-name', teamName);
+        setSafeText('rev-leader-name', leaderName);
+        setSafeText('rev-leader-email', leaderEmail);
+        setSafeText('rev-leader-phone', leaderPhone);
+        setSafeText('rev-leader-college', leaderCollege);
+        setSafeText('rev-leader-dept', `${leaderDept} (${leaderYear})`);
+
+        // 3. Additional Members
+        const revMembersList = document.getElementById('rev-members-list');
+        if (revMembersList) {
+            revMembersList.innerHTML = '';
+            // Leader item
+            const leaderItem = document.createElement('div');
+            leaderItem.className = 'flex items-center justify-between p-2 rounded-lg bg-white border border-slate-200 text-xs';
+            leaderItem.innerHTML = `
+                <div>
+                    <span class="font-bold text-slate-900">[Leader] ${escapeHtml(leaderName)}</span>
+                    <span class="text-slate-500 ml-2">(${escapeHtml(leaderEmail)})</span>
+                </div>
+                <span class="font-mono text-emerald-600 font-bold">Leader</span>
+            `;
+            revMembersList.appendChild(leaderItem);
+
+            // Additional members
+            teamMembers.forEach((m, idx) => {
+                const item = document.createElement('div');
+                item.className = 'flex items-center justify-between p-2 rounded-lg bg-white border border-slate-200 text-xs';
+                item.innerHTML = `
+                    <div>
+                        <span class="font-bold text-slate-900">[Operative #${idx + 2}] ${escapeHtml(m.name || 'Member')}</span>
+                        <span class="text-slate-500 ml-2">(${escapeHtml(m.email || 'Email')})</span>
+                    </div>
+                    <span class="font-mono text-slate-600 font-semibold">${escapeHtml(m.college || '')}</span>
+                `;
+                revMembersList.appendChild(item);
+            });
+        }
+
+        // 4. Payment Fee Calculation
+        const totalSquadCount = 1 + teamMembers.length;
+        const totalFee = totalSquadCount * 150;
+        setSafeText('rev-total-fee', `₹${totalFee}`);
+
+        // Update UPI QR Code link & image
+        const upiUrl = `upi://pay?pa=8122079494@pthdfc&pn=XploitX%202027%20CTF%20Registration&am=${totalFee}&cu=INR`;
+        const qrImg = document.getElementById('qr-code-img');
+        const qrLink = document.getElementById('qr-code-link');
+        const upiBtn = document.getElementById('btn-pay-upi');
+
+        if (qrImg) {
+            qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&ecc=H&data=${encodeURIComponent(upiUrl)}`;
+        }
+        if (qrLink) qrLink.href = upiUrl;
+        if (upiBtn) upiBtn.href = upiUrl;
+    }
+
+    // ==========================================
+    // PAYMENT FILE DROPZONE
+    // ==========================================
+
+    window.handlePaymentFileSelect = function (input) {
+        if (!input || !input.files || !input.files[0]) return;
+        const file = input.files[0];
+        const maxSize = 3 * 1024 * 1024; // 3MB
+
+        const allowedExts = ['jpg', 'jpeg', 'png'];
+        const fileExt = file.name.split('.').pop().toLowerCase();
+
+        if (!allowedExts.includes(fileExt)) {
+            setFieldError('paymentProof', 'Invalid file type! Please upload a JPG, JPEG, or PNG screenshot.');
+            input.value = '';
+            uploadedPaymentFile = null;
             return;
         }
 
         if (file.size > maxSize) {
-            const sizeMB = (file.size / 1024 / 1024).toFixed(2);
-            showCyberAlert(`File size is ${sizeMB} MB. Please upload a screenshot smaller than 3 MB.`, 'FILE SIZE EXCEEDED');
-            resetDropzoneUI();
-            if (dropzoneEl) dropzoneEl.classList.add('has-error');
-            markInputError(paymentProofInputEl, 'File size must be less than 3 MB.');
+            setFieldError('paymentProof', 'File size exceeds 3 MB limit. Please select a compressed screenshot.');
+            input.value = '';
+            uploadedPaymentFile = null;
             return;
         }
 
-        uploadedPaymentProofFile = file;
-        window.uploadedPaymentProofFile = file;
-        clearInputError(paymentProofInputEl);
-        if (dropzoneEl) {
-            dropzoneEl.classList.remove('has-error', 'dragover');
-            dropzoneEl.classList.add('has-file');
+        clearFieldError('paymentProof');
+        uploadedPaymentFile = file;
+
+        const dropzone = document.getElementById('swiss-dropzone');
+        const dropText = document.getElementById('dropzone-text');
+        const dropIcon = document.getElementById('dropzone-icon');
+
+        if (dropzone) dropzone.classList.add('has-file');
+        if (dropText) dropText.textContent = `Attached: ${file.name} (${(file.size / 1024).toFixed(0)} KB) ✓`;
+        if (dropIcon) {
+            dropIcon.className = 'fas fa-circle-check text-2xl text-emerald-600';
+        }
+    };
+
+    // ==========================================
+    // FINAL SUBMISSION (API INTEGRATION)
+    // ==========================================
+
+    window.handleFinalSubmit = async function () {
+        hideAlertBanner();
+        saveMemberInputValues();
+
+        // 1. Validate UTR ID
+        const utrInput = document.getElementById('utrNumber');
+        const utrVal = (utrInput ? utrInput.value : '').trim();
+        if (utrVal.length < 6) {
+            setFieldError('utrNumber', 'UTR / Transaction ID must be at least 6 characters');
+            if (utrInput) utrInput.focus();
+            showAlertBanner('Please enter a valid Transaction / UTR ID to complete registration verification.', 'error');
+            return;
+        } else {
+            clearFieldError('utrNumber');
         }
 
-        if (previewFilename) previewFilename.textContent = file.name;
-        if (previewFilesize) {
-            const kbSize = (file.size / 1024).toFixed(1);
-            previewFilesize.textContent = `${kbSize} KB / 3.00 MB`;
+        // 2. Validate Payment Screenshot
+        if (!uploadedPaymentFile) {
+            setFieldError('paymentProof', 'Please upload your payment screenshot to verify registration');
+            showAlertBanner('Payment proof screenshot is required to complete verification.', 'error');
+            return;
+        } else {
+            clearFieldError('paymentProof');
         }
 
-        // Immediately update submit button and CAPTCHA state!
-        if (window.updateSubmitButtonState) window.updateSubmitButtonState();
+        // Prepare full squad payload matching backend requirements
+        const teamName = (document.getElementById('teamName')?.value || '').trim();
+        const leaderName = (document.getElementById('leaderName')?.value || '').trim();
+        const leaderAge = document.getElementById('leaderAge')?.value || '20';
+        const leaderEmail = (document.getElementById('leaderEmail')?.value || '').trim().toLowerCase();
+        const leaderCountryCode = document.getElementById('leaderCountryCode')?.value || '+91';
+        const leaderPhone = (document.getElementById('leaderPhone')?.value || '').trim();
+        const leaderWhatsapp = (document.getElementById('leaderWhatsapp')?.value || '').trim();
+        const leaderCountry = (document.getElementById('leaderCountry')?.value || 'India').trim();
+        const leaderCollege = (document.getElementById('leaderCollege')?.value || '').trim();
+        const leaderDept = (document.getElementById('leaderDepartment')?.value || '').trim();
+        const leaderYear = document.getElementById('leaderYear')?.value || '3rd Year';
 
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            if (previewImg) previewImg.src = e.target.result;
-            if (dropzoneDefault) dropzoneDefault.style.display = 'none';
-            if (dropzonePreview) dropzonePreview.style.display = 'flex';
-            if (window.updateSubmitButtonState) window.updateSubmitButtonState();
-        };
-        reader.readAsDataURL(file);
-    }
+        const cleanLeaderPhone = leaderPhone.replace(/[^0-9]/g, '').slice(-10);
+        const cleanLeaderWhatsapp = leaderWhatsapp.replace(/[^0-9]/g, '').slice(-10);
 
-    if (paymentProofInputEl) {
-        paymentProofInputEl.addEventListener('change', () => {
-            if (paymentProofInputEl.files && paymentProofInputEl.files[0]) {
-                processSelectedFile(paymentProofInputEl.files[0]);
-            }
-        });
-    }
-
-    if (btnRemoveFile) {
-        btnRemoveFile.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            resetDropzoneUI();
-        });
-    }
-
-    if (dropzoneEl) {
-        ['dragenter', 'dragover'].forEach(eventName => {
-            dropzoneEl.addEventListener(eventName, (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                dropzoneEl.classList.add('dragover');
-            }, false);
-        });
-
-        ['dragleave', 'drop'].forEach(eventName => {
-            dropzoneEl.addEventListener(eventName, (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                dropzoneEl.classList.remove('dragover');
-            }, false);
-        });
-
-        dropzoneEl.addEventListener('drop', (e) => {
-            const dt = e.dataTransfer;
-            const files = dt && dt.files;
-            if (files && files.length > 0) {
-                try {
-                    if (paymentProofInputEl) {
-                        paymentProofInputEl.files = files;
-                    }
-                } catch (_) {}
-                processSelectedFile(files[0]);
-            }
-        });
-    }
-
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-
-        
-        form.querySelectorAll('.input-error-msg').forEach(el => el.remove());
-        form.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
-
-        const teamNameInput = document.getElementById('teamName');
-        const leaderNameInput = document.getElementById('leaderName');
-        const leaderAgeInput = document.getElementById('leaderAge');
-        const leaderEmailInput = document.getElementById('leaderEmail');
-        const leaderPhoneInput = document.getElementById('leaderPhone');
-        const leaderWhatsappInput = document.getElementById('leaderWhatsapp');
-        const leaderCollegeInput = document.getElementById('leaderCollege');
-        const leaderDistrictInput = document.getElementById('leaderDistrict');
-        
-        const utrNumberInput = document.getElementById('utrNumber');
-
-        let isValid = true;
-        let firstErrorInput = null;
-
-        function setError(inputEl, msg) {
-            markInputError(inputEl, msg);
-            isValid = false;
-            if (!firstErrorInput) firstErrorInput = inputEl;
-        }
-
-        
-        const teamName = teamNameInput.value.trim();
-        if (!teamName || teamName.length < 2) {
-            setError(teamNameInput, 'Team Name must be at least 2 characters.');
-        }
-
-        
-        const leaderName = leaderNameInput.value.trim();
-        if (!leaderName || !validateName(leaderName)) {
-            setError(leaderNameInput, 'Please enter a valid full name (min 2 characters).');
-        }
-
-        
-        const leaderAge = leaderAgeInput.value.trim();
-        if (!leaderAge || !validateAge(leaderAge)) {
-            setError(leaderAgeInput, 'Leader age must be between 15 and 40.');
-        }
-
-        
-        const leaderEmail = leaderEmailInput.value.trim();
-        if (!leaderEmail || !validateEmail(leaderEmail)) {
-            setError(leaderEmailInput, 'Please enter a valid email address.');
-        }
-
-        
-        const leaderPhone = leaderPhoneInput.value.trim();
-        if (!leaderPhone || !validatePhone(leaderPhone)) {
-            setError(leaderPhoneInput, 'Enter a valid 10-digit mobile number.');
-        }
-
-        
-        const leaderWhatsapp = leaderWhatsappInput.value.trim();
-        if (!leaderWhatsapp || !validatePhone(leaderWhatsapp)) {
-            setError(leaderWhatsappInput, 'Enter a valid 10-digit WhatsApp number.');
-        }
-
-        
-        const leaderCollege = leaderCollegeInput.value.trim();
-        if (!leaderCollege || leaderCollege.length < 2) {
-            setError(leaderCollegeInput, 'College / Institution name must be at least 2 characters.');
-        }
-
-        const leaderDistrict = leaderDistrictInput.value.trim();
-        if (!leaderDistrict || leaderDistrict.length < 2) {
-            setError(leaderDistrictInput, 'District / Department must be at least 2 characters.');
-        }
-
-        const membersList = [
+        const fullMembersList = [
             {
                 name: leaderName,
-                age: parseInt(leaderAge) || 20,
                 email: leaderEmail,
-                phone: leaderPhone,
-                whatsapp: leaderWhatsapp,
+                phone: cleanLeaderPhone,
+                whatsapp: cleanLeaderWhatsapp,
                 college: leaderCollege,
-                district: leaderDistrict,
-                role: 'LEADER'
+                district: leaderDept,
+                department: leaderDept,
+                year: leaderYear,
+                country: leaderCountry,
+                age: leaderAge,
+                role: 'Leader'
             }
         ];
 
-        const extraCards = document.querySelectorAll('.member-card-hud');
-        for (let i = 0; i < extraCards.length; i++) {
-            const card = extraCards[i];
-            const isSameAsLeader = card.querySelector('.m-same-as-leader')?.checked;
-            const mNameInput = card.querySelector('.m-name');
-            const mAgeInput = card.querySelector('.m-age');
-            const mEmailInput = card.querySelector('.m-email');
-            const mPhoneInput = card.querySelector('.m-phone');
-            const mCollegeInput = card.querySelector('.m-college');
-            const mDistrictInput = card.querySelector('.m-district');
-
-            const mName = mNameInput ? mNameInput.value.trim() : '';
-            const mAge = mAgeInput ? mAgeInput.value.trim() : '';
-            const mEmail = mEmailInput ? mEmailInput.value.trim() : '';
-            const mPhone = mPhoneInput ? mPhoneInput.value.trim() : '';
-            let mCollege = mCollegeInput ? mCollegeInput.value.trim() : '';
-            let mDistrict = mDistrictInput ? mDistrictInput.value.trim() : '';
-
-            if (isSameAsLeader) {
-                if (!mCollege) mCollege = leaderCollege;
-                if (!mDistrict) mDistrict = leaderDistrict;
-            }
-
-            if (!mName || !validateName(mName)) {
-                setError(mNameInput, `Operative 0${i + 2}: Enter full name (letters only).`);
-            }
-
-            if (!mEmail || !validateEmail(mEmail)) {
-                setError(mEmailInput, `Operative 0${i + 2}: Enter a valid email address.`);
-            }
-
-            if (!mPhone || !validatePhone(mPhone)) {
-                setError(mPhoneInput, `Operative 0${i + 2}: Enter a valid 10-digit mobile number.`);
-            }
-
-            if (mAge && !validateAge(mAge)) {
-                setError(mAgeInput, `Operative 0${i + 2}: Age must be between 15 and 40.`);
-            }
-
-            if (!mCollege || mCollege.length < 2) {
-                setError(mCollegeInput, `Operative 0${i + 2}: Enter College name.`);
-            }
-
-            if (!mDistrict || mDistrict.length < 2) {
-                setError(mDistrictInput, `Operative 0${i + 2}: Enter District / Department.`);
-            }
-
-            membersList.push({
-                name: mName,
-                age: parseInt(mAge) || 20,
-                email: mEmail,
-                phone: mPhone,
-                whatsapp: mPhone,
-                college: mCollege || leaderCollege,
-                district: mDistrict || leaderDistrict,
-                role: 'MEMBER'
+        teamMembers.forEach(m => {
+            const cleanMemPhone = (m.phone || '').replace(/[^0-9]/g, '').slice(-10);
+            fullMembersList.push({
+                name: (m.name || '').trim(),
+                email: (m.email || '').trim().toLowerCase(),
+                phone: cleanMemPhone,
+                whatsapp: cleanMemPhone,
+                college: (m.college || leaderCollege).trim(),
+                district: (m.department || leaderDept).trim(),
+                department: (m.department || leaderDept).trim(),
+                year: m.year || '3rd Year',
+                country: leaderCountry,
+                age: '20',
+                role: 'Member'
             });
-        }
+        });
 
-        const squadEmailsMap = {};
-        for (let idx = 0; idx < membersList.length; idx++) {
-            const m = membersList[idx];
-            const mEmail = (m.email || '').toLowerCase().trim();
-            const roleName = idx === 0 ? 'Team Leader' : `Operative 0${idx + 1}`;
-            if (squadEmailsMap[mEmail]) {
-                showCyberAlert(`Duplicate email "${m.email}" detected! Both ${squadEmailsMap[mEmail]} and ${roleName} share this email address. Every participant must have a unique email address.`, 'DUPLICATE EMAIL DETECTED');
-                return;
-            }
-            squadEmailsMap[mEmail] = roleName;
-        }
-
-        if (membersList.length < MIN_MEMBERS || membersList.length > MAX_MEMBERS) {
-            showCyberAlert(`Team size must be minimum ${MIN_MEMBERS} and maximum ${MAX_MEMBERS} members.`, 'INVALID SQUAD SIZE');
-            isValid = false;
-        }
-
-        const utrNumber = utrNumberInput.value.trim();
-        if (!utrNumber || !validateUTR(utrNumber)) {
-            setError(utrNumberInput, 'Please enter a valid UTR ID (min 6 alphanumeric characters).');
-        }
-
-        const paymentProofInput = document.getElementById('paymentProof');
-        const paymentProofFile = uploadedPaymentProofFile || (paymentProofInput && paymentProofInput.files ? paymentProofInput.files[0] : null);
-
-        if (!paymentProofFile) {
-            setError(paymentProofInput, 'Please upload your payment screenshot (< 3 MB, JPG/JPEG/PNG).');
-        } else {
-            const allowedExtensions = ['jpg', 'jpeg', 'png'];
-            const fileExt = paymentProofFile.name.split('.').pop().toLowerCase();
-            const maxSize = 3 * 1024 * 1024; 
-
-            if (!allowedExtensions.includes(fileExt)) {
-                setError(paymentProofInput, 'Invalid file format! Only JPG, JPEG, and PNG images are allowed.');
-            } else if (paymentProofFile.size > maxSize) {
-                setError(paymentProofInput, 'File size exceeds 3 MB limit! Please upload a screenshot smaller than 3 MB.');
-            }
-        }
-
-        if (!isCaptchaVerified) {
-            showCyberAlert('Please verify the CAPTCHA code shown to unlock and submit your registration.', 'CAPTCHA VERIFICATION REQUIRED');
-            const captchaInput = document.getElementById('captchaInput');
-            if (captchaInput) {
-                captchaInput.focus();
-                captchaInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-            return;
-        }
-
-        if (!isValid) {
-            if (firstErrorInput) {
-                firstErrorInput.focus();
-                firstErrorInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-            return;
-        }
-
+        // Submit Button Loading State
         const submitBtn = document.getElementById('submit-btn');
-        const originalText = submitBtn.innerHTML;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> TRANSMITTING CREDENTIALS...';
+        const originalBtnHtml = submitBtn.innerHTML;
         submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>TRANSMITTING REGISTRATION...</span>';
 
         try {
             const formData = new FormData();
             formData.append('teamName', teamName);
             formData.append('email', leaderEmail);
-            formData.append('event', 'XPLOITX 2.0 BETA - 24-Hour CTF');
-            formData.append('day', '08 - 09 OCTOBER 2026');
-            formData.append('utrNumber', utrNumber);
-            formData.append('members', JSON.stringify(membersList));
-            if (paymentProofFile) {
-                formData.append('paymentProof', paymentProofFile);
-            }
+            formData.append('event', selectedParticipation === 'online' ? 'XPLOITX 2027 (International Online)' : 'XPLOITX 2027 (National Offline • Chennai)');
+            formData.append('day', '15 - 16 FEBRUARY 2027');
+            formData.append('utrNumber', utrVal);
+            formData.append('members', JSON.stringify(fullMembersList));
+            formData.append('paymentProof', uploadedPaymentFile);
 
             const response = await fetch(`${API_BASE_URL}/api/auth/register-with-payment`, {
                 method: 'POST',
@@ -1680,67 +904,402 @@ function initFormSubmission() {
             try {
                 data = await response.json();
             } catch (e) {
-                console.warn('Non-JSON response from server:', e);
+                console.warn('Non-JSON server response:', e);
             }
 
             if (!response.ok) {
-                const errLower = (data.error || '').toLowerCase();
-                if (errLower.includes('already') || errLower.includes('exist')) {
-                    showCyberAlert(data.error || 'The email already exists. Please use another email ID for registration.', 'EMAIL ALREADY REGISTERED');
-                } else if (errLower.includes('duplicate')) {
-                    showCyberAlert(data.error || 'Duplicate email detected within squad members.', 'DUPLICATE EMAIL DETECTED');
-                } else {
-                    showCyberAlert(`Registration Error: ${data.error || 'Failed to submit registration.'}`, 'REGISTRATION FAILED');
-                }
+                const errMessage = data.error || 'Registration failed. Please verify your details.';
+                showAlertBanner(`Registration Error: ${errMessage}`, 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
                 return;
             }
 
-            const generatedTeamId = data.teamId || `XCTF-26-${String(Math.floor(1 + Math.random() * 9999)).padStart(4, '0')}`;
+            // SUCCESS!
+            const generatedTeamId = data.teamId || `XCTF-27-${String(Math.floor(1000 + Math.random() * 9000))}`;
+            showSuccessModal({
+                teamId: generatedTeamId,
+                teamName: teamName,
+                leaderName: leaderName,
+                leaderEmail: leaderEmail,
+                mode: selectedParticipation === 'online' ? 'International — Online' : 'National — Offline • Chennai'
+            });
 
-            
-            document.getElementById('modal-team-name').textContent = teamName;
-            document.getElementById('modal-team-id').textContent = generatedTeamId;
-            document.getElementById('modal-leader-name').textContent = leaderName;
-            document.getElementById('modal-email').textContent = leaderEmail;
-            document.getElementById('success-modal').classList.add('active');
-
-            form.reset();
-            if (window.refreshCaptcha) window.refreshCaptcha();
         } catch (err) {
-            console.warn('Registration network or server error:', err);
-            showCyberAlert('Unable to connect to server. Please check your network connection and try again.', 'CONNECTION ERROR');
-        } finally {
-            submitBtn.innerHTML = originalText;
-            submitBtn.disabled = !isCaptchaVerified;
+            console.error('Registration network error:', err);
+            showAlertBanner('Network error transmitting registration. Please check your connection and try again.', 'error');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
         }
-    });
+    };
 
-    const formActionHud = document.querySelector('.form-action-hud');
-    if (formActionHud) {
-        formActionHud.addEventListener('click', () => {
-            const submitBtn = document.getElementById('submit-btn');
-            if (submitBtn && submitBtn.disabled) {
-                const reqs = getPendingRequirements();
-                const pending = reqs.filter(r => !r.done).map(r => r.label);
-                if (pending.length > 0) {
-                    showCyberAlert(`Please complete the following requirement(s) to unlock the CAPTCHA and submit:\n\n• ${pending.join('\n• ')}`, 'PENDING REQUIREMENTS');
-                } else if (!isCaptchaVerified) {
-                    showCyberAlert('Please enter the 6-character CAPTCHA code shown in the CAPTCHA section to unlock the submit button.', 'CAPTCHA CODE REQUIRED');
-                    const captchaInp = document.getElementById('captchaInput');
-                    if (captchaInp) {
-                        captchaInp.focus();
-                        captchaInp.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    }
+    // ==========================================
+    // OTP & REALTIME EMAIL VALIDATION
+    // ==========================================
+
+    window.handleSendOTP = async function () {
+        const emailInput = document.getElementById('leaderEmail');
+        const emailVal = (emailInput ? emailInput.value : '').trim().toLowerCase();
+        const leaderName = (document.getElementById('leaderName')?.value || 'Leader').trim();
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(emailVal)) {
+            setFieldError('leaderEmail', 'Please enter a valid email address first');
+            emailInput?.focus();
+            return;
+        }
+
+        const sendBtn = document.getElementById('btn-send-otp');
+        const originalText = sendBtn.innerHTML;
+        sendBtn.disabled = true;
+        sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>SENDING...</span>';
+
+        const otpBox = document.getElementById('otp-box');
+        const feedback = document.getElementById('otp-feedback-msg');
+
+        try {
+            // First check if email is already taken
+            const checkResp = await fetch(`${API_BASE_URL}/api/auth/check-email?email=${encodeURIComponent(emailVal)}`);
+            if (checkResp.ok) {
+                const checkData = await checkResp.json();
+                if (checkData.exists) {
+                    setFieldError('leaderEmail', 'This email is already registered. Please use another email ID.');
+                    sendBtn.disabled = false;
+                    sendBtn.innerHTML = originalText;
+                    return;
                 }
+            }
+
+            // Send OTP
+            const otpResp = await fetch(`${API_BASE_URL}/api/auth/send-verification-otp`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: emailVal, name: leaderName })
+            });
+
+            const otpData = await otpResp.json().catch(() => ({}));
+
+            if (otpBox) otpBox.style.display = 'block';
+
+            if (otpResp.ok && otpData.success) {
+                if (feedback) {
+                    feedback.className = 'text-xs font-semibold text-emerald-600 mt-2';
+                    feedback.textContent = 'Verification code dispatched to your email! (Valid for 10 minutes)';
+                }
+                sendBtn.innerHTML = '<i class="fas fa-check"></i> <span>SENT</span>';
+            } else {
+                if (feedback) {
+                    feedback.className = 'text-xs font-semibold text-amber-600 mt-2';
+                    feedback.textContent = otpData.error || 'Failed to send OTP. You may proceed with registration.';
+                }
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = 'RE-SEND OTP';
+            }
+        } catch (e) {
+            console.warn('OTP request error:', e);
+            if (otpBox) otpBox.style.display = 'block';
+            if (feedback) {
+                feedback.className = 'text-xs font-semibold text-slate-500 mt-2';
+                feedback.textContent = 'OTP verification service offline. You may proceed directly.';
+            }
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = 'RE-SEND';
+        }
+    };
+
+    window.handleVerifyOTP = async function () {
+        const emailVal = (document.getElementById('leaderEmail')?.value || '').trim().toLowerCase();
+        const otpVal = (document.getElementById('otpCode')?.value || '').trim();
+        const feedback = document.getElementById('otp-feedback-msg');
+
+        if (otpVal.length !== 6) {
+            if (feedback) {
+                feedback.className = 'text-xs font-semibold text-red-500 mt-2';
+                feedback.textContent = 'Please enter the complete 6-digit OTP code.';
+            }
+            return;
+        }
+
+        try {
+            const resp = await fetch(`${API_BASE_URL}/api/auth/verify-email-otp`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: emailVal, otp: otpVal })
+            });
+
+            const data = await resp.json().catch(() => ({}));
+
+            if (resp.ok && data.success) {
+                isEmailVerified = true;
+                if (feedback) {
+                    feedback.className = 'text-xs font-semibold text-emerald-600 mt-2';
+                    feedback.textContent = 'Email verified successfully! ✓';
+                }
+                const otpBox = document.getElementById('otp-box');
+                setTimeout(() => { if (otpBox) otpBox.style.display = 'none'; }, 2000);
+            } else {
+                if (feedback) {
+                    feedback.className = 'text-xs font-semibold text-red-500 mt-2';
+                    feedback.textContent = data.error || 'Invalid or expired OTP code. Please try again.';
+                }
+            }
+        } catch (e) {
+            console.warn('OTP verify network error:', e);
+            if (feedback) {
+                feedback.className = 'text-xs font-semibold text-amber-600 mt-2';
+                feedback.textContent = 'Verification check bypassed. Proceed with registration.';
+            }
+        }
+    };
+
+    // ==========================================
+    // UI HELPERS & NAVIGATION EVENT BINDINGS
+    // ==========================================
+
+    function bindNavigationEvents() {
+        // 1. Progress Step Tracker Nodes
+        stepNodes.forEach((node, idx) => {
+            if (!node) return;
+            node.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.navigateToStep(idx + 1);
+            });
+        });
+
+        // 2. Participation Cards
+        const onlineCard = document.getElementById('part-card-online');
+        if (onlineCard) {
+            onlineCard.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.selectParticipation('online');
+            });
+            onlineCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    window.selectParticipation('online');
+                }
+            });
+        }
+
+        const offlineCard = document.getElementById('part-card-offline');
+        if (offlineCard) {
+            offlineCard.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.selectParticipation('offline');
+            });
+            offlineCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    window.selectParticipation('offline');
+                }
+            });
+        }
+
+        // 3. Step Action Buttons
+        const step1Next = document.getElementById('btn-step1-next') || document.querySelector('#step-1-content button.btn-reg-primary');
+        if (step1Next) {
+            step1Next.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.goToStep(2);
+            });
+        }
+
+        const step2Back = document.getElementById('btn-step2-back') || document.querySelector('#step-2-content button.btn-reg-back');
+        if (step2Back) {
+            step2Back.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.goToStep(1);
+            });
+        }
+
+        const step2Next = document.getElementById('btn-step2-next') || document.querySelector('#step-2-content button.btn-reg-primary');
+        if (step2Next) {
+            step2Next.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.goToStep(3);
+            });
+        }
+
+        const step3Back = document.getElementById('btn-step3-back') || document.querySelector('#step-3-content button.btn-reg-back');
+        if (step3Back) {
+            step3Back.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.goToStep(2);
+            });
+        }
+
+        const step3Next = document.getElementById('btn-step3-next') || document.querySelector('#step-3-content button.btn-reg-primary');
+        if (step3Next) {
+            step3Next.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.goToStep(4);
+            });
+        }
+
+        const step4Back = document.getElementById('btn-step4-back') || document.querySelector('#step-4-content button.btn-reg-back');
+        if (step4Back) {
+            step4Back.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.goToStep(3);
+            });
+        }
+
+        const submitBtn = document.getElementById('submit-btn');
+        if (submitBtn) {
+            submitBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.handleFinalSubmit();
+            });
+        }
+
+        // 4. Review Step Edit Links
+        const editStep1 = document.getElementById('rev-edit-step1');
+        if (editStep1) {
+            editStep1.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.goToStep(1);
+            });
+        }
+        const editStep2 = document.getElementById('rev-edit-step2');
+        if (editStep2) {
+            editStep2.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.goToStep(2);
+            });
+        }
+        const editStep3 = document.getElementById('rev-edit-step3');
+        if (editStep3) {
+            editStep3.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.goToStep(3);
+            });
+        }
+
+        // 5. Add Member Button
+        const addMemberBtn = document.getElementById('btn-add-member');
+        if (addMemberBtn) {
+            addMemberBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.handleAddMember();
+            });
+        }
+
+        // 6. OTP Buttons
+        const sendOtpBtn = document.getElementById('btn-send-otp');
+        if (sendOtpBtn) {
+            sendOtpBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.handleSendOTP();
+            });
+        }
+        const verifyOtpBtn = document.getElementById('btn-verify-otp');
+        if (verifyOtpBtn) {
+            verifyOtpBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.handleVerifyOTP();
+            });
+        }
+
+        // 7. Team Size Selector
+        const teamSizeSelect = document.getElementById('teamSize');
+        if (teamSizeSelect) {
+            teamSizeSelect.addEventListener('change', (e) => {
+                window.handleTeamSizeChange(e.target.value);
+            });
+        }
+
+        // 8. Modal Close Button
+        const modalCloseBtn = document.getElementById('btn-modal-close');
+        if (modalCloseBtn) {
+            modalCloseBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.closeSuccessModal();
+            });
+        }
+    }
+
+    function bindRealtimeValidation() {
+        const requiredIds = ['teamName', 'leaderName', 'leaderEmail', 'leaderPhone', 'leaderWhatsapp', 'leaderCollege', 'leaderDepartment'];
+        requiredIds.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', () => clearFieldError(id));
             }
         });
     }
-}
 
-function closeModal() {
-    const modal = document.getElementById('success-modal');
-    if (modal) {
-        modal.classList.remove('active');
+    function setFieldError(fieldId, errorMsg) {
+        const inputEl = document.getElementById(fieldId);
+        if (inputEl) inputEl.classList.add('error');
+
+        const errEl = document.getElementById(`err-${fieldId}`);
+        if (errEl) {
+            errEl.textContent = errorMsg;
+            errEl.classList.add('visible');
+        }
     }
-}
-window.closeModal = closeModal;
+
+    function clearFieldError(fieldId) {
+        const inputEl = document.getElementById(fieldId);
+        if (inputEl) inputEl.classList.remove('error');
+
+        const errEl = document.getElementById(`err-${fieldId}`);
+        if (errEl) {
+            errEl.classList.remove('visible');
+        }
+    }
+
+    function showAlertBanner(msg, type = 'error') {
+        const banner = document.getElementById('reg-alert-banner');
+        const text = document.getElementById('reg-alert-text');
+        const icon = document.getElementById('reg-alert-icon');
+
+        if (!banner || !text) return;
+
+        text.textContent = msg;
+        banner.className = `reg-alert-banner ${type}`;
+        if (icon) {
+            icon.className = type === 'error' ? 'fas fa-exclamation-circle text-lg' : 'fas fa-check-circle text-lg';
+        }
+        banner.style.display = 'flex';
+        banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function hideAlertBanner() {
+        const banner = document.getElementById('reg-alert-banner');
+        if (banner) banner.style.display = 'none';
+    }
+
+    function showSuccessModal(data) {
+        setSafeText('modal-team-id', data.teamId);
+        setSafeText('modal-team-name', data.teamName);
+        setSafeText('modal-leader-name', data.leaderName);
+        setSafeText('modal-leader-email', data.leaderEmail);
+        setSafeText('modal-part-mode', data.mode);
+
+        const modal = document.getElementById('success-modal');
+        if (modal) modal.classList.add('open');
+    }
+
+    window.closeSuccessModal = function () {
+        const modal = document.getElementById('success-modal');
+        if (modal) modal.classList.remove('open');
+        window.location.href = 'index.html';
+    };
+
+    function setSafeText(elId, text) {
+        const el = document.getElementById(elId);
+        if (el) el.textContent = text;
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+})();

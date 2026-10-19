@@ -90,6 +90,41 @@ function escapeHtml(str) {
         .replace(/'/g, '&#039;');
 }
 
+function sanitizeCleanText(str, maxLength = 100) {
+    if (!str || typeof str !== 'string') return '';
+    return str
+        .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '') // remove invisible ASCII control characters
+        .replace(/<[^>]*>/g, '') // strip all HTML markup
+        .replace(/[\\$;`|]/g, '') // strip potential shell/command injection symbols from text inputs
+        .trim()
+        .substring(0, maxLength);
+}
+
+function verifyImageMagicBytes(buffer) {
+    if (!buffer || !Buffer.isBuffer(buffer) || buffer.length < 12) {
+        return { valid: false, reason: 'File buffer too small or invalid' };
+    }
+
+    // JPEG signature: FF D8 FF
+    if (buffer[0] === 0xFF && buffer[1] === 0xD8 && buffer[2] === 0xFF) {
+        return { valid: true, format: 'jpeg', mime: 'image/jpeg' };
+    }
+
+    // PNG signature: 89 50 4E 47 0D 0A 1A 0A
+    if (buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4E && buffer[3] === 0x47 &&
+        buffer[4] === 0x0D && buffer[5] === 0x0A && buffer[6] === 0x1A && buffer[7] === 0x0A) {
+        return { valid: true, format: 'png', mime: 'image/png' };
+    }
+
+    // WebP signature: RIFF (bytes 0-3) and WEBP (bytes 8-11)
+    if (buffer[0] === 0x52 && buffer[1] === 0x49 && buffer[2] === 0x46 && buffer[3] === 0x46 &&
+        buffer[8] === 0x57 && buffer[9] === 0x45 && buffer[10] === 0x42 && buffer[11] === 0x50) {
+        return { valid: true, format: 'webp', mime: 'image/webp' };
+    }
+
+    return { valid: false, reason: 'File signature does not match JPEG, PNG, or WebP image formats' };
+}
+
 async function logActivity(action, details = '') {
     const timestamp = getKolkataTimestamp();
     const cleanAction = String(action || '').replace(/[\r\n\t]/g, ' ').trim().toUpperCase();
@@ -551,10 +586,12 @@ app.use(helmet({
         directives: {
             defaultSrc: ["'self'"],
             scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net", "https://unpkg.com", "https://cdn.tailwindcss.com"],
+            scriptSrcAttr: ["'unsafe-inline'"],
             styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com", "https://use.fontawesome.com"],
             fontSrc: ["'self'", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com", "https://use.fontawesome.com"],
-            imgSrc: ["'self'", "data:", "https://raw.githubusercontent.com", "https://img.icons8.com", "https://api.qrserver.com", "https://quickchart.io", "blob:"],
-            connectSrc: ["'self'", "blob:", "data:", "https://xploitx-backend.onrender.com", "https://quickchart.io"],
+            imgSrc: ["'self'", "data:", "https://raw.githubusercontent.com", "https://img.icons8.com", "https://api.qrserver.com", "https://quickchart.io", "blob:", "https://*.google.com", "https://*.gstatic.com", "https://*.googleapis.com"],
+            connectSrc: ["'self'", "blob:", "data:", "https://xploitx-backend.onrender.com", "https://quickchart.io", "https://*.google.com", "https://*.googleapis.com"],
+            frameSrc: ["'self'", "https://www.google.com", "https://maps.google.com", "https://*.google.com"],
             frameAncestors: ["'none'"],
             objectSrc: ["'none'"],
             baseUri: ["'self'"]
@@ -663,7 +700,7 @@ const otpVerifyLimiter = rateLimit({
 
 const registrationLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    max: 5,
+    max: process.env.NODE_ENV === 'production' ? 5 : 50,
     message: { error: 'Registration limit reached for this IP. Please try again later.' },
     standardHeaders: true,
     legacyHeaders: false
@@ -671,7 +708,7 @@ const registrationLimiter = rateLimit({
 
 const uploadLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    max: 10,
+    max: process.env.NODE_ENV === 'production' ? 10 : 50,
     message: { error: 'Upload limit reached. Please try again later.' },
     standardHeaders: true,
     legacyHeaders: false
@@ -679,11 +716,41 @@ const uploadLimiter = rateLimit({
 
 const emailCheckLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    max: 25,
+    max: process.env.NODE_ENV === 'production' ? 25 : 100,
     message: { error: 'Too many email checks from this IP. Please try again later.' },
     standardHeaders: true,
     legacyHeaders: false
 });
+
+const portalLoginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: process.env.NODE_ENV === 'production' ? 15 : 100,
+    message: { error: 'Too many portal login attempts. Please try again after 15 minutes.' },
+    standardHeaders: true,
+    legacyHeaders: false
+});
+
+const portalRequestLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: process.env.NODE_ENV === 'production' ? 20 : 100,
+    message: { error: 'Too many change requests. Please wait a few minutes before submitting another request.' },
+    standardHeaders: true,
+    legacyHeaders: false
+});
+
+const apiGeneralLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: process.env.NODE_ENV === 'production' ? 500 : 5000,
+    skip: (req) => {
+        if (req.path.startsWith('/core/') || req.headers['authorization']) return true;
+        return false;
+    },
+    message: { error: 'Too many API requests from this IP. Please try again after 15 minutes.' },
+    standardHeaders: true,
+    legacyHeaders: false
+});
+app.use('/api/', apiGeneralLimiter);
+
 
 
 app.use((req, res, next) => {
@@ -835,6 +902,36 @@ const verifyAdmin = (req, res, next) => {
     });
 };
 
+const verifyTeamAuth = (req, res, next) => {
+    const authHeader = req.headers && req.headers['authorization'];
+    const bearerToken = authHeader && authHeader.startsWith('Bearer ') ? authHeader.split(' ')[1] : (req.query && req.query.token ? req.query.token : null);
+
+    if (!bearerToken) {
+        res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate, max-age=0');
+        res.setHeader('Pragma', 'no-cache');
+        res.setHeader('Expires', '0');
+        return res.status(401).json({ error: 'Authentication required. Please sign in to your team portal.' });
+    }
+
+    jwt.verify(bearerToken, JWT_SECRET, { algorithms: ['HS256'] }, (err, payload) => {
+        if (err || !payload || payload.type !== 'team_portal' || !payload.team_id || !payload.team_db_id) {
+            res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate, max-age=0');
+            res.setHeader('Pragma', 'no-cache');
+            res.setHeader('Expires', '0');
+            return res.status(401).json({ error: 'Session expired or invalid. Please sign in again.' });
+        }
+        req.teamUser = payload;
+        next();
+    });
+};
+
+app.get(['/portal', '/portal.html'], (req, res) => {
+    const filePath = fs.existsSync(path.join(__dirname, '../frontend/pages/portal.html'))
+        ? path.join(__dirname, '../frontend/pages/portal.html')
+        : path.join(__dirname, '../public/portal.html');
+    res.sendFile(filePath);
+});
+
 app.get(['/attendance', '/attendance.html'], (req, res) => {
     const attendancePath = fs.existsSync(path.join(__dirname, '../frontend/pages/attendance.html'))
         ? path.join(__dirname, '../frontend/pages/attendance.html')
@@ -844,6 +941,27 @@ app.get(['/attendance', '/attendance.html'], (req, res) => {
 
 app.get(['/attendance-login', '/attendance-login.html'], (req, res) => {
     res.redirect('/attendance');
+});
+
+app.get(['/register', '/register.html'], (req, res) => {
+    const filePath = fs.existsSync(path.join(__dirname, '../frontend/pages/register.html'))
+        ? path.join(__dirname, '../frontend/pages/register.html')
+        : path.join(__dirname, '../public/register.html');
+    res.sendFile(filePath);
+});
+
+app.get(['/register-international', '/register-international.html'], (req, res) => {
+    const filePath = fs.existsSync(path.join(__dirname, '../frontend/pages/register-international.html'))
+        ? path.join(__dirname, '../frontend/pages/register-international.html')
+        : path.join(__dirname, '../public/register-international.html');
+    res.sendFile(filePath);
+});
+
+app.get(['/register-national', '/register-national.html'], (req, res) => {
+    const filePath = fs.existsSync(path.join(__dirname, '../frontend/pages/register-national.html'))
+        ? path.join(__dirname, '../frontend/pages/register-national.html')
+        : path.join(__dirname, '../public/register-national.html');
+    res.sendFile(filePath);
 });
 
 app.get('/api/core/system.js', (req, res) => {
@@ -923,9 +1041,12 @@ app.use('/uploads', verifyAdmin, express.static(path.join(os.tmpdir(), 'uploads'
 
 
 app.get('/uploads/:filename', verifyAdmin, async (req, res) => {
-    const filename = path.basename(req.params.filename);
+    const rawFilename = req.params.filename;
+    if (!rawFilename || typeof rawFilename !== 'string' || !/^[a-zA-Z0-9_\-\.]+$/.test(rawFilename)) {
+        return res.status(400).json({ error: '400 Bad Request: Invalid filename syntax.' });
+    }
+    const filename = path.basename(rawFilename);
     const ext = path.extname(filename).toLowerCase();
-
 
     const allowedExtensions = ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.pdf'];
     if (!allowedExtensions.includes(ext)) {
@@ -938,12 +1059,14 @@ app.get('/uploads/:filename', verifyAdmin, async (req, res) => {
     res.setHeader('Pragma', 'no-cache');
     res.setHeader('Expires', '0');
 
-    const localPath = path.join(__dirname, 'uploads', filename);
-    const tmpPath = path.join(os.tmpdir(), 'uploads', filename);
+    const localDir = path.resolve(__dirname, 'uploads');
+    const localPath = path.resolve(localDir, filename);
+    const tmpDir = path.resolve(os.tmpdir(), 'uploads');
+    const tmpPath = path.resolve(tmpDir, filename);
 
-    if (fs.existsSync(localPath)) {
+    if (localPath.startsWith(localDir) && fs.existsSync(localPath)) {
         return res.sendFile(localPath, { maxAge: 0 });
-    } else if (fs.existsSync(tmpPath)) {
+    } else if (tmpPath.startsWith(tmpDir) && fs.existsSync(tmpPath)) {
         return res.sendFile(tmpPath, { maxAge: 0 });
     }
 
@@ -1040,28 +1163,32 @@ const storage = multer.diskStorage({
         const rawTeamId = req.body && typeof req.body.teamId === 'string' ? req.body.teamId : 'upload';
         const safeTeamId = path.basename(rawTeamId).replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 50) || 'team';
         const ext = path.extname(file.originalname || '').toLowerCase();
-        const safeExt = ['.jpg', '.jpeg', '.png'].includes(ext) ? ext : '.png';
+        const safeExt = ['.jpg', '.jpeg', '.png', '.webp'].includes(ext) ? ext : '.png';
         const safeFilename = `${safeTeamId}-${Date.now()}-${crypto.randomBytes(4).toString('hex')}${safeExt}`;
         cb(null, safeFilename);
     }
 });
 
 const fileFilter = (req, file, cb) => {
-    const allowedTypes = /jpeg|jpg|png/;
-    const extname = allowedTypes.test(path.extname(file.originalname).toLowerCase());
-    const mimetype = allowedTypes.test(file.mimetype);
+    const allowedTypes = /jpeg|jpg|png|webp/;
+    const extname = allowedTypes.test(path.extname(file.originalname || '').toLowerCase());
+    const mimetype = allowedTypes.test((file.mimetype || '').toLowerCase());
 
     if (extname && mimetype) {
         return cb(null, true);
     } else {
-        cb(new Error('Upload the images in jpeg, jpg or png format'));
+        cb(new Error('Invalid file format. Upload payment screenshots in JPEG, PNG, or WebP format only'));
     }
 };
 
 const upload = multer({
     storage: storage,
     fileFilter: fileFilter,
-    limits: { fileSize: 3 * 1024 * 1024 }
+    limits: { 
+        fileSize: 5 * 1024 * 1024, // 5MB limit
+        files: 1,
+        fields: 30
+    }
 });
 
 
@@ -1070,6 +1197,7 @@ const teamSchema = new mongoose.Schema({
     name: { type: String, required: true },
     email: { type: String, required: true },
     event: String,
+    participation_type: { type: String, default: 'online' },
     day: String,
     transaction_id: String,
     payment_proof: String,
@@ -1087,6 +1215,9 @@ const memberSchema = new mongoose.Schema({
     whatsapp: String,
     college: String,
     district: String,
+    department: String,
+    year: String,
+    country: String,
     role: { type: String, enum: ['LEADER', 'MEMBER'], default: 'MEMBER' },
     attendance_status: { type: String, default: 'ABSENT' },
     entry_time: Date
@@ -1217,6 +1348,7 @@ async function initDb() {
     try { await db.run(`ALTER TABLE teams ADD COLUMN payment_proof_data TEXT`); } catch (e) { }
     try { await db.run(`ALTER TABLE teams ADD COLUMN payment_verified INTEGER DEFAULT 0`); } catch (e) { }
     try { await db.run(`ALTER TABLE teams ADD COLUMN day TEXT`); } catch (e) { }
+    try { await db.run(`ALTER TABLE teams ADD COLUMN participation_type TEXT DEFAULT 'online'`); } catch (e) { }
 
     await db.run(`CREATE TABLE IF NOT EXISTS members (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1228,9 +1360,16 @@ async function initDb() {
         whatsapp TEXT,
         college TEXT,
         district TEXT,
+        department TEXT,
+        year TEXT,
+        country TEXT,
         role TEXT,
         FOREIGN KEY(team_db_id) REFERENCES teams(id)
     )`);
+
+    try { await db.run(`ALTER TABLE members ADD COLUMN department TEXT`); } catch (e) { }
+    try { await db.run(`ALTER TABLE members ADD COLUMN year TEXT`); } catch (e) { }
+    try { await db.run(`ALTER TABLE members ADD COLUMN country TEXT`); } catch (e) { }
 
     await db.run(`CREATE TABLE IF NOT EXISTS attendance (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1264,6 +1403,37 @@ async function initDb() {
     try { await db.run(`ALTER TABLE attendance ADD COLUMN status TEXT DEFAULT 'ABSENT'`); } catch (e) { }
     try { await db.run(`ALTER TABLE members ADD COLUMN attendance_status TEXT DEFAULT 'ABSENT'`); } catch (e) { }
     try { await db.run(`ALTER TABLE members ADD COLUMN entry_time DATETIME`); } catch (e) { }
+
+    await db.run(`CREATE TABLE IF NOT EXISTS team_change_requests (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        team_id TEXT NOT NULL,
+        team_db_id INTEGER NOT NULL,
+        requester_member_id INTEGER NOT NULL,
+        requester_name TEXT NOT NULL,
+        requester_email TEXT NOT NULL,
+        requester_role TEXT NOT NULL,
+        request_type TEXT NOT NULL,
+        target_member_id INTEGER,
+        target_member_name TEXT,
+        requested_data TEXT NOT NULL,
+        current_data TEXT,
+        status TEXT DEFAULT 'PENDING',
+        admin_notes TEXT,
+        reviewed_by TEXT,
+        reviewed_at DATETIME,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY(team_db_id) REFERENCES teams(id)
+    )`);
+
+    await db.run(`CREATE TABLE IF NOT EXISTS team_notifications (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        team_id TEXT NOT NULL,
+        title TEXT NOT NULL,
+        message TEXT NOT NULL,
+        type TEXT DEFAULT 'INFO',
+        is_read INTEGER DEFAULT 0,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )`);
 
     console.log('SQLite Database initialized.');
 }
@@ -1472,24 +1642,44 @@ async function getTeamDataWithMembers(teamId) {
 }
 
 async function createTeamRecord({ teamName, email, event, day, transactionId, paymentProof, paymentProofData, members }) {
+    const partType = (event && String(event).toLowerCase().includes('offline')) ? 'offline' : 'online';
+    const safeTeamName = sanitizeCleanText(teamName, 50);
+    const safeEmail = (email || '').trim().toLowerCase().substring(0, 100);
+    const safeEvent = sanitizeCleanText(event, 100);
+    const safeDay = sanitizeCleanText(day || "15 - 16 FEBRUARY 2027", 60);
+    const safeTxId = sanitizeCleanText(transactionId || "NOT_PROVIDED", 50);
+
+    const sanitizedMembers = (members || []).map((m, idx) => ({
+        name: sanitizeCleanText(m.name, 60),
+        age: m.age !== undefined && m.age !== '' && !isNaN(parseInt(m.age, 10)) ? parseInt(m.age, 10) : 20,
+        email: (m.email || '').trim().toLowerCase().substring(0, 100),
+        phone: String(m.phone || '').replace(/[^0-9]/g, '').slice(-10),
+        whatsapp: String(m.whatsapp || m.phone || '').replace(/[^0-9]/g, '').slice(-10),
+        college: sanitizeCleanText(m.college, 120),
+        district: sanitizeCleanText(m.district || m.department || '', 100),
+        department: sanitizeCleanText(m.department || m.district || '', 100),
+        year: sanitizeCleanText(m.year || '3rd Year', 40),
+        country: sanitizeCleanText(m.country || 'India', 60),
+        role: idx === 0 ? 'LEADER' : 'MEMBER'
+    }));
+
     if (isDbMongo()) {
         const teamIdStr = await getNextTeamId();
         const newTeam = new Team({
             team_id: teamIdStr,
-            name: teamName,
-            email,
-            event,
-            day: day || "N/A",
-            transaction_id: transactionId || "NOT_PROVIDED",
+            name: safeTeamName,
+            email: safeEmail,
+            event: safeEvent,
+            participation_type: partType,
+            day: safeDay,
+            transaction_id: safeTxId,
             payment_proof: paymentProof || "",
             payment_proof_data: paymentProofData || "",
             payment_verified: 0
         });
         await newTeam.save();
 
-        for (let i = 0; i < members.length; i++) {
-            const m = members[i];
-            const role = i === 0 ? 'LEADER' : 'MEMBER';
+        for (const m of sanitizedMembers) {
             const newMember = new Member({
                 team_id: teamIdStr,
                 name: m.name,
@@ -1499,7 +1689,10 @@ async function createTeamRecord({ teamName, email, event, day, transactionId, pa
                 whatsapp: m.whatsapp,
                 college: m.college,
                 district: m.district,
-                role
+                department: m.department,
+                year: m.year,
+                country: m.country,
+                role: m.role
             });
             await newMember.save();
         }
@@ -1509,17 +1702,15 @@ async function createTeamRecord({ teamName, email, event, day, transactionId, pa
     if (db) {
         const teamIdStr = await getNextTeamId();
         const result = await db.run(
-            `INSERT INTO teams (team_id, name, email, event, day, transaction_id, payment_proof, payment_proof_data, payment_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0)`,
-            [teamIdStr, teamName, email, event, day || "N/A", transactionId || "NOT_PROVIDED", paymentProof || "", paymentProofData || ""]
+            `INSERT INTO teams (team_id, name, email, event, participation_type, day, transaction_id, payment_proof, payment_proof_data, payment_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0)`,
+            [teamIdStr, safeTeamName, safeEmail, safeEvent, partType, safeDay, safeTxId, paymentProof || "", paymentProofData || ""]
         );
         const teamDbId = result.lastID;
 
-        for (let i = 0; i < members.length; i++) {
-            const m = members[i];
-            const role = i === 0 ? 'LEADER' : 'MEMBER';
+        for (const m of sanitizedMembers) {
             await db.run(
-                `INSERT INTO members (team_db_id, name, age, email, phone, whatsapp, college, district, role) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-                [teamDbId, m.name, m.age, m.email, m.phone, m.whatsapp, m.college, m.district, role]
+                `INSERT INTO members (team_db_id, name, age, email, phone, whatsapp, college, district, department, year, country, role) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                [teamDbId, m.name, m.age, m.email, m.phone, m.whatsapp, m.college, m.district, m.department, m.year, m.country, m.role]
             );
         }
         return { teamId: teamIdStr, teamDbId };
@@ -1562,8 +1753,12 @@ async function updatePaymentProof(teamId, proofPath, transactionId, proofData = 
 }
 
 async function updateTeamAndMembers(teamId, name, event, members) {
+    const partType = (event && String(event).toLowerCase().includes('offline')) ? 'offline' : 'online';
+    const safeName = sanitizeCleanText(name, 50);
+    const safeEvent = sanitizeCleanText(event, 100);
+
     if (isDbMongo()) {
-        await Team.updateOne({ team_id: teamId }, { name, event });
+        await Team.updateOne({ team_id: teamId }, { name: safeName, event: safeEvent, participation_type: partType });
         await Member.deleteMany({ team_id: teamId });
         for (let i = 0; i < members.length; i++) {
             const m = members[i];
@@ -1571,13 +1766,16 @@ async function updateTeamAndMembers(teamId, name, event, members) {
             const parsedAge = m.age !== undefined && m.age !== '' && !isNaN(parseInt(m.age, 10)) ? parseInt(m.age, 10) : undefined;
             await new Member({
                 team_id: teamId,
-                name: m.name,
+                name: sanitizeCleanText(m.name, 60),
                 age: parsedAge,
-                email: m.email,
-                phone: m.phone,
-                whatsapp: m.whatsapp,
-                college: m.college,
-                district: m.district,
+                email: (m.email || '').trim().toLowerCase().substring(0, 100),
+                phone: String(m.phone || '').replace(/[^0-9]/g, '').slice(-10),
+                whatsapp: String(m.whatsapp || m.phone || '').replace(/[^0-9]/g, '').slice(-10),
+                college: sanitizeCleanText(m.college, 120),
+                district: sanitizeCleanText(m.district || m.department || '', 100),
+                department: sanitizeCleanText(m.department || m.district || '', 100),
+                year: sanitizeCleanText(m.year || '3rd Year', 40),
+                country: sanitizeCleanText(m.country || 'India', 60),
                 role
             }).save();
         }
@@ -1586,15 +1784,28 @@ async function updateTeamAndMembers(teamId, name, event, members) {
         try {
             const team = await db.get(`SELECT * FROM teams WHERE team_id = ?`, [teamId]);
             if (team) {
-                await db.run(`UPDATE teams SET name = ?, event = ? WHERE id = ?`, [name, event, team.id]);
+                await db.run(`UPDATE teams SET name = ?, event = ?, participation_type = ? WHERE id = ?`, [safeName, safeEvent, partType, team.id]);
                 await db.run(`DELETE FROM members WHERE team_db_id = ?`, [team.id]);
                 for (let i = 0; i < members.length; i++) {
                     const m = members[i];
                     const role = m.role || (i === 0 ? 'LEADER' : 'MEMBER');
                     const parsedAge = m.age !== undefined && m.age !== '' && !isNaN(parseInt(m.age, 10)) ? parseInt(m.age, 10) : null;
                     await db.run(
-                        `INSERT INTO members (team_db_id, name, age, email, phone, whatsapp, college, district, role) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-                        [team.id, m.name, parsedAge, m.email, m.phone, m.whatsapp, m.college, m.district, role]
+                        `INSERT INTO members (team_db_id, name, age, email, phone, whatsapp, college, district, department, year, country, role) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                        [
+                            team.id, 
+                            sanitizeCleanText(m.name, 60), 
+                            parsedAge, 
+                            (m.email || '').trim().toLowerCase().substring(0, 100), 
+                            String(m.phone || '').replace(/[^0-9]/g, '').slice(-10), 
+                            String(m.whatsapp || m.phone || '').replace(/[^0-9]/g, '').slice(-10), 
+                            sanitizeCleanText(m.college, 120), 
+                            sanitizeCleanText(m.district || m.department || '', 100), 
+                            sanitizeCleanText(m.department || m.district || '', 100), 
+                            sanitizeCleanText(m.year || '3rd Year', 40), 
+                            sanitizeCleanText(m.country || 'India', 60), 
+                            role
+                        ]
                     );
                 }
             }
@@ -2743,16 +2954,19 @@ const memberValidationSchema = z.object({
     phone: z.string().regex(/^[0-9]{10}$/, 'Phone number must be a valid 10-digit number').trim(),
     whatsapp: z.string().trim().optional(),
     college: z.string().min(2, 'College name must be at least 2 characters').max(120, 'College name too long').trim(),
-    district: z.string().optional(),
+    district: z.string().max(100).optional(),
+    department: z.string().max(100).optional(),
+    year: z.string().max(50).optional(),
+    country: z.string().max(60).optional(),
     age: z.any().optional(),
-    role: z.string().optional().default('Member')
+    role: z.string().max(20).optional().default('Member')
 }).passthrough();
 
 const registrationPayloadSchema = z.object({
     teamName: z.string().min(2, 'Team name must be at least 2 characters').max(50, 'Team name cannot exceed 50 characters').trim(),
     email: z.string().email('Invalid primary email format').max(100).trim().toLowerCase(),
-    event: z.string().max(100).optional().default('24-Hour Hackathon'),
-    day: z.string().max(50).optional().default('Day 1'),
+    event: z.string().max(120).optional().default('XPLOITX 2027 (International Online)'),
+    day: z.string().max(60).optional().default('15 - 16 FEBRUARY 2027'),
     utrNumber: z.string().min(6, 'UTR / Transaction ID must be at least 6 characters').max(40, 'UTR / Transaction ID too long').regex(/^[a-zA-Z0-9_\-\s]+$/, 'UTR contains invalid characters').trim(),
     members: z.array(memberValidationSchema).min(2, 'Team size must be between 2 and 4 members (1 Leader + 1 to 3 Squad Members).').max(4, 'Team cannot exceed 4 members.')
 });
@@ -2777,7 +2991,7 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
         });
 
         if (!validation.success) {
-            const firstError = validation.error.errors[0]?.message || 'Invalid registration data';
+            const firstError = validation.error.issues?.[0]?.message || validation.error.errors?.[0]?.message || 'Invalid registration data';
             return res.status(400).json({ error: firstError });
         }
 
@@ -2838,7 +3052,15 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             try {
                 const fileBuf = file.buffer || (file.path && fs.existsSync(file.path) ? fs.readFileSync(file.path) : null);
                 if (fileBuf) {
-                    const mimeType = file.mimetype || 'image/jpeg';
+                    const magicCheck = verifyImageMagicBytes(fileBuf);
+                    if (!magicCheck.valid) {
+                        if (file.path && fs.existsSync(file.path)) {
+                            try { fs.unlinkSync(file.path); } catch (e) { }
+                        }
+                        await logActivity('SECURITY WARNING', `Blocked invalid/spoofed upload: "${file.originalname}" from IP: ${req.ip || 'unknown'}`);
+                        return res.status(400).json({ error: 'Security verification failed: Uploaded payment proof is not a valid JPEG, PNG, or WebP image.' });
+                    }
+                    const mimeType = magicCheck.mime || file.mimetype || 'image/jpeg';
                     proofBase64 = `data:${mimeType};base64,${fileBuf.toString('base64')}`;
                 }
             } catch (e) {
@@ -2917,7 +3139,15 @@ app.post('/api/payment/upload', upload.single('paymentProof'), async (req, res) 
     try {
         const fileBuf = file.buffer || (file.path && fs.existsSync(file.path) ? fs.readFileSync(file.path) : null);
         if (fileBuf) {
-            const mimeType = file.mimetype || 'image/jpeg';
+            const magicCheck = verifyImageMagicBytes(fileBuf);
+            if (!magicCheck.valid) {
+                if (file.path && fs.existsSync(file.path)) {
+                    try { fs.unlinkSync(file.path); } catch (e) { }
+                }
+                await logActivity('SECURITY WARNING', `Blocked invalid/spoofed upload on /api/payment/upload: "${file.originalname}"`);
+                return res.status(400).json({ error: 'Security verification failed: Uploaded file is not a valid JPEG, PNG, or WebP image.' });
+            }
+            const mimeType = magicCheck.mime || file.mimetype || 'image/jpeg';
             proofBase64 = `data:${mimeType};base64,${fileBuf.toString('base64')}`;
         }
     } catch (e) {
@@ -3728,11 +3958,610 @@ app.get('/api/attendance/all', verifyAttendanceAuth, async (req, res) => {
     } catch (e) { res.status(500).json({ error: 'Failed to fetch attendance log' }); }
 });
 
+// ==========================================
+// TEAM PORTAL & ROSTER MANAGEMENT API
+// ==========================================
+
+// 1. Team Portal Authentication
+app.post('/api/portal/login', portalLoginLimiter, async (req, res) => {
+    try {
+        const { teamId, email } = req.body;
+        const cleanTeamId = (teamId || '').trim().toUpperCase();
+        const cleanEmail = (email || '').trim().toLowerCase();
+
+        if (!cleanTeamId || !cleanEmail) {
+            return res.status(400).json({ error: 'Both Team ID and Registered Email are required.' });
+        }
+
+        if (!db) {
+            return res.status(503).json({ error: 'Database service unavailable.' });
+        }
+
+        const team = await db.get(`SELECT * FROM teams WHERE UPPER(team_id) = ?`, [cleanTeamId]);
+        if (!team) {
+            return res.status(401).json({ error: 'No team found with the provided Team ID. Please verify your credentials.' });
+        }
+
+        const member = await db.get(`SELECT * FROM members WHERE team_db_id = ? AND LOWER(TRIM(email)) = ?`, [team.id, cleanEmail]);
+        if (!member) {
+            return res.status(401).json({ error: 'The email address provided is not registered with this team roster.' });
+        }
+
+        const role = member.role ? member.role.toUpperCase() : 'MEMBER';
+
+        const token = jwt.sign({
+            type: 'team_portal',
+            team_id: team.team_id,
+            team_db_id: team.id,
+            member_id: member.id,
+            name: member.name,
+            email: member.email,
+            role: role
+        }, JWT_SECRET, { expiresIn: '24h', algorithm: 'HS256' });
+
+        await logActivity('PORTAL LOGIN', `Member "${member.name}" (${role}) signed into Team Portal for Team [${team.team_id}]`);
+
+        return res.json({
+            success: true,
+            token,
+            team: {
+                team_id: team.team_id,
+                name: team.name,
+                event: team.event,
+                day: team.day || '15 - 16 FEBRUARY 2027',
+                participation_type: team.participation_type || (team.event && team.event.toLowerCase().includes('offline') ? 'offline' : 'online'),
+                payment_verified: team.payment_verified,
+                created_at: team.created_at
+            },
+            user: {
+                id: member.id,
+                name: member.name,
+                email: member.email,
+                role: role,
+                college: member.college,
+                department: member.department,
+                phone: member.phone
+            }
+        });
+    } catch (e) {
+        console.error('Portal Login Error:', e);
+        return res.status(500).json({ error: 'Internal server error during portal authentication.' });
+    }
+});
+
+// 2. Fetch Team Dashboard Data
+app.get('/api/portal/team', verifyTeamAuth, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database unavailable' });
+
+        const team = await db.get(`SELECT id, team_id, name, email, event, day, participation_type, payment_verified, created_at FROM teams WHERE id = ?`, [req.teamUser.team_db_id]);
+        if (!team) {
+            return res.status(404).json({ error: 'Team record not found.' });
+        }
+
+        const members = await db.all(`
+            SELECT id, name, age, email, phone, whatsapp, college, department, year, country, role, attendance_status 
+            FROM members 
+            WHERE team_db_id = ? 
+            ORDER BY CASE WHEN role = 'LEADER' THEN 0 ELSE 1 END, id ASC
+        `, [team.id]);
+
+        const changeRequests = await db.all(`
+            SELECT id, request_type, target_member_id, target_member_name, requested_data, current_data, status, admin_notes, reviewed_by, reviewed_at, requester_name, requester_role, created_at 
+            FROM team_change_requests 
+            WHERE team_db_id = ? 
+            ORDER BY created_at DESC
+        `, [team.id]);
+
+        const notifications = await db.all(`
+            SELECT id, title, message, type, is_read, created_at 
+            FROM team_notifications 
+            WHERE team_id = ? 
+            ORDER BY created_at DESC 
+            LIMIT 20
+        `, [team.team_id]);
+
+        return res.json({
+            success: true,
+            team: {
+                team_id: team.team_id,
+                name: team.name,
+                event: team.event,
+                day: team.day || '15 - 16 FEBRUARY 2027',
+                participation_type: team.participation_type || (team.event && team.event.toLowerCase().includes('offline') ? 'offline' : 'online'),
+                payment_verified: team.payment_verified,
+                created_at: team.created_at
+            },
+            members,
+            changeRequests: changeRequests.map(r => {
+                let parsedReq = {};
+                let parsedCur = {};
+                try { parsedReq = JSON.parse(r.requested_data); } catch(e) {}
+                try { parsedCur = JSON.parse(r.current_data); } catch(e) {}
+                return { ...r, requested_data: parsedReq, current_data: parsedCur };
+            }),
+            notifications,
+            currentUser: req.teamUser,
+            allowedCapacity: 4,
+            currentSize: members.length
+        });
+    } catch (e) {
+        console.error('Fetch Portal Team Error:', e);
+        return res.status(500).json({ error: 'Failed to retrieve team dashboard data.' });
+    }
+});
+
+// 3. Submit Roster Change Request
+app.post('/api/portal/change-requests', verifyTeamAuth, portalRequestLimiter, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database unavailable' });
+
+        const { requestType, targetMemberId, data } = req.body;
+        const validTypes = ['ADD_MEMBER', 'REMOVE_MEMBER', 'UPDATE_MEMBER'];
+        if (!validTypes.includes(requestType)) {
+            return res.status(400).json({ error: `Invalid request type. Must be one of: ${validTypes.join(', ')}` });
+        }
+
+        const team = await db.get(`SELECT * FROM teams WHERE id = ?`, [req.teamUser.team_db_id]);
+        if (!team) return res.status(404).json({ error: 'Team not found.' });
+
+        const currentMembers = await db.all(`SELECT * FROM members WHERE team_db_id = ?`, [team.id]);
+        const requesterRole = req.teamUser.role ? req.teamUser.role.toUpperCase() : 'MEMBER';
+        const isLeader = requesterRole === 'LEADER';
+
+        let targetMemberName = null;
+        let currentSnapshot = null;
+        let sanitizedRequestedData = {};
+
+        if (requestType === 'ADD_MEMBER') {
+            if (!isLeader) {
+                return res.status(403).json({ error: 'Permission Denied: Only the Team Leader can submit requests to add new squad members.' });
+            }
+
+            const pendingAdds = (await db.get(
+                `SELECT COUNT(*) as count FROM team_change_requests WHERE team_db_id = ? AND request_type = 'ADD_MEMBER' AND status = 'PENDING'`,
+                [team.id]
+            )).count;
+
+            if (currentMembers.length + pendingAdds >= 4) {
+                return res.status(400).json({ error: 'Cannot add member: Team has already reached the maximum limit of 4 members (including pending requests).' });
+            }
+
+            if (!data || typeof data !== 'object') {
+                return res.status(400).json({ error: 'Member details payload is required.' });
+            }
+
+            const name = sanitizeCleanText(data.name || '', 60);
+            const email = (data.email || '').trim().toLowerCase();
+            const phone = sanitizeCleanText(data.phone || '', 20);
+            const college = sanitizeCleanText(data.college || '', 100);
+            const department = sanitizeCleanText(data.department || '', 100);
+            const year = sanitizeCleanText(data.year || '', 30);
+            const country = sanitizeCleanText(data.country || 'India', 60);
+            const age = parseInt(data.age) || 20;
+
+            if (name.length < 2) return res.status(400).json({ error: 'Member name must be at least 2 characters.' });
+            if (!email || !email.includes('@')) return res.status(400).json({ error: 'Valid email address is required.' });
+            if (!phone || !/^[0-9]{10}$/.test(phone)) return res.status(400).json({ error: 'Phone number must be a valid 10-digit number.' });
+            if (college.length < 2) return res.status(400).json({ error: 'College / Institution name is required.' });
+
+            const emailExistsInTeam = currentMembers.some(m => (m.email || '').toLowerCase().trim() === email);
+            if (emailExistsInTeam) {
+                return res.status(400).json({ error: `A member with email "${email}" is already in your team roster.` });
+            }
+
+            sanitizedRequestedData = { name, email, phone, college, department, year, country, age };
+        } else if (requestType === 'REMOVE_MEMBER') {
+            if (!isLeader) {
+                return res.status(403).json({ error: 'Permission Denied: Only the Team Leader can submit requests to remove members.' });
+            }
+
+            if (!targetMemberId) {
+                return res.status(400).json({ error: 'Target member ID is required for removal.' });
+            }
+
+            const target = currentMembers.find(m => m.id === parseInt(targetMemberId));
+            if (!target) {
+                return res.status(404).json({ error: 'Selected member was not found in your team roster.' });
+            }
+
+            if (target.role === 'LEADER') {
+                return res.status(400).json({ error: 'Team Leader cannot be removed from the team.' });
+            }
+
+            targetMemberName = target.name;
+            currentSnapshot = {
+                id: target.id,
+                name: target.name,
+                email: target.email,
+                phone: target.phone,
+                college: target.college,
+                department: target.department,
+                year: target.year,
+                role: target.role
+            };
+
+            sanitizedRequestedData = {
+                reason: sanitizeCleanText((data && data.reason) || 'Roster removal requested by Team Leader', 200)
+            };
+        } else if (requestType === 'UPDATE_MEMBER') {
+            if (!targetMemberId) {
+                return res.status(400).json({ error: 'Target member ID is required for updates.' });
+            }
+
+            const target = currentMembers.find(m => m.id === parseInt(targetMemberId));
+            if (!target) {
+                return res.status(404).json({ error: 'Selected member was not found in your team roster.' });
+            }
+
+            if (!isLeader && target.id !== req.teamUser.member_id) {
+                return res.status(403).json({ error: 'Permission Denied: Members may only request detail corrections for their own profile.' });
+            }
+
+            targetMemberName = target.name;
+            currentSnapshot = {
+                id: target.id,
+                name: target.name,
+                phone: target.phone,
+                whatsapp: target.whatsapp,
+                college: target.college,
+                department: target.department,
+                year: target.year,
+                country: target.country,
+                age: target.age
+            };
+
+            sanitizedRequestedData = {
+                name: data.name ? sanitizeCleanText(data.name, 60) : target.name,
+                phone: data.phone ? sanitizeCleanText(data.phone, 20) : target.phone,
+                whatsapp: data.whatsapp ? sanitizeCleanText(data.whatsapp, 20) : target.whatsapp,
+                college: data.college ? sanitizeCleanText(data.college, 100) : target.college,
+                department: data.department ? sanitizeCleanText(data.department, 100) : target.department,
+                year: data.year ? sanitizeCleanText(data.year, 30) : target.year,
+                country: data.country ? sanitizeCleanText(data.country, 60) : target.country,
+                age: data.age ? (parseInt(data.age) || target.age) : target.age
+            };
+        }
+
+        const insertResult = await db.run(`
+            INSERT INTO team_change_requests (
+                team_id, team_db_id, requester_member_id, requester_name, requester_email, requester_role,
+                request_type, target_member_id, target_member_name, requested_data, current_data, status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING')
+        `, [
+            team.team_id,
+            team.id,
+            req.teamUser.member_id,
+            req.teamUser.name,
+            req.teamUser.email,
+            requesterRole,
+            requestType,
+            targetMemberId ? parseInt(targetMemberId) : null,
+            targetMemberName,
+            JSON.stringify(sanitizedRequestedData),
+            currentSnapshot ? JSON.stringify(currentSnapshot) : null
+        ]);
+
+        const requestId = insertResult.lastID;
+
+        // Notification for team
+        await db.run(`
+            INSERT INTO team_notifications (team_id, title, message, type)
+            VALUES (?, ?, ?, ?)
+        `, [
+            team.team_id,
+            `Change Request Submitted (#${requestId})`,
+            `Request to ${requestType.replace('_', ' ').toLowerCase()} submitted by ${req.teamUser.name}. Awaiting administrator review.`,
+            'INFO'
+        ]);
+
+        await logActivity(
+            'ROSTER CHANGE REQUEST',
+            `Team [${team.team_id}] submitted ${requestType} request #${requestId} by ${req.teamUser.name} (${requesterRole})`
+        );
+
+        return res.json({
+            success: true,
+            requestId,
+            message: 'Your roster change request has been submitted and is currently PENDING admin review. The official roster remains unchanged until verified by an administrator.'
+        });
+    } catch (e) {
+        console.error('Submit Change Request Error:', e);
+        return res.status(500).json({ error: 'Failed to submit change request.' });
+    }
+});
+
+// 4. Mark notifications as read
+app.post('/api/portal/notifications/mark-read', verifyTeamAuth, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database unavailable' });
+        await db.run(`UPDATE team_notifications SET is_read = 1 WHERE team_id = ?`, [req.teamUser.team_id]);
+        return res.json({ success: true });
+    } catch (e) {
+        return res.status(500).json({ error: 'Failed to update notifications.' });
+    }
+});
+
+// ==========================================
+// ADMIN ROSTER CHANGE APPROVAL API
+// ==========================================
+
+// 1. List change requests with filters
+app.get('/api/admin/change-requests', verifyAdmin, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database unavailable' });
+
+        const statusFilter = (req.query.status || 'ALL').toUpperCase();
+        const typeFilter = (req.query.type || 'ALL').toUpperCase();
+        const search = (req.query.search || '').trim().toLowerCase();
+
+        let sql = `
+            SELECT 
+                r.id, r.team_id, r.team_db_id, r.requester_member_id, r.requester_name, r.requester_email, r.requester_role,
+                r.request_type, r.target_member_id, r.target_member_name, r.requested_data, r.current_data,
+                r.status, r.admin_notes, r.reviewed_by, r.reviewed_at, r.created_at,
+                t.name as team_name, t.participation_type, t.payment_verified, t.event
+            FROM team_change_requests r
+            JOIN teams t ON r.team_db_id = t.id
+            WHERE 1=1
+        `;
+        const params = [];
+
+        if (statusFilter !== 'ALL') {
+            sql += ` AND r.status = ?`;
+            params.push(statusFilter);
+        }
+
+        if (typeFilter !== 'ALL') {
+            sql += ` AND r.request_type = ?`;
+            params.push(typeFilter);
+        }
+
+        if (search) {
+            sql += ` AND (LOWER(r.team_id) LIKE ? OR LOWER(t.name) LIKE ? OR LOWER(r.requester_name) LIKE ?)`;
+            params.push(`%${search}%`, `%${search}%`, `%${search}%`);
+        }
+
+        sql += ` ORDER BY CASE WHEN r.status = 'PENDING' THEN 0 ELSE 1 END, r.created_at DESC`;
+
+        const rows = await db.all(sql, params);
+
+        const totalCount = (await db.get(`SELECT COUNT(*) as count FROM team_change_requests`)).count;
+        const pendingCount = (await db.get(`SELECT COUNT(*) as count FROM team_change_requests WHERE status = 'PENDING'`)).count;
+        const approvedCount = (await db.get(`SELECT COUNT(*) as count FROM team_change_requests WHERE status = 'APPROVED'`)).count;
+        const rejectedCount = (await db.get(`SELECT COUNT(*) as count FROM team_change_requests WHERE status = 'REJECTED'`)).count;
+
+        const parsedRows = rows.map(r => {
+            let requested = {};
+            let current = {};
+            try { requested = JSON.parse(r.requested_data); } catch(e) {}
+            try { current = JSON.parse(r.current_data); } catch(e) {}
+            return {
+                ...r,
+                requested_data: requested,
+                current_data: current
+            };
+        });
+
+        return res.json({
+            success: true,
+            requests: parsedRows,
+            counts: {
+                total: totalCount,
+                pending: pendingCount,
+                approved: approvedCount,
+                rejected: rejectedCount
+            }
+        });
+    } catch (e) {
+        console.error('Admin Change Requests Error:', e);
+        return res.status(500).json({ error: 'Failed to retrieve change requests.' });
+    }
+});
+
+// 2. Approve change request (Atomic Transaction)
+app.post('/api/admin/change-requests/:id/approve', verifyAdmin, async (req, res) => {
+    const operative = req.user ? req.user.username : 'Administrator';
+    const { adminNotes } = req.body;
+    const reqId = parseInt(req.params.id);
+
+    if (!db) return res.status(503).json({ error: 'Database unavailable' });
+
+    await db.run('BEGIN TRANSACTION');
+    try {
+        const requestItem = await db.get(`SELECT * FROM team_change_requests WHERE id = ? AND status = 'PENDING'`, [reqId]);
+        if (!requestItem) {
+            await db.run('ROLLBACK');
+            return res.status(400).json({ error: 'Change request not found or it has already been processed.' });
+        }
+
+        const team = await db.get(`SELECT * FROM teams WHERE id = ?`, [requestItem.team_db_id]);
+        if (!team) {
+            await db.run('ROLLBACK');
+            return res.status(404).json({ error: 'Associated team record no longer exists.' });
+        }
+
+        const currentMembers = await db.all(`SELECT * FROM members WHERE team_db_id = ?`, [team.id]);
+        let changeSummary = '';
+
+        if (requestItem.request_type === 'ADD_MEMBER') {
+            if (currentMembers.length >= 4) {
+                await db.run('ROLLBACK');
+                return res.status(400).json({ error: 'Approval rejected: Official team capacity is already at the maximum limit of 4 members.' });
+            }
+
+            const newMember = JSON.parse(requestItem.requested_data);
+            await db.run(`
+                INSERT INTO members (team_db_id, name, age, email, phone, whatsapp, college, district, department, year, country, role, attendance_status)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'MEMBER', 'ABSENT')
+            `, [
+                team.id,
+                sanitizeCleanText(newMember.name, 60),
+                parseInt(newMember.age) || 20,
+                (newMember.email || '').trim().toLowerCase(),
+                sanitizeCleanText(newMember.phone || '', 20),
+                sanitizeCleanText(newMember.whatsapp || newMember.phone || '', 20),
+                sanitizeCleanText(newMember.college || '', 100),
+                sanitizeCleanText(newMember.district || newMember.department || '', 100),
+                sanitizeCleanText(newMember.department || '', 100),
+                sanitizeCleanText(newMember.year || '', 30),
+                sanitizeCleanText(newMember.country || 'India', 60)
+            ]);
+            changeSummary = `Added new member: "${newMember.name}" (${newMember.email})`;
+        } else if (requestItem.request_type === 'REMOVE_MEMBER') {
+            const targetMember = currentMembers.find(m => m.id === requestItem.target_member_id);
+            if (!targetMember) {
+                await db.run('ROLLBACK');
+                return res.status(400).json({ error: 'Approval failed: Target member no longer exists in official roster.' });
+            }
+            if (targetMember.role === 'LEADER') {
+                await db.run('ROLLBACK');
+                return res.status(400).json({ error: 'Approval rejected: Team Leader cannot be removed.' });
+            }
+
+            await db.run(`DELETE FROM members WHERE id = ? AND team_db_id = ?`, [targetMember.id, team.id]);
+            changeSummary = `Removed member: "${targetMember.name}" (${targetMember.role})`;
+        } else if (requestItem.request_type === 'UPDATE_MEMBER') {
+            const targetMember = currentMembers.find(m => m.id === requestItem.target_member_id);
+            if (!targetMember) {
+                await db.run('ROLLBACK');
+                return res.status(400).json({ error: 'Approval failed: Target member no longer exists in official roster.' });
+            }
+
+            const updates = JSON.parse(requestItem.requested_data);
+            await db.run(`
+                UPDATE members SET 
+                    name = COALESCE(?, name),
+                    phone = COALESCE(?, phone),
+                    whatsapp = COALESCE(?, whatsapp),
+                    college = COALESCE(?, college),
+                    department = COALESCE(?, department),
+                    year = COALESCE(?, year),
+                    country = COALESCE(?, country),
+                    age = COALESCE(?, age)
+                WHERE id = ? AND team_db_id = ?
+            `, [
+                updates.name ? sanitizeCleanText(updates.name, 60) : null,
+                updates.phone ? sanitizeCleanText(updates.phone, 20) : null,
+                updates.whatsapp ? sanitizeCleanText(updates.whatsapp, 20) : null,
+                updates.college ? sanitizeCleanText(updates.college, 100) : null,
+                updates.department ? sanitizeCleanText(updates.department, 100) : null,
+                updates.year ? sanitizeCleanText(updates.year, 30) : null,
+                updates.country ? sanitizeCleanText(updates.country, 60) : null,
+                updates.age ? parseInt(updates.age) : null,
+                targetMember.id,
+                team.id
+            ]);
+            changeSummary = `Updated details for member: "${targetMember.name}"`;
+        }
+
+        const note = adminNotes ? sanitizeCleanText(adminNotes, 200) : 'Approved by administrator';
+        await db.run(`
+            UPDATE team_change_requests
+            SET status = 'APPROVED', reviewed_by = ?, reviewed_at = CURRENT_TIMESTAMP, admin_notes = ?
+            WHERE id = ?
+        `, [operative, note, reqId]);
+
+        await db.run(`
+            INSERT INTO team_notifications (team_id, title, message, type)
+            VALUES (?, ?, ?, ?)
+        `, [
+            team.team_id,
+            `Change Request #${reqId} Approved`,
+            `Your request (${requestItem.request_type.replace('_', ' ')}) was officially approved by ${operative}. Note: ${note}`,
+            'SUCCESS'
+        ]);
+
+        await db.run('COMMIT');
+
+        await logActivity(
+            'ROSTER CHANGE APPROVED',
+            `Admin "${operative}" approved change request #${reqId} for Team [${team.team_id}]: ${changeSummary}`
+        );
+
+        return res.json({
+            success: true,
+            message: `Change request #${reqId} successfully approved and applied to the official roster.`
+        });
+    } catch (e) {
+        await db.run('ROLLBACK');
+        console.error('Approve Change Request Error:', e);
+        return res.status(500).json({ error: 'Failed to approve change request: ' + e.message });
+    }
+});
+
+// 3. Reject change request
+app.post('/api/admin/change-requests/:id/reject', verifyAdmin, async (req, res) => {
+    const operative = req.user ? req.user.username : 'Administrator';
+    const { reason } = req.body;
+    const reqId = parseInt(req.params.id);
+
+    if (!db) return res.status(503).json({ error: 'Database unavailable' });
+
+    try {
+        const requestItem = await db.get(`SELECT * FROM team_change_requests WHERE id = ? AND status = 'PENDING'`, [reqId]);
+        if (!requestItem) {
+            return res.status(400).json({ error: 'Change request not found or it has already been processed.' });
+        }
+
+        const cleanReason = reason ? sanitizeCleanText(reason, 300) : 'Roster change request does not comply with event guidelines.';
+
+        await db.run(`
+            UPDATE team_change_requests
+            SET status = 'REJECTED', reviewed_by = ?, reviewed_at = CURRENT_TIMESTAMP, admin_notes = ?
+            WHERE id = ?
+        `, [operative, cleanReason, reqId]);
+
+        await db.run(`
+            INSERT INTO team_notifications (team_id, title, message, type)
+            VALUES (?, ?, ?, ?)
+        `, [
+            requestItem.team_id,
+            `Change Request #${reqId} Rejected`,
+            `Your request (${requestItem.request_type.replace('_', ' ')}) was reviewed and rejected by ${operative}. Reason: ${cleanReason}`,
+            'DANGER'
+        ]);
+
+        await logActivity(
+            'ROSTER CHANGE REJECTED',
+            `Admin "${operative}" rejected change request #${reqId} for Team [${requestItem.team_id}]. Reason: ${cleanReason}`
+        );
+
+        return res.json({
+            success: true,
+            message: `Change request #${reqId} rejected. Official roster remains untouched.`
+        });
+    } catch (e) {
+        console.error('Reject Change Request Error:', e);
+        return res.status(500).json({ error: 'Failed to reject change request.' });
+    }
+});
+
 app.use((err, req, res, next) => {
     if (err) {
         console.error('[Global Error Middleware Caught]:', err);
-        const status = err.status || err.statusCode || 400;
-        const msg = process.env.NODE_ENV === 'production'
+
+        // Handle Multer upload errors cleanly
+        if (err.name === 'MulterError' || err.code === 'LIMIT_FILE_SIZE') {
+            if (err.code === 'LIMIT_FILE_SIZE') {
+                return res.status(400).json({ error: 'File size limit exceeded. Payment proof cannot exceed 5MB.' });
+            }
+            return res.status(400).json({ error: `File upload error: ${err.message}` });
+        }
+
+        // Handle Zod validation errors cleanly
+        if (err.name === 'ZodError') {
+            const firstIssue = err.issues && err.issues[0] ? err.issues[0].message : 'Validation failed';
+            return res.status(400).json({ error: firstIssue, details: err.issues });
+        }
+
+        // Handle CORS errors cleanly
+        if (err.message && err.message.startsWith('CORS Policy Blocked:')) {
+            return res.status(403).json({ error: err.message });
+        }
+
+        const status = err.status || err.statusCode || 500;
+        const msg = (process.env.NODE_ENV === 'production' && status >= 500)
             ? 'An unexpected error occurred processing your request.'
             : err.message;
         return res.status(status).json({ error: msg });

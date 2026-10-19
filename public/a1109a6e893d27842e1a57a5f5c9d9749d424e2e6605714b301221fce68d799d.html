@@ -842,7 +842,7 @@
         <a href="attendance.html" class="hidden sm:inline-flex px-4 sm:px-5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm transition shadow-sm">
           Login
         </a>
-        <a href="register.html" class="hidden sm:inline-flex px-4 sm:px-6 py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)]">
+        <a href="register.html" class="inline-flex px-3.5 sm:px-6 py-1.5 sm:py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)] flex-shrink-0">
           Register
         </a>
         <!-- Mobile Hamburger Button -->
@@ -941,6 +941,10 @@
                 <div class="stat-value text-purple" id="stat-pending">0</div>
                 <div class="stat-label">PENDING PAYMENT</div>
             </div>
+            <div class="stat-card" style="border-color: #f59e0b; cursor: pointer;" onclick="openRequestsModal()" title="View and approve team roster change requests">
+                <div class="stat-value text-gold" id="stat-roster-pending">0</div>
+                <div class="stat-label">ROSTER REQUESTS (PENDING)</div>
+            </div>
         </div>
 
         
@@ -975,6 +979,10 @@
                 </div>
 
                 <div class="action-btns-group">
+                    <button id="roster-requests-btn" onclick="openRequestsModal()" class="action-btn-hud action-btn-gold" style="position: relative;">
+                        <i class="fas fa-users-cog"></i> ROSTER REQUESTS
+                        <span id="admin-pending-badge" style="display:none; position: absolute; top: -6px; right: -6px; background: #ef4444; color: #ffffff; font-size: 10px; font-weight: bold; border-radius: 9999px; padding: 1px 6px; box-shadow: 0 0 6px #ef4444;">0</span>
+                    </button>
                     <button onclick="openCSVModal()" class="action-btn-hud action-btn-green">
                         <i class="fas fa-file-csv"></i> DOWNLOAD CSV
                     </button>
@@ -1205,7 +1213,48 @@
     </div>
 
     
-    <div id="log-modal" class="modal-overlay-hud">
+        <!-- ROSTER CHANGE APPROVAL MODAL -->
+    <div id="requests-modal" class="modal-overlay-hud" style="display:none;">
+        <div class="modal-content-hud" style="max-width: 1100px; width: 95%; height: 85vh; display: flex; flex-direction: column;">
+            <div class="modal-header-hud" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; margin-bottom: 12px;">
+                <div class="modal-title-hud" style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-users-cog text-gold"></i>
+                    <span>ROSTER CHANGE APPROVAL DASHBOARD</span>
+                    <span id="requests-modal-pending-count" class="badge-count" style="background: #ef4444; color: #fff; font-size: 11px; font-weight: bold; border-radius: 9999px; padding: 2px 8px; margin-left: 6px;">0 PENDING</span>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button onclick="fetchAdminRequests()" class="action-btn-hud action-btn-cyan" style="font-size: 0.8rem; padding: 4px 10px;">
+                        <i class="fas fa-sync-alt"></i> REFRESH
+                    </button>
+                    <button onclick="closeRequestsModal()" class="modal-close-btn" style="font-size: 0.8rem; padding: 4px 10px;">✕ CLOSE</button>
+                </div>
+            </div>
+
+            <!-- Controls: Search & Filters -->
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; align-items: center;">
+                <div class="search-box-wrapper" style="flex: 1; min-width: 220px;">
+                    <i class="fas fa-search search-icon-inside"></i>
+                    <input type="text" id="requests-search-input" class="search-input-field" placeholder="Search Team ID, Team Name, Requester..." oninput="filterAdminRequests()">
+                </div>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <button id="req-filter-pending" onclick="setAdminReqFilter('PENDING')" class="filter-btn active-gold" style="font-size: 0.8rem; padding: 6px 12px;">PENDING ONLY</button>
+                    <button id="req-filter-all" onclick="setAdminReqFilter('ALL')" class="filter-btn" style="font-size: 0.8rem; padding: 6px 12px;">ALL REQUESTS</button>
+                    <button id="req-filter-approved" onclick="setAdminReqFilter('APPROVED')" class="filter-btn" style="font-size: 0.8rem; padding: 6px 12px;">APPROVED</button>
+                    <button id="req-filter-rejected" onclick="setAdminReqFilter('REJECTED')" class="filter-btn" style="font-size: 0.8rem; padding: 6px 12px;">REJECTED</button>
+                </div>
+            </div>
+
+            <!-- Requests Table / List Container -->
+            <div id="requests-list-body" style="flex: 1; overflow-y: auto; padding-right: 5px;">
+                <div style="text-align: center; color: var(--text-muted); padding: 40px; font-family: var(--font-mono);">
+                    <i class="fas fa-spinner fa-spin text-green" style="font-size: 1.5rem; margin-bottom: 8px; display:block;"></i>
+                    CONNECTING TO CHANGE REQUEST STREAM...
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div id="log-modal" class="modal-overlay-hud">
         <div class="modal-content-hud" style="max-width: 850px; height: 80vh; display: flex; flex-direction: column;">
             <div class="modal-header-hud" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
                 <div class="modal-title-hud"><i class="fas fa-list-alt text-cyan"></i> SERVER ACTIVITY AUDIT LOG</div>
@@ -2115,6 +2164,7 @@
                 btnEl.classList.add('active-gold');
             }
             applyFilters();
+            if (typeof fetchPendingRequestsCount === 'function') fetchPendingRequestsCount();
         };
 
         window.filterEvent = function (eventType, btnEl) {
@@ -3130,6 +3180,344 @@
         });
     </script>
     <script src="script.js"></script>
+    <script>
+        // ==========================================
+        // ROSTER CHANGE REQUESTS ADMIN MANAGEMENT
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+        // ==========================================
+        window.adminChangeRequests = [];
+        window.adminReqFilterState = 'PENDING';
+
+        async function fetchPendingRequestsCount() {
+            try {
+                const token = inMemoryAdminToken;
+                if (!token) return;
+                const res = await fetch(`${API_BASE_URL}/api/admin/change-requests?status=PENDING`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    const pendingCount = (data.counts && data.counts.pending) || 0;
+                    const statEl = document.getElementById('stat-roster-pending');
+                    const badgeEl = document.getElementById('admin-pending-badge');
+                    const modalBadgeEl = document.getElementById('requests-modal-pending-count');
+
+                    if (statEl) statEl.textContent = pendingCount;
+                    if (modalBadgeEl) modalBadgeEl.textContent = `${pendingCount} PENDING`;
+
+                    if (badgeEl) {
+                        if (pendingCount > 0) {
+                            badgeEl.textContent = pendingCount;
+                            badgeEl.style.display = 'inline-block';
+                        } else {
+                            badgeEl.style.display = 'none';
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn('Failed to fetch pending requests count:', e);
+            }
+        }
+
+        async function openRequestsModal() {
+            const modal = document.getElementById('requests-modal');
+            if (modal) modal.style.display = 'flex';
+            await fetchAdminRequests();
+        }
+
+        function closeRequestsModal() {
+            const modal = document.getElementById('requests-modal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function setAdminReqFilter(status) {
+            window.adminReqFilterState = status;
+            const filters = ['PENDING', 'ALL', 'APPROVED', 'REJECTED'];
+            filters.forEach(f => {
+                const btn = document.getElementById('req-filter-' + f.toLowerCase());
+                if (btn) {
+                    if (f === status) {
+                        btn.className = 'filter-btn active-gold';
+                    } else {
+                        btn.className = 'filter-btn';
+                    }
+                }
+            });
+            renderAdminRequestsList();
+        }
+
+        function filterAdminRequests() {
+            renderAdminRequestsList();
+        }
+
+        async function fetchAdminRequests() {
+            const container = document.getElementById('requests-list-body');
+            if (container) {
+                container.innerHTML = `
+                    <div style="text-align: center; color: var(--text-muted); padding: 40px; font-family: var(--font-mono);">
+                        <i class="fas fa-spinner fa-spin text-green" style="font-size: 1.5rem; margin-bottom: 8px; display:block;"></i>
+                        CONNECTING TO CHANGE REQUEST STREAM...
+                    </div>
+                `;
+            }
+
+            try {
+                const token = inMemoryAdminToken;
+                const res = await fetch(`${API_BASE_URL}/api/admin/change-requests`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!res.ok) {
+                    throw new Error('Failed to retrieve change requests from server.');
+                }
+
+                const data = await res.json();
+                window.adminChangeRequests = data.requests || [];
+                
+                // Update counters
+                const pendingCount = (data.counts && data.counts.pending) || 0;
+                const statEl = document.getElementById('stat-roster-pending');
+                const badgeEl = document.getElementById('admin-pending-badge');
+                const modalBadgeEl = document.getElementById('requests-modal-pending-count');
+
+                if (statEl) statEl.textContent = pendingCount;
+                if (modalBadgeEl) modalBadgeEl.textContent = `${pendingCount} PENDING`;
+                if (badgeEl) {
+                    badgeEl.style.display = pendingCount > 0 ? 'inline-block' : 'none';
+                    badgeEl.textContent = pendingCount;
+                }
+
+                renderAdminRequestsList();
+            } catch (err) {
+                if (container) {
+                    container.innerHTML = `
+                        <div style="text-align: center; color: #ef4444; padding: 40px; font-family: var(--font-mono);">
+                            <i class="fas fa-exclamation-triangle" style="font-size: 1.5rem; margin-bottom: 8px; display:block;"></i>
+                            ${err.message}
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function renderAdminRequestsList() {
+            const container = document.getElementById('requests-list-body');
+            if (!container) return;
+
+            const allReqs = window.adminChangeRequests || [];
+            const filter = window.adminReqFilterState || 'PENDING';
+            const searchTerm = (document.getElementById('requests-search-input')?.value || '').trim().toLowerCase();
+
+            let filtered = allReqs;
+            if (filter !== 'ALL') {
+                filtered = filtered.filter(r => r.status === filter);
+            }
+
+            if (searchTerm) {
+                filtered = filtered.filter(r => 
+                    (r.team_id || '').toLowerCase().includes(searchTerm) ||
+                    (r.team_name || '').toLowerCase().includes(searchTerm) ||
+                    (r.requester_name || '').toLowerCase().includes(searchTerm) ||
+                    (r.target_member_name || '').toLowerCase().includes(searchTerm)
+                );
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; color: var(--text-muted); padding: 50px; font-family: var(--font-mono); border: 1px dashed var(--border-subtle); border-radius: 8px;">
+                        <i class="fas fa-folder-open" style="font-size: 2rem; margin-bottom: 10px; color: var(--border-subtle); display:block;"></i>
+                        NO ROSTER CHANGE REQUESTS MATCHING CRITERIA
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(r => {
+                const isPending = r.status === 'PENDING';
+                const statusColor = r.status === 'APPROVED' ? '#10b981' : (r.status === 'REJECTED' ? '#ef4444' : '#f59e0b');
+                const typeColor = r.request_type === 'ADD_MEMBER' ? 'var(--doom-cyan)' : (r.request_type === 'REMOVE_MEMBER' ? '#f43f5e' : 'var(--doom-gold)');
+                const typeLabel = r.request_type.replace('_', ' ');
+
+                let detailsSection = '';
+                if (r.request_type === 'ADD_MEMBER') {
+                    const req = r.requested_data || {};
+                    detailsSection = `
+                        <div style="background: rgba(0, 240, 255, 0.05); border: 1px solid rgba(0, 240, 255, 0.2); padding: 12px; border-radius: 6px; margin: 10px 0; font-family: var(--font-mono); font-size: 0.85rem;">
+                            <div style="color: var(--doom-cyan); font-weight: bold; margin-bottom: 4px;"><i class="fas fa-user-plus"></i> CANDIDATE TO BE ADDED:</div>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px; color: #fff;">
+                                <div><b>Name:</b> ${escapeHtml(req.name)}</div>
+                                <div><b>Email:</b> ${escapeHtml(req.email)}</div>
+                                <div><b>Phone:</b> ${escapeHtml(req.phone)}</div>
+                                <div><b>College:</b> ${escapeHtml(req.college)}</div>
+                                <div><b>Dept:</b> ${escapeHtml(req.department || 'N/A')}</div>
+                                <div><b>Year:</b> ${escapeHtml(req.year || 'N/A')}</div>
+                                <div><b>Country:</b> ${escapeHtml(req.country || 'India')}</div>
+                                <div><b>Age:</b> ${escapeHtml(req.age || '20')}</div>
+                            </div>
+                        </div>
+                    `;
+                } else if (r.request_type === 'REMOVE_MEMBER') {
+                    const req = r.requested_data || {};
+                    const cur = r.current_data || {};
+                    detailsSection = `
+                        <div style="background: rgba(244, 63, 94, 0.05); border: 1px solid rgba(244, 63, 94, 0.25); padding: 12px; border-radius: 6px; margin: 10px 0; font-family: var(--font-mono); font-size: 0.85rem;">
+                            <div style="color: #f43f5e; font-weight: bold; margin-bottom: 4px;"><i class="fas fa-user-minus"></i> SQUAD MEMBER TO BE EXPELLED:</div>
+                            <div style="color: #fff; margin-bottom: 4px;"><b>Member:</b> ${escapeHtml(r.target_member_name || cur.name || 'Member')} (${escapeHtml(cur.email || 'N/A')})</div>
+                            <div style="color: #fca5a5;"><b>Reason provided by Leader:</b> "${escapeHtml(req.reason || 'None provided')}"</div>
+                        </div>
+                    `;
+                } else if (r.request_type === 'UPDATE_MEMBER') {
+                    const cur = r.current_data || {};
+                    const req = r.requested_data || {};
+                    
+                    let diffRows = [];
+                    const keys = ['name', 'phone', 'whatsapp', 'college', 'department', 'year', 'country', 'age'];
+                    keys.forEach(k => {
+                        const curVal = String(cur[k] || '');
+                        const reqVal = String(req[k] || '');
+                        if (reqVal && curVal !== reqVal) {
+                            diffRows.push(`
+                                <tr>
+                                    <td style="padding: 4px 8px; border: 1px solid var(--border-subtle); text-transform: uppercase; font-weight: bold; color: var(--text-muted);">${k}</td>
+                                    <td style="padding: 4px 8px; border: 1px solid var(--border-subtle); color: #f87171;">${escapeHtml(curVal || '—')}</td>
+                                    <td style="padding: 4px 8px; border: 1px solid var(--border-subtle); color: #34d399; font-weight: bold;">${escapeHtml(reqVal)}</td>
+                                </tr>
+                            `);
+                        }
+                    });
+
+                    detailsSection = `
+                        <div style="background: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.25); padding: 12px; border-radius: 6px; margin: 10px 0; font-family: var(--font-mono); font-size: 0.85rem;">
+                            <div style="color: var(--doom-gold); font-weight: bold; margin-bottom: 6px;"><i class="fas fa-edit"></i> PROPOSED DETAILS CORRECTION FOR: ${escapeHtml(r.target_member_name || 'Member')}</div>
+                            <table style="width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left;">
+                                <thead>
+                                    <tr style="background: rgba(0,0,0,0.4); color: var(--doom-gold);">
+                                        <th style="padding: 4px 8px; border: 1px solid var(--border-subtle);">Field</th>
+                                        <th style="padding: 4px 8px; border: 1px solid var(--border-subtle);">Current Official Value</th>
+                                        <th style="padding: 4px 8px; border: 1px solid var(--border-subtle);">Requested New Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${diffRows.length > 0 ? diffRows.join('') : '<tr><td colspan="3" style="padding: 6px; color: var(--text-muted); text-align: center;">No modified fields detected.</td></tr>'}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+
+                let actionsSection = '';
+                if (isPending) {
+                    actionsSection = `
+                        <div style="display: flex; gap: 8px; justify-content: flex-end; align-items: center; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border-subtle);">
+                            <button onclick="adminApproveRequest(${r.id})" class="action-btn-hud action-btn-green" style="padding: 6px 16px; font-size: 0.82rem;">
+                                <i class="fas fa-check"></i> APPROVE &amp; APPLY ROSTER CHANGE
+                            </button>
+                            <button onclick="adminRejectRequest(${r.id})" class="action-btn-hud action-btn-magenta" style="padding: 6px 14px; font-size: 0.82rem;">
+                                <i class="fas fa-times"></i> REJECT
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    actionsSection = `
+                        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-family: var(--font-mono); color: var(--text-muted);">
+                            <div><b>Reviewed by:</b> <span style="color: #fff;">${escapeHtml(r.reviewed_by || 'Admin')}</span> | <b>Decision Notes:</b> <span style="color: #e2e8f0;">${escapeHtml(r.admin_notes || 'None')}</span></div>
+                            <div>${r.reviewed_at ? new Date(r.reviewed_at).toLocaleString() : ''}</div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="hud-panel" style="margin-bottom: 12px; padding: 14px; border: 1px solid var(--border-subtle); border-left: 4px solid ${statusColor};">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-family: var(--font-mono); font-weight: bold; color: ${typeColor}; font-size: 0.88rem;">#REQ-${r.id}</span>
+                                <span style="font-weight: bold; color: #ffffff; font-size: 0.95rem;">[${escapeHtml(r.team_id)}] ${escapeHtml(r.team_name)}</span>
+                                <span style="font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.08); color: var(--text-muted); font-family: var(--font-mono);">${escapeHtml(r.participation_type || 'online').toUpperCase()}</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="padding: 2px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: bold; font-family: var(--font-mono); color: ${typeColor}; border: 1px solid ${typeColor}; background: rgba(0,0,0,0.3);">
+                                    ${typeLabel}
+                                </span>
+                                <span style="padding: 2px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: bold; font-family: var(--font-mono); color: ${statusColor}; border: 1px solid ${statusColor}; background: rgba(0,0,0,0.3);">
+                                    ${r.status}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">
+                            Submitted by <b>${escapeHtml(r.requester_name)}</b> (${escapeHtml(r.requester_role)}) on ${new Date(r.created_at).toLocaleString()}
+                        </div>
+
+                        ${detailsSection}
+                        ${actionsSection}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function adminApproveRequest(reqId) {
+            const adminNotes = prompt('Optional approval notes / audit comment (or click OK to proceed):', 'Verified candidate credentials');
+            if (adminNotes === null) return; // User cancelled
+
+            const token = inMemoryAdminToken;
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/change-requests/${reqId}/approve`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ adminNotes })
+                });
+
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.error || 'Approval failed');
+                }
+
+                alert(data.message || 'Request successfully approved and official roster updated.');
+                await fetchAdminRequests();
+                if (typeof loadData === 'function') await loadData(); // Reload main roster table
+            } catch (err) {
+                alert('Approval Error: ' + err.message);
+            }
+        }
+
+        async function adminRejectRequest(reqId) {
+            const reason = prompt('Specify rejection reason for the requesting team:', 'Does not satisfy competition registration eligibility.');
+            if (reason === null) return; // User cancelled
+
+            const token = inMemoryAdminToken;
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/change-requests/${reqId}/reject`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ reason })
+                });
+
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.error || 'Rejection failed');
+                }
+
+                alert(data.message || 'Request rejected.');
+                await fetchAdminRequests();
+            } catch (err) {
+                alert('Rejection Error: ' + err.message);
+            }
+        }
+</script>
 </body>
 
 </html>
