@@ -1326,13 +1326,11 @@ body {
 
 @media (max-width: 768px) {
     body {
+        background-color: #F6F8FB !important;
         background-image: 
-            radial-gradient(ellipse at 50% 15%, rgba(0, 255, 102, 0.08) 0%, transparent 65%),
-            linear-gradient(rgba(2, 4, 10, 0.82), rgba(2, 4, 10, 0.92)),
-            url('doomsday-mobile-bg.jpg');
-        background-size: cover;
-        background-position: center top;
-        background-attachment: scroll;
+            linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px) !important;
+        background-size: 64px 64px !important;
     }
 
     .registration-wrapper {

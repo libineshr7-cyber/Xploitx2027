@@ -448,6 +448,30 @@ function initNavbarScroll() {
 
 function initMobileNav() {
     const hamburger = document.getElementById('hamburger-btn') || document.getElementById('mobile-menu-open') || document.querySelector('.hamburger-btn');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const drawerClose = document.getElementById('mobile-nav-close');
+    const drawerBackdrop = document.getElementById('mobile-nav-backdrop');
+
+    if (drawer && hamburger) {
+        hamburger.addEventListener('click', () => {
+            drawer.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        });
+        if (drawerClose) {
+            drawerClose.addEventListener('click', () => {
+                drawer.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            });
+        }
+        if (drawerBackdrop) {
+            drawerBackdrop.addEventListener('click', () => {
+                drawer.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            });
+        }
+        return;
+    }
+
     const navMenu = document.getElementById('nav-links-menu') || document.getElementById('mobile-nav') || document.querySelector('.nav-links');
 
     if (!hamburger || !navMenu) return;
