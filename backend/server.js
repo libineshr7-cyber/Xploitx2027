@@ -134,10 +134,12 @@ async function logActivity(action, details = '') {
     }
 
     try {
-        const logFilePath = process.env.VERCEL ? path.join(os.tmpdir(), 'activity_log.txt') : path.join(__dirname, 'activity_log.txt');
+        const dataDir = path.join(__dirname, 'data');
+        const defaultLogDir = fs.existsSync(dataDir) ? dataDir : __dirname;
+        const logFilePath = process.env.VERCEL ? path.join(os.tmpdir(), 'activity_log.txt') : path.join(defaultLogDir, 'activity_log.txt');
         fs.appendFileSync(logFilePath, formattedLine + '\n', 'utf8');
 
-        const adminLogPath = process.env.VERCEL ? path.join(os.tmpdir(), 'admin_activity.log') : path.join(__dirname, 'admin_activity.log');
+        const adminLogPath = process.env.VERCEL ? path.join(os.tmpdir(), 'admin_activity.log') : path.join(defaultLogDir, 'admin_activity.log');
         fs.appendFileSync(adminLogPath, formattedLine + '\n', 'utf8');
     } catch (err) {
         console.warn('[Audit Log Write Warning]:', err.message);
@@ -729,9 +731,12 @@ const getJwtSecret = () => {
     if (secret && secret.trim().length > 0) {
         return secret.trim();
     }
-    if (process.env.NODE_ENV === 'production') {
-        console.error('[SECURITY GUARD] FATAL: JWT_SECRET environment variable must be explicitly defined in production!');
-        throw new Error('JWT_SECRET configuration missing in production');
+    if (process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' || !!process.env.VERCEL_ENV) {
+        console.warn('[SECURITY GUARD] WARNING: JWT_SECRET environment variable not defined. Generating secure ephemeral fallback secret.');
+        if (!global._ephemeralJwtSecret) {
+            global._ephemeralJwtSecret = crypto.randomBytes(32).toString('hex');
+        }
+        return global._ephemeralJwtSecret;
     }
     return 'xploitx_dev_only_jwt_secret_key_2027';
 };
@@ -831,11 +836,14 @@ const verifyAdmin = (req, res, next) => {
 };
 
 app.get(['/attendance', '/attendance.html'], (req, res) => {
-    res.sendFile(path.join(__dirname, '../public/attendance.html'));
+    const attendancePath = fs.existsSync(path.join(__dirname, '../frontend/pages/attendance.html'))
+        ? path.join(__dirname, '../frontend/pages/attendance.html')
+        : path.join(__dirname, '../public/attendance.html');
+    res.sendFile(attendancePath);
 });
 
 app.get(['/attendance-login', '/attendance-login.html'], (req, res) => {
-    res.redirect('/attendance.html');
+    res.redirect('/attendance');
 });
 
 app.get('/api/core/system.js', (req, res) => {
@@ -850,7 +858,33 @@ app.get('/api/core/registration.js', (req, res) => {
     res.sendFile(path.join(__dirname, 'assets/register.js'));
 });
 
-app.use(express.static(path.join(__dirname, '../public')));
+// Structured Frontend Serving Architecture
+const frontendDir = path.join(__dirname, '../frontend');
+if (fs.existsSync(frontendDir)) {
+    // 1. Explicit subfolder static mounts
+    app.use('/pages', express.static(path.join(frontendDir, 'pages'), { extensions: ['html'] }));
+    app.use('/css', express.static(path.join(frontendDir, 'css')));
+    app.use('/js', express.static(path.join(frontendDir, 'js')));
+    app.use('/assets', express.static(path.join(frontendDir, 'assets')));
+
+    // 2. Direct root mounting for backward compatibility with existing relative URLs
+    app.use(express.static(frontendDir, { extensions: ['html'] }));
+    app.use(express.static(path.join(frontendDir, 'pages'), { extensions: ['html'] }));
+    app.use(express.static(path.join(frontendDir, 'css')));
+    app.use(express.static(path.join(frontendDir, 'js')));
+    app.use(express.static(path.join(frontendDir, 'assets')));
+    app.use(express.static(path.join(frontendDir, 'assets/brand')));
+    app.use(express.static(path.join(frontendDir, 'assets/gallery')));
+    app.use(express.static(path.join(frontendDir, 'assets/tracks')));
+    app.use(express.static(path.join(frontendDir, 'assets/sponsors')));
+    app.use(express.static(path.join(frontendDir, 'assets/team')));
+    app.use(express.static(path.join(frontendDir, 'assets/docs')));
+}
+
+// 3. Fallback to public/ if present
+if (fs.existsSync(path.join(__dirname, '../public'))) {
+    app.use(express.static(path.join(__dirname, '../public'), { extensions: ['html'] }));
+}
 
 
 const uploadsDir = path.join(__dirname, 'uploads');
@@ -1092,7 +1126,9 @@ const ActivityLog = mongoose.model('ActivityLog', activityLogSchema);
 let isMongoConnected = false;
 let db = null;
 let dbInitPromise = null;
-const DBPath = path.join(__dirname, 'hackathon.db');
+const DBPath = fs.existsSync(path.join(__dirname, 'data/hackathon.db'))
+    ? path.join(__dirname, 'data/hackathon.db')
+    : path.join(__dirname, 'hackathon.db');
 
 function isDbMongo() {
     return mongoose.connection && mongoose.connection.readyState === 1;
@@ -1602,8 +1638,10 @@ async function addAttendanceRecord(teamId, teamName, leaderName, leaderPhone) {
 }
 
 
-const BACKUP_JSON_PATH = path.join(process.env.VERCEL ? os.tmpdir() : __dirname, 'database_backup.json');
-const BACKUP_DB_PATH = path.join(process.env.VERCEL ? os.tmpdir() : __dirname, 'hackathon_backup.db');
+const dataDir = path.join(__dirname, 'data');
+const defaultBackupDir = fs.existsSync(dataDir) ? dataDir : __dirname;
+const BACKUP_JSON_PATH = path.join(process.env.VERCEL ? os.tmpdir() : defaultBackupDir, 'database_backup.json');
+const BACKUP_DB_PATH = path.join(process.env.VERCEL ? os.tmpdir() : defaultBackupDir, 'hackathon_backup.db');
 
 async function exportDatabaseBackup() {
     try {
@@ -1842,9 +1880,11 @@ app.get('/api/admin/activity-log', verifyAdmin, async (req, res) => {
 
 
         const backupPaths = [
+            path.join(__dirname, 'data', 'database_backup.json'),
             path.join(__dirname, 'database_backup.json'),
             path.join(__dirname, '../database_backup.json'),
             path.join(process.cwd(), 'database_backup.json'),
+            path.join(process.cwd(), 'backend', 'data', 'database_backup.json'),
             path.join(process.cwd(), 'backend', 'database_backup.json')
         ];
 
@@ -1905,8 +1945,10 @@ app.get('/api/admin/activity-log', verifyAdmin, async (req, res) => {
 
 
         const adminLogPaths = [
-            process.env.VERCEL ? path.join(os.tmpdir(), 'admin_activity.log') : path.join(__dirname, 'admin_activity.log'),
+            process.env.VERCEL ? path.join(os.tmpdir(), 'admin_activity.log') : path.join(__dirname, 'data', 'admin_activity.log'),
+            path.join(__dirname, 'admin_activity.log'),
             path.join(process.cwd(), 'admin_activity.log'),
+            path.join(process.cwd(), 'backend', 'data', 'admin_activity.log'),
             path.join(process.cwd(), 'backend', 'admin_activity.log')
         ];
 
@@ -1925,8 +1967,10 @@ app.get('/api/admin/activity-log', verifyAdmin, async (req, res) => {
         }
 
         const logFilePaths = [
-            process.env.VERCEL ? path.join(os.tmpdir(), 'activity_log.txt') : path.join(__dirname, 'activity_log.txt'),
+            process.env.VERCEL ? path.join(os.tmpdir(), 'activity_log.txt') : path.join(__dirname, 'data', 'activity_log.txt'),
+            path.join(__dirname, 'activity_log.txt'),
             path.join(process.cwd(), 'activity_log.txt'),
+            path.join(process.cwd(), 'backend', 'data', 'activity_log.txt'),
             path.join(process.cwd(), 'backend', 'activity_log.txt')
         ];
 
@@ -1986,8 +2030,11 @@ app.get('/admin_activity.log', verifyAdmin, (req, res) => {
     if (!req.user || req.user.username !== 'Administrator') {
         return res.status(403).send('Access Denied: High Command Administrator clearance required.');
     }
+    const dataLogPath = path.join(__dirname, 'data', 'admin_activity.log');
     const adminLogPath = path.join(__dirname, 'admin_activity.log');
-    if (fs.existsSync(adminLogPath)) {
+    if (fs.existsSync(dataLogPath)) {
+        res.sendFile(dataLogPath);
+    } else if (fs.existsSync(adminLogPath)) {
         res.sendFile(adminLogPath);
     } else {
         const rootPath = path.join(process.cwd(), 'admin_activity.log');
@@ -2273,7 +2320,9 @@ async function generateQrWithLogo(qrData) {
 
     const qrPng = PNG.sync.read(qrBuffer);
 
-    const logoPath = path.join(__dirname, '../public/xploitx_logo.png');
+    const logoPath = fs.existsSync(path.join(__dirname, '../frontend/assets/brand/xploitx_logo.png'))
+        ? path.join(__dirname, '../frontend/assets/brand/xploitx_logo.png')
+        : path.join(__dirname, '../public/xploitx_logo.png');
     if (fs.existsSync(logoPath)) {
         try {
             const logoBuffer = fs.readFileSync(logoPath);
@@ -3125,9 +3174,10 @@ async function generateODPdfInternal(teamObj) {
                 return;
             }
 
+            const brandDir = path.join(__dirname, '../frontend/assets/brand');
             const publicDir = path.join(__dirname, '../public');
-            const pecLogoPath = path.join(publicDir, 'PEC Logo.png');
-            const sealImgPath = path.join(publicDir, 'Seal.jpeg');
+            const pecLogoPath = fs.existsSync(path.join(brandDir, 'PEC Logo.png')) ? path.join(brandDir, 'PEC Logo.png') : path.join(publicDir, 'PEC Logo.png');
+            const sealImgPath = fs.existsSync(path.join(brandDir, 'Seal.jpeg')) ? path.join(brandDir, 'Seal.jpeg') : path.join(publicDir, 'Seal.jpeg');
 
 
             let headerY = 32;

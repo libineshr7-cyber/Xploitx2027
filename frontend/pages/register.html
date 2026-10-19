@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration | XPLOITX 2027 - International 24-Hour Cybersecurity CTF</title>
+    <meta name="description" content="Register your team for XPLOITX 2027, International 24-Hour Cybersecurity Capture The Flag competition at Prathyusha Engineering College in February 2027.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="styles.css?v=3.6">
+    <link rel="stylesheet" href="register.css?v=2.6">
+    <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
+    <link rel="apple-touch-icon" href="Favicon.jpeg">
+  <script src="tailwind.min.js"></script>
+</head>
+
+<body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
+
+        <!-- TOP INSTITUTIONAL COLLEGE HEADER (CLEAN SWISS LIGHT 3-TIER ARCHITECTURE) -->
+  <header class="swiss-institutional-header" role="banner">
+    <!-- Tier 1: College Branding Strip -->
+    <div class="swiss-college-branding">
+      <div class="swiss-branding-container">
+        <a href="https://prathyusha.edu.in" target="_blank" rel="noopener noreferrer" class="swiss-college-seal-link" title="Prathyusha Engineering College - Estd. 2001">
+          <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="64" height="64" />
+        </a>
+        <div class="swiss-college-details">
+          <div class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</div>
+          <div class="swiss-college-autonomous">(AN AUTONOMOUS INSTITUTION)</div>
+          <div class="swiss-college-accreditation">
+            <span class="accred-line">Approved by AICTE &amp; Affiliated to Anna University, NAAC "A" Grade Accredited Institution</span>
+            <span class="accred-line-sep">•</span>
+            <span class="accred-line">National Board of Accreditation (NBA) Accredited Programmes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tier 2: Institutional & Partner Logo Strip -->
+    <div class="swiss-partner-strip">
+      <div class="swiss-partner-container">
+        <img src="Header(2nd).jpeg" alt="Institutional Accreditations &amp; Recognitions: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" />
+      </div>
+    </div>
+
+    <!-- Tier 3: XPLOITX Event Ticker -->
+    <div class="swiss-event-ticker" role="region" aria-label="Event Announcements">
+      <div class="swiss-ticker-track">
+        <div class="swiss-ticker-group">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+        <div class="swiss-ticker-group" aria-hidden="true">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+        <div class="swiss-ticker-group" aria-hidden="true">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SWISS LIGHT TOP NAVIGATION (RESPONSIVE WHITE NAVBAR) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.05)] py-2.5 sm:py-3 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Left: XPLOITX Logo -->
+      <a href="index.html" class="flex items-center group focus:outline-none" aria-label="XPLOITX Home">
+        <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
+      </a>
+
+      <!-- Center: Navigation Links to Separate Pages (Desktop) -->
+      <nav class="hidden lg:flex items-center bg-slate-50 border border-slate-200/90 rounded-full px-6 py-2 space-x-6 text-[13.5px] font-semibold text-slate-700">
+        <a href="index.html" class="hover:text-slate-950 transition-colors py-1">Home</a>
+        <a href="about.html" class="hover:text-slate-950 transition-colors py-1">About</a>
+        <a href="challenges.html" class="hover:text-slate-950 transition-colors py-1">Challenges</a>
+        <a href="schedule.html" class="hover:text-slate-950 transition-colors py-1">Schedule</a>
+        <a href="rules.html" class="hover:text-slate-950 transition-colors py-1">Rulebook</a>
+        <a href="leaderboard.html" class="hover:text-slate-950 transition-colors py-1">Leaderboard</a>
+        <a href="gallery.html" class="hover:text-slate-950 transition-colors py-1">Gallery</a>
+        <a href="prizes.html" class="hover:text-slate-950 transition-colors py-1">Prizes</a>
+        <a href="faq.html" class="hover:text-slate-950 transition-colors py-1">FAQ</a>
+      </nav>
+
+      <!-- Right: Login, Register, & Mobile Hamburger -->
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <a href="attendance.html" class="hidden sm:inline-flex px-4 sm:px-5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm transition shadow-sm">
+          Login
+        </a>
+        <a href="register.html" class="px-3.5 sm:px-5 py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_6px_20px_rgba(0,230,118,0.4)] hover:shadow-[0_8px_25px_rgba(0,230,118,0.6)]">
+          Register
+        </a>
+        <!-- Mobile Hamburger Button -->
+        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none" aria-label="Toggle navigation menu">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-OUT NAVIGATION DRAWER -->
+  <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-nav-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
+    <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div class="flex items-center">
+            <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-10 sm:h-12 w-auto object-contain" />
+          </div>
+          <button id="mobile-nav-close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition">✕</button>
+        </div>
+
+        <nav class="mt-5 flex flex-col space-y-1.5 text-sm font-semibold">
+          <a href="index.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-home text-blue-600 text-xs"></i> Home
+          </a>
+          <a href="about.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-info-circle text-slate-400 text-xs"></i> About
+          </a>
+          <a href="challenges.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-flag text-emerald-500 text-xs"></i> Challenges
+          </a>
+          <a href="schedule.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-calendar-alt text-blue-500 text-xs"></i> Schedule
+          </a>
+          <a href="rules.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-book text-red-500 text-xs"></i> Rulebook
+          </a>
+          <a href="gallery.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-images text-purple-500 text-xs"></i> Gallery
+          </a>
+          <a href="prizes.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-trophy text-amber-500 text-xs"></i> Prizes
+          </a>
+          <a href="faq.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-question-circle text-teal-500 text-xs"></i> FAQ
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-5 border-t border-slate-100 space-y-2">
+        <a href="attendance.html" class="block w-full py-2.5 text-center rounded-xl border border-slate-300 font-semibold text-slate-800 text-xs sm:text-sm hover:bg-slate-50 transition">
+          Team Portal Login
+        </a>
+        <a href="register.html" class="block w-full py-2.5 text-center rounded-xl bg-xGreen font-bold text-slate-950 text-xs sm:text-sm shadow-[0_4px_16px_rgba(0,230,118,0.35)] hover:bg-xGreenDark transition">
+          Register Now →
+        </a>
+      </div>
+    </div>
+  </div>
+
+    <div class="registration-wrapper">
+
+        
+        <div class="hud-hero-brand">
+            <div class="hero-logo-container">
+                <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="hud-main-logo">
+            </div>
+            <div class="hud-event-subtitle">
+                24-HOUR INTERNATIONAL HYBRID CYBERSECURITY CTF
+            </div>
+        </div>
+
+        
+        <main class="hud-main-grid">
+            
+            
+            <aside class="hud-col hud-col-left">
+                
+                
+                <div class="hud-card mission-status-card">
+                    <div class="hud-card-corner top-left"></div>
+                    <div class="hud-card-corner top-right"></div>
+                    <div class="hud-card-corner bottom-left"></div>
+                    <div class="hud-card-corner bottom-right"></div>
+                    
+                    <h3 class="hud-card-title"><i class="fas fa-crosshairs"></i> MISSION BRIEF</h3>
+                    
+                    <div class="mission-item">
+                        <div class="mission-key">TARGET</div>
+                        <div class="mission-val">24-HOUR HYBRID CTF</div>
+                    </div>
+                    
+                    <div class="mission-item">
+                        <div class="mission-key">DURATION</div>
+                        <div class="mission-val">24 HOURS CTF</div>
+                    </div>
+
+                    <div class="mission-item">
+                        <div class="mission-key">ARENA</div>
+                        <div class="mission-val text-gold">ONLINE + PEC CHENNAI</div>
+                    </div>
+                    
+                    <div class="mission-item">
+                        <div class="mission-key">OBJECTIVE</div>
+                        <div class="mission-val text-green">SOLVE. EXPLOIT. CAPTURE. CONQUER.</div>
+                    </div>
+
+                    
+                    <div class="hazard-stripe-bar"></div>
+                </div>
+
+                
+                <div class="hud-card fee-summary-card">
+                    <div class="hud-card-corner top-left"></div>
+                    <div class="hud-card-corner top-right"></div>
+                    <div class="hud-card-corner bottom-left"></div>
+                    <div class="hud-card-corner bottom-right"></div>
+
+                    <h4 class="hud-card-title" style="font-size: 0.9rem; margin-bottom: 10px;"><i class="fas fa-calculator"></i> TICKET SUMMARY</h4>
+                    <div class="fee-row">
+                        <span id="summary-fee-label">EARLY BIRD FEE:</span>
+                        <strong class="text-green"><span id="summary-per-head-fee">₹150</span> <span id="summary-fee-note" style="font-size: 0.72rem; color: var(--doom-gold); font-weight: normal;"></span></strong>
+                    </div>
+                    <div class="fee-row">
+                        <span>ACTIVE MEMBERS:</span>
+                        <strong id="summary-member-count" class="text-gold">1</strong>
+                    </div>
+                    <div class="fee-divider"></div>
+                    <div class="fee-row total-row">
+                        <span>TOTAL PAYABLE:</span>
+                        <strong id="summary-total-fee" class="text-green">₹150</strong>
+                    </div>
+                </div>
+
+            </aside>
+
+            
+            <div class="hud-col hud-col-center">
+                <div class="hud-card registration-form-card">
+                    <div class="hud-card-corner top-left"></div>
+                    <div class="hud-card-corner top-right"></div>
+                    <div class="hud-card-corner bottom-left"></div>
+                    <div class="hud-card-corner bottom-right"></div>
+
+                    <h2 class="form-main-heading">TEAM REGISTRATION</h2>
+
+                    
+                    <div class="form-step-tracker">
+                        <div class="step-item active">
+                            <span class="step-num">1</span>
+                            <span class="step-text">TEAM INFO</span>
+                        </div>
+                        <div class="step-line active"></div>
+                        <div class="step-item active">
+                            <span class="step-num">2</span>
+                            <span class="step-text">LEADER</span>
+                        </div>
+                        <div class="step-line active"></div>
+                        <div class="step-item active">
+                            <span class="step-num">3</span>
+                            <span class="step-text">MEMBERS</span>
+                        </div>
+                        <div class="step-line active"></div>
+                        <div class="step-item active">
+                            <span class="step-num">4</span>
+                            <span class="step-text">PAYMENT</span>
+                        </div>
+                    </div>
+
+                    
+                    <form id="ctf-registration-form" enctype="multipart/form-data" novalidate>
+                        
+                        
+                        <div class="form-section-block">
+                            <div class="section-badge-title">
+                                <i class="fas fa-users-cog"></i> TEAM DETAILS
+                            </div>
+
+                            <div class="form-row-2col">
+                                
+                                <div class="form-group-hud">
+                                    <label for="teamName" class="form-label-hud">
+                                        <i class="fas fa-users form-icon-hud"></i> TEAM NAME <span class="req">*</span>
+                                    </label>
+                                    <div class="input-wrapper-hud">
+                                        <input type="text" id="teamName" name="teamName" placeholder="e.g. CyberDoomsday" required autocomplete="off">
+                                    </div>
+                                </div>
+
+                                
+                                <div class="form-group-hud">
+                                    <label for="eventName" class="form-label-hud">
+                                        <i class="fas fa-flag form-icon-hud"></i> EVENT FORMAT <span class="req">*</span>
+                                    </label>
+                                    <div class="input-wrapper-hud">
+                                        <input type="text" id="eventName" name="event" value="XPLOITX 2027 - International Hybrid CTF" readonly class="readonly-input">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="form-section-block">
+                            <div class="section-badge-title">
+                                <i class="fas fa-user-shield"></i> 01 // TEAM LEADER (PRIMARY CONTACT)
+                            </div>
+
+                            <div class="form-row-2col">
+                                
+                                <div class="form-group-hud">
+                                    <label for="leaderName" class="form-label-hud">
+                                        <i class="fas fa-user form-icon-hud"></i> FULL NAME <span class="req">*</span>
+                                    </label>
+                                    <div class="input-wrapper-hud">
+                                        <input type="text" id="leaderName" placeholder="Leader full name" required autocomplete="off">
+                                    </div>
+                                </div>
+
+                                
+                                <div class="form-group-hud">
+                                    <label for="leaderAge" class="form-label-hud">
+                                        <i class="fas fa-birthday-cake form-icon-hud"></i> AGE <span class="req">*</span>
+                                    </label>
+                                    <div class="input-wrapper-hud">
+                                        <input type="text" id="leaderAge" placeholder="e.g. 20" inputmode="numeric" maxlength="2" required autocomplete="off">
+                                    </div>
+                                </div>
+                            </div>
+
+                            
+                            <div class="form-group-hud">
+                                <label for="leaderEmail" class="form-label-hud">
+                                    <i class="fas fa-envelope form-icon-hud"></i> EMAIL ADDRESS <span class="req">*</span>
+                                </label>
+                                <div class="input-otp-group">
+                                    <div class="input-wrapper-hud" style="flex-grow: 1;">
+                                        <input type="email" id="leaderEmail" placeholder="Leader email (used for communications)" required autocomplete="off">
+                                    </div>
+                                    <button type="button" id="btn-send-otp" class="btn-otp-action">
+                                        <i class="fas fa-paper-plane"></i> SEND OTP
+                                    </button>
+                                </div>
+                                <div id="otp-feedback-outer" class="otp-feedback-msg" style="margin-top: 6px;"></div>
+                            </div>
+
+                            
+                            <div class="otp-verification-box" id="otp-box" style="display: none;">
+                                <div class="otp-instruction">
+                                    <i class="fas fa-info-circle text-green"></i> Enter the OTP send to your mail
+                                </div>
+                                <div class="input-otp-group">
+                                    <div class="input-wrapper-hud" style="max-width: 200px;">
+                                        <input type="text" id="otpCode" placeholder="6-digit OTP" inputmode="numeric" maxlength="6" autocomplete="off">
+                                    </div>
+                                    <button type="button" id="btn-verify-otp" class="btn-otp-action btn-verify">
+                                        <i class="fas fa-check"></i> VERIFY CODE
+                                    </button>
+                                </div>
+                                <div id="otp-feedback" class="otp-feedback-msg"></div>
+                            </div>
+
+                            <div class="form-row-2col">
+                                
+                                <div class="form-group-hud">
+                                    <label for="leaderPhone" class="form-label-hud">
+                                        <i class="fas fa-phone form-icon-hud"></i> PHONE NUMBER <span class="req">*</span>
+                                    </label>
+                                    <div class="input-wrapper-hud">
+                                        <input type="tel" id="leaderPhone" placeholder="10-digit mobile number" inputmode="numeric" maxlength="10" required autocomplete="off">
+                                    </div>
+                                </div>
+
+                                
+                                <div class="form-group-hud">
+                                    <label for="leaderWhatsapp" class="form-label-hud">
+                                        <i class="fab fa-whatsapp form-icon-hud" style="color: #25d366;"></i> WHATSAPP NUMBER <span class="req">*</span>
+                                    </label>
+                                    <div class="input-wrapper-hud">
+                                        <input type="tel" id="leaderWhatsapp" placeholder="10-digit WhatsApp number" inputmode="numeric" maxlength="10" required autocomplete="off">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row-2col">
+                                
+                                <div class="form-group-hud">
+                                    <label for="leaderCollege" class="form-label-hud">
+                                        <i class="fas fa-university form-icon-hud"></i> COLLEGE / INSTITUTION <span class="req">*</span>
+                                    </label>
+                                    <div class="input-wrapper-hud">
+                                        <input type="text" id="leaderCollege" placeholder="Your college name" required autocomplete="off">
+                                    </div>
+                                </div>
+
+                                
+                                <div class="form-group-hud">
+                                    <label for="leaderDistrict" class="form-label-hud">
+                                        <i class="fas fa-map-marker-alt form-icon-hud"></i> DISTRICT / DEPARTMENT <span class="req">*</span>
+                                    </label>
+                                    <div class="input-wrapper-hud">
+                                        <input type="text" id="leaderDistrict" placeholder="e.g. Chennai / Cyber Security" required autocomplete="off">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="form-section-block">
+                            <div class="section-badge-title-between">
+                                <span><i class="fas fa-user-plus"></i> ADDITIONAL SQUAD MEMBERS <span style="font-size: 0.72rem; color: var(--neon-gold); font-weight: normal;">(OPTIONAL • 1 TO 4 MEMBERS)</span></span>
+                                <button type="button" id="btn-add-member" class="btn-add-member-hud">
+                                    <i class="fas fa-plus"></i> ADD MEMBER (<span id="member-slot-count">1</span>/4)
+                                </button>
+                            </div>
+
+                            
+                            <div id="additional-members-container" class="additional-members-list">
+                                
+                            </div>
+                        </div>
+
+                        
+                        <div class="form-section-block payment-section-block">
+                            <div class="section-badge-title">
+                                <i class="fas fa-credit-card"></i> PAYMENT VERIFICATION (<span id="payment-fee-badge">EARLY BIRD: ₹150 / HEAD</span>)
+                            </div>
+
+                            <div class="payment-grid-hud">
+                                
+                                <div class="payment-qr-box">
+                                    <a id="qr-code-link" href="upi://pay?pa=8122079494@pthdfc&pn=XploitX%202027%20CTF%20Registration&am=150&cu=INR" title="Click or Tap to open UPI App directly" style="display: inline-block; cursor: pointer;">
+                                         <div class="qr-code-wrapper">
+                                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&ecc=H&data=upi%3A%2F%2Fpay%3Fpa%3D8122079494%40pthdfc%26pn%3DXploitX%25202027%2520CTF%2520Registration%26am%3D150%26cu%3DINR" id="qr-code-img" alt="Scan or Click to Pay" class="payment-qr-display">
+                                            <div class="qr-center-logo">
+                                                <img src="xploitx_logo.png" alt="XploitX" class="qr-center-logo-img">
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <div class="amount-payable-badge">
+                                        AMOUNT: <strong id="payment-amount-display" class="text-gold">₹150</strong>
+                                    </div>
+                                    <a id="btn-pay-upi" href="upi://pay?pa=8122079494@pthdfc&pn=XploitX%202027%20CTF%20Registration&am=150&cu=INR" class="btn-pay-upi-hud" style="margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 8px 10px; background: linear-gradient(135deg, rgba(0,255,102,0.2), rgba(0,180,216,0.2)); border: 1px solid var(--border-green); color: #00ff66; font-family: var(--font-mono); font-size: 0.78rem; font-weight: bold; border-radius: 4px; text-decoration: none; transition: all 0.25s ease;">
+                                        <i class="fas fa-mobile-alt"></i> PAY VIA UPI APP
+                                    </a>
+                                </div>
+
+                                
+                                <div class="payment-inputs-col">
+                                    
+                                    <div class="form-group-hud">
+                                        <label for="utrNumber" class="form-label-hud">
+                                            <i class="fas fa-receipt form-icon-hud"></i> UTR ID <span class="req">*</span>
+                                        </label>
+                                        <div class="input-wrapper-hud">
+                                            <input type="text" id="utrNumber" name="utrNumber" placeholder="Enter UTR ID" inputmode="numeric" maxlength="30" required autocomplete="off">
+                                        </div>
+                                    </div>
+
+                                    
+                                    <div class="form-group-hud" style="margin-top: 16px;">
+                                        <label class="form-label-hud">
+                                            <i class="fas fa-file-upload form-icon-hud"></i> PAYMENT SCREENSHOT <span class="req">*</span>
+                                            <span style="font-size: 0.76rem; color: var(--doom-gold); font-weight: normal; margin-left: auto;">(&lt; 3 MB | JPG, JPEG, PNG)</span>
+                                        </label>
+                                        <div class="input-wrapper-hud">
+                                            
+                                            <input type="file" id="paymentProof" name="paymentProof" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required style="display: none;">
+
+                                            
+                                            <label for="paymentProof" class="hud-file-dropzone" id="hud-file-dropzone">
+                                                <div class="dropzone-corners">
+                                                    <span class="corner top-left"></span>
+                                                    <span class="corner top-right"></span>
+                                                    <span class="corner bottom-left"></span>
+                                                    <span class="corner bottom-right"></span>
+                                                </div>
+
+                                                
+                                                <div class="dropzone-default-content" id="dropzone-default">
+                                                    <div class="dropzone-icon-ring">
+                                                        <i class="fas fa-cloud-upload-alt"></i>
+                                                    </div>
+                                                    <div class="dropzone-text-primary">CHOOSE SCREENSHOT OR DRAG &amp; DROP HERE</div>
+                                                    <div class="dropzone-text-sub">SUPPORTED FORMATS: JPG, JPEG, PNG | MAX SIZE: 3 MB</div>
+                                                    <span class="btn-browse-hud">[ SELECT FILE ]</span>
+                                                </div>
+
+                                                
+                                                <div class="dropzone-preview-content" id="dropzone-preview" style="display: none;">
+                                                    <div class="preview-thumbnail-wrapper">
+                                                        <img id="preview-thumbnail-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Payment Screenshot Preview">
+                                                    </div>
+                                                    <div class="preview-info-col">
+                                                        <div class="preview-badge-status"><i class="fas fa-check-circle"></i> SCREENSHOT ATTACHED</div>
+                                                        <div class="preview-filename" id="preview-filename">screenshot.png</div>
+                                                        <div class="preview-filesize" id="preview-filesize">0 KB / 1.00 MB</div>
+                                                    </div>
+                                                    <button type="button" class="btn-remove-file" id="btn-remove-file" title="Remove Screenshot">
+                                                        <i class="fas fa-trash-alt"></i> REMOVE
+                                                    </button>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MISSION READINESS & CAPTCHA UNLOCK STATUS -->
+                        <div class="form-section-block" id="mission-readiness-block" style="background: rgba(4, 12, 28, 0.7); border: 1px dashed rgba(255, 215, 0, 0.4); padding: 14px 18px; border-radius: 6px; margin-bottom: 20px; transition: all 0.3s ease;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 8px;">
+                                <div style="font-family: var(--font-mono); font-size: 0.86rem; font-weight: 800; color: #ffd700; display: flex; align-items: center; gap: 8px;">
+                                    <i class="fas fa-tasks text-gold"></i>
+                                    <span id="readiness-title">REGISTRATION CHECKLIST (COMPLETE TO UNLOCK CAPTCHA)</span>
+                                </div>
+                                <div id="readiness-badge" style="font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 3px; background: rgba(255, 71, 87, 0.15); border: 1px solid #ff4757; color: #ff4757;">
+                                    PENDING REQUIREMENTS
+                                </div>
+                            </div>
+                            <div id="readiness-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px; font-family: var(--font-mono); font-size: 0.78rem;">
+                                <!-- Items rendered dynamically by register.js -->
+                            </div>
+                        </div>
+
+                        <!-- CAPTCHA VERIFICATION BLOCK (Revealed when all details are complete) -->
+                        <div class="form-section-block captcha-section-block" id="captcha-section-block" style="display: none; animation: fadeIn 0.4s ease;">
+                            <div class="section-badge-title">
+                                <i class="fas fa-shield-alt"></i> CAPTCHA VERIFICATION <span class="req">*</span>
+                            </div>
+
+                            <div class="captcha-container-hud" style="margin-top: 14px; display: flex; flex-direction: column; gap: 14px;">
+                                
+                                <div id="robot-check-card" class="robot-check-box-hud" style="background: rgba(0, 255, 102, 0.08); border: 1px dashed var(--doom-green); padding: 14px 18px; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; transition: all 0.3s ease;">
+                                    <div style="display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 0.92rem; font-weight: 700; color: #00ff66;">
+                                        <i class="fas fa-user-check" style="font-size: 1.1rem; color: #00ff66;"></i>
+                                        <span>AUTOMATIC ROBOT VERIFICATION: HUMAN DETECTED ✓</span>
+                                    </div>
+                                    <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #00ff66; display: flex; align-items: center; gap: 6px;">
+                                        <i class="fas fa-check-circle"></i> VERIFIED HUMAN • CAPTCHA UNLOCKED
+                                    </div>
+                                </div>
+
+                                
+                                <div style="display: flex; flex-direction: column; gap: 14px; padding: 16px; background: rgba(0, 20, 10, 0.4); border: 1px solid rgba(0, 255, 102, 0.25); border-radius: 6px;">
+                                    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                                        
+                                        <div class="captcha-box" id="captchaBox" style="background: rgba(0, 20, 10, 0.9); border: 1.5px dashed var(--doom-green); padding: 10px 22px; border-radius: 6px; font-family: 'Share Tech Mono', monospace; font-size: 1.4rem; font-weight: 900; color: #00ff66; letter-spacing: 5px; text-shadow: 0 0 12px var(--doom-green-glow); display: inline-flex; align-items: center; justify-content: center; user-select: none; box-shadow: inset 0 0 15px rgba(0, 255, 102, 0.15);">
+                                            <span id="captchaCodeDisplay">XXXXXX</span>
+                                        </div>
+
+                                        <button type="button" id="btnRefreshCaptcha" class="btn-refresh-captcha" style="background: rgba(255, 215, 0, 0.1); border: 1px solid var(--doom-gold); color: #ffd700; padding: 10px 16px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; letter-spacing: 1px; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s ease;">
+                                            <i class="fas fa-sync-alt"></i> REFRESH CAPTCHA
+                                        </button>
+                                    </div>
+
+                                    <div class="form-group-hud" style="max-width: 380px; margin-bottom: 0;">
+                                        <label for="captchaInput" class="form-label-hud">
+                                            <i class="fas fa-keyboard form-icon-hud"></i> ENTER CAPTCHA CODE <span class="req">*</span>
+                                        </label>
+                                        <div class="input-wrapper-hud">
+                                            <input type="text" id="captchaInput" placeholder="Enter the code shown above" maxlength="6" autocomplete="off" required style="letter-spacing: 3px; text-transform: uppercase; font-weight: 700; font-family: 'Share Tech Mono', monospace;">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="captchaStatusMessage" style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: #ff4757; display: flex; align-items: center; gap: 8px; transition: all 0.25s ease;">
+                                    <i class="fas fa-lock" id="captchaStatusIcon"></i> <span id="captchaStatusText">VERIFY CAPTCHA CODE TO UNLOCK SUBMIT BUTTON</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="form-action-hud">
+                            <button type="submit" class="hud-register-btn" id="submit-btn" disabled style="opacity: 0.4; cursor: not-allowed; filter: grayscale(0.8);">
+                                <span class="btn-glow-layer"></span>
+                                <span class="btn-text">SUBMIT REGISTRATION</span>
+                                <i class="fas fa-arrow-right btn-arrow-icon"></i>
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            
+            <aside class="hud-col hud-col-right">
+
+                
+                <div class="hud-card event-details-card">
+                    <div class="hud-card-corner top-left"></div>
+                    <div class="hud-card-corner top-right"></div>
+                    <div class="hud-card-corner bottom-left"></div>
+                    <div class="hud-card-corner bottom-right"></div>
+
+                    <h3 class="hud-card-title"><i class="fas fa-info-circle"></i> EVENT INTEL</h3>
+
+                    
+                    <div class="event-meta-row">
+                        <div class="meta-icon-box">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="meta-text-box">
+                            <div class="meta-label">EVENT DATE</div>
+                            <div class="meta-value">FEBRUARY 2027</div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="event-meta-row">
+                        <div class="meta-icon-box text-gold">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="meta-text-box">
+                            <div class="meta-label">MODE</div>
+                            <div class="meta-value text-gold">OFFLINE (IN-PERSON)</div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="event-meta-row">
+                        <div class="meta-icon-box text-green">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <div class="meta-text-box">
+                            <div class="meta-label">ENTRY FEE (EARLY BIRD)</div>
+                            <div class="meta-value text-green">₹150 / HEAD</div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="event-meta-row">
+                        <div class="meta-icon-box text-green">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="meta-text-box">
+                            <div class="meta-label">STATUS</div>
+                            <div class="meta-value text-green">REGISTRATION OPEN</div>
+                        </div>
+                    </div>
+
+                    <div class="event-meta-row">
+                        <div class="meta-icon-box text-gold">
+                            <i class="fas fa-hourglass-end"></i>
+                        </div>
+                        <div class="meta-text-box">
+                            <div class="meta-label">REGISTRATION DEADLINE</div>
+                            <div class="meta-value text-gold">FEBRUARY 2027</div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="hud-card support-info-card" style="border: 1px solid rgba(0, 240, 255, 0.4); box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);">
+                    <div class="hud-card-corner top-left"></div>
+                    <div class="hud-card-corner top-right"></div>
+                    <div class="hud-card-corner bottom-left"></div>
+                    <div class="hud-card-corner bottom-right"></div>
+
+                    <h3 class="hud-card-title" style="font-size: 0.95rem; color: #00f0ff;"><i class="fas fa-headset text-cyan"></i> NEED ASSISTANCE?</h3>
+
+                    <div style="font-family: var(--font-mono); font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">
+                        Have queries regarding registration, payments, or event guidelines? Reach out directly to our student and faculty coordinators:
+                    </div>
+
+                    <a href="about.html" class="action-btn-hud action-btn-cyan" style="width: 100%; justify-content: center; text-decoration: none; padding: 12px 16px; font-size: 0.88rem; font-weight: bold; letter-spacing: 1px; display: inline-flex; align-items: center; gap: 10px; border-radius: 4px; box-shadow: 0 0 12px rgba(0, 240, 255, 0.3); transition: all 0.3s ease;">
+                        <i class="fas fa-address-book" style="font-size: 1.1rem;"></i> [ VIEW EVENT COORDINATORS ]
+                    </a>
+                </div>
+
+            </aside>
+
+        </main>
+
+        
+        <footer class="swiss-footer">
+            <div class="container">
+                <div class="swiss-footer-grid">
+                    <!-- Brand Column -->
+                    <div class="swiss-footer-brand">
+                        <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="swiss-footer-logo">
+                        <p class="swiss-footer-tagline">
+                            A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
+                        </p>
+                        <div class="swiss-social-icons">
+                            <a href="https://instagram.com/xploitxctf" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="about.html" aria-label="About Us"><i class="fas fa-info-circle"></i></a>
+                            <a href="rules.html" aria-label="Rules"><i class="fas fa-gavel"></i></a>
+                            <a href="register.html" aria-label="Register"><i class="fas fa-user-plus"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="swiss-footer-links-col">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="challenges.html">Challenges</a></li>
+                            <li><a href="schedule.html">Schedule</a></li>
+                            <li><a href="rules.html">Rulebook</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Community -->
+                    <div class="swiss-footer-links-col">
+                        <h4>Community</h4>
+                        <ul>
+                            <li><a href="gallery.html">Gallery</a></li>
+                            <li><a href="faq.html">FAQ</a></li>
+                            <li><a href="prizes.html">Prizes</a></li>
+                            <li><a href="register.html">Register</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Organized By -->
+                    <div class="swiss-footer-org-col">
+                        <h4>Organized By</h4>
+                        <div class="swiss-org-card">
+                            <img src="PEC Logo.png" alt="Prathyusha Engineering College" class="swiss-org-logo">
+                            <div class="swiss-org-text">
+                                <strong>Department of Cyber Security</strong>
+                                <span>Prathyusha Engineering College</span>
+                                <span>Chennai, India</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiss-footer-bottom">
+                    <span>&copy; 2027 XPLOITX 2.0 • Department of Cyber Security • Prathyusha Engineering College. All rights reserved.</span>
+                    <div class="swiss-footer-bottom-links">
+                        <a href="rules.html">Rules of Engagement</a>
+                        <a href="rules.html">Code of Conduct</a>
+                        <a href="faq.html">FAQ</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    
+    <div class="hud-modal-overlay" id="success-modal">
+        <div class="hud-modal-card">
+            <div class="modal-icon-glow">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 class="modal-title">MISSION REGISTRATION CONFIRMED</h3>
+            <p class="modal-msg">Your strike team <strong id="modal-team-name" class="text-green"></strong> is now enrolled for <strong>XPLOITX 2027</strong> in February 2027.</p>
+            <div class="modal-details-hud">
+                <div><span>TEAM ID:</span> <strong id="modal-team-id" class="text-gold">XCTF-27-0001</strong></div>
+                <div><span>TEAM LEADER:</span> <strong id="modal-leader-name"></strong></div>
+                <div><span>LEADER EMAIL:</span> <strong id="modal-email"></strong></div>
+                <div><span>MODE & VENUE:</span> <strong class="text-gold">OFFLINE @ Prathyusha Engineering College</strong></div>
+                <div><span>PAYMENT STATUS:</span> <strong class="text-green">VERIFIED (CONFIRMATION SENT TO EMAIL)</strong></div>
+            </div>
+            <div class="modal-actions">
+                <a href="index.html" class="btn-modal-return">[ RETURN TO BRIEFING ]</a>
+                <button type="button" class="btn-modal-close" onclick="closeModal()">[ CLOSE ]</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="hud-modal-overlay" id="custom-alert-modal">
+        <div class="hud-modal-card alert-modal-card">
+            <div class="modal-icon-glow alert-icon-glow" style="color: #ffd700; text-shadow: 0 0 25px rgba(255, 215, 0, 0.6);">
+                <i class="fas fa-exclamation-triangle" id="custom-alert-icon"></i>
+            </div>
+            <h3 class="modal-title" id="custom-alert-title" style="letter-spacing: 2px;">SYSTEM ALERT</h3>
+            <p class="modal-msg" id="custom-alert-msg" style="font-family: var(--font-body); font-weight: 600; line-height: 1.5; color: var(--text-muted);"></p>
+            <div class="modal-actions">
+                <button type="button" class="btn-modal-close" onclick="closeCustomAlert()" style="background: var(--neon-gold, #ffd700); color: #000; font-weight: 900; border: none; padding: 11px 28px;">[ ACKNOWLEDGE ]</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="script.js"></script>
+    <script src="register.js?v=2.7"></script>
+</body>
+
+</html>

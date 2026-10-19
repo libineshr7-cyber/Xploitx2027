@@ -150,6 +150,14 @@
     .animate-float-bar {
       animation: floatSlow 5s ease-in-out infinite;
     }
+
+    @keyframes floatGlobeSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(0.8deg); }
+    }
+    .animate-float-globe {
+      animation: floatGlobeSlow 5.5s ease-in-out infinite;
+    }
   </style>
 </head>
 
@@ -381,33 +389,25 @@
         </div>
       </div>
 
-      <!-- Right Column: Interactive 3D Cyber Globe & Diagonal Slashes (Visible on Tablets & Laptops, Hidden on Mobile) -->
-      <div class="hidden md:flex md:col-span-5 relative items-center justify-center min-h-[350px] md:min-h-[380px] lg:min-h-[420px] max-w-full overflow-hidden py-4">
-        <!-- Diagonal Cyber Geometric Bars (Exact Swiss Light Theme Accent) -->
-        <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-visible">
-          <!-- Green Top-Left Slash Bars -->
-          <div class="cyber-bar animate-float-bar absolute -top-4 left-4 sm:left-12 w-36 sm:w-44 h-4 sm:h-5 bg-gradient-to-r from-xGreen to-emerald-300 opacity-90 rounded-sm shadow-[0_0_20px_rgba(0,230,118,0.4)]"></div>
-          <div class="cyber-bar absolute top-6 left-1 sm:left-4 w-24 sm:w-28 h-2.5 sm:h-3 bg-xGreen/70 rounded-sm"></div>
-          <!-- Dark Technical Slash -->
-          <div class="cyber-bar absolute -top-2 right-6 sm:right-16 w-20 sm:w-24 h-3 sm:h-3.5 bg-slate-900 rounded-sm"></div>
-          <!-- Red Right Triangle/Slash Accent -->
-          <div class="cyber-bar absolute bottom-16 sm:bottom-20 -right-2 w-24 sm:w-28 h-5 sm:h-6 bg-gradient-to-r from-red-500 to-rose-400 opacity-90 rounded-sm shadow-[0_0_18px_rgba(239,68,68,0.4)]"></div>
-          <!-- Blue Bottom-Left Slash Bars -->
-          <div class="cyber-bar absolute bottom-6 left-3 sm:left-6 w-36 sm:w-48 h-3.5 sm:h-4 bg-gradient-to-r from-blue-600 to-cyan-400 opacity-90 rounded-sm shadow-[0_0_18px_rgba(37,99,235,0.35)]"></div>
-          <div class="cyber-bar absolute bottom-14 left-1 sm:left-2 w-20 sm:w-24 h-2 sm:h-2.5 bg-blue-500/80 rounded-sm"></div>
-          <div class="cyber-bar absolute -bottom-2 left-16 sm:left-28 w-16 sm:w-20 h-3 sm:h-3.5 bg-slate-900 rounded-sm"></div>
-        </div>
+      <!-- Right Column: Interactive Cyber Globe (Visible on Desktop, Tablet & Mobile) -->
+      <div class="flex col-span-1 md:col-span-5 relative items-center justify-center min-h-[300px] xs:min-h-[340px] sm:min-h-[380px] md:min-h-[420px] max-w-full overflow-hidden py-4 mt-6 md:mt-0">
+        <!-- Floating Globe Showcase Wrapper with 3D Tilt -->
+        <div class="relative flex items-center justify-center w-[270px] xs:w-[310px] sm:w-[350px] md:w-[380px] lg:w-[430px] aspect-square select-none group" data-tilt title="XPLOITX 2.0 Global Cyber CTF Network">
+          
+          <!-- Outer Pulsing HUD Rings -->
+          <div class="pointer-events-none absolute inset-2 rounded-full border border-slate-300/80 shadow-[inset_0_0_25px_rgba(0,230,118,0.12)]"></div>
+          <div class="pointer-events-none absolute -inset-1 rounded-full border border-dashed border-slate-300/70 animate-[spin_55s_linear_infinite]"></div>
+          
+          <!-- Cyber Globe Artwork (Exact Reference Image: Transparent WebP / PNG) -->
+          <picture class="relative z-10 w-full h-full flex items-center justify-center">
+            <source srcset="cyber_globe_art.webp" type="image/webp" />
+            <img src="cyber_globe_art.png" alt="XPLOITX 2.0 Global Cyber CTF Network" class="w-full h-full object-contain filter drop-shadow-[0_12px_32px_rgba(0,230,118,0.22)] transition-transform duration-500 group-hover:scale-105 animate-float-globe" />
+          </picture>
 
-        <!-- Outer HUD Ring around 3D Globe -->
-        <div class="pointer-events-none absolute w-[260px] h-[260px] sm:w-[310px] sm:h-[310px] md:w-[355px] md:h-[355px] rounded-full border border-slate-300/80 shadow-[inset_0_0_30px_rgba(0,230,118,0.12)]"></div>
-        <div class="pointer-events-none absolute w-[280px] h-[280px] sm:w-[330px] sm:h-[330px] md:w-[378px] md:h-[378px] rounded-full border border-dashed border-slate-300/70 animate-[spin_50s_linear_infinite]"></div>
-
-        <!-- Interactive Three.js 3D Globe Container -->
-        <div id="globe-container" class="relative z-10 w-[250px] h-[250px] xs:w-[280px] xs:h-[280px] sm:w-[340px] sm:h-[340px] md:w-[350px] md:h-[350px] cursor-grab active:cursor-grabbing select-none" style="touch-action: none;" title="Drag to rotate 3D Global CTF Network"></div>
-
-        <!-- Bottom-Right "// 2.0" Marker -->
-        <div class="absolute bottom-1 right-2 font-mono font-bold text-xs sm:text-sm text-slate-700 tracking-wider">
-          // 2.0
+          <!-- Bottom-Right "// 2.0" Marker -->
+          <div class="absolute bottom-2 right-2 font-mono font-bold text-xs sm:text-sm text-slate-700 tracking-wider bg-white/85 backdrop-blur-sm px-2 py-0.5 rounded border border-slate-200 shadow-sm z-20">
+            // 2.0
+          </div>
         </div>
       </div>
     </div>

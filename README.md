@@ -44,13 +44,13 @@ The platform provides a complete end-to-end event management experience—from c
 
 | Layer | Technology Used |
 | :--- | :--- |
-| **Frontend** | HTML5, Vanilla CSS3 (Custom HUD Tokens & Micro-Animations), JavaScript (ES6+), Font Awesome |
-| **Backend Runtime** | Node.js, Express.js, Body-Parser, Cors, Multer (Serverless Uploads) |
-| **Security & Auth** | JSONWebTokens (JWT), Bcrypt, Crypto (Secure Random OTPs), CORS Guards |
-| **Primary Database** | **MongoDB Atlas** (Cloud Persistent NoSQL Storage via Mongoose) |
-| **Backup Database** | **SQLite3** (Local / Offline Fallback Engine via `sqlite` & `sqlite3`) |
-| **Email Infrastructure**| **Brevo HTTPS REST API** (Primary Port 443 API), Resend API, Nodemailer SMTP |
-| **Deployment / CI/CD** | Vercel Serverless Platform, GitHub Actions (`ci-cd.yml`) |
+| **Frontend** (`frontend/`) | HTML5, Vanilla CSS3 (Clean Swiss Light tokens), JavaScript (ES6+), Three.js 3D WebGL, Tailwind |
+| **Backend** (`backend/`) | Node.js, Express.js, Body-Parser, Cors, Multer (Protected Uploads) |
+| **Data & Storage** (`backend/data/`) | **MongoDB Atlas** (Primary Cloud), **SQLite3** (Local / Offline Fallback Engine) |
+| **Serverless Gateway** (`api/`) | Vercel Serverless Function adapter (`api/index.js`) |
+| **Documentation** (`docs/`) | Architecture reference, Vercel deployment guide, API catalog |
+| **Security & Auth** | JSONWebTokens (JWT), Bcrypt, Helmet, Rate-Limiting, CORS Guards |
+| **Deployment / CI/CD** | Vercel Platform (`vercel.json`), GitHub Actions (`ci-cd.yml`) |
 
 ---
 
@@ -60,19 +60,19 @@ The platform provides a complete end-to-end event management experience—from c
 - **Node.js**: v18.x or v20.x installed
 - **Git**: Installed on your system
 
-### 2. Installation
-Clone the repository and install the backend dependencies:
+### 2. Installation & Running
+Clone the repository and install dependencies:
 
 ```bash
 # Clone the repository
 git clone https://github.com/your-username/xploitx-2027.git
 cd xploitx-2027
 
-# Install dependencies in root and backend
+# Install dependencies
 npm install
-cd backend
-npm install
-cd ..
+
+# Start development server
+npm start
 ```
 
 ### 3. Environment Configuration

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | XPLOITX 2027 - International Hybrid CTF</title>
+    <meta name="description"
+        content="Learn about XPLOITX 2027, the Department of Cyber Security at Prathyusha Engineering College, our leadership, faculty mentors, and student organizing committee.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css?v=3.6">
+    <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
+    <link rel="apple-touch-icon" href="Favicon.jpeg">
+  <script src="tailwind.min.js"></script>
+</head>
+
+<body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
+
+    <a href="register.html" class="register-floating-btn" id="floating-reg-btn" title="Enlist for XPLOITX 2027">
+        <span class="reg-btn-offer">🔥 REGISTER NOW</span>
+        <span class="reg-btn-status"><span class="pulse-dot"></span> REGISTRATION OPEN</span>
+        <span class="reg-btn-label">[ REGISTER NOW ] <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+        <!-- TOP INSTITUTIONAL COLLEGE HEADER (CLEAN SWISS LIGHT 3-TIER ARCHITECTURE) -->
+  <header class="swiss-institutional-header" role="banner">
+    <!-- Tier 1: College Branding Strip -->
+    <div class="swiss-college-branding">
+      <div class="swiss-branding-container">
+        <a href="https://prathyusha.edu.in" target="_blank" rel="noopener noreferrer" class="swiss-college-seal-link" title="Prathyusha Engineering College - Estd. 2001">
+          <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="64" height="64" />
+        </a>
+        <div class="swiss-college-details">
+          <div class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</div>
+          <div class="swiss-college-autonomous">(AN AUTONOMOUS INSTITUTION)</div>
+          <div class="swiss-college-accreditation">
+            <span class="accred-line">Approved by AICTE &amp; Affiliated to Anna University, NAAC "A" Grade Accredited Institution</span>
+            <span class="accred-line-sep">•</span>
+            <span class="accred-line">National Board of Accreditation (NBA) Accredited Programmes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tier 2: Institutional & Partner Logo Strip -->
+    <div class="swiss-partner-strip">
+      <div class="swiss-partner-container">
+        <img src="Header(2nd).jpeg" alt="Institutional Accreditations &amp; Recognitions: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" />
+      </div>
+    </div>
+
+    <!-- Tier 3: XPLOITX Event Ticker -->
+    <div class="swiss-event-ticker" role="region" aria-label="Event Announcements">
+      <div class="swiss-ticker-track">
+        <div class="swiss-ticker-group">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+        <div class="swiss-ticker-group" aria-hidden="true">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+        <div class="swiss-ticker-group" aria-hidden="true">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SWISS LIGHT TOP NAVIGATION (RESPONSIVE WHITE NAVBAR) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.05)] py-2.5 sm:py-3 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Left: XPLOITX Logo -->
+      <a href="index.html" class="flex items-center group focus:outline-none" aria-label="XPLOITX Home">
+        <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
+      </a>
+
+      <!-- Center: Navigation Links to Separate Pages (Desktop) -->
+      <nav class="hidden lg:flex items-center bg-slate-50 border border-slate-200/90 rounded-full px-6 py-2 space-x-6 text-[13.5px] font-semibold text-slate-700">
+        <a href="index.html" class="hover:text-slate-950 transition-colors py-1">Home</a>
+        <a href="about.html" class="relative text-slate-950 font-bold py-1">
+          About
+          <span class="absolute bottom-0 left-0 right-0 h-[2.5px] bg-xGreen rounded-full shadow-[0_0_8px_#00E676]"></span>
+        </a>
+        <a href="challenges.html" class="hover:text-slate-950 transition-colors py-1">Challenges</a>
+        <a href="schedule.html" class="hover:text-slate-950 transition-colors py-1">Schedule</a>
+        <a href="rules.html" class="hover:text-slate-950 transition-colors py-1">Rulebook</a>
+        <a href="leaderboard.html" class="hover:text-slate-950 transition-colors py-1">Leaderboard</a>
+        <a href="gallery.html" class="hover:text-slate-950 transition-colors py-1">Gallery</a>
+        <a href="prizes.html" class="hover:text-slate-950 transition-colors py-1">Prizes</a>
+        <a href="faq.html" class="hover:text-slate-950 transition-colors py-1">FAQ</a>
+      </nav>
+
+      <!-- Right: Login, Register, & Mobile Hamburger -->
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <a href="attendance.html" class="hidden sm:inline-flex px-4 sm:px-5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm transition shadow-sm">
+          Login
+        </a>
+        <a href="register.html" class="px-3.5 sm:px-5 py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_6px_20px_rgba(0,230,118,0.4)] hover:shadow-[0_8px_25px_rgba(0,230,118,0.6)]">
+          Register
+        </a>
+        <!-- Mobile Hamburger Button -->
+        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none" aria-label="Toggle navigation menu">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-OUT NAVIGATION DRAWER -->
+  <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-nav-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
+    <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div class="flex items-center">
+            <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-10 sm:h-12 w-auto object-contain" />
+          </div>
+          <button id="mobile-nav-close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition">✕</button>
+        </div>
+
+        <nav class="mt-5 flex flex-col space-y-1.5 text-sm font-semibold">
+          <a href="index.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-home text-blue-600 text-xs"></i> Home
+          </a>
+          <a href="about.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-950 font-bold">
+            <span class="flex items-center gap-2.5"><i class="fas fa-info-circle text-slate-400 text-xs"></i> About</span>
+            <span class="w-2 h-2 rounded-full bg-xGreen"></span>
+          </a>
+          <a href="challenges.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-flag text-emerald-500 text-xs"></i> Challenges
+          </a>
+          <a href="schedule.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-calendar-alt text-blue-500 text-xs"></i> Schedule
+          </a>
+          <a href="rules.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-book text-red-500 text-xs"></i> Rulebook
+          </a>
+          <a href="gallery.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-images text-purple-500 text-xs"></i> Gallery
+          </a>
+          <a href="prizes.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-trophy text-amber-500 text-xs"></i> Prizes
+          </a>
+          <a href="faq.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-question-circle text-teal-500 text-xs"></i> FAQ
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-5 border-t border-slate-100 space-y-2">
+        <a href="attendance.html" class="block w-full py-2.5 text-center rounded-xl border border-slate-300 font-semibold text-slate-800 text-xs sm:text-sm hover:bg-slate-50 transition">
+          Team Portal Login
+        </a>
+        <a href="register.html" class="block w-full py-2.5 text-center rounded-xl bg-xGreen font-bold text-slate-950 text-xs sm:text-sm shadow-[0_4px_16px_rgba(0,230,118,0.35)] hover:bg-xGreenDark transition">
+          Register Now →
+        </a>
+      </div>
+    </div>
+  </div>
+
+    <!-- PAGE HERO HEADER -->
+    <header class="swiss-page-header">
+        <div class="container">
+            <div class="swiss-page-tag text-green">
+                <i class="fas fa-university"></i> // INSTITUTIONAL EXCELLENCE & MISSION
+            </div>
+            <h1 class="swiss-page-title">
+                ABOUT <span class="cyber-text-black">XPLOITX 2.0</span> & <span class="cyber-text-blue">PRATHYUSHA ENGINEERING COLLEGE</span>
+            </h1>
+            <p class="swiss-page-subtitle">
+                Organized by the Department of Cyber Security at Prathyusha Engineering College (Autonomous, NAAC "A" Grade), Chennai, India. A global proving ground connecting academic theory with zero-day threat defense.
+            </p>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="swiss-page-content">
+        <div class="container">
+
+            <!-- ABOUT THE INSTITUTION & DEPARTMENT -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-bottom: 50px;">
+                <div class="swiss-card-white" style="border-top: 4px solid var(--electric-blue);">
+                    <div class="cyber-badge cyber-badge-blue" style="margin-bottom: 12px;">ACADEMIC EXCELLENCE</div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.35rem; color: #080A0D; margin-bottom: 12px;">
+                        Prathyusha Engineering College
+                    </h3>
+                    <p style="color: #475569; line-height: 1.7; font-size: 0.95rem; margin-bottom: 15px;">
+                        Prathyusha Engineering College (PEC) is a premier Autonomous Institution, approved by AICTE, affiliated to Anna University, and accredited with NAAC "A" Grade. With NBA-accredited programs and high-tier research centers, PEC fosters technological innovations across critical computing disciplines.
+                    </p>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <span class="cyber-badge cyber-badge-black">NAAC "A" GRADE</span>
+                        <span class="cyber-badge cyber-badge-blue">AUTONOMOUS</span>
+                        <span class="cyber-badge cyber-badge-green">NBA ACCREDITED</span>
+                    </div>
+                </div>
+
+                <div class="swiss-card-white" style="border-top: 4px solid var(--neon-green);">
+                    <div class="cyber-badge cyber-badge-green" style="margin-bottom: 12px;">DEFENSE & FORENSICS</div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.35rem; color: #080A0D; margin-bottom: 12px;">
+                        Department of Cyber Security
+                    </h3>
+                    <p style="color: #475569; line-height: 1.7; font-size: 0.95rem; margin-bottom: 15px;">
+                        The Department of Cyber Security at PEC provides specialized training in offensive penetration testing, incident response, digital forensics, and secure software development. Students engage regularly with live industry threat intelligence and cyber warfare simulations.
+                    </p>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <span class="cyber-badge cyber-badge-green">ETHICAL HACKING CLUB</span>
+                        <span class="cyber-badge cyber-badge-blue">HACKSHIELD ASSOC.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EVENT VISION & FORMAT -->
+            <div class="swiss-card-white" style="margin-bottom: 55px; background: #FFFFFF;">
+                <div class="swiss-section-header-split" style="margin-bottom: 20px;">
+                    <div>
+                        <span class="cyber-badge cyber-badge-red" style="margin-bottom: 8px;">24-HOUR HYBRID ARENA</span>
+                        <h2 class="swiss-section-title" style="font-size: 1.8rem;">THE XPLOITX <span class="cyber-text-green">VISION</span></h2>
+                    </div>
+                </div>
+                <p style="color: #475569; font-size: 1.05rem; line-height: 1.8; margin-bottom: 20px;">
+                    Cyber threats operate across borders without warning. <strong>XPLOITX 2027</strong> was engineered as an international hybrid platform where theoretical security knowledge converts directly into live incident response and vulnerability research. Across 24 continuous hours, participants tackle real-world target environments mimicking actual critical infrastructure, cloud instances, proprietary binaries, and industrial protocols.
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 25px;">
+                    <div style="background: #F8FAFC; padding: 18px; border-radius: 8px; border: 1px solid var(--border-light);">
+                        <strong style="color: #080A0D; font-family: var(--font-heading); display: block; margin-bottom: 5px;">24 Continuous Hours</strong>
+                        <span style="font-size: 0.85rem; color: #64748B;">Endurance testing replicating high-pressure CSIRT incident response.</span>
+                    </div>
+                    <div style="background: #F8FAFC; padding: 18px; border-radius: 8px; border: 1px solid var(--border-light);">
+                        <strong style="color: #080A0D; font-family: var(--font-heading); display: block; margin-bottom: 5px;">International Hybrid</strong>
+                        <span style="font-size: 0.85rem; color: #64748B;">Simultaneous offline battlefield at PEC Chennai and encrypted global VPN.</span>
+                    </div>
+                    <div style="background: #F8FAFC; padding: 18px; border-radius: 8px; border: 1px solid var(--border-light);">
+                        <strong style="color: #080A0D; font-family: var(--font-heading); display: block; margin-bottom: 5px;">₹1,00,000+ Prize Pool</strong>
+                        <span style="font-size: 0.85rem; color: #64748B;">Cash rewards, championship trophies, sponsored bounties, and awards.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PATRONS & LEADERSHIP -->
+            <div style="margin-bottom: 50px;">
+                <div class="swiss-section-header-split">
+                    <div>
+                        <h2 class="swiss-section-title">INSTITUTIONAL <span class="cyber-text-black">LEADERSHIP</span></h2>
+                        <p class="swiss-section-subtitle">Visionary patron and administrative guide for XPLOITX 2027.</p>
+                    </div>
+                </div>
+
+                <div style="max-width: 340px; margin: 0 auto;">
+                    <div class="swiss-card-white" style="text-align: center; padding: 30px 20px;">
+                        <div style="width: 140px; height: 140px; margin: 0 auto 16px auto; border-radius: 50%; overflow: hidden; border: 3px solid #F59E0B; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2);">
+                            <img src="Raja Rao.jpeg" alt="Shri. P. Raja Rao" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 8px;">CHAIRMAN</span>
+                        <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: #080A0D; margin-bottom: 4px;">Shri. P. Raja Rao</h3>
+                        <div style="font-size: 0.9rem; color: #64748B;">Chairman, Prathyusha Engineering College</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FACULTY COORDINATORS -->
+            <div style="margin-bottom: 50px;">
+                <div class="swiss-section-header-split">
+                    <div>
+                        <h2 class="swiss-section-title">FACULTY <span class="cyber-text-blue">MENTORS & COORDINATORS</span></h2>
+                        <p class="swiss-section-subtitle">Department leadership guiding academic rigor and technical validation.</p>
+                    </div>
+                    <span class="cyber-badge cyber-badge-blue">CYBER SECURITY FACULTY</span>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;">
+
+                    <!-- HOD -->
+                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px; border-top: 3px solid #F59E0B;">
+                        <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #F59E0B;">
+                            <img src="Anithalakshmi Mam.jpeg" alt="Mrs. Anithalakshmi" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <span class="cyber-badge cyber-badge-green" style="margin-bottom: 6px;">HEAD OF DEPARTMENT</span>
+                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Anithalakshmi</h4>
+                        <div style="font-size: 0.8rem; color: #64748B;">HOD, Cyber Security</div>
+                    </div>
+
+                    <!-- Staff Coordinator -->
+                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
+                        <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
+                            <img src="Devi Mam.jpeg" alt="Mrs. Devi" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <span class="cyber-badge cyber-badge-blue" style="margin-bottom: 6px;">STAFF COORDINATOR</span>
+                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Devi</h4>
+                        <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 6px;">Staff Coordinator</div>
+                        <a href="tel:+919940592672" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 99405 92672</a>
+                    </div>
+
+                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
+                        <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
+                            <img src="Ramya Mam.jpeg" alt="Mrs. Ramya" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">FACULTY</span>
+                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Ramya</h4>
+                        <div style="font-size: 0.8rem; color: #64748B;">Assistant Professor</div>
+                    </div>
+
+                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
+                        <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
+                            <img src="Rama Mam.jpeg" alt="Mrs. Rama Mathrasi" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">FACULTY</span>
+                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Rama Mathrasi</h4>
+                        <div style="font-size: 0.8rem; color: #64748B;">Assistant Professor</div>
+                    </div>
+
+                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
+                        <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
+                            <img src="Aswini Mam.jpeg" alt="Mrs. Aswini" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">FACULTY</span>
+                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Aswini</h4>
+                        <div style="font-size: 0.8rem; color: #64748B;">Assistant Professor</div>
+                    </div>
+
+                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
+                        <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
+                            <img src="Kalai.jpeg" alt="Mr. Kalaimani" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">FACULTY</span>
+                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mr. Kalaimani</h4>
+                        <div style="font-size: 0.8rem; color: #64748B;">Assistant Professor</div>
+                    </div>
+
+                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
+                        <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
+                            <img src="Keerthana.jpeg" alt="Mrs. Keerthana" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">FACULTY</span>
+                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Keerthana</h4>
+                        <div style="font-size: 0.8rem; color: #64748B;">Assistant Professor</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- STUDENT COORDINATORS -->
+            <div style="margin-bottom: 55px;">
+                <div class="swiss-section-header-split">
+                    <div>
+                        <h2 class="swiss-section-title">STUDENT <span class="cyber-text-green">COMMAND LEADS</span></h2>
+                        <p class="swiss-section-subtitle">Student leads orchestrating the platform, operations, challenges, and support desk.</p>
+                    </div>
+                    <span class="cyber-badge cyber-badge-green">OPERATIONS TEAM</span>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;">
+
+                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px; border-top: 3px solid #00D26A;">
+                        <div style="width: 105px; height: 105px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #00D26A;">
+                            <img src="Ashish(1st).jpeg" alt="N Ashish" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <span class="cyber-badge cyber-badge-green" style="margin-bottom: 6px;">OVERALL COORDINATOR</span>
+                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">N Ashish</h4>
+                        <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 6px;">Overall Coordinator</div>
+                        <a href="tel:+918122079494" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 81220 79494</a>
+                    </div>
+
+                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px; border-top: 3px solid #00D26A;">
+                        <div style="width: 105px; height: 105px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #00D26A;">
+                            <img src="Madhu(2nd).jpeg" alt="Madhumitha Narayanan" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <span class="cyber-badge cyber-badge-green" style="margin-bottom: 6px;">OVERALL COORDINATOR</span>
+                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Madhumitha Narayanan</h4>
+                        <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 6px;">Overall Coordinator</div>
+                        <a href="tel:+917305456171" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 73054 56171</a>
+                    </div>
+
+                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
+                        <div style="width: 105px; height: 105px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
+                            <img src="Amuthini.jpeg" alt="Amuthini K" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <span class="cyber-badge cyber-badge-blue" style="margin-bottom: 6px;">CTF TECH HEAD</span>
+                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Amuthini K</h4>
+                        <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 6px;">Overall CTF Tech Head</div>
+                        <a href="tel:+916383898745" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 63838 98745</a>
+                    </div>
+
+                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
+                        <div style="width: 105px; height: 105px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
+                            <img src="Nirajan.jpeg" alt="Niranjan M" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <span class="cyber-badge cyber-badge-blue" style="margin-bottom: 6px;">CTF HEAD</span>
+                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Niranjan M</h4>
+                        <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 6px;">CTF Head</div>
+                        <a href="tel:+918667365915" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 86673 65915</a>
+                    </div>
+
+                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
+                        <div style="width: 105px; height: 105px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
+                            <img src="Jesin Milesh.png" alt="M Jesin Milesh" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">TECH & REGISTRATION</span>
+                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">M Jesin Milesh</h4>
+                        <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 6px;">Tech & Registration Head</div>
+                        <a href="tel:+917418431480" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 74184 31480</a>
+                    </div>
+
+                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
+                        <div style="width: 105px; height: 105px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
+                            <img src="Libinesh.png" alt="Libinesh R U" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">MARKETING HEAD</span>
+                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Libinesh R U</h4>
+                        <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 6px;">Marketing Head</div>
+                        <a href="tel:+919514159632" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 95141 59632</a>
+                    </div>
+
+                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
+                        <div style="width: 105px; height: 105px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
+                            <img src="Jeswanth.jpeg" alt="Jeshwanth V" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">MARKETING HEAD</span>
+                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Jeshwanth V</h4>
+                        <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 6px;">Marketing Head</div>
+                        <a href="tel:+917200355299" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 72003 55299</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- JOINT ORGANIZATIONAL ALLIANCES -->
+            <div style="margin-bottom: 50px;">
+                <div class="swiss-section-header-split">
+                    <div>
+                        <h2 class="swiss-section-title">ORGANIZING <span class="cyber-text-black">ALLIANCES</span></h2>
+                        <p class="swiss-section-subtitle">Student bodies and technical clubs driving XPLOITX 2027.</p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                    <div class="swiss-card-white" style="display: flex; align-items: center; gap: 18px;">
+                        <img src="Ethical Hacking Logo.jpeg" alt="Ethical Hacking Club" style="width: 70px; height: 70px; object-fit: contain; border-radius: 8px;">
+                        <div>
+                            <strong style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; display: block;">Department of Cyber Security</strong>
+                            <span class="cyber-badge cyber-badge-green" style="margin-top: 4px;">ETHICAL HACKING CLUB</span>
+                        </div>
+                    </div>
+
+                    <div class="swiss-card-white" style="display: flex; align-items: center; gap: 18px;">
+                        <img src="Hackshield.jpeg" alt="Hackshield Student Association" style="width: 70px; height: 70px; object-fit: contain; border-radius: 8px;">
+                        <div>
+                            <strong style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; display: block;">HACKSHIELD</strong>
+                            <span class="cyber-badge cyber-badge-blue" style="margin-top: 4px;">STUDENT ASSOCIATION</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPONSORS & PARTNERS -->
+            <div>
+                <div class="swiss-section-header-split">
+                    <div>
+                        <h2 class="swiss-section-title">INDUSTRY <span class="cyber-text-blue">SPONSORS & PARTNERS</span></h2>
+                        <p class="swiss-section-subtitle">Organizations supporting technical bounties and infrastructure for XPLOITX 2027.</p>
+                    </div>
+                    <span class="cyber-badge cyber-badge-green">OUR BACKERS</span>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px;">
+                    <a href="https://dragotool.shop/" target="_blank" rel="noopener noreferrer" class="swiss-card-white" style="display: flex; align-items: center; justify-content: center; padding: 20px; text-decoration: none;">
+                        <img src="Dragoz.jpeg" alt="DragoZ" style="max-height: 55px; max-width: 100%; object-fit: contain;">
+                    </a>
+                    <div class="swiss-card-white" style="display: flex; align-items: center; justify-content: center; padding: 20px;">
+                        <img src="learncorp.jpeg" alt="Learncorp" style="max-height: 55px; max-width: 100%; object-fit: contain;">
+                    </div>
+                    <div class="swiss-card-white" style="display: flex; align-items: center; justify-content: center; padding: 20px;">
+                        <img src="CyberDefenders.png" alt="Cyber Defenders" style="max-height: 55px; max-width: 100%; object-fit: contain;">
+                    </div>
+                    <div class="swiss-card-white" style="display: flex; align-items: center; justify-content: center; padding: 20px;">
+                        <img src="ThunderCipher.png" alt="ThunderCipher" style="max-height: 55px; max-width: 100%; object-fit: contain;">
+                    </div>
+                    <div class="swiss-card-white" style="display: flex; align-items: center; justify-content: center; padding: 20px;">
+                        <img src="K7.png" alt="K7 Security" style="max-height: 55px; max-width: 100%; object-fit: contain;">
+                    </div>
+                    <div class="swiss-card-white" style="display: flex; align-items: center; justify-content: center; padding: 20px;">
+                        <img src="Rocheston.png" alt="Rocheston" style="max-height: 55px; max-width: 100%; object-fit: contain;">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="swiss-footer">
+        <div class="container">
+            <div class="swiss-footer-grid">
+                <!-- Brand Column -->
+                <div class="swiss-footer-brand">
+                    <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="swiss-footer-logo">
+                    <p class="swiss-footer-tagline">
+                        A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
+                    </p>
+                    <div class="swiss-social-icons">
+                        <a href="https://instagram.com/xploitxctf" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="about.html" aria-label="About Us"><i class="fas fa-info-circle"></i></a>
+                        <a href="rules.html" aria-label="Rules"><i class="fas fa-gavel"></i></a>
+                        <a href="register.html" aria-label="Register"><i class="fas fa-user-plus"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="swiss-footer-links-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="challenges.html">Challenges</a></li>
+                        <li><a href="schedule.html">Schedule</a></li>
+                        <li><a href="rules.html">Rulebook</a></li>
+                    </ul>
+                </div>
+
+                <!-- Community -->
+                <div class="swiss-footer-links-col">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="prizes.html">Prizes</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+
+                <!-- Organized By -->
+                <div class="swiss-footer-org-col">
+                    <h4>Organized By</h4>
+                    <div class="swiss-org-card">
+                        <img src="PEC Logo.png" alt="Prathyusha Engineering College" class="swiss-org-logo">
+                        <div class="swiss-org-text">
+                            <strong>Department of Cyber Security</strong>
+                            <span>Prathyusha Engineering College</span>
+                            <span>Chennai, India</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiss-footer-bottom">
+                <span>&copy; 2027 XPLOITX 2.0 • Department of Cyber Security • Prathyusha Engineering College. All rights reserved.</span>
+                <div class="swiss-footer-bottom-links">
+                    <a href="rules.html">Rules of Engagement</a>
+                    <a href="rules.html">Code of Conduct</a>
+                    <a href="faq.html">FAQ</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js?v=3.2"></script>
+</body>
+
+</html>

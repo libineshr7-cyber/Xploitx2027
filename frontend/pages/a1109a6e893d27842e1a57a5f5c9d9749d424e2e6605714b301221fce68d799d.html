@@ -1,0 +1,3051 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Operations Console | XPLOITX 2027</title>
+    <meta name="description"
+        content="Administrative Operations Console & Verification Overwatch for XPLOITX 2027 24-Hour Cybersecurity CTF at Prathyusha Engineering College.">
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cinzel+Decorative:wght@700;900&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    
+    <link rel="stylesheet" href="styles.css?v=3.1">
+    <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
+    <link rel="apple-touch-icon" href="Favicon.jpeg">
+
+    <style>
+        
+        body {
+            padding: 0;
+            background-color: #F8FAFC;
+            color: #080A0D;
+            min-height: 100vh;
+        }
+
+        .admin-container {
+            padding: 0 20px;
+            max-width: 1440px;
+            margin: 30px auto 60px auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .admin-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            padding: 22px 20px;
+            border-radius: 8px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #10B981;
+        }
+
+        .stat-card.stat-gold::before {
+            background: #F59E0B;
+        }
+
+        .stat-card.stat-cyan::before {
+            background: #2563EB;
+        }
+
+        .stat-card.stat-purple::before {
+            background: #8B5CF6;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: #10B981;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+        }
+
+        .stat-value {
+            font-family: var(--font-brand);
+            font-size: 2.3rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 6px;
+            color: #080A0D;
+            text-shadow: none;
+        }
+
+        .stat-label {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: #64748B;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .admin-controls-panel {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 22px;
+            margin-bottom: 25px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .control-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .control-row:not(:last-child) {
+            margin-bottom: 18px;
+            padding-bottom: 18px;
+            border-bottom: 1px dashed var(--border-subtle);
+        }
+
+        .filter-section-title {
+            font-family: var(--font-mono);
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #080A0D;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 140px;
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-btn {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid #CBD5E1;
+            background: #F1F5F9;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            outline: none;
+        }
+
+        .filter-btn:hover {
+            border-color: #10B981;
+            color: #080A0D;
+            background: #E2E8F0;
+        }
+
+        .filter-btn.active {
+            background: #ECFDF5;
+            border-color: #10B981;
+            color: #065F46;
+            box-shadow: none;
+            text-shadow: none;
+        }
+
+        .filter-btn.active-gold {
+            background: #FEF3C7;
+            border-color: #F59E0B;
+            color: #B45309;
+            box-shadow: none;
+        }
+
+        .filter-btn.active-cyan {
+            background: #EFF6FF;
+            border-color: #2563EB;
+            color: #1D4ED8;
+            box-shadow: none;
+        }
+
+        .filter-btn.active-orange {
+            background: #FFF7ED;
+            border-color: #F97316;
+            color: #C2410C;
+            box-shadow: none;
+        }
+
+        .filter-btn.active-red {
+            background: #FEF2F2;
+            border-color: #EF4444;
+            color: #B91C1C;
+            box-shadow: none;
+        }
+
+        .search-box-wrapper {
+            position: relative;
+            min-width: 280px;
+            flex: 1;
+            max-width: 420px;
+        }
+
+        .search-input-field {
+            width: 100%;
+            padding: 10px 16px 10px 42px;
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            color: #080A0D;
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .search-input-field:focus {
+            border-color: #10B981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+            background: #FFFFFF;
+        }
+
+        .search-input-field::placeholder {
+            color: #94A3B8;
+        }
+
+        .search-icon-inside {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748B;
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        .action-btns-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .action-btn-hud {
+            font-family: var(--font-brand);
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid transparent;
+            outline: none;
+        }
+
+        .action-btn-green {
+            background: #36F58B;
+            border-color: #10B981;
+            color: #080A0D;
+            box-shadow: none;
+        }
+
+        .action-btn-green:hover {
+            background: #25d974;
+            color: #080A0D;
+            transform: translateY(-1px);
+        }
+
+        .action-btn-cyan {
+            background: #EFF6FF;
+            border-color: #2563EB;
+            color: #1D4ED8;
+            box-shadow: none;
+        }
+
+        .action-btn-cyan:hover {
+            background: #DBEAFE;
+            color: #1E40AF;
+            transform: translateY(-1px);
+        }
+
+        .action-btn-magenta {
+            background: #FEF2F2;
+            border-color: #EF4444;
+            color: #B91C1C;
+            box-shadow: none;
+        }
+
+        .action-btn-magenta:hover {
+            background: #FEE2E2;
+            color: #991B1B;
+            transform: translateY(-1px);
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 10px;
+            border: 1px solid #E2E8F0;
+            background: #FFFFFF;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-body);
+        }
+
+        th {
+            background: #F8FAFC;
+            color: #0F172A;
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 16px 14px;
+            border-bottom: 2px solid #E2E8F0;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #F1F5F9;
+            color: #334155;
+            font-size: 0.92rem;
+            vertical-align: top;
+        }
+
+        tr:hover td {
+            background: #F8FAFC;
+        }
+
+        .member-row-card {
+            border-bottom: 1px dashed #E2E8F0;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            min-width: 210px;
+        }
+
+        .member-row-card:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .member-role-badge {
+            font-size: 0.7rem;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 3px;
+            background: #ECFDF5;
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+            display: inline-block;
+            margin-left: 4px;
+        }
+
+        .member-role-badge.leader {
+            background: #FEF3C7;
+            color: #B45309;
+            border-color: #FCD34D;
+        }
+
+        .wa-link {
+            color: #059669;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .wa-link:hover {
+            text-decoration: underline;
+        }
+
+        #admin-authenticated-root {
+            display: none !important;
+        }
+
+        body.admin-authenticated #admin-authenticated-root {
+            display: block !important;
+        }
+
+        #login-overlay {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999999;
+        }
+
+        .login-card-hud {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 45px 35px;
+            width: 440px;
+            max-width: 90vw;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .login-card-hud:hover {
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .login-icon-badge {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
+            background: #ECFDF5;
+            border: 2px solid #10B981;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #10B981;
+            box-shadow: none;
+        }
+
+        .login-title-text {
+            font-family: var(--font-brand);
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            text-shadow: 0 0 12px var(--doom-green-glow);
+        }
+
+        .login-sub-text {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .login-field-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .login-field-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--doom-green);
+            font-size: 1rem;
+        }
+
+        .login-input-field {
+            width: 100%;
+            padding: 14px 16px 14px 45px;
+            background: #FFFFFF;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 8px;
+            color: #080A0D;
+            font-family: var(--font-mono);
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .login-input-field:focus {
+            border-color: #10B981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+            background: #FFFFFF;
+        }
+
+        .login-submit-btn {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            background: #36F58B;
+            border: 1.5px solid #10B981;
+            border-radius: 8px;
+            color: #080A0D;
+            font-family: var(--font-brand);
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(54, 245, 139, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .login-submit-btn *,
+        #top-nav-logout-btn * {
+            pointer-events: none;
+        }
+
+        .login-submit-btn:hover {
+            background: #25d974;
+            color: #080A0D;
+            box-shadow: 0 6px 16px rgba(54, 245, 139, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .login-submit-btn:active {
+            transform: translateY(1px);
+        }
+
+        .login-submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .modal-overlay-hud {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 99999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content-hud {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 35px;
+            width: 100%;
+            max-width: 680px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            max-height: 88vh;
+            overflow-y: auto;
+        }
+
+        .modal-header-hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+        }
+
+        .modal-title-hud {
+            font-family: var(--font-brand);
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--doom-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-close-btn {
+            background: transparent;
+            border: 1px solid var(--deep-magenta);
+            color: var(--deep-magenta);
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .modal-close-btn:hover {
+            background: var(--deep-magenta);
+            color: #ffffff;
+            box-shadow: 0 0 12px var(--magenta-glow);
+        }
+
+        .edit-grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .edit-grid-layout input,
+        .edit-grid-layout select {
+            width: 100%;
+            padding: 10px 12px;
+            background: rgba(5, 10, 24, 0.9);
+            border: 1px solid var(--border-subtle);
+            border-radius: 4px;
+            color: #ffffff;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .edit-grid-layout input:focus,
+        .edit-grid-layout select:focus {
+            border-color: var(--doom-green);
+            box-shadow: 0 0 10px var(--doom-green-glow);
+        }
+
+        @media print {
+
+            button,
+            #login-overlay,
+            nav,
+            header,
+            .admin-controls-panel,
+            .admin-stats-grid,
+            .register-floating-btn,
+            .footer,
+            .organizing-nodes-section {
+                display: none !important;
+            }
+
+            @page {
+                size: landscape;
+                margin: 5mm;
+            }
+
+            body {
+                background: white !important;
+                color: black !important;
+                font-size: 8pt;
+                margin: 0;
+            }
+
+            .admin-container {
+                margin: 0;
+                padding: 0;
+                max-width: none;
+                width: 100%;
+            }
+
+            h1,
+            .hero-main-title {
+                color: black !important;
+                font-size: 14pt;
+                margin-bottom: 5px;
+                text-shadow: none !important;
+            }
+
+            .table-responsive {
+                overflow: visible !important;
+                border: none !important;
+                background: white !important;
+                box-shadow: none !important;
+            }
+
+            table {
+                border-collapse: collapse;
+                width: 100%;
+            }
+
+            th,
+            td {
+                border: 1px solid black !important;
+                color: black !important;
+                padding: 3px 5px !important;
+                font-size: 7.5pt !important;
+                background: transparent !important;
+            }
+
+            th {
+                background: #ddd !important;
+                font-weight: bold;
+            }
+
+            th:nth-child(9),
+            td:nth-child(9),
+            th:nth-child(10),
+            td:nth-child(10) {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    
+    <canvas id="matrix-bg"
+        style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none;"></canvas>
+    <div class="cyber-grid-overlay"></div>
+
+    <!-- HIGH COMMAND GATEWAY / LOGIN OVERLAY -->
+    <div id="login-overlay">
+        <div class="login-card-hud">
+            <div class="login-icon-badge">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <h2 class="login-title-text">ADMIN ACCESS</h2>
+            <div class="login-sub-text">AUTHENTICATE HIGH COMMAND CLEARANCE</div>
+
+            <form id="admin-login-form" onsubmit="event.preventDefault(); event.stopPropagation(); checkAdmin(); return false;">
+                <div class="login-field-group">
+                    <i class="fas fa-user login-field-icon"></i>
+                    <input type="text" id="admin-user" class="login-input-field" placeholder="Enter Username"
+                        autocomplete="username" onkeydown="if(event.key==='Enter'){event.preventDefault(); event.stopPropagation(); checkAdmin();}">
+                </div>
+
+                <div class="login-field-group">
+                    <i class="fas fa-lock login-field-icon"></i>
+                    <input type="password" id="admin-pass" class="login-input-field" placeholder="Enter Password"
+                        autocomplete="current-password" onkeydown="if(event.key==='Enter'){event.preventDefault(); event.stopPropagation(); checkAdmin();}">
+                </div>
+
+                <button type="submit" id="admin-login-btn" onclick="checkAdmin();" class="login-submit-btn">
+                    <i class="fas fa-unlock-alt"></i> UNLOCK
+                </button>
+                <div id="admin-login-feedback" style="margin-top: 14px; font-family: var(--font-mono); font-size: 0.85rem; text-align: center; display: none;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ZERO-KNOWLEDGE GATED ROOT (HIDDEN BY DEFAULT) -->
+    <div id="admin-authenticated-root" style="display: none !important;">
+
+    <header class="college-header-wrapper">
+        <div class="college-info-block">
+            <img src="PEC Logo.png" alt="Prathyusha Engineering College Logo" class="pec-logo-img">
+            <div class="college-text-details">
+                <h1 class="header-college-title">PRATHYUSHA ENGINEERING COLLEGE</h1>
+                <div class="header-college-subtitle">(AN AUTONOMOUS INSTITUTION)</div>
+                <div class="header-accreditation-text">
+                    Approved by AICTE & Affiliated to Anna University, NAAC "A" Grade Accredited Institution<br>
+                    National Board of Accreditation (NBA) Accredited Programmes
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="logo-marquee-container">
+            <div class="logo-marquee-content">
+                <img src="tag.png" alt="Accreditation Logos">
+                <img src="tag.png" alt="Accreditation Logos">
+                <img src="tag.png" alt="Accreditation Logos">
+                <img src="tag.png" alt="Accreditation Logos">
+            </div>
+        </div>
+
+        
+        <div class="news-marquee-container">
+            <div class="news-marquee-content">
+                <a href="register.html">
+                    <span>🔥 EARLY BIRD OFFER EXTENDED: ₹150 / HEAD • 📢 REGISTRATION DEADLINE EXTENDED TO 04 OCTOBER 2026 • XPLOITX 2.0 BETA • 24-HOUR OFFLINE CYBERSECURITY CTF • 08 - 09 OCTOBER 2026 • PRATHYUSHA ENGINEERING COLLEGE • REGISTER NOW • </span>
+                    <span>🔥 EARLY BIRD OFFER EXTENDED: ₹150 / HEAD • 📢 REGISTRATION DEADLINE EXTENDED TO 04 OCTOBER 2026 • XPLOITX 2.0 BETA • 24-HOUR OFFLINE CYBERSECURITY CTF • 08 - 09 OCTOBER 2026 • PRATHYUSHA ENGINEERING COLLEGE • REGISTER NOW • </span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container" style="display: flex; justify-content: space-between; align-items: center;">
+            <ul class="nav-links" id="nav-links-menu">
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> HOME</a></li>
+                <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> ABOUT</a></li>
+                <li><a href="rules.html" class="nav-link"><i class="fas fa-gavel"></i> RULES</a></li>
+                <li><a href="prizes.html" class="nav-link"><i class="fas fa-trophy"></i> PRIZES</a></li>
+                <li><a href="register.html" class="nav-link"><i class="fas fa-user-plus"></i> REGISTER</a></li>
+            </ul>
+
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <button id="top-nav-logout-btn" onclick="logoutAdmin()" class="action-btn-hud action-btn-magenta" style="padding: 8px 18px; font-size: 0.88rem; box-shadow: 0 0 12px rgba(255, 0, 102, 0.4);">
+                    <i class="fas fa-sign-out-alt"></i> LOGOUT
+                </button>
+                <button class="hamburger-btn" id="mobile-menu-open" aria-label="Toggle navigation">
+                    <i class="fas fa-ellipsis-v"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- DEPARTMENT OF CYBER SECURITY BANNER -->
+    <div class="department-bar">
+        <div class="container department-bar-inner">
+            <span class="dept-accent-line left"></span>
+            <div class="department-badge">
+                <i class="fas fa-shield-alt dept-shield-icon"></i>
+                <span class="dept-title">DEPARTMENT OF CYBER SECURITY</span>
+            </div>
+            <span class="dept-accent-line right"></span>
+        </div>
+    </div>
+    
+    <main class="admin-container">
+        
+        <div class="hero-content" style="text-align: center; margin-bottom: 30px;">
+            <div class="status-indicator-badge" id="admin-hero-badge">
+                <span class="pulse-dot"></span> [ LATVERIAN PROTOCOL • HIGH COMMAND OVERWATCH ]
+            </div>
+            <h1 class="hero-main-title" id="admin-hero-title">&gt;_ DOOMSDAY COMMAND CONSOLE</h1>
+            <p id="admin-hero-desc" style="font-family: var(--font-mono); color: var(--text-muted); font-size: 1rem; letter-spacing: 1px;">
+                Central Administrative Verification, Strike Team Auditing & Roster Management System
+            </p>
+        </div>
+
+        
+        <div class="admin-stats-grid" id="admin-stats-container">
+            <div class="stat-card">
+                <div class="stat-value text-green" id="stat-total">0</div>
+                <div class="stat-label">TOTAL TEAMS</div>
+            </div>
+            <div class="stat-card stat-gold">
+                <div class="stat-value text-gold" id="stat-verified">0</div>
+                <div class="stat-label">VERIFIED (READY)</div>
+            </div>
+            <div class="stat-card stat-cyan">
+                <div class="stat-value text-cyan" id="stat-standby">0</div>
+                <div class="stat-label">STANDBY (REVIEW)</div>
+            </div>
+            <div class="stat-card stat-purple">
+                <div class="stat-value text-purple" id="stat-pending">0</div>
+                <div class="stat-label">PENDING PAYMENT</div>
+            </div>
+        </div>
+
+        
+        <div class="admin-controls-panel hud-panel" id="admin-controls-container">
+            
+            <div class="control-row">
+                <div class="filter-section-title"><i class="fas fa-filter text-green"></i> EVENT ARENA:</div>
+                <div class="filter-pills">
+                    <button class="filter-btn active" id="filter-ev-all" onclick="filterEvent('ALL', this)">ALL TEAMS</button>
+                    <button class="filter-btn" id="filter-ev-ctf" onclick="filterEvent('CTF', this)">24-HOUR CTF</button>
+                </div>
+            </div>
+
+            
+            <div class="control-row">
+                <div class="filter-section-title"><i class="fas fa-shield-alt text-gold"></i> STATUS TRACK:</div>
+                <div class="filter-pills">
+                    <button class="filter-btn active-gold" id="filter-st-all" onclick="filterStatus('ALL_STATUS', this)">SHOW ALL</button>
+                    <button class="filter-btn" id="filter-st-ready" onclick="filterStatus('READY', this)">READY / VERIFIED</button>
+                    <button class="filter-btn" id="filter-st-standby" onclick="filterStatus('STANDBY', this)">STANDBY / REVIEW</button>
+                    <button class="filter-btn" id="filter-st-pending" onclick="filterStatus('PENDING', this)">PENDING PAYMENT</button>
+                    <button class="filter-btn" id="filter-st-untracked" onclick="filterStatus('UNTRACKED', this)">WRONG DETAILS</button>
+                </div>
+            </div>
+
+            
+            <div class="control-row" style="margin-bottom: 0; padding-bottom: 0; border-bottom: none;">
+                <div class="search-box-wrapper">
+                    <i class="fas fa-search search-icon-inside"></i>
+                    <input type="text" id="admin-search-input" class="search-input-field"
+                        placeholder="Search Team ID, Team Name, Member Name..." oninput="performSearch()">
+                </div>
+
+                <div class="action-btns-group">
+                    <button onclick="openCSVModal()" class="action-btn-hud action-btn-green">
+                        <i class="fas fa-file-csv"></i> DOWNLOAD CSV
+                    </button>
+                    <button onclick="openPrintModal()" class="action-btn-hud action-btn-cyan">
+                        <i class="fas fa-print"></i> PRINT / SAVE PDF
+                    </button>
+                    <button id="format-btn" onclick="openFormatModal()" class="action-btn-hud action-btn-magenta" style="display:none;">
+                        <i class="fas fa-file-invoice"></i> FORMAT REPORT
+                    </button>
+                    <button id="activity-log-btn" onclick="openLogModal()" class="action-btn-hud action-btn-cyan" style="display:none;">
+                        <i class="fas fa-list-alt"></i> ACTIVITY LOG
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="table-responsive" id="admin-table-container">
+            <table id="teams-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Team Name</th>
+                        <th>Event</th>
+                        <th>UTR / Trans ID</th>
+                        <th>Payment Proof</th>
+                        <th>Leader Details</th>
+                        <th>All Members</th>
+                        <th>Check (Admin)</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="teams-table-body">
+                    <tr>
+                        <td colspan="10" style="text-align:center; padding: 30px; font-family: var(--font-mono); color: var(--text-muted);">
+                            <i class="fas fa-spinner fa-spin text-green" style="font-size: 1.5rem; margin-bottom: 10px; display:block;"></i>
+                            INITIALIZING MAIN FRAMEWORK DATA...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        
+        <div id="administrator-activity-dashboard" style="display: none; margin-top: 10px;">
+            <div class="hud-panel" style="padding: 24px; border: 1.5px solid var(--neon-cyan); background: rgba(3, 7, 18, 0.95); box-shadow: 0 0 25px rgba(0, 210, 255, 0.15); border-radius: 8px;">
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; border-bottom: 1px dashed var(--border-subtle); padding-bottom: 16px; margin-bottom: 20px;">
+                    <div>
+                        <div style="display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-brand); font-size: 1.25rem; color: #fff; letter-spacing: 1px;">
+                            <i class="fas fa-shield-alt text-cyan"></i>
+                            <span>HIGH COMMAND AUDIT &amp; SURVEILLANCE FEED</span>
+                        </div>
+                        <div style="color: var(--text-muted); font-family: var(--font-mono); font-size: 0.85rem; margin-top: 4px;">
+                            <i class="fas fa-satellite-dish text-green"></i> Live Access Logging, User Authentications, and Field-Level Data Modification Diffs (Old ➔ New)
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                        <span class="status-indicator-badge" style="margin: 0; font-size: 0.8rem;">
+                            <span class="pulse-dot"></span> LIVE SURVEILLANCE ACTIVE
+                        </span>
+                        <span id="admin-log-total-count" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--doom-gold); background: rgba(255,215,0,0.1); padding: 4px 10px; border-radius: 4px; border: 1px solid rgba(255,215,0,0.3);">
+                            TOTAL LOGS: 0
+                        </span>
+                    </div>
+                </div>
+
+                
+                <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px;">
+                    
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted);">
+                            <i class="fas fa-filter text-green"></i> FILTER:
+                        </span>
+                        <div class="filter-pills" style="margin: 0; flex-wrap: wrap; gap: 6px;">
+                            <button class="filter-btn active" id="log-filter-all" onclick="filterActivityLogs('ALL', this)">ALL LOGS</button>
+                            <button class="filter-btn" id="log-filter-login" onclick="filterActivityLogs('LOGIN', this)">LOGINS</button>
+                            <button class="filter-btn" id="log-filter-otp" onclick="filterActivityLogs('OTP', this)">OTP &amp; EMAILS</button>
+                            <button class="filter-btn" id="log-filter-reg" onclick="filterActivityLogs('REGISTRATION', this)">REGISTRATIONS</button>
+                            <button class="filter-btn" id="log-filter-modified" onclick="filterActivityLogs('MODIFIED', this)">DATA MODIFIED</button>
+                            <button class="filter-btn" id="log-filter-status" onclick="filterActivityLogs('STATUS', this)">STATUS CHANGES</button>
+                            <button class="filter-btn" id="log-filter-access" onclick="filterActivityLogs('ACCESS', this)">DATA ACCESS</button>
+                            <button class="filter-btn" id="log-filter-attendance" onclick="filterActivityLogs('ATTENDANCE', this)">ATTENDANCE</button>
+                            <button class="filter-btn" id="log-filter-delete" onclick="filterActivityLogs('DELETE', this)">DELETIONS</button>
+                        </div>
+                    </div>
+
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+                        <div class="search-box-wrapper" style="flex: 1; min-width: 260px;">
+                            <i class="fas fa-search search-icon-inside"></i>
+                            <input type="text" id="admin-log-search-input" class="search-input-field"
+                                placeholder="Search logs by operative, team ID, diff details, or action..."
+                                oninput="renderActivityLogFeed()">
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button onclick="loadAdminActivityLogs()" class="action-btn-hud action-btn-cyan" style="padding: 8px 14px; font-size: 0.82rem;">
+                                <i class="fas fa-sync-alt"></i> REFRESH
+                            </button>
+                            <button onclick="exportActivityLogText()" class="action-btn-hud action-btn-green" style="padding: 8px 14px; font-size: 0.82rem;">
+                                <i class="fas fa-file-download"></i> EXPORT TXT
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div id="admin-activity-log-stream" style="background: rgba(1, 4, 9, 0.95); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 14px; max-height: 65vh; overflow-y: auto; font-family: 'Share Tech Mono', monospace; font-size: 0.9rem; line-height: 1.6; display: flex; flex-direction: column; gap: 8px;">
+                    <div style="text-align: center; color: var(--text-muted); padding: 40px 10px;">
+                        <i class="fas fa-circle-notch fa-spin text-cyan" style="font-size: 1.8rem; margin-bottom: 12px; display: block;"></i>
+                        LOADING HIGH COMMAND AUDIT TELEMETRY...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    
+
+    
+    <div id="csv-modal" class="modal-overlay-hud">
+        <div class="modal-content-hud">
+            <div class="modal-header-hud">
+                <div class="modal-title-hud"><i class="fas fa-file-csv text-green"></i> SELECT EVENT FOR CSV DOWNLOAD</div>
+                <button onclick="closeCSVModal()" class="modal-close-btn">✕ CLOSE</button>
+            </div>
+            <div style="display:flex; flex-direction: column; gap:12px; margin-bottom: 25px;">
+                <button onclick="executeCSVDownload('ALL')" class="btn btn-primary" style="width:100%; justify-content:center;">ALL TEAMS</button>
+                <button onclick="executeCSVDownload('CTF')" class="btn btn-secondary" style="width:100%; justify-content:center;">24-HOUR CTF TEAMS</button>
+            </div>
+            <button onclick="closeCSVModal()" class="modal-close-btn" style="width: 100%;">CANCEL</button>
+        </div>
+    </div>
+
+    
+    <div id="print-modal" class="modal-overlay-hud">
+        <div class="modal-content-hud">
+            <div class="modal-header-hud">
+                <div class="modal-title-hud"><i class="fas fa-print text-cyan"></i> SELECT EVENT TO PRINT / SAVE PDF</div>
+                <button onclick="closePrintModal()" class="modal-close-btn">✕ CLOSE</button>
+            </div>
+            <div style="display:flex; flex-direction: column; gap:12px; margin-bottom: 25px;">
+                <button onclick="executePrint('ALL')" class="btn btn-primary" style="width:100%; justify-content:center;">ALL TEAMS</button>
+                <button onclick="executePrint('CTF')" class="btn btn-secondary" style="width:100%; justify-content:center;">24-HOUR CTF TEAMS</button>
+            </div>
+            <button onclick="closePrintModal()" class="modal-close-btn" style="width: 100%;">CANCEL</button>
+        </div>
+    </div>
+
+    
+    <div id="format-modal" class="modal-overlay-hud">
+        <div class="modal-content-hud">
+            <div class="modal-header-hud">
+                <div class="modal-title-hud"><i class="fas fa-file-invoice text-magenta"></i> SELECT EVENT FOR FORMAT REPORT</div>
+                <button onclick="closeFormatModal()" class="modal-close-btn">✕ CLOSE</button>
+            </div>
+            <div style="display:flex; flex-direction: column; gap:12px; margin-bottom: 25px;">
+                <button onclick="executeFormat('ALL')" class="btn btn-primary" style="width:100%; justify-content:center;">ALL TEAMS</button>
+                <button onclick="executeFormat('CTF')" class="btn btn-secondary" style="width:100%; justify-content:center;">24-HOUR CTF TEAMS</button>
+            </div>
+            <button onclick="closeFormatModal()" class="modal-close-btn" style="width: 100%;">CANCEL</button>
+        </div>
+    </div>
+
+    
+    <div id="verify-modal" class="modal-overlay-hud">
+        <div class="modal-content-hud" style="max-width: 600px; text-align: center;">
+            <div class="modal-header-hud">
+                <div class="modal-title-hud"><i class="fas fa-shield-check text-gold"></i> VERIFY PAYMENT & AUDIT PROOF</div>
+                <button onclick="closeVerifyModal()" class="modal-close-btn">✕ CLOSE</button>
+            </div>
+
+            <div style="margin-bottom: 15px; font-family: var(--font-mono); font-size: 1.1rem; color: #fff;">
+                TEAM ID: <span id="verify-team-id" class="text-green" style="font-weight: bold;"></span>
+            </div>
+            <div style="margin-bottom: 20px; font-family: var(--font-mono); font-size: 1.05rem; color: #fff;">
+                UTR NUMBER: <span id="verify-utr" class="text-cyan" style="font-weight: bold; background: rgba(0,210,255,0.1); padding: 4px 10px; border-radius: 4px; border: 1px solid var(--border-subtle);"></span>
+            </div>
+
+            <div id="verify-img-container" style="margin-bottom: 25px; min-height: 200px; background: rgba(0,0,0,0.6); border: 1px dashed var(--border-subtle); border-radius: 6px; display:flex; align-items:center; justify-content:center; padding: 10px;">
+                
+            </div>
+
+            <div style="display:flex; justify-content:center; gap:12px; flex-wrap: wrap;">
+                <button onclick="closeVerifyModal()" class="modal-close-btn" style="flex:1;">CANCEL</button>
+                <button id="do-reject-btn" class="action-btn-hud action-btn-magenta" style="flex:1; justify-content:center;">WRONG DETAILS</button>
+                <button id="do-verify-btn" class="action-btn-hud action-btn-green" style="flex:1; justify-content:center;">VERIFY & MAIL</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="edit-modal" class="modal-overlay-hud">
+        <div class="modal-content-hud" style="max-width: 850px;">
+            <div class="modal-header-hud">
+                <div class="modal-title-hud"><i class="fas fa-edit text-green"></i> EDIT STRIKE TEAM ROSTER</div>
+                <button onclick="closeEditModal()" class="modal-close-btn">✕ CLOSE</button>
+            </div>
+            <input type="hidden" id="edit-team-db-id">
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom: 25px;">
+                <div>
+                    <label style="color:var(--text-muted); font-family: var(--font-mono); font-size: 0.85rem; display:block; margin-bottom:6px;">Team Name</label>
+                    <input id="edit-team-name" style="width:100%; padding:10px; background:rgba(5,10,24,0.9); border:1px solid var(--border-subtle); border-radius:4px; color:#fff; font-family:var(--font-mono);">
+                </div>
+                <div>
+                    <label style="color:var(--text-muted); font-family: var(--font-mono); font-size: 0.85rem; display:block; margin-bottom:6px;">Event Track</label>
+                    <select id="edit-team-event" style="width:100%; padding:10px; background:rgba(5,10,24,0.9); border:1px solid var(--border-subtle); border-radius:4px; color:#fff; font-family:var(--font-mono);">
+                        <option value="24 HRS CAPTURE THE FLAG (CTF)">24 HRS CAPTURE THE FLAG (CTF)</option>
+                    </select>
+                </div>
+            </div>
+
+            <h3 style="color:#fff; font-family: var(--font-brand); font-size: 1.1rem; margin-bottom:15px; border-bottom: 1px dashed var(--border-subtle); padding-bottom:6px;">
+                &gt;_ MEMBERS ROSTER
+            </h3>
+            <div id="edit-members-container" style="max-height: 420px; overflow-y: auto; padding-right: 5px;">
+                
+            </div>
+
+            <div style="margin-top:25px; border-top: 1px solid var(--border-subtle); padding-top: 20px; display:flex; justify-content:flex-end; gap:12px;">
+                <button onclick="closeEditModal()" class="modal-close-btn">CANCEL</button>
+                <button type="button" onclick="addNewMember()" class="action-btn-hud action-btn-cyan">+ ADD MEMBER</button>
+                <button id="save-changes-btn" onclick="saveEditChanges()" class="action-btn-hud action-btn-green">SAVE CHANGES</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="log-modal" class="modal-overlay-hud">
+        <div class="modal-content-hud" style="max-width: 850px; height: 80vh; display: flex; flex-direction: column;">
+            <div class="modal-header-hud" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <div class="modal-title-hud"><i class="fas fa-list-alt text-cyan"></i> SERVER ACTIVITY AUDIT LOG</div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button onclick="closeLogModal()" class="modal-close-btn" style="font-size: 0.8rem; padding: 4px 10px;">✕ CLOSE</button>
+                </div>
+            </div>
+            <pre id="log-content" style="flex: 1; overflow-y: auto; color: var(--doom-green); font-family: 'Share Tech Mono', monospace; font-size: 0.88rem; background: rgba(0,5,10,0.95); padding: 18px; border: 1px solid var(--border-subtle); border-radius: 6px; white-space: pre-wrap; margin: 0;"></pre>
+        </div>
+    </div>
+
+    <section class="organizing-nodes-section" id="coordinators">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">[ ARCHITECTS OF THE SIMULATION ]</div>
+                <h2 class="section-title">ORGANIZING NODES</h2>
+                <p class="section-subtitle">Connect directly with student command leads and faculty coordinators.</p>
+            </div>
+
+            
+            <div class="organizers-table-grid">
+                
+                <div class="organizer-section-block">
+                    <h3 class="organizer-category-title"><i class="fas fa-id-card-alt"></i> STAFF COORDINATORS</h3>
+
+                    <div class="organizer-vertical-list">
+                        
+                        <div class="organizer-person-box hod-box hud-panel">
+                            <div class="organizer-person-left">
+                                <div class="organizer-person-avatar-wrap">
+                                    <img src="Anithalakshmi Mam.jpeg" alt="Mrs. Anithalakshmi" class="organizer-person-avatar-img" style="border-color: var(--doom-gold);">
+                                </div>
+                                <div class="organizer-person-details">
+                                    <div class="organizer-person-name">Mrs. Anithalakshmi</div>
+                                    <div class="organizer-person-role">Head of Department (HOD)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="organizer-person-box hud-panel">
+                            <div class="organizer-person-left">
+                                <div class="organizer-person-avatar-wrap">
+                                    <img src="Devi Mam.jpeg" alt="Mrs. Devi" class="organizer-person-avatar-img">
+                                </div>
+                                <div class="organizer-person-details">
+                                    <div class="organizer-person-name">Mrs. Devi</div>
+                                    <div class="organizer-person-role">Staff Coordinator</div>
+                                </div>
+                            </div>
+                            <a href="tel:+919940592672" class="organizer-person-phone">
+                                <i class="fas fa-phone-alt"></i> +91 99405 92672
+                            </a>
+                        </div>
+
+                        
+                        <div class="organizer-person-box hud-panel">
+                            <div class="organizer-person-left">
+                                <div class="organizer-person-avatar-wrap">
+                                    <img src="Ramya Mam.jpeg" alt="Mrs. Ramya" class="organizer-person-avatar-img">
+                                </div>
+                                <div class="organizer-person-details">
+                                    <div class="organizer-person-name">Mrs. Ramya</div>
+                                    <div class="organizer-person-role">Assistant Professor</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="organizer-person-box hud-panel">
+                            <div class="organizer-person-left">
+                                <div class="organizer-person-avatar-wrap">
+                                    <img src="Rama Mam.jpeg" alt="Mrs. Rama Mathrasi" class="organizer-person-avatar-img">
+                                </div>
+                                <div class="organizer-person-details">
+                                    <div class="organizer-person-name">Mrs. Rama Mathrasi</div>
+                                    <div class="organizer-person-role">Assistant Professor</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="organizer-person-box hud-panel">
+                            <div class="organizer-person-left">
+                                <div class="organizer-person-avatar-wrap">
+                                    <img src="Aswini Mam.jpeg" alt="Mrs. Aswini" class="organizer-person-avatar-img">
+                                </div>
+                                <div class="organizer-person-details">
+                                    <div class="organizer-person-name">Mrs. Aswini</div>
+                                    <div class="organizer-person-role">Assistant Professor</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="organizer-person-box hud-panel">
+                            <div class="organizer-person-left">
+                                <div class="organizer-person-avatar-wrap">
+                                    <img src="Kalai.jpeg" alt="Mr. Kalaimani" class="organizer-person-avatar-img">
+                                </div>
+                                <div class="organizer-person-details">
+                                    <div class="organizer-person-name">Mr. Kalaimani</div>
+                                    <div class="organizer-person-role">Assistant Professor</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="organizer-person-box hud-panel">
+                            <div class="organizer-person-left">
+                                <div class="organizer-person-avatar-wrap">
+                                    <img src="Keerthana.jpeg" alt="Mrs. Keerthana" class="organizer-person-avatar-img">
+                                </div>
+                                <div class="organizer-person-details">
+                                    <div class="organizer-person-name">Mrs. Keerthana</div>
+                                    <div class="organizer-person-role">Assistant Professor</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="organizer-section-block">
+                    <h3 class="organizer-category-title"><i class="fas fa-user-shield"></i> STUDENT COORDINATORS</h3>
+
+                    <div class="organizer-vertical-list">
+                        
+                        <div class="organizer-person-box hud-panel">
+                            <div class="organizer-person-left">
+                                <div class="organizer-person-avatar-wrap">
+                                    <img src="Ashish(1st).jpeg" alt="N Ashish" class="organizer-person-avatar-img">
+                                </div>
+                                <div class="organizer-person-details">
+                                    <div class="organizer-person-name">N Ashish</div>
+                                    <div class="organizer-person-role">Overall Coordinator</div>
+                                </div>
+                            </div>
+                            <a href="tel:+918122079494" class="organizer-person-phone">
+                                <i class="fas fa-phone-alt"></i> +91 81220 79494
+                            </a>
+                        </div>
+
+                        
+                        <div class="organizer-person-box hud-panel">
+                            <div class="organizer-person-left">
+                                <div class="organizer-person-avatar-wrap">
+                                    <img src="Madhu(2nd).jpeg" alt="Madhumitha Narayanan" class="organizer-person-avatar-img">
+                                </div>
+                                <div class="organizer-person-details">
+                                    <div class="organizer-person-name">Madhumitha Narayanan</div>
+                                    <div class="organizer-person-role">Overall Coordinator</div>
+                                </div>
+                            </div>
+                            <a href="tel:+917305456171" class="organizer-person-phone">
+                                <i class="fas fa-phone-alt"></i> +91 73054 56171
+                            </a>
+                        </div>
+
+                        
+                        <div class="organizer-person-box hud-panel">
+                            <div class="organizer-person-left">
+                                <div class="organizer-person-avatar-wrap">
+                                    <img src="Amuthini.jpeg" alt="Amuthini K" class="organizer-person-avatar-img">
+                                </div>
+                                <div class="organizer-person-details">
+                                    <div class="organizer-person-name">Amuthini K</div>
+                                    <div class="organizer-person-role">Overall CTF Tech Head</div>
+                                </div>
+                            </div>
+                            <a href="tel:+916383898745" class="organizer-person-phone">
+                                <i class="fas fa-phone-alt"></i> +91 63838 98745
+                            </a>
+                        </div>
+
+                        
+                        <div class="organizer-person-box hud-panel">
+                            <div class="organizer-person-left">
+                                <div class="organizer-person-avatar-wrap">
+                                    <img src="Nirajan.jpeg" alt="Niranjan M" class="organizer-person-avatar-img">
+                                </div>
+                                <div class="organizer-person-details">
+                                    <div class="organizer-person-name">Niranjan M</div>
+                                    <div class="organizer-person-role">CTF Head</div>
+                                </div>
+                            </div>
+                            <a href="tel:+918667365915" class="organizer-person-phone">
+                                <i class="fas fa-phone-alt"></i> +91 86673 65915
+                            </a>
+                        </div>
+
+                        
+                        <div class="organizer-person-box hud-panel">
+                            <div class="organizer-person-left">
+                                <div class="organizer-person-avatar-wrap">
+                                    <img src="Jesin Milesh.png" alt="M Jesin Milesh" class="organizer-person-avatar-img">
+                                </div>
+                                <div class="organizer-person-details">
+                                    <div class="organizer-person-name">M Jesin Milesh</div>
+                                    <div class="organizer-person-role">Registration & Technical Head</div>
+                                </div>
+                            </div>
+                            <a href="tel:+917418431480" class="organizer-person-phone">
+                                <i class="fas fa-phone-alt"></i> +91 74184 31480
+                            </a>
+                        </div>
+
+                        
+                        <div class="organizer-person-box hud-panel">
+                            <div class="organizer-person-left">
+                                <div class="organizer-person-avatar-wrap">
+                                    <img src="Libinesh.png" alt="Libinesh R U" class="organizer-person-avatar-img">
+                                </div>
+                                <div class="organizer-person-details">
+                                    <div class="organizer-person-name">Libinesh R U</div>
+                                    <div class="organizer-person-role">Marketing Head</div>
+                                </div>
+                            </div>
+                            <a href="tel:+919514159632" class="organizer-person-phone">
+                                <i class="fas fa-phone-alt"></i> +91 95141 59632
+                            </a>
+                        </div>
+
+                        
+                        <div class="organizer-person-box hud-panel">
+                            <div class="organizer-person-left">
+                                <div class="organizer-person-avatar-wrap">
+                                    <img src="Jeswanth.jpeg" alt="Jeshwanth V" class="organizer-person-avatar-img">
+                                </div>
+                                <div class="organizer-person-details">
+                                    <div class="organizer-person-name">Jeshwanth V</div>
+                                    <div class="organizer-person-role">Marketing Head</div>
+                                </div>
+                            </div>
+                            <a href="tel:+917200355299" class="organizer-person-phone">
+                                <i class="fas fa-phone-alt"></i> +91 72003 55299
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>XPLOITX 2.0 <span class="text-green">BETA</span></h3>
+                    <p>24-HOUR CYBERSECURITY CAPTURE THE FLAG</p>
+                    <div class="org-info">
+                        Department of Cyber Security<br>
+                        Prathyusha Engineering College<br>
+                        (An Autonomous Institution)
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>NAVIGATION</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">HOME</a></li>
+                        <li><a href="about.html">ABOUT US</a></li>
+                        <li><a href="rules.html">RULES</a></li>
+                        <li><a href="prizes.html">PRIZES</a></li>
+                        <li><a href="register.html">REGISTER</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>COMMUNICATIONS</h4>
+                    <div class="footer-social-links" style="margin-bottom: 20px;">
+                        <a href="https://instagram.com/xploitxctf.2k26" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted);">
+                        Official communication channels open prior to competition launch.
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                &copy; 2026 XPLOITX 2.0 BETA • Department of Cyber Security • Prathyusha Engineering College. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    </div>
+    <!-- END ZERO-KNOWLEDGE GATED ROOT -->
+
+    
+    <script>
+        
+        let API_BASE_URL = '';
+        const currentHostname = window.location.hostname;
+        const currentProtocol = window.location.protocol;
+        const currentPort = window.location.port;
+
+        if (currentProtocol === 'file:') {
+            API_BASE_URL = 'http://localhost:3000';
+        } else if (currentHostname === 'localhost' || currentHostname === '127.0.0.1') {
+            API_BASE_URL = (currentPort === '3000' || !currentPort) ? '' : 'http://localhost:3000';
+        } else if (currentHostname.startsWith('192.168.') || currentHostname.startsWith('10.') || currentHostname.startsWith('172.')) {
+            API_BASE_URL = currentPort === '3000' ? '' : `http://${currentHostname}:3000`;
+        } else {
+            API_BASE_URL = '';
+        }
+        console.log("Admin Panel API_BASE_URL:", API_BASE_URL);
+
+        
+        window.currentStatusFilter = 'ALL_STATUS';
+        window.currentEventFilter = 'ALL';
+
+        
+        let inMemoryAdminToken = null;
+        let inMemoryAdminUser = null;
+        let inactivityTimer = null;
+        const INACTIVITY_LIMIT_MS = 15 * 60 * 1000; // 15 minutes auto-lock
+
+        function resetInactivityTimer() {
+            if (inactivityTimer) clearTimeout(inactivityTimer);
+            if (inMemoryAdminToken) {
+                inactivityTimer = setTimeout(() => {
+                    inMemoryAdminToken = null;
+                    inMemoryAdminUser = null;
+                    document.body.classList.remove('admin-authenticated');
+                    const authRoot = document.getElementById('admin-authenticated-root');
+                    if (authRoot) authRoot.style.setProperty('display', 'none', 'important');
+                    const overlay = document.getElementById('login-overlay');
+                    if (overlay) overlay.style.setProperty('display', 'flex', 'important');
+                    const passEl = document.getElementById('admin-pass');
+                    if (passEl) passEl.value = '';
+                    showCustomAlert('SECURITY TIMEOUT: Terminal auto-locked after 15 minutes of inactivity.');
+                }, INACTIVITY_LIMIT_MS);
+            }
+        }
+
+        ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart'].forEach(evt => {
+            window.addEventListener(evt, resetInactivityTimer, { passive: true });
+        });
+
+        // Anti-Tamper Security Watchdog:
+        // If an attacker tampers with the overlay in DevTools before authenticating, trigger fail-closed wipe!
+        const securityWatchdog = new MutationObserver(() => {
+            const overlay = document.getElementById('login-overlay');
+            const authRoot = document.getElementById('admin-authenticated-root');
+            if (!inMemoryAdminToken) {
+                const overlayGone = !overlay || overlay.style.display === 'none' || overlay.style.visibility === 'hidden';
+                const rootExposed = authRoot && (authRoot.style.display !== 'none' || document.body.classList.contains('admin-authenticated'));
+                if (overlayGone || rootExposed) {
+                    console.error('[SECURITY TRIPWIRE] Unauthorized DOM mutation detected!');
+                    document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#03040a;color:#ff3e62;font-family:monospace;text-align:center;padding:20px;"><div><h1 style="font-size:2rem;letter-spacing:2px;">[SECURITY TRIPWIRE ACTIVATED]</h1><p style="color:#94a3b8;font-size:1rem;margin-top:10px;">Unauthorized DOM mutation detected. Access terminated.</p></div></div>';
+                    setTimeout(() => { window.location.href = '/'; }, 1500);
+                }
+            }
+        });
+        securityWatchdog.observe(document.body, { childList: true, subtree: true, attributes: true });
+
+        
+        const originalFetch = window.fetch;
+        window.fetch = async function () {
+            let [resource, config] = arguments;
+            if (typeof resource === 'string' && (resource.includes('/api/admin/') || resource.includes('/api/team/')) && !resource.includes('/login')) {
+                if (!config) config = {};
+                if (!config.headers) config.headers = {};
+                if (inMemoryAdminToken) {
+                    config.headers['Authorization'] = 'Bearer ' + inMemoryAdminToken;
+                }
+            }
+            const res = await originalFetch(resource, config);
+            if (res && res.status === 401 && inMemoryAdminToken) {
+                inMemoryAdminToken = null;
+                inMemoryAdminUser = null;
+                if (inactivityTimer) clearTimeout(inactivityTimer);
+                document.body.classList.remove('admin-authenticated');
+                const authRoot = document.getElementById('admin-authenticated-root');
+                if (authRoot) authRoot.style.setProperty('display', 'none', 'important');
+                const overlay = document.getElementById('login-overlay');
+                if (overlay) overlay.style.setProperty('display', 'flex', 'important');
+                showCustomAlert('SESSION EXPIRED: Please authenticate again.');
+            }
+            return res;
+        };
+
+        
+        window.currentAlertCallback = null;
+        window.closeCustomAlert = function () {
+            const overlay = document.getElementById('custom-alert-overlay');
+            if (overlay) overlay.style.display = 'none';
+            if (window.currentAlertCallback) {
+                window.currentAlertCallback();
+                window.currentAlertCallback = null;
+            }
+        };
+
+        window.showCustomAlert = function (message, callback = null) {
+            window.currentAlertCallback = callback;
+            let overlay = document.getElementById('custom-alert-overlay');
+            if (!overlay) {
+                overlay = document.createElement('div');
+                overlay.id = 'custom-alert-overlay';
+                overlay.className = 'modal-overlay-hud';
+                overlay.style.zIndex = '2147483647';
+                overlay.innerHTML = `
+                    <div class="modal-content-hud" style="max-width: 420px; text-align: center;">
+                        <h2 style="color: var(--doom-green); border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; margin-bottom: 18px; font-family: var(--font-brand); font-size: 1.2rem;">&gt;_ SYSTEM_ALERT</h2>
+                        <div id="custom-alert-msg" style="color: #fff; margin-bottom: 24px; font-family: var(--font-mono); font-size: 1.05rem;"></div>
+                        <button onclick="window.closeCustomAlert()" class="action-btn-hud action-btn-green" style="width: 100%; justify-content: center;">ACKNOWLEDGE</button>
+                    </div>
+                `;
+                document.body.appendChild(overlay);
+            }
+            const msgDiv = document.getElementById('custom-alert-msg');
+            if (msgDiv) msgDiv.innerText = message;
+            overlay.style.display = 'flex';
+        };
+
+        window.alert = function (msg) {
+            window.showCustomAlert(msg);
+        };
+
+        window.closeCustomConfirm = function () {
+            const overlay = document.getElementById('custom-confirm-overlay');
+            if (overlay) overlay.style.display = 'none';
+            window.currentConfirmCallback = null;
+        };
+
+        window.showCustomConfirm = function (message, yesCallback, btnText = "YES, DELETE") {
+            window.currentConfirmCallback = yesCallback;
+            let overlay = document.getElementById('custom-confirm-overlay');
+            if (!overlay) {
+                overlay = document.createElement('div');
+                overlay.id = 'custom-confirm-overlay';
+                overlay.className = 'modal-overlay-hud';
+                overlay.style.zIndex = '2147483647';
+                document.body.appendChild(overlay);
+            }
+            overlay.innerHTML = `
+                <div class="modal-content-hud" style="max-width: 450px; text-align: center; border-color: var(--deep-magenta);">
+                    <h2 style="color: var(--deep-magenta); border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; margin-bottom: 18px; font-family: var(--font-brand); font-size: 1.3rem;">&gt;_ DANGER_ZONE</h2>
+                    <div id="custom-confirm-msg" style="color: #fff; margin-bottom: 24px; font-family: var(--font-mono); font-size: 1.05rem; line-height: 1.5;">${message}</div>
+                    <div style="display: flex; gap: 12px; justify-content: center;">
+                        <button onclick="window.closeCustomConfirm()" class="modal-close-btn" style="flex: 1;">CANCEL</button>
+                        <button onclick="if(window.currentConfirmCallback) window.currentConfirmCallback(); window.closeCustomConfirm();" class="action-btn-hud action-btn-magenta" style="flex: 1; justify-content: center;">${btnText}</button>
+                    </div>
+                </div>
+            `;
+            overlay.style.display = 'flex';
+        };
+
+        
+        async function checkAdmin() {
+            const userEl = document.getElementById('admin-user');
+            const passEl = document.getElementById('admin-pass');
+            const feedbackEl = document.getElementById('admin-login-feedback');
+            const u = userEl ? userEl.value.trim() : '';
+            const p = passEl ? passEl.value.trim() : '';
+            const btn = document.getElementById('admin-login-btn') || document.querySelector('.login-submit-btn');
+
+            if (feedbackEl) {
+                feedbackEl.style.display = 'none';
+                feedbackEl.innerText = '';
+            }
+
+            if (!u || !p) {
+                const msg = 'ACCESS DENIED: Please enter both username and password.';
+                if (feedbackEl) {
+                    feedbackEl.style.display = 'block';
+                    feedbackEl.style.color = 'var(--deep-magenta)';
+                    feedbackEl.innerText = msg;
+                }
+                showCustomAlert(msg);
+                if (!u && userEl) userEl.focus();
+                else if (!p && passEl) passEl.focus();
+                return;
+            }
+
+            const originalHtml = btn ? btn.innerHTML : '<i class="fas fa-unlock-alt"></i> UNLOCK';
+            if (btn) {
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> AUTHENTICATING...';
+                btn.disabled = true;
+            }
+
+            let success = false;
+            let authenticatedUser = 'Administrator';
+            let sessionToken = '';
+            let errorMessage = 'Invalid Username or Password.';
+
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+                const res = await fetch(`${API_BASE_URL}/api/admin/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: u, password: p }),
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+
+                const data = await res.json().catch(() => ({}));
+
+                if (res.ok && data.success) {
+                    success = true;
+                    authenticatedUser = data.user;
+                    sessionToken = data.token;
+                } else {
+                    if (data.error) {
+                        errorMessage = data.error;
+                    } else if (res.status === 429) {
+                        errorMessage = 'Too many login attempts. Please wait a few minutes before trying again.';
+                    } else if (res.status) {
+                        errorMessage = `HTTP ${res.status}: Failed to authenticate with server.`;
+                    }
+                }
+            } catch (e) {
+                console.warn("Backend authentication request failed:", e);
+                if (e.name === 'AbortError') {
+                    errorMessage = "Request timed out. Backend server took too long to respond.";
+                } else {
+                    errorMessage = "Cannot connect to backend server. Ensure backend server is running.";
+                }
+            } finally {
+                if (btn && !success) {
+                    btn.innerHTML = originalHtml;
+                    btn.disabled = false;
+                }
+            }
+
+            if (success) {
+                inMemoryAdminToken = sessionToken;
+                inMemoryAdminUser = authenticatedUser;
+                if (passEl) passEl.value = '';
+
+                if (feedbackEl) {
+                    feedbackEl.style.display = 'block';
+                    feedbackEl.style.color = 'var(--doom-green)';
+                    feedbackEl.innerText = '✓ ACCESS GRANTED: WELCOME ' + authenticatedUser.toUpperCase();
+                }
+
+                document.body.classList.add('admin-authenticated');
+                const authRoot = document.getElementById('admin-authenticated-root');
+                if (authRoot) {
+                    authRoot.style.removeProperty('display');
+                }
+
+                const overlay = document.getElementById('login-overlay');
+                if (overlay) {
+                    overlay.style.setProperty('display', 'none', 'important');
+                }
+
+                resetInactivityTimer();
+
+                if (authenticatedUser === 'Administrator') {
+                    const statsCont = document.getElementById('admin-stats-container');
+                    if (statsCont) statsCont.style.display = 'none';
+                    const ctrlCont = document.getElementById('admin-controls-container');
+                    if (ctrlCont) ctrlCont.style.display = 'none';
+                    const tblCont = document.getElementById('admin-table-container');
+                    if (tblCont) tblCont.style.display = 'none';
+                    const coordSec = document.getElementById('coordinators');
+                    if (coordSec) coordSec.style.display = 'none';
+
+                    const heroTitle = document.getElementById('admin-hero-title');
+                    if (heroTitle) heroTitle.innerText = '>_ HIGH COMMAND AUDIT & SURVEILLANCE CONSOLE';
+                    const heroDesc = document.getElementById('admin-hero-desc');
+                    if (heroDesc) heroDesc.innerText = 'Exclusive Real-time Activity Logs: Operative Access, Logins, and Old ➔ New Data Modifications';
+                    const heroBadge = document.getElementById('admin-hero-badge');
+                    if (heroBadge) heroBadge.innerHTML = '<span class="pulse-dot"></span> [ HIGH COMMAND EXCLUSIVE • AUDIT LOG SYSTEM ]';
+
+                    const actDash = document.getElementById('administrator-activity-dashboard');
+                    if (actDash) actDash.style.display = 'block';
+
+                    if (window.adminDataInterval) {
+                        clearInterval(window.adminDataInterval);
+                        window.adminDataInterval = null;
+                    }
+
+                    loadAdminActivityLogs();
+                    if (window.adminActivityInterval) clearInterval(window.adminActivityInterval);
+                    window.adminActivityInterval = setInterval(loadAdminActivityLogs, 3000);
+                } else {
+                    const statsCont = document.getElementById('admin-stats-container');
+                    if (statsCont) statsCont.style.display = 'grid';
+                    const ctrlCont = document.getElementById('admin-controls-container');
+                    if (ctrlCont) ctrlCont.style.display = 'block';
+                    const tblCont = document.getElementById('admin-table-container');
+                    if (tblCont) tblCont.style.display = 'block';
+                    const coordSec = document.getElementById('coordinators');
+                    if (coordSec) coordSec.style.display = 'block';
+
+                    const heroTitle = document.getElementById('admin-hero-title');
+                    if (heroTitle) heroTitle.innerText = '>_ DOOMSDAY COMMAND CONSOLE';
+                    const heroDesc = document.getElementById('admin-hero-desc');
+                    if (heroDesc) heroDesc.innerText = 'Central Administrative Verification, Strike Team Auditing & Roster Management System';
+                    const heroBadge = document.getElementById('admin-hero-badge');
+                    if (heroBadge) heroBadge.innerHTML = '<span class="pulse-dot"></span> [ LATVERIAN PROTOCOL • HIGH COMMAND OVERWATCH ]';
+
+                    const actDash = document.getElementById('administrator-activity-dashboard');
+                    if (actDash) actDash.style.display = 'none';
+
+                    if (window.adminActivityInterval) {
+                        clearInterval(window.adminActivityInterval);
+                        window.adminActivityInterval = null;
+                    }
+
+                    const logBtn = document.getElementById('activity-log-btn');
+                    if (logBtn) logBtn.style.display = 'none';
+
+                    const formatBtn = document.getElementById('format-btn');
+                    if (formatBtn) formatBtn.style.display = 'inline-flex';
+
+                    loadData();
+
+                    if (!window.adminDataInterval) {
+                        window.adminDataInterval = setInterval(loadData, 6000);
+                    }
+                }
+
+                showCustomAlert('ACCESS GRANTED: WELCOME OPERATIVE ' + authenticatedUser.toUpperCase());
+            } else {
+                if (feedbackEl) {
+                    feedbackEl.style.display = 'block';
+                    feedbackEl.style.color = 'var(--deep-magenta)';
+                    feedbackEl.innerText = errorMessage;
+                }
+                showCustomAlert('ACCESS DENIED: ' + errorMessage);
+                if (passEl) passEl.value = '';
+            }
+        }
+        window.checkAdmin = checkAdmin;
+
+        function bindAdminLoginEvents() {
+            const form = document.getElementById('admin-login-form');
+            const btn = document.getElementById('admin-login-btn') || document.querySelector('.login-submit-btn');
+            const logoutBtn = document.getElementById('top-nav-logout-btn');
+            if (form && !form.dataset.bound) {
+                form.dataset.bound = "true";
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    checkAdmin();
+                });
+            }
+            if (btn && !btn.dataset.bound) {
+                btn.dataset.bound = "true";
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    checkAdmin();
+                });
+            }
+            if (logoutBtn && !logoutBtn.dataset.bound) {
+                logoutBtn.dataset.bound = "true";
+                logoutBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    logoutAdmin();
+                });
+            }
+        }
+        bindAdminLoginEvents();
+
+        function handleLoginKey(event) {
+            if (event.key === 'Enter') {
+                checkAdmin();
+            }
+        }
+
+        function logoutAdmin() {
+            try {
+                const tokenToLogout = inMemoryAdminToken;
+                const userToLogout = inMemoryAdminUser;
+                if (tokenToLogout || userToLogout) {
+                    fetch(`${API_BASE_URL}/api/admin/logout`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            ...(tokenToLogout ? { 'Authorization': `Bearer ${tokenToLogout}` } : {})
+                        },
+                        body: JSON.stringify({ username: userToLogout || 'Admin' }),
+                        keepalive: true
+                    }).catch(() => {});
+                }
+
+                inMemoryAdminToken = null;
+                inMemoryAdminUser = null;
+                if (inactivityTimer) clearTimeout(inactivityTimer);
+                if (window.adminDataInterval) {
+                    clearInterval(window.adminDataInterval);
+                    window.adminDataInterval = null;
+                }
+                if (window.adminActivityInterval) {
+                    clearInterval(window.adminActivityInterval);
+                    window.adminActivityInterval = null;
+                }
+
+                document.body.classList.remove('admin-authenticated');
+                const authRoot = document.getElementById('admin-authenticated-root');
+                if (authRoot) authRoot.style.setProperty('display', 'none', 'important');
+
+                const statsCont = document.getElementById('admin-stats-container');
+                if (statsCont) statsCont.style.display = 'grid';
+                const ctrlCont = document.getElementById('admin-controls-container');
+                if (ctrlCont) ctrlCont.style.display = 'block';
+                const tblCont = document.getElementById('admin-table-container');
+                if (tblCont) tblCont.style.display = 'block';
+                const coordSec = document.getElementById('coordinators');
+                if (coordSec) coordSec.style.display = 'block';
+                const actDash = document.getElementById('administrator-activity-dashboard');
+                if (actDash) actDash.style.display = 'none';
+
+                const heroTitle = document.getElementById('admin-hero-title');
+                if (heroTitle) heroTitle.innerText = '>_ DOOMSDAY COMMAND CONSOLE';
+                const heroDesc = document.getElementById('admin-hero-desc');
+                if (heroDesc) heroDesc.innerText = 'Central Administrative Verification, Strike Team Auditing & Roster Management System';
+                const heroBadge = document.getElementById('admin-hero-badge');
+                if (heroBadge) heroBadge.innerHTML = '<span class="pulse-dot"></span> [ LATVERIAN PROTOCOL • HIGH COMMAND OVERWATCH ]';
+
+                const tbody = document.getElementById('teams-table-body');
+                if (tbody) tbody.innerHTML = '';
+                const userIn = document.getElementById('admin-user');
+                const passIn = document.getElementById('admin-pass');
+                if (userIn) userIn.value = '';
+                if (passIn) passIn.value = '';
+                const overlay = document.getElementById('login-overlay');
+                if (overlay) {
+                    overlay.style.setProperty('display', 'flex', 'important');
+                }
+                showCustomAlert('LOGGED OUT: Admin session terminated successfully.');
+            } catch (err) {
+                console.error("Logout error:", err);
+                const overlay = document.getElementById('login-overlay');
+                if (overlay) overlay.style.setProperty('display', 'flex', 'important');
+            }
+        }
+        window.logoutAdmin = logoutAdmin;
+
+        
+        function renderTable(data) {
+            const tbody = document.querySelector('#teams-table tbody');
+            tbody.innerHTML = '';
+
+            
+            if (window.teamsData) {
+                const total = window.teamsData.length;
+                const verified = window.teamsData.filter(t => parseInt(t.payment_verified, 10) === 1).length;
+                const standby = window.teamsData.filter(t => parseInt(t.payment_verified, 10) === 0).length;
+                const pending = window.teamsData.filter(t => parseInt(t.payment_verified, 10) !== 1 && parseInt(t.payment_verified, 10) !== -1 && (!t.transaction_id && (!t.payment_proof || t.payment_proof === 'NOT_PROVIDED'))).length;
+
+                document.getElementById('stat-total').innerText = total;
+                document.getElementById('stat-verified').innerText = verified;
+                document.getElementById('stat-standby').innerText = standby;
+                document.getElementById('stat-pending').innerText = pending;
+            }
+
+            if (!data || data.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="10" style="text-align: center; padding: 45px 20px;">
+                            <div style="font-family: var(--font-mono); color: var(--text-muted); font-size: 1.05rem;">
+                                <i class="fas fa-search-minus text-gold" style="font-size: 2.2rem; margin-bottom: 12px; display: block;"></i>
+                                NO STRIKE TEAMS MATCH CURRENT FILTER OR SEARCH QUERY
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            data.forEach(t => {
+                const leader = t.members.find(m => m.role === 'LEADER') || t.members[0];
+                const waLink = leader && leader.whatsapp ? `<a href="https://wa.me/${leader.whatsapp}" target="_blank" class="wa-link"><i class="fab fa-whatsapp"></i> WA</a>` : '';
+
+                let proofHtml = '<span style="color: var(--text-muted); font-family: var(--font-mono); font-size: 0.85rem;">No File</span>';
+                if ((t.payment_proof && t.payment_proof !== 'NOT_PROVIDED') || t.payment_proof_data) {
+                    proofHtml = `<button onclick="openVerifyModal('${t.team_id}')" style="background:none; border:none; color: var(--doom-green); font-family: var(--font-mono); font-weight: bold; cursor: pointer; text-decoration: none;"><i class="fas fa-eye"></i> VIEW</button>`;
+                } else if (t.transaction_id) {
+                    proofHtml = `<span style="color: var(--doom-gold); font-family: var(--font-mono); font-size: 0.85rem;"><i class="fas fa-receipt"></i> UTR Recorded</span>`;
+                }
+
+                let membersHtml = '';
+                t.members.forEach((m) => {
+                    const isLeader = m.role === 'LEADER';
+                    membersHtml += `
+                        <div class="member-row-card">
+                            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px;">
+                                <strong style="color: #ffffff;">${m.name}</strong> 
+                                <span class="member-role-badge ${isLeader ? 'leader' : ''}">${m.role || 'MEMBER'}</span>
+                            </div>
+                            <div style="color: var(--text-muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 3px; margin-top: 4px;">
+                                <div style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
+                                    <i class="fas fa-phone-alt" style="font-size:0.75rem; flex-shrink: 0; width: 14px; text-align: center;"></i> 
+                                    <span>${m.phone || 'N/A'}</span>
+                                </div>
+                                <div style="display: inline-flex; align-items: center; gap: 6px; color: var(--electric-blue); white-space: nowrap;">
+                                    <i class="fas fa-envelope" style="font-size:0.75rem; flex-shrink: 0; width: 14px; text-align: center; color: var(--text-muted);"></i> 
+                                    <span style="color: var(--electric-blue); white-space: nowrap;">${m.email || 'N/A'}</span>
+                                </div>
+                                <div style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
+                                    <i class="fas fa-university" style="font-size:0.75rem; flex-shrink: 0; width: 14px; text-align: center;"></i> 
+                                    <span>${m.college || 'N/A'} (${m.district || 'N/A'})</span>
+                                </div>
+                            </div>
+                        </div>`;
+                });
+
+                
+                const verifiedStatus = parseInt(t.payment_verified, 10);
+                let checkBtnHtml = '';
+                if (!isNaN(verifiedStatus) && verifiedStatus === 1) {
+                    checkBtnHtml = `<span style="color: var(--doom-green); font-weight: bold; font-family: var(--font-mono); font-size: 0.85rem;"><i class="fas fa-check-circle"></i> VERIFIED</span><br>
+                                    <div style="display:flex; gap:4px; margin-top:6px; flex-wrap:wrap; justify-content:center;">
+                                        <button onclick="downloadODLetter('${t.team_id}')" class="action-btn-hud action-btn-green" style="padding: 4px 8px; font-size: 0.75rem;"><i class="fas fa-file-pdf"></i> OD PDF</button>
+                                        <button onclick="resendPaymentVerification('${t.team_id}')" class="action-btn-hud action-btn-cyan" style="padding: 4px 8px; font-size: 0.75rem;"><i class="fas fa-paper-plane"></i> RESEND</button>
+                                    </div>`;
+                } else if (verifiedStatus === -1) {
+                    checkBtnHtml = `<span style="color: var(--deep-magenta); font-weight: bold; font-family: var(--font-mono); font-size: 0.85rem;"><i class="fas fa-exclamation-triangle"></i> WRONG DETAILS</span><br>
+                                     <button onclick="performRestore('${t.team_id}')" class="action-btn-hud action-btn-cyan" style="padding: 4px 8px; font-size: 0.75rem; margin-top: 6px;">RESTORE</button>`;
+                } else {
+                    checkBtnHtml = `<button onclick="openVerifyModal('${t.team_id}')" class="action-btn-hud action-btn-green" style="padding: 6px 12px; font-size: 0.8rem;">VERIFY</button>`;
+                }
+
+                
+                const evStr = t.event || 'N/A';
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-family: var(--font-mono); font-weight: bold; color: var(--doom-green);">${t.team_id}</td>
+                    <td style="font-weight: bold; color: #ffffff;">${t.name}</td>
+                    <td style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--doom-gold);">${evStr}</td>
+                    <td style="font-family: var(--font-mono); font-size: 0.85rem;">${t.transaction_id || '<span style="color: var(--text-muted);">PENDING</span>'}</td>
+                    <td>${proofHtml}</td>
+                    <td>
+                        <strong style="color: #fff;">${leader ? leader.name : 'N/A'}</strong><br>
+                        <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted);">${leader ? leader.phone : ''}</span><br>
+                        ${waLink}
+                    </td>
+                    <td>${membersHtml}</td>
+                    <td style="text-align:center;">${checkBtnHtml}</td>
+                    <td><button onclick="openEditModal('${t.team_id}')" class="action-btn-hud action-btn-cyan" style="padding: 5px 10px; font-size:0.8rem;">EDIT</button></td>
+                    <td><button onclick="deleteTeam('${t.team_id}')" class="action-btn-hud action-btn-magenta" style="padding: 5px 10px; font-size:0.8rem;">DELETE</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        
+        function applyFilters() {
+            if (!window.teamsData) return;
+            let filtered = [...window.teamsData];
+
+            
+            if (window.currentStatusFilter === 'READY') {
+                filtered = filtered.filter(t => parseInt(t.payment_verified, 10) === 1);
+            } else if (window.currentStatusFilter === 'STANDBY') {
+                filtered = filtered.filter(t => parseInt(t.payment_verified, 10) === 0);
+            } else if (window.currentStatusFilter === 'PENDING') {
+                filtered = filtered.filter(t => parseInt(t.payment_verified, 10) !== 1 && parseInt(t.payment_verified, 10) !== -1 && (!t.transaction_id && (!t.payment_proof || t.payment_proof === 'NOT_PROVIDED')));
+            } else if (window.currentStatusFilter === 'UNTRACKED') {
+                filtered = filtered.filter(t => parseInt(t.payment_verified, 10) === -1);
+            }
+
+            
+            if (window.currentEventFilter !== 'ALL') {
+                const evKey = window.currentEventFilter.toLowerCase();
+                if (evKey === 'ctf') {
+                    filtered = filtered.filter(t => t.event && t.event.toLowerCase().includes('ctf'));
+                } else if (evKey === 'workshop') {
+                    filtered = filtered.filter(t => t.event && t.event.toLowerCase().includes('workshop'));
+                } else if (evKey === 'network_defense') {
+                    filtered = filtered.filter(t => t.event && t.event.toLowerCase().includes('network'));
+                } else if (evKey === 'digital_forensics') {
+                    filtered = filtered.filter(t => t.event && t.event.toLowerCase().includes('digital'));
+                } else if (evKey === 'paper_presentation') {
+                    filtered = filtered.filter(t => t.event && t.event.toLowerCase().includes('paper'));
+                } else if (evKey === 'other') {
+                    filtered = filtered.filter(t => {
+                        if (!t.event) return false;
+                        const ev = t.event.toLowerCase();
+                        return ev.includes('paper') || ev.includes('network') || ev.includes('digital') || ev.includes('_');
+                    });
+                }
+            }
+
+            
+            const query = document.getElementById('admin-search-input').value.toLowerCase().trim();
+            if (query) {
+                filtered = filtered.filter(t => {
+                    if (t.team_id && t.team_id.toLowerCase().includes(query)) return true;
+                    if (t.name && t.name.toLowerCase().includes(query)) return true;
+                    if (t.members) {
+                        for (let m of t.members) {
+                            if (m.name && m.name.toLowerCase().includes(query)) return true;
+                        }
+                    }
+                    return false;
+                });
+            }
+
+            renderTable(filtered);
+        }
+
+        window.filterStatus = function (status, btnEl) {
+            window.currentStatusFilter = status;
+            if (btnEl) {
+                document.querySelectorAll('#filter-st-all, #filter-st-ready, #filter-st-standby, #filter-st-pending, #filter-st-untracked')
+                    .forEach(b => b.classList.remove('active', 'active-gold', 'active-cyan', 'active-purple', 'active-red'));
+                btnEl.classList.add('active-gold');
+            }
+            applyFilters();
+        };
+
+        window.filterEvent = function (eventType, btnEl) {
+            window.currentEventFilter = eventType;
+            if (btnEl) {
+                document.querySelectorAll('#filter-ev-all, #filter-ev-ctf, #filter-ev-workshop, #filter-ev-defense, #filter-ev-forensics, #filter-ev-paper, #filter-ev-other')
+                    .forEach(b => b.classList.remove('active'));
+                btnEl.classList.add('active');
+            }
+            applyFilters();
+        };
+
+        window.performSearch = function () {
+            applyFilters();
+        };
+
+        async function loadData() {
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/data`);
+                window.teamsData = await res.json();
+            } catch (e) {
+                console.warn("Error loading data from server:", e);
+                if (!window.teamsData) window.teamsData = [];
+            }
+            applyFilters();
+        }
+
+        
+        function openVerifyModal(teamId) {
+            const team = window.teamsData.find(t => t.team_id === teamId);
+            if (!team) return;
+
+            let proofUrl = null;
+            if (team.payment_proof_data) {
+                proofUrl = team.payment_proof_data;
+            } else if (team.payment_proof && team.payment_proof !== 'NOT_PROVIDED') {
+                const tokenParam = inMemoryAdminToken ? `?token=${encodeURIComponent(inMemoryAdminToken)}` : '';
+                if (team.payment_proof.startsWith('data:')) {
+                    proofUrl = team.payment_proof;
+                } else if (team.payment_proof.startsWith('/uploads/')) {
+                    proofUrl = `${API_BASE_URL}${team.payment_proof}${tokenParam}`;
+                } else if (team.payment_proof.startsWith('/')) {
+                    proofUrl = `${API_BASE_URL}${team.payment_proof}${tokenParam}`;
+                } else {
+                    proofUrl = `${API_BASE_URL}/uploads/${team.payment_proof}${tokenParam}`;
+                }
+            }
+
+            document.getElementById('verify-team-id').innerText = team.team_id;
+            document.getElementById('verify-utr').innerText = team.transaction_id || "NOT PROVIDED";
+
+            const imgContainer = document.getElementById('verify-img-container');
+            imgContainer.innerHTML = '';
+            if (proofUrl) {
+                const img = document.createElement('img');
+                img.src = proofUrl;
+                img.style.maxWidth = "100%";
+                img.style.maxHeight = "420px";
+                img.style.objectFit = "contain";
+                img.style.display = "block";
+                img.style.margin = "0 auto";
+                img.style.borderRadius = "6px";
+                img.style.border = "1.5px solid var(--doom-green)";
+                img.onerror = () => {
+                    imgContainer.innerHTML = `<span style="color:var(--deep-magenta); font-family:var(--font-mono); font-weight:bold;"><i class="fas fa-exclamation-triangle"></i> FILE EXPIRED / NOT FOUND ON DISK</span>`;
+                };
+                imgContainer.appendChild(img);
+            } else {
+                imgContainer.innerHTML = `<span style="color:var(--deep-magenta); font-family:var(--font-mono); font-weight:bold;">NO PAYMENT PROOF UPLOADED YET</span>`;
+            }
+
+            document.getElementById('verify-modal').style.display = 'flex';
+            document.getElementById('do-verify-btn').onclick = () => performVerification(team.team_id);
+            document.getElementById('do-reject-btn').onclick = () => performReject(team.team_id);
+        }
+
+        function closeVerifyModal() {
+            document.getElementById('verify-modal').style.display = 'none';
+        }
+
+        
+        
+        
+        let rawActivityLogs = [];
+        let currentActivityLogFilter = 'ALL';
+
+        async function loadAdminActivityLogs() {
+            const stream = document.getElementById('admin-activity-log-stream');
+            const token = inMemoryAdminToken;
+            if (!token) return;
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/activity-log`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.log) {
+                        const lines = data.log.split('\n').map(l => l.trim()).filter(Boolean);
+                        rawActivityLogs = lines;
+                        renderActivityLogFeed();
+                        return;
+                    }
+                } else if (res.status === 403) {
+                    if (stream) stream.innerHTML = `<div style="color:var(--deep-magenta); padding:30px; text-align:center; font-family:var(--font-mono);"><i class="fas fa-lock" style="font-size:1.8rem; margin-bottom:10px; display:block;"></i> ACCESS DENIED: High Command Administrator clearance required.</div>`;
+                    return;
+                }
+            } catch (e) {
+                console.warn('Error loading activity logs:', e);
+            }
+
+            if (rawActivityLogs.length === 0 && stream) {
+                const now = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true });
+                rawActivityLogs = [`[${now} IST] ADMIN LOGIN: Operative "${inMemoryAdminUser || 'Administrator'}" logged into Admin Console`];
+                renderActivityLogFeed();
+            }
+        }
+
+        window.filterActivityLogs = function(category, btnEl) {
+            currentActivityLogFilter = category;
+            const buttons = document.querySelectorAll('.filter-pills .filter-btn');
+            buttons.forEach(b => b.classList.remove('active', 'active-gold', 'active-cyan'));
+            if (btnEl) btnEl.classList.add('active');
+            renderActivityLogFeed();
+        };
+
+        function renderActivityLogFeed() {
+            const stream = document.getElementById('admin-activity-log-stream');
+            const counter = document.getElementById('admin-log-total-count');
+            const searchInput = document.getElementById('admin-log-search-input');
+            const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+            if (!stream) return;
+
+            let filtered = [...rawActivityLogs];
+
+            
+            if (currentActivityLogFilter === 'LOGIN') {
+                filtered = filtered.filter(l => l.includes('LOGIN') || l.includes('LOGOUT'));
+            } else if (currentActivityLogFilter === 'OTP') {
+                filtered = filtered.filter(l => l.includes('OTP') || l.includes('EMAIL') || l.includes('DISPATCH'));
+            } else if (currentActivityLogFilter === 'REGISTRATION') {
+                filtered = filtered.filter(l => l.includes('REGISTRATION'));
+            } else if (currentActivityLogFilter === 'MODIFIED') {
+                filtered = filtered.filter(l => l.includes('DATA MODIFIED') || l.includes('MODIFY TEAM'));
+            } else if (currentActivityLogFilter === 'STATUS') {
+                filtered = filtered.filter(l => l.includes('STATUS MODIFIED') || l.includes('PAYMENT VERIFIED') || l.includes('REJECT PAYMENT') || l.includes('RESTORE PAYMENT'));
+            } else if (currentActivityLogFilter === 'ACCESS') {
+                filtered = filtered.filter(l => l.includes('DATA ACCESS') || l.includes('DOWNLOAD OD PDF'));
+            } else if (currentActivityLogFilter === 'ATTENDANCE') {
+                filtered = filtered.filter(l => l.includes('ATTENDANCE'));
+            } else if (currentActivityLogFilter === 'DELETE') {
+                filtered = filtered.filter(l => l.includes('DATA DELETED') || l.includes('DELETE TEAM') || l.includes('DELETE'));
+            }
+
+            
+            if (query) {
+                filtered = filtered.filter(l => l.toLowerCase().includes(query));
+            }
+
+            if (counter) counter.innerText = `TOTAL LOGS: ${filtered.length}`;
+
+            if (filtered.length === 0) {
+                stream.innerHTML = `
+                    <div style="text-align: center; color: var(--text-muted); padding: 40px 10px;">
+                        <i class="fas fa-search-minus text-gold" style="font-size: 2rem; margin-bottom: 12px; display: block;"></i>
+                        NO ACTIVITY LOGS MATCH CURRENT FILTER OR QUERY
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(line => {
+                
+                const match = line.match(/^\[(.*?)\]\s*([^:]+):\s*(.*)$/);
+                let timeStr = '';
+                let action = 'LOG';
+                let details = line;
+
+                if (match) {
+                    timeStr = match[1];
+                    action = match[2].trim();
+                    details = match[3].trim();
+                }
+
+                
+                let badgeStyle = 'border:1px solid #00d2ff; color:#00d2ff; background:rgba(0,210,255,0.1);';
+                let actionIcon = '<i class="fas fa-terminal"></i>';
+
+                if (action.includes('ATTENDANCE')) {
+                    badgeStyle = 'border:1px solid #b84dff; color:#b84dff; background:rgba(184,77,255,0.18);';
+                    if (action.includes('LOGOUT')) actionIcon = '<i class="fas fa-sign-out-alt"></i>';
+                    else if (action.includes('LOGIN')) actionIcon = '<i class="fas fa-sign-in-alt"></i>';
+                    else actionIcon = '<i class="fas fa-clipboard-check"></i>';
+                } else if (action.includes('OTP DISPATCHED') || action.includes('SEND OTP')) {
+                    badgeStyle = 'border:1px solid #00ff66; color:#00ff66; background:rgba(0,255,102,0.18); box-shadow:0 0 10px rgba(0,255,102,0.25);';
+                    actionIcon = '<i class="fas fa-paper-plane"></i>';
+                } else if (action.includes('OTP VERIFIED')) {
+                    badgeStyle = 'border:1px solid #00ffff; color:#00ffff; background:rgba(0,255,255,0.18); box-shadow:0 0 10px rgba(0,255,255,0.25);';
+                    actionIcon = '<i class="fas fa-check-circle"></i>';
+                } else if (action.includes('OTP FAILED') || action.includes('OTP DISPATCH FAILED')) {
+                    badgeStyle = 'border:1px solid #ff3366; color:#ff3366; background:rgba(255,51,102,0.18); box-shadow:0 0 10px rgba(255,51,102,0.25);';
+                    actionIcon = '<i class="fas fa-exclamation-triangle"></i>';
+                } else if (action.includes('EMAIL DISPATCHED') || action.includes('RESEND CONFIRMATION')) {
+                    badgeStyle = 'border:1px solid #00d2ff; color:#00d2ff; background:rgba(0,210,255,0.18);';
+                    actionIcon = '<i class="fas fa-envelope-open-text"></i>';
+                } else if (action.includes('REGISTRATION')) {
+                    badgeStyle = 'border:1px solid #ffd700; color:#ffd700; background:rgba(255,215,0,0.18); box-shadow:0 0 10px rgba(255,215,0,0.25);';
+                    actionIcon = '<i class="fas fa-id-card"></i>';
+                } else if (action.includes('LOGOUT')) {
+                    badgeStyle = 'border:1px solid #ff9900; color:#ff9900; background:rgba(255,153,0,0.18);';
+                    actionIcon = '<i class="fas fa-sign-out-alt"></i>';
+                } else if (action.includes('LOGIN FAILED')) {
+                    badgeStyle = 'border:1px solid #ff4757; color:#ff4757; background:rgba(255,71,87,0.18);';
+                    actionIcon = '<i class="fas fa-user-times"></i>';
+                } else if (action.includes('LOGIN')) {
+                    badgeStyle = 'border:1px solid #00d2ff; color:#00d2ff; background:rgba(0,210,255,0.15);';
+                    actionIcon = '<i class="fas fa-user-shield"></i>';
+                } else if (action.includes('DATA MODIFIED') || action.includes('MODIFY')) {
+                    badgeStyle = 'border:1px solid #ffaa00; color:#ffaa00; background:rgba(255,170,0,0.18);';
+                    actionIcon = '<i class="fas fa-edit"></i>';
+                } else if (action.includes('STATUS')) {
+                    badgeStyle = 'border:1px solid #00ff66; color:#00ff66; background:rgba(0,255,102,0.15);';
+                    actionIcon = '<i class="fas fa-exchange-alt"></i>';
+                } else if (action.includes('ACCESS')) {
+                    badgeStyle = 'border:1px solid #ffd700; color:#ffd700; background:rgba(255,215,0,0.15);';
+                    actionIcon = '<i class="fas fa-eye"></i>';
+                } else if (action.includes('DELETE')) {
+                    badgeStyle = 'border:1px solid #ff0066; color:#ff0066; background:rgba(255,0,102,0.18);';
+                    actionIcon = '<i class="fas fa-trash-alt"></i>';
+                }
+
+                
+                let safeDetails = details
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+
+                
+                safeDetails = safeDetails.replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, '<span style="color:#00e5ff; font-weight:bold; background:rgba(0,229,255,0.12); padding:2px 7px; border-radius:3px; border:1px solid rgba(0,229,255,0.25);"><i class="fas fa-envelope" style="font-size:0.75rem; margin-right:4px;"></i>$1</span>');
+
+                
+                safeDetails = safeDetails.replace(/Operative &quot;([^&]+)&quot;/g, '<span style="color:var(--doom-gold); font-weight:bold;">Operative "$1"</span>');
+                safeDetails = safeDetails.replace(/Operative "([^"]+)"/g, '<span style="color:var(--doom-gold); font-weight:bold;">Operative "$1"</span>');
+                safeDetails = safeDetails.replace(/\bby ([A-Za-z0-9\s]+?)(?=(\s*\(|$))/g, 'by <span style="color:var(--doom-gold); font-weight:bold;">$1</span>');
+
+                
+                safeDetails = safeDetails.replace(/Team ID:\s*([A-Za-z0-9-]+)/g, 'Team ID: <span style="color:var(--neon-cyan); font-weight:bold; background:rgba(0,210,255,0.12); padding:2px 7px; border-radius:3px;">$1</span>');
+                safeDetails = safeDetails.replace(/\[([A-Za-z0-9-]+)\]/g, '<span style="color:var(--neon-cyan); font-weight:bold; background:rgba(0,210,255,0.12); padding:2px 7px; border-radius:3px;">[$1]</span>');
+
+                
+                safeDetails = safeDetails.replace(/\(Leader:\s*([^)]+)\)/g, '(<span style="color:var(--doom-gold); font-weight:bold;">Leader: $1</span>)');
+
+                
+                safeDetails = safeDetails.replace(/"([^"]+)"\s*➔\s*"([^"]+)"/g, '<span style="color:#ff6b6b; text-decoration:line-through; font-style:italic; padding:1px 4px; background:rgba(255,107,107,0.1); border-radius:3px;">"$1"</span> <span style="color:var(--doom-gold); font-weight:bold; font-size:1.15em;">➔</span> <span style="color:var(--doom-green); font-weight:bold; padding:1px 4px; background:rgba(0,255,102,0.1); border-radius:3px;">"$2"</span>');
+                safeDetails = safeDetails.replace(/&quot;([^&]+)&quot;\s*➔\s*&quot;([^&]+)&quot;/g, '<span style="color:#ff6b6b; text-decoration:line-through; font-style:italic; padding:1px 4px; background:rgba(255,107,107,0.1); border-radius:3px;">"$1"</span> <span style="color:var(--doom-gold); font-weight:bold; font-size:1.15em;">➔</span> <span style="color:var(--doom-green); font-weight:bold; padding:1px 4px; background:rgba(0,255,102,0.1); border-radius:3px;">"$2"</span>');
+
+                
+                safeDetails = safeDetails.replace(/dispatched and sent successfully/gi, '<span style="color:#00ff66; font-weight:bold;"><i class="fas fa-check-circle" style="font-size:0.75rem; margin-right:3px;"></i>dispatched and sent successfully</span>');
+                safeDetails = safeDetails.replace(/successfully verified/gi, '<span style="color:#00ff66; font-weight:bold;"><i class="fas fa-check-circle" style="font-size:0.75rem; margin-right:3px;"></i>successfully verified</span>');
+                safeDetails = safeDetails.replace(/logged into Admin Console/gi, '<span style="color:#00d2ff; font-weight:bold;"><i class="fas fa-shield-alt" style="font-size:0.75rem; margin-right:3px;"></i>logged into Admin Console</span>');
+
+                html += `
+                    <div style="display:flex; align-items:flex-start; gap:12px; padding:11px 15px; background:rgba(5,12,24,0.7); border:1px solid rgba(255,255,255,0.06); border-radius:6px; transition: background 0.2s;" onmouseover="this.style.background='rgba(0,210,255,0.05)'" onmouseout="this.style.background='rgba(5,12,24,0.7)'">
+                        <div style="white-space:nowrap; color:var(--text-muted); font-size:0.8rem; padding-top:2px; min-width:165px;">
+                            <i class="far fa-clock"></i> ${timeStr || 'LIVE'}
+                        </div>
+                        <div style="white-space:nowrap;">
+                            <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; font-weight:bold; padding:3px 9px; border-radius:4px; ${badgeStyle}">
+                                ${actionIcon} ${action}
+                            </span>
+                        </div>
+                        <div style="flex:1; color:#e2e8f0; word-break:break-word; font-size:0.88rem; line-height:1.5;">
+                            ${safeDetails}
+                        </div>
+                    </div>
+                `;
+            });
+
+            stream.innerHTML = html;
+        }
+
+        function exportActivityLogText() {
+            if (rawActivityLogs.length === 0) {
+                showCustomAlert("No logs available to export.");
+                return;
+            }
+            const dateStr = new Date().toISOString().slice(0, 10);
+            const content = `==========================================================\n` +
+                            `XPLOITX 2.0 BETA - HIGH COMMAND AUDIT & ACTIVITY LOG\n` +
+                            `Export Date: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST\n` +
+                            `Total Entries: ${rawActivityLogs.length}\n` +
+                            `==========================================================\n\n` +
+                            rawActivityLogs.join('\n');
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `XploitX_HighCommand_ActivityLog_${dateStr}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+
+
+        async function openLogModal() {
+            const modal = document.getElementById('log-modal');
+            if (modal) modal.style.display = 'flex';
+            await fetchActivityLogs();
+        }
+
+        async function fetchActivityLogs() {
+            const content = document.getElementById('log-content');
+            if (!content) return;
+            content.innerText = "Connecting to server activity log stream...";
+            const token = inMemoryAdminToken;
+            const currentUser = inMemoryAdminUser || 'Administrator';
+            
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/activity-log`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.log && data.log.trim().length > 0) {
+                        content.innerText = data.log;
+                        return;
+                    }
+                }
+            } catch (e) {}
+
+            const now = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true });
+            content.innerText = `[${now} IST] ADMIN LOGIN: Operative "${currentUser}" logged into Admin Console`;
+        }
+
+        function closeLogModal() {
+            const modal = document.getElementById('log-modal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function performVerification(teamId) {
+            showCustomConfirm(
+                "Are you sure you want to VERIFY payment?\nThis will CONFIRM registration and automatically send the OD Letter PDF and QR Code email.",
+                async () => {
+                    const btn = document.getElementById('do-verify-btn');
+                    let orig = "VERIFY & MAIL";
+                    if (btn) {
+                        orig = btn.innerHTML;
+                        btn.innerHTML = "VERIFYING...";
+                        btn.disabled = true;
+                    }
+
+                    try {
+                        const res = await fetch(`${API_BASE_URL}/api/admin/verify_payment`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ teamId })
+                        });
+                        const data = await res.json();
+
+                        if (data.success) {
+                            showCustomAlert(data.message || "Team verified and OD letter sent successfully.");
+                            closeVerifyModal();
+                            loadData();
+                        } else {
+                            showCustomAlert("ERROR: " + data.error);
+                        }
+                    } catch (e) {
+                        showCustomAlert("Network Error");
+                    } finally {
+                        if (btn) {
+                            btn.innerHTML = orig;
+                            btn.disabled = false;
+                        }
+                    }
+                },
+                "CONFIRM & SEND"
+            );
+        }
+
+        function downloadODLetter(teamId) {
+            const token = inMemoryAdminToken;
+            const url = `${API_BASE_URL}/api/admin/od_letter/${teamId}`;
+
+            fetch(url, {
+                headers: {
+                    'Authorization': token ? 'Bearer ' + token : ''
+                }
+            })
+            .then(res => {
+                if (!res.ok) throw new Error("Failed to generate OD letter");
+                return res.blob();
+            })
+            .then(blob => {
+                const link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = `${teamId}_OD_Letter.pdf`;
+                link.click();
+                window.URL.revokeObjectURL(link.href);
+            })
+            .catch(err => {
+                showCustomAlert("Error downloading OD Letter: " + err.message);
+            });
+        }
+
+        function resendPaymentVerification(teamId) {
+            showCustomConfirm(
+                "Are you sure you want to RESEND the registration confirmation email with the OD letter PDF and QR code?",
+                async () => {
+                    try {
+                        const res = await fetch(`${API_BASE_URL}/api/admin/verify_payment`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ teamId })
+                        });
+                        const data = await res.json();
+
+                        if (data.success) {
+                            showCustomAlert(data.message || "Team verified and OD letter sent successfully.");
+                            loadData();
+                        } else {
+                            showCustomAlert("ERROR: " + data.error);
+                        }
+                    } catch (e) {
+                        showCustomAlert("Network Error");
+                    }
+                },
+                "YES, RESEND"
+            );
+        }
+
+        function performReject(teamId) {
+            showCustomConfirm("Are you sure you want to mark this team as WRONG DETAILS / REJECTED?", async () => {
+                const btn = document.getElementById('do-reject-btn');
+                let orig = "";
+                if (btn) {
+                    orig = btn.innerText;
+                    btn.innerText = "PROCESSING...";
+                    btn.disabled = true;
+                }
+
+                try {
+                    const res = await fetch(`${API_BASE_URL}/api/admin/reject_payment`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ teamId })
+                    });
+                    const data = await res.json();
+
+                    if (data.success) {
+                        showCustomAlert("MARKED AS WRONG DETAILS.");
+                        closeVerifyModal();
+                        loadData();
+                    } else {
+                        showCustomAlert("ERROR: " + data.error);
+                    }
+                } catch (e) {
+                    showCustomAlert("Network Error");
+                } finally {
+                    if (btn) {
+                        btn.innerText = orig || "WRONG DETAILS";
+                        btn.disabled = false;
+                    }
+                }
+            }, "YES, REJECT");
+        }
+
+        function performRestore(teamId) {
+            showCustomConfirm("Are you sure you want to RESTORE this team? They will be moved back to active review list.", async () => {
+                try {
+                    const res = await fetch(`${API_BASE_URL}/api/admin/restore_payment`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ teamId })
+                    });
+                    const data = await res.json();
+
+                    if (data.success) {
+                        showCustomAlert("TEAM RESTORED TO ACTIVE LIST.");
+                        loadData();
+                    } else {
+                        showCustomAlert("ERROR: " + data.error);
+                    }
+                } catch (e) {
+                    showCustomAlert("Network Error");
+                }
+            }, "YES, RESTORE");
+        }
+
+        
+        function checkEmailChange(input) {
+            const parent = input.parentElement;
+            const btn = parent.querySelector('.resend-mail-btn');
+            const cleanVal = input.value.trim();
+            if (cleanVal !== input.dataset.orig && cleanVal.length > 5) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        }
+
+        async function triggerResendMail(btn) {
+            const parent = btn.parentElement;
+            const emailInput = parent.querySelector('.edit-m-email');
+            const email = emailInput.value.trim();
+            const gridDiv = parent.parentElement;
+            const nameInput = gridDiv.querySelector('.edit-m-name');
+            const name = nameInput ? nameInput.value.trim() : "Member";
+
+            const teamId = document.getElementById('edit-team-db-id').value;
+            const event = document.getElementById('edit-team-event').value;
+
+            if (!email) return;
+
+            const originalText = "RESEND CONFIRMATION TO NEW EMAIL";
+            btn.innerText = "SENDING...";
+            btn.disabled = true;
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/resend_confirmation`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ teamId, memberName: name, email, event })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    showCustomAlert(`CONFIRMATION EMAIL SENT TO ${email}`);
+                    btn.innerText = "SENT!";
+                    emailInput.dataset.orig = email;
+
+                    setTimeout(() => {
+                        btn.style.display = 'none';
+                        btn.innerText = originalText;
+                        btn.disabled = false;
+                    }, 2000);
+                } else {
+                    showCustomAlert("Error: " + data.error);
+                    btn.innerText = "RETRY";
+                    btn.disabled = false;
+                }
+            } catch (e) {
+                console.error(e);
+                showCustomAlert("Network Error");
+                btn.innerText = "ERROR";
+                btn.disabled = false;
+            }
+        }
+
+        function openEditModal(teamId) {
+            const team = window.teamsData.find(t => t.team_id === teamId);
+            if (!team) return;
+
+            document.getElementById('edit-team-db-id').value = team.team_id;
+            document.getElementById('edit-team-name').value = team.name;
+            document.getElementById('edit-team-event').value = team.event;
+
+            const membersContainer = document.getElementById('edit-members-container');
+            membersContainer.innerHTML = '';
+
+            team.members.forEach((m, idx) => {
+                const div = document.createElement('div');
+                div.style.marginBottom = '16px';
+                div.style.padding = '14px';
+                div.style.background = 'rgba(5, 10, 24, 0.6)';
+                div.style.border = '1px dashed var(--border-subtle)';
+                div.style.borderRadius = '6px';
+                div.innerHTML = `
+                    <div style="font-weight:bold; color:var(--doom-green); margin-bottom:8px; font-family:var(--font-brand); font-size: 0.95rem;">
+                        MEMBER ${idx + 1} (${m.role || 'MEMBER'})
+                    </div>
+                    <div class="edit-grid-layout">
+                        <input type="text" class="edit-m-name" placeholder="Name" value="${m.name || ''}">
+                        <input type="text" class="edit-m-age" placeholder="Age" maxlength="2" oninput="this.value = this.value.replace(/[^0-9]/g, '')" value="${m.age || ''}">
+                        <div style="position:relative;">
+                            <input type="email" class="edit-m-email" placeholder="Email" maxlength="40" value="${m.email || ''}" data-orig="${m.email || ''}" oninput="checkEmailChange(this)">
+                            <button class="resend-mail-btn action-btn-hud action-btn-green" onclick="triggerResendMail(this)" style="display:none; width:100%; margin-top:8px; font-size:0.75rem;">RESEND MAIL</button>
+                        </div>
+                        <input type="text" class="edit-m-phone" placeholder="Phone" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')" value="${m.phone || ''}">
+                        <input type="text" class="edit-m-whatsapp" placeholder="WhatsApp" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')" value="${m.whatsapp || ''}">
+                        <input type="text" class="edit-m-college" placeholder="College" value="${m.college || ''}">
+                        <input type="text" class="edit-m-district" placeholder="District" maxlength="40" value="${m.district || ''}">
+                        <input type="hidden" class="edit-m-role" value="${m.role || 'MEMBER'}">
+                    </div>
+                `;
+                membersContainer.appendChild(div);
+            });
+
+            document.getElementById('edit-modal').style.display = 'flex';
+        }
+
+        function closeEditModal() {
+            document.getElementById('edit-modal').style.display = 'none';
+        }
+
+        function addNewMember() {
+            const membersContainer = document.getElementById('edit-members-container');
+            const eventSelect = document.getElementById('edit-team-event').value;
+
+            let maxLimit = 4;
+            if (eventSelect === 'Workshop' || eventSelect.includes('Workshop')) {
+                maxLimit = 1;
+            }
+
+            if (membersContainer.children.length >= maxLimit) {
+                showCustomAlert("LIMIT REACHED: Maximum " + maxLimit + " member(s) allowed for this event.");
+                return;
+            }
+
+            const idx = membersContainer.children.length;
+            const div = document.createElement('div');
+            div.style.marginBottom = '16px';
+            div.style.padding = '14px';
+            div.style.background = 'rgba(5, 10, 24, 0.6)';
+            div.style.border = '1px dashed var(--border-subtle)';
+            div.style.borderRadius = '6px';
+            div.innerHTML = `
+                <div style="font-weight:bold; color:var(--doom-green); margin-bottom:8px; font-family:var(--font-brand); font-size: 0.95rem;">
+                    MEMBER ${idx + 1} (MEMBER) 
+                    <span style="float:right; color:var(--deep-magenta); cursor:pointer; font-size:0.8rem;" onclick="this.parentElement.parentElement.remove()">REMOVE</span>
+                </div>
+                <div class="edit-grid-layout">
+                    <input type="text" class="edit-m-name" placeholder="Name" value="">
+                    <input type="text" class="edit-m-age" placeholder="Age" maxlength="2" oninput="this.value = this.value.replace(/[^0-9]/g, '')" value="">
+                    <div style="position:relative;">
+                        <input type="email" class="edit-m-email" placeholder="Email" maxlength="40" value="" data-orig="" oninput="checkEmailChange(this)">
+                        <button class="resend-mail-btn action-btn-hud action-btn-green" onclick="triggerResendMail(this)" style="display:none; width:100%; margin-top:8px; font-size:0.75rem;">RESEND MAIL</button>
+                    </div>
+                    <input type="text" class="edit-m-phone" placeholder="Phone" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')" value="">
+                    <input type="text" class="edit-m-whatsapp" placeholder="WhatsApp" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')" value="">
+                    <input type="text" class="edit-m-college" placeholder="College" value="">
+                    <input type="text" class="edit-m-district" placeholder="District" maxlength="40" value="">
+                    <input type="hidden" class="edit-m-role" value="MEMBER">
+                </div>
+            `;
+            membersContainer.appendChild(div);
+        }
+
+        function deleteTeam(teamId) {
+            showCustomConfirm(`ARE YOU SURE YOU WANT TO DELETE TEAM ${teamId}? THIS ACTION CANNOT BE UNDONE.`, () => {
+                performDelete(teamId);
+            });
+        }
+
+        async function performDelete(teamId) {
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/delete_team`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ teamId })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    showCustomAlert("TEAM DELETED SUCCESSFULLY.", () => loadData());
+                } else {
+                    showCustomAlert("ERROR: " + data.error);
+                }
+            } catch (e) {
+                console.error("Delete Network Error:", e);
+                showCustomAlert("NETWORK ERROR: " + e.message);
+            }
+        }
+
+        async function saveEditChanges() {
+            const btn = document.getElementById('save-changes-btn');
+            const originalText = btn ? btn.innerText : "SAVE CHANGES";
+            if (btn) {
+                btn.innerText = "SAVING...";
+                btn.disabled = true;
+            }
+
+            const teamId = document.getElementById('edit-team-db-id').value.trim();
+            const name = document.getElementById('edit-team-name').value.trim();
+            const event = document.getElementById('edit-team-event').value.trim();
+
+            const memberDivs = document.querySelectorAll('#edit-members-container > div');
+            const members = [];
+
+            try {
+                memberDivs.forEach(div => {
+                    const rawAge = (div.querySelector('.edit-m-age').value || '').trim();
+                    const parsedAge = rawAge && !isNaN(parseInt(rawAge, 10)) ? parseInt(rawAge, 10) : '';
+                    members.push({
+                        name: (div.querySelector('.edit-m-name').value || '').trim(),
+                        age: parsedAge,
+                        email: (div.querySelector('.edit-m-email').value || '').trim(),
+                        phone: (div.querySelector('.edit-m-phone').value || '').trim(),
+                        whatsapp: (div.querySelector('.edit-m-whatsapp').value || '').trim(),
+                        college: (div.querySelector('.edit-m-college').value || '').trim(),
+                        district: (div.querySelector('.edit-m-district').value || '').trim(),
+                        role: div.querySelector('.edit-m-role').value
+                    });
+                });
+            } catch (err) {
+                console.error("Error gathering member data:", err);
+                showCustomAlert("Client Error: " + err.message);
+                if (btn) { btn.innerText = originalText; btn.disabled = false; }
+                return;
+            }
+
+            const payload = { teamId, name, event, members };
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/update_team`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    showCustomAlert("Success: Team details updated successfully", () => {
+                        closeEditModal();
+                        loadData();
+                    });
+                } else {
+                    showCustomAlert("ERROR: " + data.error);
+                }
+            } catch (e) {
+                console.error("Save Network Error:", e);
+                showCustomAlert("NETWORK ERROR: " + e.message);
+            } finally {
+                if (btn) {
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                }
+            }
+        }
+
+        
+        function openCSVModal() { document.getElementById('csv-modal').style.display = 'flex'; }
+        function closeCSVModal() { document.getElementById('csv-modal').style.display = 'none'; }
+        function executeCSVDownload(category) { downloadCSV(category); closeCSVModal(); }
+
+        function openPrintModal() { document.getElementById('print-modal').style.display = 'flex'; }
+        function closePrintModal() { document.getElementById('print-modal').style.display = 'none'; }
+        function executePrint(category) {
+            window.filterEvent(category);
+            closePrintModal();
+            setTimeout(() => {
+                window.print();
+                setTimeout(() => { window.filterEvent('ALL'); }, 500);
+            }, 500);
+        }
+
+        function openFormatModal() { document.getElementById('format-modal').style.display = 'flex'; }
+        function closeFormatModal() { document.getElementById('format-modal').style.display = 'none'; }
+
+        function executeFormat(eventCategory) {
+            closeFormatModal();
+            if (!window.teamsData) return;
+
+            let filtered = window.teamsData;
+            if (eventCategory !== 'ALL') {
+                const evKey = eventCategory.toLowerCase();
+                if (evKey === 'ctf') {
+                    filtered = window.teamsData.filter(t => t.event && t.event.toLowerCase().includes('ctf'));
+                } else if (evKey === 'workshop') {
+                    filtered = window.teamsData.filter(t => t.event && t.event.toLowerCase().includes('workshop'));
+                } else if (evKey === 'network_defense') {
+                    filtered = window.teamsData.filter(t => t.event && t.event.toLowerCase().includes('network'));
+                } else if (evKey === 'digital_forensics') {
+                    filtered = window.teamsData.filter(t => t.event && t.event.toLowerCase().includes('digital'));
+                } else if (evKey === 'paper_presentation') {
+                    filtered = window.teamsData.filter(t => t.event && t.event.toLowerCase().includes('paper'));
+                }
+            }
+
+            if (filtered.length === 0) {
+                showCustomAlert("No data available for this category.");
+                return;
+            }
+
+            const printWindow = window.open('', '_blank');
+            let html = `
+            <html><head><title>Format Report - ${eventCategory}</title>
+            <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
+            <style>
+                body { font-family: sans-serif; padding: 20px; }
+                table { width: 100%; border-collapse: collapse; margin-top: 20px; table-layout: fixed; word-wrap: break-word; }
+                th, td { border: 1px solid black; padding: 8px; font-size: 13px; text-align: left; vertical-align: top; word-wrap: break-word; }
+                th { background-color: #f2f2f2; }
+                th:nth-child(1), td:nth-child(1) { width: 4%; }
+                th:nth-child(2), td:nth-child(2) { width: 10%; }
+                th:nth-child(3), td:nth-child(3) { width: 14%; }
+                th:nth-child(4), td:nth-child(4) { width: 20%; }
+                th:nth-child(5), td:nth-child(5) { width: 20%; }
+                th:nth-child(6), td:nth-child(6) { width: 14%; }
+                th:nth-child(7), td:nth-child(7) { width: 10%; }
+                th:nth-child(8), td:nth-child(8) { width: 8%; }
+                h2 { text-align: center; margin-bottom: 20px; }
+                @media print {
+                    @page { size: landscape; margin: 10mm; }
+                    body { padding: 0; }
+                }
+            </style>
+            </head><body>
+            <h2>Team Details of ${eventCategory}</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Team ID</th>
+                        <th>Team Name</th>
+                        <th>Team Members</th>
+                        <th>College Name</th>
+                        <th>Mail ID</th>
+                        <th>Phone Number</th>
+                        <th>Signature</th>
+                    </tr>
+                </thead>
+                <tbody>
+            `;
+
+            filtered.forEach((t, i) => {
+                const members = t.members || [];
+                if (members.length === 0) {
+                    html += `
+                        <tr>
+                            <td>${i + 1}</td>
+                            <td>${t.team_id || ''}</td>
+                            <td>${t.name || ''}</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    `;
+                } else {
+                    members.forEach((m, mIndex) => {
+                        const isFirst = mIndex === 0;
+                        html += `
+                            <tr>
+                                <td>${isFirst ? (i + 1) : ''}</td>
+                                <td>${isFirst ? (t.team_id || '') : ''}</td>
+                                <td>${isFirst ? (t.name || '') : ''}</td>
+                                <td>${m.name || ''}</td>
+                                <td>${m.college || ''}</td>
+                                <td>${m.email || ''}</td>
+                                <td>${m.phone || ''}</td>
+                                <td></td>
+                            </tr>
+                        `;
+                    });
+                }
+            });
+
+            html += `
+                </tbody>
+            </table>
+            ` + '<' + `script>
+                window.onload = function() {
+                    setTimeout(function() {
+                        window.print();
+                    }, 500);
+                };
+            ` + '<' + `/script>
+            </body></html>
+            `;
+            printWindow.document.write(html);
+            printWindow.document.close();
+        }
+
+        
+        function downloadCSV(eventType = 'ALL') {
+            if (!window.teamsData || window.teamsData.length === 0) return;
+
+            let filtered = window.teamsData;
+            if (eventType !== 'ALL') {
+                const evKey = eventType.toLowerCase();
+                if (evKey === 'ctf') {
+                    filtered = window.teamsData.filter(t => t.event && t.event.toLowerCase().includes('ctf'));
+                } else if (evKey === 'workshop') {
+                    filtered = window.teamsData.filter(t => t.event && t.event.toLowerCase().includes('workshop'));
+                } else if (evKey === 'network_defense') {
+                    filtered = window.teamsData.filter(t => t.event && t.event.toLowerCase().includes('network'));
+                } else if (evKey === 'digital_forensics') {
+                    filtered = window.teamsData.filter(t => t.event && t.event.toLowerCase().includes('digital'));
+                } else if (evKey === 'paper_presentation') {
+                    filtered = window.teamsData.filter(t => t.event && t.event.toLowerCase().includes('paper'));
+                }
+            }
+
+            if (filtered.length === 0) {
+                showCustomAlert("No data available for this category.");
+                return;
+            }
+
+            let maxMembers = 0;
+            filtered.forEach(t => {
+                if (t.members.length > maxMembers) maxMembers = t.members.length;
+            });
+
+            let csv = 'Team ID,Team Name,Event,UTR / Trans ID,Verified,Created At,Payment Proof URL';
+            for (let i = 1; i <= maxMembers; i++) {
+                csv += `,M${i} Name,M${i} Role,M${i} Age,M${i} Email,M${i} Phone,M${i} WhatsApp,M${i} College,M${i} District`;
+            }
+            csv += '\n';
+
+            filtered.forEach(t => {
+                const teamId = t.team_id || '';
+                const teamName = (t.name || '').replace(/"/g, '""');
+                const event = (t.event || '').replace(/"/g, '""');
+                const transId = (t.transaction_id || '').replace(/"/g, '""');
+                const verified = parseInt(t.payment_verified) === 1 ? 'Yes' : (parseInt(t.payment_verified) === -1 ? 'Wrong' : 'No');
+                const createdAt = t.created_at || '';
+                const proofUrl = t.payment_proof ? `${API_BASE_URL}${t.payment_proof}` : 'None';
+
+                let row = `${teamId},"${teamName}","${event}","${transId}",${verified},"${createdAt}","${proofUrl}"`;
+
+                for (let i = 0; i < maxMembers; i++) {
+                    const m = t.members[i];
+                    if (m) {
+                        const name = (m.name || '').replace(/"/g, '""');
+                        const role = (m.role || '').replace(/"/g, '""');
+                        const age = m.age || '';
+                        const email = (m.email || '').replace(/"/g, '""');
+                        const phone = m.phone || '';
+                        const whatsapp = m.whatsapp || '';
+                        const college = (m.college || '').replace(/"/g, '""');
+                        const district = (m.district || '').replace(/"/g, '""');
+
+                        row += `,"${name}","${role}",${age},"${email}","=""${phone}""","=""${whatsapp}""","${college}","${district}"`;
+                    } else {
+                        row += ',,,,,,,,';
+                    }
+                }
+                csv += row + '\n';
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `XploitX_2026_${eventType}_Data.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeVerifyModal();
+                closeEditModal();
+                closeCSVModal();
+                closePrintModal();
+                closeFormatModal();
+                closeLogModal();
+                if (window.closeCustomAlert) window.closeCustomAlert();
+                if (window.closeCustomConfirm) window.closeCustomConfirm();
+            }
+        });
+
+        
+        const canvas = document.getElementById('matrix-bg');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const matrixChars = '01';
+            const fontSize = 14;
+            const columns = canvas.width / fontSize;
+            const drops = [];
+
+            for (let x = 0; x < columns; x++) {
+                drops[x] = 1;
+            }
+
+            function drawMatrix() {
+                ctx.fillStyle = 'rgba(3, 4, 10, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#003B00';
+                ctx.font = fontSize + 'px Share Tech Mono, monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = matrixChars.charAt(Math.floor(Math.random() * matrixChars.length));
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+
+            setInterval(drawMatrix, 50);
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const userEl = document.getElementById('admin-user');
+            const passEl = document.getElementById('admin-pass');
+            if (userEl) userEl.value = '';
+            if (passEl) passEl.value = '';
+
+            const loginOverlay = document.getElementById('login-overlay');
+            if (loginOverlay) {
+                loginOverlay.style.setProperty('display', 'flex', 'important');
+            }
+            if (typeof bindAdminLoginEvents === 'function') {
+                bindAdminLoginEvents();
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>
