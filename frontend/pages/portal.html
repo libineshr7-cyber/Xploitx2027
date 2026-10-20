@@ -714,203 +714,109 @@
             </div>
           </div>
 
-          <!-- All Tab Contents Placed Inside Responsive Main Area -->
+          <!-- ==================== TAB 1: OVERVIEW ==================== -->
           <div id="tab-content-overview" class="space-y-4">
-        
-        <!-- Welcome & Contextual Next-Action Area -->
-        <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-mono text-[11px] font-bold border border-emerald-200">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              Official Team Command Center
-            </span>
-            <h3 class="text-lg sm:text-xl font-display font-extrabold text-slate-900">
-              Welcome, <span id="overview-greeting-name">Participant</span>!
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-500">
-              Everything related to your XPLOITX team is right here.
-            </p>
-          </div>
-
-          <!-- Dynamic Contextual Next Action Box -->
-          <div id="overview-next-action-box" class="w-full md:w-auto p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3 min-w-[280px]">
-            <div class="flex items-center gap-2.5">
-              <div id="next-action-icon-wrap" class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 text-base">
-                <i class="fas fa-check-circle" id="next-action-icon"></i>
-              </div>
-              <div class="space-y-0.5">
-                <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Suggested Next Step</div>
-                <div id="next-action-title" class="text-xs font-bold text-slate-900">Your squad is ready!</div>
-                <div id="next-action-text" class="text-[11px] text-slate-500 line-clamp-1">Review event rules and resources to prepare.</div>
-              </div>
-            </div>
-            <button id="next-action-btn" onclick="switchTab('resources')" type="button" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm min-h-[44px] whitespace-nowrap transition cursor-pointer flex-shrink-0">
-              Open Resources
-            </button>
-          </div>
-        </div>
-
-        <!-- "Your Team Status" Section (The 4 Core Questions) -->
-        <div>
-          <div class="flex items-center justify-between mb-2.5 px-0.5">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Your Team Status</h4>
-            <span class="text-xs text-slate-400">Live verified information</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             
-            <!-- Status Item 1: Registration -->
-            <div class="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between space-y-3">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold text-slate-500">Registration</span>
-                  <span id="stat-reg-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Complete</span>
-                </div>
-                <div id="stat-reg-title" class="text-base font-extrabold text-slate-900">Registration Complete</div>
-                <p id="stat-reg-desc" class="text-xs text-slate-500 leading-relaxed">Your team registration is verified for XPLOITX 2027.</p>
-              </div>
-              <div class="pt-2 border-t border-slate-100">
-                <button onclick="switchTab('resources'); switchResourceView('slip');" type="button" class="text-sm font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1.5 min-h-[44px] transition">
-                  <span>Confirmation Slip</span>
-                  <i class="fas fa-arrow-right text-[10px]"></i>
-                </button>
-              </div>
-            </div>
-
-            <!-- Status Item 2: Team Members -->
-            <div class="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between space-y-3">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold text-slate-500">Team Members</span>
-                  <span id="stat-members-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 text-slate-700">0 of 4</span>
-                </div>
-                <div class="flex items-baseline gap-1.5">
-                  <span id="stat-members-count" class="text-xl font-mono font-extrabold text-slate-900">0</span>
-                  <span class="text-xs text-slate-500">of 4 teammates</span>
-                </div>
-                <!-- 4-segment visual indicator -->
-                <div class="flex items-center gap-1.5 pt-0.5" id="members-progress-bars">
-                  <div class="flex-1 h-2 rounded-full bg-slate-200 transition-colors" id="prog-bar-1"></div>
-                  <div class="flex-1 h-2 rounded-full bg-slate-200 transition-colors" id="prog-bar-2"></div>
-                  <div class="flex-1 h-2 rounded-full bg-slate-200 transition-colors" id="prog-bar-3"></div>
-                  <div class="flex-1 h-2 rounded-full bg-slate-200 transition-colors" id="prog-bar-4"></div>
-                </div>
-                <p id="stat-members-desc" class="text-xs text-slate-500">Loading squad roster...</p>
-              </div>
-              <div class="pt-2 border-t border-slate-100">
-                <button onclick="switchTab('roster')" type="button" class="text-sm font-bold text-emerald-600 hover:text-emerald-800 inline-flex items-center gap-1.5 min-h-[44px] transition">
-                  <span>View My Team</span>
-                  <i class="fas fa-arrow-right text-[10px]"></i>
-                </button>
-              </div>
-            </div>
-
-            <!-- Status Item 3: Pending Requests -->
-            <div class="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between space-y-3">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold text-slate-500">Pending Requests</span>
-                  <span id="stat-requests-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600">None Pending</span>
-                </div>
-                <div id="stat-requests-title" class="text-base font-extrabold text-slate-900">No Pending Changes</div>
-                <p id="stat-requests-desc" class="text-xs text-slate-500 leading-relaxed">All squad details are verified with zero changes waiting.</p>
-              </div>
-              <div class="pt-2 border-t border-slate-100">
-                <button onclick="switchTab('requests')" type="button" class="text-sm font-bold text-slate-700 hover:text-slate-900 inline-flex items-center gap-1.5 min-h-[44px] transition">
-                  <span>Check Team Requests</span>
-                  <i class="fas fa-arrow-right text-[10px]"></i>
-                </button>
-              </div>
-            </div>
-
-            <!-- Status Item 4: Latest Updates -->
-            <div class="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between space-y-3">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold text-slate-500">Latest Updates</span>
-                  <span id="stat-comms-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700">All Caught Up</span>
-                </div>
-                <div id="stat-comms-title" class="text-base font-extrabold text-slate-900">No New Messages</div>
-                <p id="stat-comms-desc" class="text-xs text-slate-500 leading-relaxed line-clamp-2">Direct messages from organizers will appear here.</p>
-              </div>
-              <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-                <button onclick="switchTab('messages')" type="button" class="font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 transition">
-                  <span>Messages</span>
-                  <i class="fas fa-arrow-right text-[10px]"></i>
-                </button>
-                <button onclick="switchTab('announcements')" type="button" class="font-bold text-slate-600 hover:text-slate-800 flex items-center gap-1 transition">
-                  <span>Announcements</span>
-                </button>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- 2-Column Split: Latest Announcement & Recent Event Updates -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          
-          <!-- Latest Official Announcement Card -->
-          <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                  <i class="fas fa-bullhorn text-blue-600"></i>
-                  <span>Latest Announcement</span>
-                </span>
-                <span id="overview-ann-date" class="text-[11px] text-slate-400 font-mono">Today</span>
-              </div>
-              <div id="overview-ann-badge-container">
-                <span id="overview-ann-category" class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold text-[10px] uppercase">Schedule</span>
-              </div>
-              <h4 id="overview-ann-title" class="font-display font-extrabold text-base text-slate-900">
-                Awaiting First Organizer Broadcast
-              </h4>
-              <p id="overview-ann-content" class="text-xs text-slate-600 leading-relaxed line-clamp-3">
-                Official announcements published by the organizing committee regarding challenge drops, venue schedules, and scoring clarifications will appear here.
+            <!-- Page Heading & Participant Welcome -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5">
+              <h2 class="text-xl sm:text-2xl font-display font-extrabold text-slate-900 tracking-tight">Overview</h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Welcome, <span id="overview-greeting-name" class="font-bold text-slate-900">Participant</span>! Here is your team's live status.
               </p>
             </div>
-            <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between">
-              <span id="overview-ann-author" class="text-xs text-slate-500 italic">By XPLOITX Operations</span>
-              <button onclick="switchTab('announcements')" type="button" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 transition">
-                <span>View All Announcements</span>
+
+            <!-- Two-Column Grid: Team Members & Registration Status (Desktop 2-col, Mobile single-col) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+              <!-- 1. Team Members Card -->
+              <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                      <i class="fas fa-users text-[#00D979]"></i>
+                      <span>Team Members</span>
+                    </span>
+                    <span id="stat-members-badge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-100 text-slate-700">1 of 4</span>
+                  </div>
+
+                  <div class="flex items-baseline justify-between">
+                    <div class="flex items-baseline gap-1.5">
+                      <span id="stat-members-count" class="text-2xl font-mono font-extrabold text-slate-900">1</span>
+                      <span class="text-xs text-slate-500 font-medium">of 4 registered</span>
+                    </div>
+                    <span id="stat-members-slots" class="text-xs font-semibold text-[#00D979]">3 slots available</span>
+                  </div>
+
+                  <!-- Simple Progress Bar -->
+                  <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                    <div id="stat-members-progress-fill" class="bg-[#00D979] h-2.5 rounded-full transition-all duration-300" style="width: 25%"></div>
+                  </div>
+
+                  <p id="stat-members-desc" class="text-xs text-slate-500 leading-relaxed">
+                    Loading squad roster...
+                  </p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                  <button onclick="switchTab('roster')" type="button" class="text-xs font-bold text-[#00D979] hover:text-emerald-700 inline-flex items-center gap-1.5 transition cursor-pointer">
+                    <span>View My Team</span>
+                    <i class="fas fa-arrow-right text-[10px]"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 2. Registration Card -->
+              <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                      <i class="fas fa-shield-check text-[#3985FF]"></i>
+                      <span>Registration</span>
+                    </span>
+                    <span id="stat-reg-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Complete</span>
+                  </div>
+
+                  <div class="space-y-1">
+                    <div id="stat-reg-title" class="text-lg font-bold text-slate-900">Registration Complete</div>
+                    <p id="stat-reg-desc" class="text-xs text-slate-500 leading-relaxed">
+                      Your team registration is verified for XPLOITX 2027.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                  <button onclick="switchTab('resources'); switchResourceView('slip');" type="button" class="text-xs font-bold text-[#3985FF] hover:text-blue-700 inline-flex items-center gap-1.5 transition cursor-pointer">
+                    <span>View Confirmation Slip</span>
+                    <i class="fas fa-arrow-right text-[10px]"></i>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- 3. Team Requests Summary (Compact Row Beneath) -->
+            <div class="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div id="stat-requests-icon-wrap" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0 text-sm">
+                  <i class="fas fa-clipboard-check" id="stat-requests-icon"></i>
+                </div>
+                <div class="space-y-0.5">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Team Requests</span>
+                    <span id="stat-requests-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">0 Pending</span>
+                  </div>
+                  <p id="stat-requests-desc" class="text-xs text-slate-600">
+                    No pending change requests. All team details are verified.
+                  </p>
+                </div>
+              </div>
+              <button onclick="switchTab('requests')" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-slate-900 px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition cursor-pointer self-start sm:self-center">
+                <span>Go to Team Requests</span>
                 <i class="fas fa-arrow-right text-[10px]"></i>
               </button>
             </div>
+
           </div>
-
-          <!-- Recent Event Updates Card -->
-          <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                  <i class="fas fa-bolt text-amber-500"></i>
-                  <span>Recent Event Updates</span>
-                </span>
-                <button onclick="switchTab('updates')" type="button" class="text-xs font-bold text-blue-600 hover:text-blue-800">View All</button>
-              </div>
-              <div id="overview-updates-list" class="space-y-2">
-                <!-- Dynamically populated with latest updates -->
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 text-xs flex items-start gap-2.5">
-                  <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold text-[10px] uppercase flex-shrink-0">Schedule</span>
-                  <div class="min-w-0">
-                    <span class="font-bold text-slate-900 block truncate">24-Hour Non-stop Battle Timeline Released</span>
-                    <span class="text-slate-500 text-[11px]">Five progressive challenge drops scheduled throughout the competition.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span class="text-slate-500">Platform Status:</span>
-              <span class="inline-flex items-center gap-1.5 text-emerald-700 font-bold">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> All Systems Operational
-              </span>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
 
       <!-- ==================== TAB 2: MESSAGES ==================== -->
       <div id="tab-content-messages" class="hidden space-y-3.5">
@@ -3072,190 +2978,97 @@
 
     // 3. Render Overview Tab
     function renderOverviewTab() {
-      const { team, members, changeRequests, currentUser, messages, announcements, allowedCapacity } = state;
+      const { team, members, changeRequests, currentUser } = state;
       if (!team) return;
 
       const memberCount = members ? members.length : 0;
+      const allowedCapacity = state.allowedCapacity || 4;
       const pendingCount = (changeRequests || []).filter(r => r.status === 'PENDING').length;
       const isVerified = team.payment_verified === 1;
-      const isLeader = currentUser && currentUser.role === 'LEADER';
-      const isOffline = (team.participation_type === 'offline') || (team.event && team.event.toLowerCase().includes('offline'));
 
-      // Greeting
+      // 1. Welcome text with participant's actual name
       const greetName = document.getElementById('overview-greeting-name');
       if (greetName && currentUser) {
-        greetName.textContent = `${currentUser.name || 'Participant'} (${currentUser.role || 'Member'})`;
+        greetName.textContent = currentUser.name || 'Participant';
       }
 
-      // Check unread organizer messages
-      let unreadMsgCount = 0;
-      if (messages && messages.length > 0) {
-        messages.forEach(m => {
-          if (m.sender_type === 'ORGANIZER' && m.is_read === 0) unreadMsgCount++;
-        });
-      }
+      // 2. Team Members card
+      const memBadge = document.getElementById('stat-members-badge');
+      const memCountEl = document.getElementById('stat-members-count');
+      const memSlotsEl = document.getElementById('stat-members-slots');
+      const memProgressFill = document.getElementById('stat-members-progress-fill');
+      const memDesc = document.getElementById('stat-members-desc');
 
-      // Dynamic Contextual Next Step Logic
-      const nextBox = document.getElementById('overview-next-action-box');
-      const nextIconWrap = document.getElementById('next-action-icon-wrap');
-      const nextIcon = document.getElementById('next-action-icon');
-      const nextTitle = document.getElementById('next-action-title');
-      const nextText = document.getElementById('next-action-text');
-      const nextBtn = document.getElementById('next-action-btn');
-
-      if (nextBox && nextTitle && nextText && nextBtn) {
-        if (pendingCount > 0) {
-          nextIconWrap.className = 'w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 text-base';
-          nextIcon.className = 'fas fa-clock';
-          nextTitle.textContent = pendingCount === 1 ? '1 request waiting for review' : `${pendingCount} requests waiting for review`;
-          nextText.textContent = 'The organizing team is reviewing your requested squad changes.';
-          nextBtn.textContent = 'Check Request';
-          nextBtn.onclick = () => switchTab('requests');
-        } else if (unreadMsgCount > 0) {
-          nextIconWrap.className = 'w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center flex-shrink-0 text-base';
-          nextIcon.className = 'fas fa-comment-dots';
-          nextTitle.textContent = 'New message from organizers';
-          nextText.textContent = `You have ${unreadMsgCount} unread message(s) from the committee.`;
-          nextBtn.textContent = 'Read Messages';
-          nextBtn.onclick = () => switchTab('messages');
-        } else if (memberCount < allowedCapacity && isLeader) {
-          nextIconWrap.className = 'w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 text-base';
-          nextIcon.className = 'fas fa-user-plus';
-          nextTitle.textContent = 'Squad has open slots';
-          nextText.textContent = `You have ${memberCount} of ${allowedCapacity} teammates. Add up to ${allowedCapacity - memberCount} more.`;
-          nextBtn.textContent = 'Add Teammate';
-          nextBtn.onclick = () => openAddMemberModal();
-        } else if (isOffline && (!currentODState || currentODState.status === 'NOT_REQUESTED')) {
-          nextIconWrap.className = 'w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 text-base';
-          nextIcon.className = 'fas fa-file-contract';
-          nextTitle.textContent = 'On-Duty (OD) Letter Available';
-          nextText.textContent = 'Official college bonafide letter ready to request.';
-          nextBtn.textContent = 'Request OD Letter';
-          nextBtn.onclick = () => { switchTab('resources'); switchResourceView('od'); };
+      if (memBadge) memBadge.textContent = `${memberCount} of ${allowedCapacity}`;
+      if (memCountEl) memCountEl.textContent = memberCount;
+      
+      const openSlots = Math.max(0, allowedCapacity - memberCount);
+      if (memSlotsEl) {
+        if (openSlots === 0) {
+          memSlotsEl.textContent = 'Team is full';
+          memSlotsEl.className = 'text-xs font-semibold text-slate-500';
         } else {
-          nextIconWrap.className = 'w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 text-base';
-          nextIcon.className = 'fas fa-check-circle';
-          nextTitle.textContent = 'Your squad is ready!';
-          nextText.textContent = 'Review competition rules, challenge drops, and resources.';
-          nextBtn.textContent = 'Open Resources';
-          nextBtn.onclick = () => switchTab('resources');
+          memSlotsEl.textContent = `${openSlots} slot${openSlots > 1 ? 's' : ''} available`;
+          memSlotsEl.className = 'text-xs font-semibold text-[#00D979]';
         }
       }
 
-      // Card 1: Registration Status
+      if (memProgressFill) {
+        const pct = Math.min(100, Math.max(0, (memberCount / allowedCapacity) * 100));
+        memProgressFill.style.width = `${pct}%`;
+        memProgressFill.className = memberCount >= allowedCapacity
+          ? 'bg-emerald-600 h-2.5 rounded-full transition-all duration-300'
+          : 'bg-[#00D979] h-2.5 rounded-full transition-all duration-300';
+      }
+
+      if (memDesc) {
+        if (memberCount >= allowedCapacity) {
+          memDesc.textContent = 'Your squad has reached the maximum capacity of 4 members.';
+        } else {
+          memDesc.textContent = `Your squad has ${memberCount} registered member${memberCount > 1 ? 's' : ''}. You can add up to ${openSlots} more.`;
+        }
+      }
+
+      // 3. Registration card
       const regBadge = document.getElementById('stat-reg-badge');
       const regTitle = document.getElementById('stat-reg-title');
       const regDesc = document.getElementById('stat-reg-desc');
       if (regBadge && regTitle && regDesc) {
         if (isVerified) {
-          regBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+          regBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
           regBadge.textContent = 'Complete';
           regTitle.textContent = 'Registration Complete';
           regDesc.textContent = 'Your team registration is verified for XPLOITX 2027.';
         } else {
-          regBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200';
-          regBadge.textContent = 'Action Needed';
+          regBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200';
+          regBadge.textContent = 'Verification Pending';
           regTitle.textContent = 'Verification Pending';
-          regDesc.textContent = 'Please standby while the organizers verify your team registration.';
+          regDesc.textContent = 'Your team registration is awaiting verification by the organizers.';
         }
       }
 
-      // Card 2: Team Members
-      const memBadge = document.getElementById('stat-members-badge');
-      const memCountEl = document.getElementById('stat-members-count');
-      const memDesc = document.getElementById('stat-members-desc');
-      if (memBadge) memBadge.textContent = `${memberCount} of ${allowedCapacity}`;
-      if (memCountEl) memCountEl.textContent = memberCount;
-      if (memDesc) {
-        memDesc.textContent = memberCount >= allowedCapacity 
-          ? 'Full 4-member squad registered.' 
-          : `${allowedCapacity - memberCount} open slot(s) remaining for your team.`;
-      }
-      for (let i = 1; i <= 4; i++) {
-        const bar = document.getElementById(`prog-bar-${i}`);
-        if (bar) {
-          if (i <= memberCount) {
-            bar.className = 'flex-1 h-2 rounded-full bg-emerald-500 transition-colors';
-          } else {
-            bar.className = 'flex-1 h-2 rounded-full bg-slate-200 transition-colors';
-          }
-        }
-      }
-
-      // Card 3: Pending Requests
+      // 4. Team Requests compact summary
       const reqBadge = document.getElementById('stat-requests-badge');
-      const reqTitle = document.getElementById('stat-requests-title');
       const reqDesc = document.getElementById('stat-requests-desc');
-      if (reqBadge && reqTitle && reqDesc) {
+      const reqIconWrap = document.getElementById('stat-requests-icon-wrap');
+      const reqIcon = document.getElementById('stat-requests-icon');
+
+      if (reqBadge && reqDesc) {
         if (pendingCount > 0) {
-          reqBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200';
-          reqBadge.textContent = `${pendingCount} Pending`;
-          reqTitle.textContent = pendingCount === 1 ? '1 Request in Review' : `${pendingCount} Requests in Review`;
-          reqDesc.textContent = 'The organizers are reviewing your submitted request.';
+          reqBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
+          reqBadge.textContent = pendingCount === 1 ? '1 Pending' : `${pendingCount} Pending`;
+          reqDesc.textContent = pendingCount === 1 
+            ? '1 change request is currently awaiting organizer review.'
+            : `${pendingCount} change requests are currently awaiting organizer review.`;
+          if (reqIconWrap) reqIconWrap.className = 'w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 text-sm';
+          if (reqIcon) reqIcon.className = 'fas fa-clock text-amber-700';
         } else {
-          reqBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600';
-          reqBadge.textContent = 'None Pending';
-          reqTitle.textContent = 'No Pending Changes';
-          reqDesc.textContent = 'All squad details are verified with zero changes waiting.';
+          reqBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600';
+          reqBadge.textContent = '0 Pending';
+          reqDesc.textContent = 'No pending change requests. All team details are verified.';
+          if (reqIconWrap) reqIconWrap.className = 'w-9 h-9 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0 text-sm';
+          if (reqIcon) reqIcon.className = 'fas fa-clipboard-check text-slate-600';
         }
-      }
-
-      // Card 4: Latest Updates & Comms
-      const commBadge = document.getElementById('stat-comms-badge');
-      const commTitle = document.getElementById('stat-comms-title');
-      const commDesc = document.getElementById('stat-comms-desc');
-      if (commBadge && commTitle && commDesc) {
-        if (unreadMsgCount > 0) {
-          commBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800';
-          commBadge.textContent = `${unreadMsgCount} Unread`;
-          commTitle.textContent = 'Direct Message Waiting';
-          commDesc.textContent = 'Organizers have sent your team a private update.';
-        } else if (announcements && announcements.length > 0) {
-          commBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700';
-          commBadge.textContent = 'Latest Broadcast';
-          commTitle.textContent = announcements[0].title || 'Announcement';
-          commDesc.textContent = (announcements[0].content || '').substring(0, 65) + '...';
-        } else {
-          commBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700';
-          commBadge.textContent = 'All Caught Up';
-          commTitle.textContent = 'No New Messages';
-          commDesc.textContent = 'Direct messages from organizers will appear here.';
-        }
-      }
-
-      // Latest Announcement Card
-      const annTitle = document.getElementById('overview-ann-title');
-      const annContent = document.getElementById('overview-ann-content');
-      const annCategory = document.getElementById('overview-ann-category');
-      const annDate = document.getElementById('overview-ann-date');
-      const annAuthor = document.getElementById('overview-ann-author');
-
-      if (announcements && announcements.length > 0) {
-        const topAnn = announcements[0];
-        if (annTitle) annTitle.textContent = topAnn.title;
-        if (annContent) annContent.textContent = topAnn.content;
-        if (annCategory) annCategory.textContent = topAnn.category || 'General';
-        if (annDate) annDate.textContent = formatTimestamp(topAnn.created_at);
-        if (annAuthor) annAuthor.textContent = `By ${topAnn.author_name || 'XPLOITX Operations'}`;
-      }
-
-      // Recent Event Updates Card
-      const updatesContainer = document.getElementById('overview-updates-list');
-      if (updatesContainer && announcements && announcements.length > 0) {
-        const slice = announcements.slice(0, 3);
-        let html = '';
-        slice.forEach(u => {
-          html += `
-            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-xs flex items-start gap-2.5">
-              <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-bold text-[9.5px] uppercase font-mono flex-shrink-0">${escapeHtml(u.category || 'Update')}</span>
-              <div class="min-w-0">
-                <span class="font-bold text-slate-900 block truncate">${escapeHtml(u.title)}</span>
-                <span class="text-[11px] text-slate-500 line-clamp-1">${escapeHtml(u.content)}</span>
-              </div>
-            </div>
-          `;
-        });
-        updatesContainer.innerHTML = html;
       }
     }
 
