@@ -1308,3 +1308,369 @@ body.reg-page-body {
         padding: 0 16px;
     }
 }
+
+/* ==========================================================================
+   ENHANCED REGISTRATION WIZARD STYLES (5-STAGE, TERMS, CAPTCHA, DRAFTS)
+   ========================================================================== */
+
+/* Resumable Draft Banner */
+.reg-draft-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    font-size: 0.85rem;
+    color: #166534;
+}
+
+.reg-draft-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.btn-draft-resume {
+    background: #16A34A;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 6px 14px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-draft-resume:hover {
+    background: #15803D;
+}
+
+.btn-draft-dismiss {
+    background: transparent;
+    color: #4B5563;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 6px 10px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-draft-dismiss:hover {
+    background: #F3F4F6;
+}
+
+/* Terms and Conditions Scroll Box */
+.terms-scroll-wrapper {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.terms-scroll-box {
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 14px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    font-size: 0.83rem;
+    line-height: 1.65;
+    color: #334155;
+    margin-bottom: 14px;
+    scroll-behavior: smooth;
+}
+
+.terms-scroll-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.terms-scroll-box::-webkit-scrollbar-track {
+    background: #F1F5F9;
+    border-radius: 4px;
+}
+
+.terms-scroll-box::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 4px;
+}
+
+.terms-scroll-box::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+}
+
+.terms-section-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #0F172A;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.terms-section-title:first-child {
+    margin-top: 0;
+}
+
+.terms-scroll-prompt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FDE68A;
+    margin-bottom: 14px;
+    transition: all 0.3s ease;
+}
+
+.terms-scroll-prompt.completed {
+    background: #ECFDF5;
+    color: #065F46;
+    border-color: #A7F3D0;
+}
+
+/* CAPTCHA Anti-Bot Security Challenge Box */
+.captcha-container-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-top: 20px;
+    margin-bottom: 16px;
+}
+
+.captcha-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.captcha-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1E293B;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.captcha-refresh-btn {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #2563EB;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.15s ease;
+}
+
+.captcha-refresh-btn:hover {
+    background: #EFF6FF;
+}
+
+.captcha-content-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.captcha-challenge-badge {
+    background: #0F172A;
+    color: #38BDF8;
+    font-family: var(--sw-font-mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    user-select: none;
+}
+
+.captcha-input-wrap {
+    flex: 1;
+    min-width: 140px;
+}
+
+/* Pricing Package Selector */
+.pricing-package-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.pricing-pkg-card {
+    background: #FFFFFF;
+    border: 2px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.pricing-pkg-card:hover {
+    border-color: #94A3B8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.pricing-pkg-card.selected {
+    border-color: #10B981;
+    background: #F0FDF4;
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.15);
+}
+
+.pricing-pkg-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.pricing-pkg-members {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.pricing-pkg-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: #E2E8F0;
+    color: #475569;
+}
+
+.pricing-pkg-card.selected .pricing-pkg-badge {
+    background: #10B981;
+    color: #FFFFFF;
+}
+
+.pricing-pkg-price {
+    font-family: var(--sw-font-mono);
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #059669;
+    margin-bottom: 4px;
+}
+
+.pricing-pkg-subtext {
+    font-size: 0.75rem;
+    color: #64748B;
+}
+
+/* Confirmation Stage Styles */
+.confirmation-card-content {
+    text-align: center;
+    padding: 24px 16px;
+}
+
+.confirmation-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #065F46;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.team-id-display-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #F8FAFC;
+    border: 2px dashed #00D979;
+    border-radius: 14px;
+    padding: 14px 24px;
+    margin: 18px 0;
+}
+
+.team-id-text {
+    font-family: var(--sw-font-mono);
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: 1px;
+}
+
+.team-id-copy-btn {
+    background: #00D979;
+    color: #0F172A;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.team-id-copy-btn:hover {
+    background: #00B355;
+    transform: scale(1.03);
+}
+
+.confirmation-details-table {
+    max-width: 540px;
+    margin: 20px auto;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+}
+
+.confirmation-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 0.84rem;
+}
+
+.confirmation-row:last-child {
+    border-bottom: none;
+}
+
+.confirmation-row-label {
+    color: #64748B;
+    font-weight: 600;
+}
+
+.confirmation-row-val {
+    color: #0F172A;
+    font-weight: 700;
+}
+

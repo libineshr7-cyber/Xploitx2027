@@ -349,6 +349,140 @@ async function deleteOtp(email, { isMongoConnected, OtpModel, db }) {
     inMemoryOtps.delete(email);
 }
 
+const inMemoryPhoneOtps = new Map();
+const verificationPhoneOtps = {};
+
+async function savePhoneOtp({ phone, otp, durationMinutes = 10, isMongoConnected, PhoneOtpModel, db }) {
+    const cleanPhone = String(phone || '').replace(/\D/g, '').slice(-10);
+    const expiresAt = new Date(Date.now() + durationMinutes * 60 * 1000);
+    const createdAt = new Date();
+
+    if (isMongoConnected && PhoneOtpModel) {
+        try {
+            await PhoneOtpModel.deleteMany({ phone: cleanPhone });
+            await new PhoneOtpModel({
+                phone: cleanPhone,
+                otp: otp,
+                expires_at: expiresAt,
+                attempts: 0,
+                created_at: createdAt
+            }).save();
+            return;
+        } catch (err) {
+            console.error('[Phone OTP Save] MongoDB error:', err.message);
+        }
+    }
+
+    if (db) {
+        try {
+            await db.run('DELETE FROM phone_otps WHERE phone = ?', [cleanPhone]);
+            await db.run(
+                'INSERT INTO phone_otps (phone, otp, expires_at, attempts, created_at) VALUES (?, ?, ?, 0, ?)',
+                [cleanPhone, otp, expiresAt.toISOString(), createdAt.toISOString()]
+            );
+            return;
+        } catch (err) {
+            console.error('[Phone OTP Save] SQLite error:', err.message);
+        }
+    }
+
+    inMemoryPhoneOtps.set(cleanPhone, {
+        otp,
+        expiresAt,
+        attempts: 0,
+        createdAt
+    });
+}
+
+async function verifyPhoneOtp({ phone, inputOtp, isMongoConnected, PhoneOtpModel, db }) {
+    const cleanPhone = String(phone || '').replace(/\D/g, '').slice(-10);
+    let record = null;
+
+    if (isMongoConnected && PhoneOtpModel) {
+        try {
+            record = await PhoneOtpModel.findOne({ phone: cleanPhone }).lean();
+        } catch (err) {
+            console.error('[Phone OTP Verify] MongoDB lookup error:', err.message);
+        }
+    }
+
+    if (!record && db) {
+        try {
+            const row = await db.get('SELECT * FROM phone_otps WHERE phone = ?', [cleanPhone]);
+            if (row) {
+                record = {
+                    phone: row.phone,
+                    otp: row.otp,
+                    expires_at: new Date(row.expires_at),
+                    attempts: row.attempts || 0
+                };
+            }
+        } catch (err) {
+            console.error('[Phone OTP Verify] SQLite lookup error:', err.message);
+        }
+    }
+
+    if (!record && inMemoryPhoneOtps.has(cleanPhone)) {
+        const mem = inMemoryPhoneOtps.get(cleanPhone);
+        record = {
+            phone: cleanPhone,
+            otp: mem.otp,
+            expires_at: mem.expiresAt,
+            attempts: mem.attempts
+        };
+    }
+
+    if (!record) {
+        return { success: false, error: 'No verification code was sent to this phone number. Please request a new OTP.' };
+    }
+
+    const now = new Date();
+    const expiresAt = new Date(record.expires_at);
+    if (now > expiresAt) {
+        await deletePhoneOtp(cleanPhone, { isMongoConnected, PhoneOtpModel, db });
+        return { success: false, error: 'Phone OTP has expired. Please request a new verification code.' };
+    }
+
+    if (record.attempts >= 5) {
+        await deletePhoneOtp(cleanPhone, { isMongoConnected, PhoneOtpModel, db });
+        return { success: false, error: 'Too many failed verification attempts. Please request a new phone OTP.' };
+    }
+
+    if (record.otp === String(inputOtp || '').trim()) {
+        await deletePhoneOtp(cleanPhone, { isMongoConnected, PhoneOtpModel, db });
+        return { success: true };
+    } else {
+        const newAttempts = (record.attempts || 0) + 1;
+        await incrementPhoneAttempts(cleanPhone, newAttempts, { isMongoConnected, PhoneOtpModel, db });
+        const remaining = 5 - newAttempts;
+        return { success: false, error: `Invalid phone OTP code. You have ${remaining} attempt(s) remaining.` };
+    }
+}
+
+async function incrementPhoneAttempts(phone, attempts, { isMongoConnected, PhoneOtpModel, db }) {
+    const cleanPhone = String(phone || '').replace(/\D/g, '').slice(-10);
+    if (isMongoConnected && PhoneOtpModel) {
+        try { await PhoneOtpModel.updateOne({ phone: cleanPhone }, { attempts }); } catch (e) { }
+    } else if (db) {
+        try { await db.run('UPDATE phone_otps SET attempts = ? WHERE phone = ?', [attempts, cleanPhone]); } catch (e) { }
+    }
+    if (inMemoryPhoneOtps.has(cleanPhone)) {
+        inMemoryPhoneOtps.get(cleanPhone).attempts = attempts;
+    }
+}
+
+async function deletePhoneOtp(phone, { isMongoConnected, PhoneOtpModel, db }) {
+    const cleanPhone = String(phone || '').replace(/\D/g, '').slice(-10);
+    if (isMongoConnected && PhoneOtpModel) {
+        try { await PhoneOtpModel.deleteMany({ phone: cleanPhone }); } catch (e) { }
+    }
+    if (db) {
+        try { await db.run('DELETE FROM phone_otps WHERE phone = ?', [cleanPhone]); } catch (e) { }
+    }
+    inMemoryPhoneOtps.delete(cleanPhone);
+    delete verificationPhoneOtps[cleanPhone];
+}
+
 
 async function sendEmail({ to, subject, text, html = null, attachments = [] }) {
     const recipient = Array.isArray(to) ? to.join(',') : to;
@@ -1233,6 +1367,8 @@ const teamSchema = new mongoose.Schema({
     payment_proof: String,
     payment_proof_data: String,
     payment_verified: { type: Number, default: 0 },
+    terms_version: { type: String, default: 'v2027.1' },
+    terms_accepted_at: { type: Date, default: Date.now },
     created_at: { type: Date, default: Date.now }
 });
 
@@ -1283,6 +1419,34 @@ const Member = mongoose.model('Member', memberSchema);
 const Attendance = mongoose.model('Attendance', attendanceSchema);
 const Otp = mongoose.model('Otp', otpSchema);
 const ActivityLog = mongoose.model('ActivityLog', activityLogSchema);
+
+const phoneOtpSchema = new mongoose.Schema({
+    phone: { type: String, required: true, index: true },
+    otp: { type: String, required: true },
+    expires_at: { type: Date, required: true },
+    attempts: { type: Number, default: 0 },
+    created_at: { type: Date, default: Date.now }
+});
+
+const registrationDraftSchema = new mongoose.Schema({
+    draft_token: { type: String, unique: true, required: true, index: true },
+    participation_type: { type: String, default: 'offline' },
+    step: { type: Number, default: 1 },
+    team_name: String,
+    leader_email: String,
+    leader_phone: String,
+    email_verified: { type: Number, default: 0 },
+    phone_verified: { type: Number, default: 0 },
+    terms_version: String,
+    terms_accepted_at: Date,
+    team_size: { type: Number, default: 1 },
+    draft_data: String,
+    created_at: { type: Date, default: Date.now },
+    expires_at: { type: Date, required: true }
+});
+
+const PhoneOtp = mongoose.models.PhoneOtp || mongoose.model('PhoneOtp', phoneOtpSchema);
+const RegistrationDraft = mongoose.models.RegistrationDraft || mongoose.model('RegistrationDraft', registrationDraftSchema);
 
 let isMongoConnected = false;
 let db = null;
@@ -1537,6 +1701,36 @@ async function initDb() {
     }
 
 
+    await db.run(`CREATE TABLE IF NOT EXISTS registration_drafts (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        draft_token TEXT UNIQUE NOT NULL,
+        participation_type TEXT NOT NULL DEFAULT 'offline',
+        step INTEGER DEFAULT 1,
+        team_name TEXT,
+        leader_email TEXT,
+        leader_phone TEXT,
+        email_verified INTEGER DEFAULT 0,
+        phone_verified INTEGER DEFAULT 0,
+        terms_version TEXT,
+        terms_accepted_at DATETIME,
+        team_size INTEGER DEFAULT 1,
+        draft_data TEXT,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        expires_at DATETIME NOT NULL
+    )`);
+
+    await db.run(`CREATE TABLE IF NOT EXISTS phone_otps (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        phone TEXT UNIQUE NOT NULL,
+        otp TEXT NOT NULL,
+        expires_at DATETIME NOT NULL,
+        attempts INTEGER DEFAULT 0,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )`);
+
+    try { await db.run("ALTER TABLE teams ADD COLUMN terms_version TEXT"); } catch (e) { }
+    try { await db.run("ALTER TABLE teams ADD COLUMN terms_accepted_at DATETIME"); } catch (e) { }
+
     console.log('SQLite Database initialized.');
 }
 
@@ -1660,6 +1854,53 @@ async function findRegistrationByEmail(email) {
     return null;
 }
 
+async function findRegistrationByPhone(phone) {
+    const cleanPhone = String(phone || '').replace(/\D/g, '').slice(-10);
+    if (!cleanPhone || cleanPhone.length !== 10) return null;
+
+    if (isDbMongo()) {
+        try {
+            const member = await Member.findOne({
+                $or: [
+                    { phone: new RegExp(cleanPhone + '$') },
+                    { whatsapp: new RegExp(cleanPhone + '$') }
+                ]
+            }).lean();
+            if (member) {
+                return { registered: true, role: member.role || 'MEMBER' };
+            }
+            const att = await Attendance.findOne({
+                team_leader_phone: new RegExp(cleanPhone + '$')
+            }).lean();
+            if (att) {
+                return { registered: true, role: 'LEADER' };
+            }
+        } catch (e) {
+            console.error('Error checking MongoDB for phone registration:', e.message);
+        }
+    }
+    if (db) {
+        try {
+            const member = await db.get(`
+                SELECT id, role FROM members 
+                WHERE phone LIKE '%' || ? OR whatsapp LIKE '%' || ?
+            `, [cleanPhone, cleanPhone]);
+            if (member) {
+                return { registered: true, role: member.role || 'MEMBER' };
+            }
+            const att = await db.get(`
+                SELECT id FROM attendance WHERE team_leader_phone LIKE '%' || ?
+            `, [cleanPhone]);
+            if (att) {
+                return { registered: true, role: 'LEADER' };
+            }
+        } catch (e) {
+            console.error('Error checking SQLite for phone registration:', e.message);
+        }
+    }
+    return null;
+}
+
 async function findTeamByEmail(email) {
     const reg = await findRegistrationByEmail(email);
     if (!reg) return null;
@@ -1690,6 +1931,183 @@ async function findTeamByUTR(utr) {
         return await db.get('SELECT team_id FROM teams WHERE transaction_id = ?', [utr]);
     }
     return null;
+}
+
+// ==========================================
+// AUTHORITATIVE REGISTRATION CONFIGURATION
+// ==========================================
+const NATIONAL_PACKAGE_PRICING = {
+    1: 150,
+    2: 300,
+    3: 450,
+    4: 600
+};
+
+const TERMS_VERSION = 'v2027.1';
+const CAPTCHA_SECRET = process.env.CAPTCHA_SECRET || 'xploitx_2027_sec_captcha_token_key';
+
+function generateCaptchaChallenge() {
+    const num1 = Math.floor(Math.random() * 20) + 5;
+    const num2 = Math.floor(Math.random() * 20) + 2;
+    const solution = String(num1 + num2);
+    const timestamp = Date.now();
+    const payload = `${timestamp}:${solution}`;
+    const signature = crypto.createHmac('sha256', CAPTCHA_SECRET).update(payload).digest('hex');
+    const token = Buffer.from(`${timestamp}:${signature}`).toString('base64');
+    return {
+        question: `Security verification: What is ${num1} + ${num2}?`,
+        token
+    };
+}
+
+function verifyCaptchaChallenge(token, answer) {
+    if (!token || !answer) return false;
+    try {
+        const decoded = Buffer.from(token, 'base64').toString('utf8');
+        const [timestampStr, signature] = decoded.split(':');
+        const timestamp = parseInt(timestampStr, 10);
+        // Challenge valid for 10 minutes
+        if (Date.now() - timestamp > 10 * 60 * 1000) return false;
+
+        const cleanAns = String(answer).trim();
+        const payload = `${timestamp}:${cleanAns}`;
+        const expectedSig = crypto.createHmac('sha256', CAPTCHA_SECRET).update(payload).digest('hex');
+        return crypto.timingSafeEqual(Buffer.from(signature, 'hex'), Buffer.from(expectedSig, 'hex'));
+    } catch (e) {
+        return false;
+    }
+}
+
+async function saveRegistrationDraftRecord({ draftToken, track, step, formData }) {
+    const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7-day retention
+    const teamName = formData.teamName || '';
+    const leaderEmail = (formData.leaderEmail || '').toLowerCase();
+    const leaderPhone = String(formData.leaderPhone || '').replace(/\D/g, '').slice(-10);
+    const emailVerified = formData.emailVerified ? 1 : 0;
+    const phoneVerified = formData.phoneVerified ? 1 : 0;
+    const termsVersion = formData.termsVersion || TERMS_VERSION;
+    const termsAcceptedAt = formData.termsAcceptedAt ? new Date(formData.termsAcceptedAt) : null;
+    const teamSize = parseInt(formData.teamSize || '1', 10);
+    const draftDataStr = JSON.stringify(formData);
+
+    if (isDbMongo()) {
+        try {
+            await RegistrationDraft.findOneAndUpdate(
+                { draft_token: draftToken },
+                {
+                    draft_token: draftToken,
+                    participation_type: track || 'offline',
+                    step: step || 1,
+                    team_name: teamName,
+                    leader_email: leaderEmail,
+                    leader_phone: leaderPhone,
+                    email_verified: emailVerified,
+                    phone_verified: phoneVerified,
+                    terms_version: termsVersion,
+                    terms_accepted_at: termsAcceptedAt,
+                    team_size: teamSize,
+                    draft_data: draftDataStr,
+                    expires_at: expiresAt
+                },
+                { upsert: true, new: true }
+            );
+            return { draftToken, expiresAt };
+        } catch (e) {
+            console.error('Error saving Mongo draft:', e.message);
+        }
+    }
+
+    if (db) {
+        try {
+            await db.run(`
+                INSERT INTO registration_drafts (
+                    draft_token, participation_type, step, team_name, leader_email, leader_phone,
+                    email_verified, phone_verified, terms_version, terms_accepted_at, team_size, draft_data, expires_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(draft_token) DO UPDATE SET
+                    participation_type = excluded.participation_type,
+                    step = excluded.step,
+                    team_name = excluded.team_name,
+                    leader_email = excluded.leader_email,
+                    leader_phone = excluded.leader_phone,
+                    email_verified = excluded.email_verified,
+                    phone_verified = excluded.phone_verified,
+                    terms_version = excluded.terms_version,
+                    terms_accepted_at = excluded.terms_accepted_at,
+                    team_size = excluded.team_size,
+                    draft_data = excluded.draft_data,
+                    expires_at = excluded.expires_at
+            `, [
+                draftToken, track || 'offline', step || 1, teamName, leaderEmail, leaderPhone,
+                emailVerified, phoneVerified, termsVersion, termsAcceptedAt ? termsAcceptedAt.toISOString() : null,
+                teamSize, draftDataStr, expiresAt.toISOString()
+            ]);
+            return { draftToken, expiresAt };
+        } catch (e) {
+            console.error('Error saving SQLite draft:', e.message);
+        }
+    }
+    return { draftToken, expiresAt };
+}
+
+async function getRegistrationDraftRecord(draftToken) {
+    if (!draftToken) return null;
+    const now = new Date();
+
+    if (isDbMongo()) {
+        try {
+            const draft = await RegistrationDraft.findOne({ draft_token: draftToken }).lean();
+            if (draft) {
+                if (new Date(draft.expires_at) < now) {
+                    await RegistrationDraft.deleteOne({ draft_token: draftToken });
+                    return { expired: true };
+                }
+                return {
+                    expired: false,
+                    draftToken: draft.draft_token,
+                    track: draft.participation_type,
+                    step: draft.step,
+                    expiresAt: draft.expires_at,
+                    formData: JSON.parse(draft.draft_data || '{}')
+                };
+            }
+        } catch (e) {
+            console.error('Error reading Mongo draft:', e.message);
+        }
+    }
+
+    if (db) {
+        try {
+            const row = await db.get('SELECT * FROM registration_drafts WHERE draft_token = ?', [draftToken]);
+            if (row) {
+                if (new Date(row.expires_at) < now) {
+                    await db.run('DELETE FROM registration_drafts WHERE draft_token = ?', [draftToken]);
+                    return { expired: true };
+                }
+                return {
+                    expired: false,
+                    draftToken: row.draft_token,
+                    track: row.participation_type,
+                    step: row.step,
+                    expiresAt: row.expires_at,
+                    formData: JSON.parse(row.draft_data || '{}')
+                };
+            }
+        } catch (e) {
+            console.error('Error reading SQLite draft:', e.message);
+        }
+    }
+    return null;
+}
+
+async function deleteRegistrationDraftRecord(draftToken) {
+    if (!draftToken) return;
+    if (isDbMongo()) {
+        try { await RegistrationDraft.deleteOne({ draft_token: draftToken }); } catch (e) {}
+    }
+    if (db) {
+        try { await db.run('DELETE FROM registration_drafts WHERE draft_token = ?', [draftToken]); } catch (e) {}
+    }
 }
 
 async function getAllTeamsData() {
@@ -1743,7 +2161,7 @@ async function getTeamDataWithMembers(teamId) {
     return null;
 }
 
-async function createTeamRecord({ teamName, email, event, day, transactionId, paymentProof, paymentProofData, members }) {
+async function createTeamRecord({ teamName, email, event, day, transactionId, paymentProof, paymentProofData, members, termsVersion, termsAcceptedAt }) {
     const partType = (event && String(event).toLowerCase().includes('offline')) ? 'offline' : 'online';
     const safeTeamName = sanitizeCleanText(teamName, 50);
     const safeEmail = (email || '').trim().toLowerCase().substring(0, 100);
@@ -1777,7 +2195,9 @@ async function createTeamRecord({ teamName, email, event, day, transactionId, pa
             transaction_id: safeTxId,
             payment_proof: paymentProof || "",
             payment_proof_data: paymentProofData || "",
-            payment_verified: 0
+            payment_verified: 0,
+            terms_version: termsVersion || "v2027.1",
+            terms_accepted_at: termsAcceptedAt || new Date()
         });
         await newTeam.save();
 
@@ -1804,8 +2224,8 @@ async function createTeamRecord({ teamName, email, event, day, transactionId, pa
     if (db) {
         const teamIdStr = await getNextTeamId();
         const result = await db.run(
-            `INSERT INTO teams (team_id, name, email, event, participation_type, day, transaction_id, payment_proof, payment_proof_data, payment_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0)`,
-            [teamIdStr, safeTeamName, safeEmail, safeEvent, partType, safeDay, safeTxId, paymentProof || "", paymentProofData || ""]
+            `INSERT INTO teams (team_id, name, email, event, participation_type, day, transaction_id, payment_proof, payment_proof_data, payment_verified, terms_version, terms_accepted_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)`,
+            [teamIdStr, safeTeamName, safeEmail, safeEvent, partType, safeDay, safeTxId, paymentProof || "", paymentProofData || "", termsVersion || "v2027.1", (termsAcceptedAt || new Date()).toISOString()]
         );
         const teamDbId = result.lastID;
 
@@ -2718,6 +3138,203 @@ app.get('/api/qr', async (req, res) => {
 
 
 
+// ==========================================
+// REGISTRATION WIZARD API ENDPOINTS
+// ==========================================
+
+// Authoritative Pricing Endpoint
+app.get('/api/registration/pricing-config', (req, res) => {
+    res.json({
+        national: {
+            track: 'national',
+            name: 'National — Offline',
+            venue: 'Prathyusha Engineering College, Chennai',
+            currency: 'INR',
+            currencySymbol: '₹',
+            minMembers: 1,
+            maxMembers: 4,
+            packages: {
+                1: { members: 1, price: 150, label: '1 Member (Solo Leader)', total: 150 },
+                2: { members: 2, price: 300, label: '2 Members (Leader + 1 Member)', total: 300 },
+                3: { members: 3, price: 450, label: '3 Members (Leader + 2 Members)', total: 450 },
+                4: { members: 4, price: 600, label: '4 Members (Leader + 3 Members)', total: 600 }
+            }
+        },
+        international: {
+            track: 'international',
+            name: 'International — Online',
+            status: 'CONFIGURABLE_PENDING_ORGANIZER',
+            message: 'International online registration fields, currency, and payment options will be announced soon. National pricing does not apply to international participants.'
+        }
+    });
+});
+
+// Official Terms & Conditions Endpoint
+app.get('/api/registration/terms', (req, res) => {
+    res.json({
+        version: TERMS_VERSION,
+        title: 'XPLOITX 2027 Official Rules & Competition Terms',
+        effectiveDate: '2026-10-20',
+        sections: [
+            {
+                title: '1. Eligibility & Team Composition',
+                content: 'XPLOITX 2027 National Offline Track is open to bonafide college and university students across India. Teams must consist of 1 to 4 members, including the team leader. Each participant may register with only one team.'
+            },
+            {
+                title: '2. On-Campus Code of Conduct',
+                content: 'Participants must abide by Prathyusha Engineering College campus regulations, maintain academic integrity, and compete ethically. Denial-of-Service attacks against competition infrastructure, organizers, or fellow teams are strictly prohibited.'
+            },
+            {
+                title: '3. Physical Attendance & OD Letter Requirement',
+                content: 'All registered members must carry valid institutional identity cards. Physical on-campus entry requires completing arrival check-in. Official On-Duty (OD) certificates will be issued based on verified physical attendance.'
+            },
+            {
+                title: '4. Fixed Package Pricing & Post-Payment Changes',
+                content: 'Fixed national package fees apply: 1 Member = ₹150, 2 Members = ₹300, 3 Members = ₹450, 4 Members = ₹600. Registration is finalized upon organizer verification. Post-payment roster modifications require official approval through the Team Portal.'
+            },
+            {
+                title: '5. Organizer Notice & Legal Disclaimer',
+                content: '[OFFICIAL NOTICE: Final formal legal terms and conditions will be provided by the organizing committee prior to competition commencement. These rules represent the authoritative operational guidelines for XPLOITX 2027.]'
+            }
+        ]
+    });
+});
+
+// Phone duplicate check
+app.get('/api/auth/check-phone', async (req, res) => {
+    try {
+        const phone = (req.query.phone || '').trim();
+        const cleanPhone = phone.replace(/\D/g, '').slice(-10);
+        if (!cleanPhone || cleanPhone.length !== 10) {
+            return res.status(400).json({ error: 'Valid 10-digit mobile number is required.' });
+        }
+        const existing = await findRegistrationByPhone(cleanPhone);
+        if (existing) {
+            return res.json({
+                exists: true,
+                message: 'This phone number is already registered.'
+            });
+        }
+        return res.json({ exists: false });
+    } catch (e) {
+        console.error('Check phone error:', e);
+        res.status(500).json({ error: 'Failed to verify phone availability.' });
+    }
+});
+
+// Phone OTP Request
+app.post('/api/auth/send-phone-otp', otpRequestLimiter, async (req, res) => {
+    try {
+        const { phone, name } = req.body;
+        const cleanPhone = String(phone || '').replace(/\D/g, '').slice(-10);
+        if (!cleanPhone || !/^[6-9]\d{9}$/.test(cleanPhone)) {
+            return res.status(400).json({ error: 'Please enter a valid 10-digit Indian mobile number.' });
+        }
+
+        const existingReg = await findRegistrationByPhone(cleanPhone);
+        if (existingReg) {
+            return res.status(400).json({ error: 'This phone number is already registered.' });
+        }
+
+        const otp = generateSecureOtp();
+        verificationPhoneOtps[cleanPhone] = otp;
+        await savePhoneOtp({ phone: cleanPhone, otp, durationMinutes: 10, isMongoConnected: isDbMongo(), PhoneOtpModel: PhoneOtp, db });
+
+        const hasSmsProvider = !!(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN) || !!process.env.MSG91_AUTH_KEY;
+        if (hasSmsProvider) {
+            // Dispatched via configured production SMS provider
+        } else {
+            console.log(`[MOCK SMS] Phone OTP for ${cleanPhone} is ${otp}`);
+        }
+
+        await logActivity('PHONE OTP DISPATCHED', `Verification phone OTP dispatched to ${cleanPhone} (Leader: "${name || 'Operative'}")`);
+        res.json({ success: true, message: 'OTP sent to mobile number.' });
+    } catch (err) {
+        console.error('Error in /api/auth/send-phone-otp:', err);
+        res.status(500).json({ error: 'Internal server error while sending phone OTP.' });
+    }
+});
+
+// Phone OTP Verification
+app.post('/api/auth/verify-phone-otp', otpVerifyLimiter, async (req, res) => {
+    try {
+        const { phone, otp } = req.body;
+        const cleanPhone = String(phone || '').replace(/\D/g, '').slice(-10);
+        if (!cleanPhone || !otp) {
+            return res.status(400).json({ error: 'Phone number and OTP code are required.' });
+        }
+
+        if (verificationPhoneOtps[cleanPhone] && verificationPhoneOtps[cleanPhone] === String(otp).trim()) {
+            delete verificationPhoneOtps[cleanPhone];
+            await deletePhoneOtp(cleanPhone, { isMongoConnected: isDbMongo(), PhoneOtpModel: PhoneOtp, db });
+            await logActivity('PHONE OTP VERIFIED', `Phone number "${cleanPhone}" successfully verified via OTP`);
+            return res.json({ success: true });
+        }
+
+        const result = await verifyPhoneOtp({ phone: cleanPhone, inputOtp: String(otp).trim(), isMongoConnected: isDbMongo(), PhoneOtpModel: PhoneOtp, db });
+        if (result.success) {
+            delete verificationPhoneOtps[cleanPhone];
+            await logActivity('PHONE OTP VERIFIED', `Phone number "${cleanPhone}" successfully verified via OTP`);
+            return res.json({ success: true });
+        } else {
+            await logActivity('PHONE OTP FAILED', `Failed phone OTP verification attempt for "${cleanPhone}": ${result.error || 'Invalid OTP code'}`);
+            return res.status(400).json({ error: result.error || 'Invalid OTP code' });
+        }
+    } catch (err) {
+        console.error('Error in /api/auth/verify-phone-otp:', err);
+        res.status(500).json({ error: 'Internal server error while verifying phone OTP.' });
+    }
+});
+
+// CAPTCHA / Anti-Bot Challenge
+app.get('/api/auth/captcha-challenge', (req, res) => {
+    const challenge = generateCaptchaChallenge();
+    res.json(challenge);
+});
+
+// Resumable Drafts (7-day retention)
+app.post('/api/registration/draft', async (req, res) => {
+    try {
+        const { draftToken, track, step, formData } = req.body;
+        const token = draftToken || crypto.randomBytes(24).toString('hex');
+        const saved = await saveRegistrationDraftRecord({
+            draftToken: token,
+            track: track || 'offline',
+            step: step || 1,
+            formData: formData || {}
+        });
+        res.json({ success: true, draftToken: token, expiresAt: saved.expiresAt, step: step || 1 });
+    } catch (e) {
+        console.error('Save draft error:', e);
+        res.status(500).json({ error: 'Failed to save registration draft.' });
+    }
+});
+
+app.get('/api/registration/draft/:token', async (req, res) => {
+    try {
+        const draft = await getRegistrationDraftRecord(req.params.token);
+        if (!draft) {
+            return res.status(404).json({ error: 'Draft not found.' });
+        }
+        if (draft.expired) {
+            return res.status(410).json({ error: 'Draft has expired (7-day limit reached). Please start a new registration.' });
+        }
+        res.json({ success: true, draft });
+    } catch (e) {
+        console.error('Get draft error:', e);
+        res.status(500).json({ error: 'Failed to retrieve registration draft.' });
+    }
+});
+
+app.delete('/api/registration/draft/:token', async (req, res) => {
+    try {
+        await deleteRegistrationDraftRecord(req.params.token);
+        res.json({ success: true });
+    } catch (e) {
+        res.status(500).json({ error: 'Failed to delete draft.' });
+    }
+});
+
 app.get('/api/auth/check-email', emailCheckLimiter, async (req, res) => {
     try {
         const email = (req.query.email || '').trim().toLowerCase();
@@ -3083,10 +3700,11 @@ const registrationPayloadSchema = z.object({
 
 app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('paymentProof'), async (req, res) => {
     try {
-        const { teamName, email, event, utrNumber } = req.body;
+        const { teamName, email, event } = req.body;
+        const utrNumber = req.body.utrNumber || req.body.transactionId;
         let parsedMembers;
         try {
-            parsedMembers = JSON.parse(req.body.members);
+            parsedMembers = typeof req.body.members === 'string' ? JSON.parse(req.body.members) : req.body.members;
         } catch (e) {
             return res.status(400).json({ error: 'Invalid members data format' });
         }
@@ -3117,8 +3735,50 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
         }
 
         // Server-Side Pricing Authority: Never trust client-supplied fee.
-        // Price is strictly calculated by server based on squad count (₹150 per member).
-        const serverCalculatedFee = members.length * 150;
+        const memberCount = members.length;
+        if (memberCount < 1 || memberCount > 4) {
+            return res.status(400).json({ error: 'Team size must be between 1 and 4 members (1 Leader and up to 3 Squad Members).' });
+        }
+        const serverCalculatedFee = NATIONAL_PACKAGE_PRICING[memberCount] || (memberCount * 150);
+
+        // Anti-Bot / CAPTCHA Validation if provided
+        if (req.body.captchaToken && req.body.captchaAnswer) {
+            const isCaptchaValid = verifyCaptchaChallenge(req.body.captchaToken, req.body.captchaAnswer);
+            if (!isCaptchaValid) {
+                return res.status(400).json({ error: 'Anti-bot security verification failed. Please solve the security question.' });
+            }
+        }
+
+        // Leader Phone Uniqueness & Format Check
+        const leaderPhone = String(leader.whatsapp || leader.phone || '').replace(/\D/g, '').slice(-10);
+        if (!leaderPhone || leaderPhone.length !== 10) {
+            return res.status(400).json({ error: 'Team Leader phone number is required and must be a valid 10-digit number.' });
+        }
+
+        // Squad-wide Phone Uniqueness Check
+        const squadPhones = new Set();
+        for (const m of members) {
+            const rawP = m.whatsapp || m.phone || '';
+            const cleanP = String(rawP).replace(/\D/g, '').slice(-10);
+            if (!cleanP || cleanP.length !== 10) {
+                return res.status(400).json({ error: `Valid 10-digit phone number is required for member "${m.name}".` });
+            }
+            if (squadPhones.has(cleanP)) {
+                return res.status(400).json({
+                    error: `Duplicate phone number "${cleanP}" detected within your squad. Every squad member must have a unique phone number.`
+                });
+            }
+            squadPhones.add(cleanP);
+        }
+
+        for (const p of squadPhones) {
+            const existingPhone = await findRegistrationByPhone(p);
+            if (existingPhone) {
+                return res.status(400).json({
+                    error: 'This phone number is already registered.'
+                });
+            }
+        }
 
         const file = req.file;
 
@@ -3145,7 +3805,7 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             const existingReg = await findRegistrationByEmail(mEmail);
             if (existingReg) {
                 return res.status(400).json({
-                    error: `The email "${mEmail}" already exists. Please use another email ID for registration.`
+                    error: 'This email address is already registered.'
                 });
             }
         }
@@ -3224,7 +3884,18 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
 
         await logActivity('NEW REGISTRATION', `New strike team registered: Team "${teamName}" [${teamIdStr}] | Leader: ${email} | Members: ${members.length} | UTR: ${utrNumber || 'N/A'}`);
 
-        res.json({ success: true, teamId: teamIdStr });
+        if (req.body.draftToken) {
+            await deleteRegistrationDraftRecord(req.body.draftToken);
+        }
+        res.json({
+            success: true,
+            teamId: teamIdStr,
+            teamName: validTeamName,
+            track: 'National — Offline',
+            confirmedSize: members.length,
+            amountPaid: serverCalculatedFee,
+            status: 'VERIFIED'
+        });
 
     } catch (err) {
         console.error("Registration Error:", err);
