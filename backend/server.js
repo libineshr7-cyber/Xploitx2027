@@ -5750,6 +5750,10 @@ app.post('/api/admin/communications/announcement', verifyAdmin, async (req, res)
         const cleanCategory = validCategories.includes(category) ? category : 'General';
 
         let cleanAudience = (targetAudience || 'ALL').trim().toUpperCase();
+        // Map new audience values to legacy ones for backward compatibility
+        if (cleanAudience === 'NATIONAL') cleanAudience = 'OFFLINE';
+        else if (cleanAudience === 'INTERNATIONAL') cleanAudience = 'ONLINE';
+        else if (cleanAudience === 'BOTH') cleanAudience = 'ALL';
         if (!['ALL', 'OFFLINE', 'ONLINE'].includes(cleanAudience)) {
             // Check if it's a specific team ID
             const specificTeam = await db.get(`SELECT id, team_id FROM teams WHERE UPPER(team_id) = ?`, [cleanAudience]);

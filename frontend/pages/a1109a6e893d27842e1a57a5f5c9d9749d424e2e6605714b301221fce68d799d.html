@@ -1365,9 +1365,9 @@
                             <div>
                                 <label style="display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: bold; margin-bottom: 3px;">AUDIENCE</label>
                                 <select id="admin-ann-audience" style="width: 100%; background: #111; color: #fff; border: 1px solid #444; border-radius: 4px; padding: 6px; font-size: 0.75rem;">
-                                    <option value="ALL">ALL TEAMS (Broadcast)</option>
-                                    <option value="OFFLINE">Offline Division Only</option>
-                                    <option value="ONLINE">Online Division Only</option>
+                                    <option value="BOTH">Both — All Teams (National + International)</option>
+                                    <option value="NATIONAL">National — Offline Division Only</option>
+                                    <option value="INTERNATIONAL">International — Online Division Only</option>
                                 </select>
                             </div>
                         </div>
@@ -4372,11 +4372,11 @@
                 return;
             }
 
-            // Confirmation modal/dialog for bulk or urgent dispatches
-            if (targetAudience === 'ALL' || isUrgent || category === 'Urgent') {
-                const confirmed = confirm(`⚠️ CONFIRM BROADCAST:\n\nYou are about to publish this ${isUrgent ? 'URGENT ' : ''}announcement to ${targetAudience}.\n\nTitle: "${title}"\n\nDo you want to proceed with dispatching to all registered teams?`);
-                if (!confirmed) return;
-            }
+            // Confirmation modal/dialog for all dispatches
+            const audienceLabels = { 'BOTH': 'all National and International participants', 'NATIONAL': 'all eligible National (Offline) participants', 'INTERNATIONAL': 'all eligible International (Online) participants' };
+            const audienceDesc = audienceLabels[targetAudience] || targetAudience;
+            const confirmed = confirm(`⚠️ CONFIRM BROADCAST:\n\nYou are about to publish this ${isUrgent ? 'URGENT ' : ''}announcement to ${audienceDesc}.\n\nTitle: "${title}"\n\nDo you want to proceed?`);
+            if (!confirmed) return;
 
             pubBtn.disabled = true;
             try {
