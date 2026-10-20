@@ -207,6 +207,39 @@
         letter-spacing: 1px !important;
       }
     }
+  
+    /* Event Format Flowchart Styles */
+    .bg-grid-subtle {
+      background-image: 
+        linear-gradient(to right, rgba(226, 232, 240, 0.6) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.6) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .iso-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .iso-card:hover {
+      transform: translateY(-4px);
+    }
+    @keyframes flowLineAnim {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    .flow-line-animated {
+      background: linear-gradient(90deg, #10B981 0%, #3B82F6 25%, #8B5CF6 50%, #10B981 75%, #EF4444 100%, #10B981 125%);
+      background-size: 200% 100%;
+      animation: flowLineAnim 5s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .iso-card {
+        transition: none !important;
+        transform: none !important;
+      }
+      .flow-line-animated {
+        animation: none !important;
+      }
+    }
+
   </style>
 </head>
 
@@ -833,239 +866,383 @@
   </section>
 
     <!-- 5. SECTION: EVENT FORMAT — FIVE DROPS. ONE BATTLE. -->
-  <section id="schedule" class="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-12" aria-labelledby="format-heading">
-    <!-- Section Eyebrow -->
-    <div class="flex items-center gap-2 mb-2">
-      <span class="w-3.5 h-3.5 rounded-[3px] bg-red-500 flex items-center justify-center text-white text-[9px] font-bold shadow-sm">+</span>
-      <span class="font-mono font-bold text-[11px] tracking-widest uppercase text-blue-700">EVENT FORMAT</span>
-    </div>
+  <section id="schedule" class="max-w-7xl mx-auto px-4 sm:px-8 py-10 bg-white rounded-3xl border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.04)] relative overflow-hidden bg-grid-subtle mb-12" aria-labelledby="format-heading">
+    
+    <!-- Decorative subtle grid corner plus marks -->
+    <div class="absolute top-4 left-4 text-slate-300 font-mono text-xs select-none pointer-events-none">+</div>
+    <div class="absolute top-4 right-4 text-slate-300 font-mono text-xs select-none pointer-events-none">+</div>
+    <div class="absolute bottom-4 left-4 text-slate-300 font-mono text-xs select-none pointer-events-none">+</div>
+    <div class="absolute bottom-4 right-4 text-slate-300 font-mono text-xs select-none pointer-events-none">+</div>
 
-    <!-- Section Heading & Subtitle -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
-      <div>
-        <h2 id="format-heading" class="font-display font-extrabold text-2xl xs:text-3xl sm:text-4xl text-slate-950 tracking-tight uppercase">
-          FIVE DROPS. ONE BATTLE.
-        </h2>
-        <p class="text-slate-600 text-xs sm:text-sm md:text-[15px] mt-1.5 max-w-2xl leading-relaxed">
-          Five progressive releases introduce new CTF challenges throughout the 24-hour competition. Each drop expands the challenge pool, giving teams more problems to solve as the battle progresses.
-        </p>
+    <!-- Section Header -->
+    <div class="mb-8 relative z-10">
+      <div class="flex items-center gap-2 mb-2.5">
+        <span class="w-3.5 h-3.5 rounded-[3px] bg-red-500 flex items-center justify-center text-white text-[9px] font-bold shadow-xs">
+          <svg class="w-2 h-2" fill="currentColor" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        </span>
+        <span class="font-mono font-bold text-[11px] tracking-widest uppercase text-blue-600">EVENT FORMAT</span>
       </div>
 
-      <!-- Cumulative Clarification Badge -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-50/90 border border-blue-200/80 text-blue-900 text-xs font-semibold flex-shrink-0 self-start lg:self-auto shadow-2xs">
-        <i class="fas fa-layer-group text-blue-600 text-xs"></i>
-        <span><strong>Cumulative Pool:</strong> All previous challenges remain open as new ones unlock</span>
-      </div>
+      <h2 id="format-heading" class="text-3xl sm:text-4xl md:text-[42px] font-extrabold text-slate-950 tracking-tight leading-none uppercase">
+        FIVE DROPS. <span class="text-[#00D96B]">ONE BATTLE.</span>
+      </h2>
+      <p class="text-slate-600 text-xs sm:text-sm md:text-[15px] mt-2 max-w-2xl font-normal">
+        Five progressive releases introduce new CTF challenges throughout the 24-hour competition.
+      </p>
     </div>
 
-    <!-- Connected Release Timeline (Vertical on Desktop / Compact Stacked on Mobile) -->
-    <div class="relative max-w-4xl mx-auto">
+    <!-- Desktop: Horizontal 5-Stage Flowchart -->
+    <div class="hidden md:block relative z-10">
       
-      <!-- Continuous Vertical Timeline Spine (Desktop / Tablet) -->
-      <div class="hidden sm:block absolute left-7 top-8 bottom-8 w-0.5 bg-gradient-to-b from-emerald-400 via-blue-400 to-red-400"></div>
+      <!-- Horizontal Connecting Animated Line (Passes behind cards & arrow nodes) -->
+      <div class="absolute top-[63%] left-10 right-10 h-[2px] flow-line-animated -translate-y-1/2 z-0 pointer-events-none rounded-full opacity-60"></div>
 
-      <div class="space-y-4 sm:space-y-4 relative">
+      <div class="grid grid-cols-5 gap-2 lg:gap-3.5 relative items-stretch z-10">
         
         <!-- Stage 01: FIRST DROP -->
-        <div class="relative flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6 bg-white rounded-2xl border border-slate-200/90 hover:border-slate-300 p-5 sm:p-6 shadow-[0_4px_20px_rgba(15,23,42,0.03)] transition-all">
-          <!-- Release Number Node -->
-          <div class="flex items-center justify-between sm:justify-center sm:flex-col flex-shrink-0 z-10">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-50 border-2 border-emerald-400 flex items-center justify-center text-emerald-600 font-display font-extrabold text-xl shadow-sm">
-              01
-            </div>
-            <span class="sm:hidden font-mono font-bold text-[10.5px] uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-              OPENING RELEASE
-            </span>
+        <div class="iso-card relative flex flex-col justify-between">
+          <!-- 3D Isometric Platform (Green) -->
+          <div class="w-full h-28 flex items-center justify-center relative">
+            <svg class="w-full h-full max-w-[165px]" viewBox="0 0 160 110" fill="none">
+              <ellipse cx="80" cy="82" rx="48" ry="16" fill="#10B981" fill-opacity="0.25" filter="blur(6px)"/>
+              <polygon points="80,56 142,76 80,96 18,76" fill="#D1FAE5" stroke="#A7F3D0" stroke-width="1.2"/>
+              <polygon points="18,76 80,96 80,102 18,82" fill="#6EE7B7"/>
+              <polygon points="80,96 142,76 142,82 80,102" fill="#34D399"/>
+              <polygon points="80,48 132,65 80,82 28,65" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5"/>
+              <polygon points="28,65 80,82 80,86 28,69" fill="#E2E8F0"/>
+              <polygon points="80,82 132,65 132,69 80,86" fill="#CBD5E1"/>
+              <g transform="translate(48, 20)">
+                <polygon points="32,0 64,12 32,38 0,26" fill="#0F172A"/>
+                <polygon points="0,26 32,38 32,56 0,44" fill="#020617"/>
+                <polygon points="32,38 64,12 64,30 32,56" fill="#1E293B"/>
+                <polygon points="4,28 30,38 60,16 34,6" fill="#090D16"/>
+                <circle cx="16" cy="19" r="1.5" fill="#EF4444"/>
+                <circle cx="21" cy="21" r="1.5" fill="#F59E0B"/>
+                <circle cx="26" cy="23" r="1.5" fill="#10B981"/>
+                <path d="M 24,34 L 18,31 L 24,28" stroke="#00E676" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 28,36 L 36,25" stroke="#00E676" stroke-width="2" stroke-linecap="round"/>
+                <path d="M 40,28 L 46,25 L 40,22" stroke="#00E676" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <circle cx="34" cy="42" r="1.5" fill="#10B981"/>
+              <circle cx="130" cy="48" r="1.5" fill="#00E676"/>
+            </svg>
           </div>
 
-          <!-- Content Details -->
-          <div class="flex-1 min-w-0">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-xs font-bold text-slate-400 uppercase tracking-widest">PHASE 01</span>
-                <span class="text-slate-300">•</span>
-                <span class="font-mono text-xs font-semibold text-emerald-600 flex items-center gap-1">
-                  <i class="fas fa-unlock text-[10px]"></i> Initial Challenge Release
-                </span>
+          <!-- Card Body -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-3 lg:p-4 shadow-[0_4px_16px_rgba(15,23,42,0.03)] flex flex-col justify-between border-t-2 border-t-emerald-400 z-10">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-base lg:text-lg text-emerald-600">01</span>
+                <span class="text-slate-300 font-light">—</span>
               </div>
-              <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> OPENING RELEASE
-              </span>
+              <h3 class="font-bold text-xs lg:text-sm text-slate-950 uppercase tracking-tight mt-0.5 truncate">
+                FIRST DROP
+              </h3>
+              <p class="text-[10.5px] lg:text-[11.5px] text-slate-500 mt-1 leading-snug">
+                New challenges released.
+              </p>
             </div>
+          </div>
 
-            <h3 class="font-display font-bold text-lg sm:text-xl text-slate-950 mt-1">
-              FIRST DROP
-            </h3>
-            <p class="text-slate-600 text-xs sm:text-sm mt-1 leading-relaxed">
-              The first batch of CTF challenges is released, opening the competition.
-            </p>
-
-            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-2 text-[11.5px] text-slate-500 font-mono">
-              <i class="fas fa-plus-circle text-emerald-500"></i>
-              <span>Initial competition pool becomes available to all registered teams</span>
+          <!-- Connector Arrow to Stage 02 -->
+          <div class="absolute -right-2 lg:-right-2.5 top-[63%] -translate-y-1/2 z-20 flex items-center justify-center">
+            <div class="w-5 h-5 lg:w-6 lg:h-6 rounded-full bg-white border border-emerald-400 text-emerald-600 flex items-center justify-center text-[9px] lg:text-[10px] shadow-sm">
+              <i class="fas fa-arrow-right"></i>
             </div>
           </div>
         </div>
 
         <!-- Stage 02: SECOND DROP -->
-        <div class="relative flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6 bg-white rounded-2xl border border-slate-200/90 hover:border-slate-300 p-5 sm:p-6 shadow-[0_4px_20px_rgba(15,23,42,0.03)] transition-all">
-          <div class="flex items-center justify-between sm:justify-center sm:flex-col flex-shrink-0 z-10">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-blue-50 border-2 border-blue-400 flex items-center justify-center text-blue-600 font-display font-extrabold text-xl shadow-sm">
-              02
-            </div>
-            <span class="sm:hidden font-mono font-bold text-[10.5px] uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200">
-              POOL EXPANSION
-            </span>
+        <div class="iso-card relative flex flex-col justify-between">
+          <!-- 3D Isometric Platform (Blue) -->
+          <div class="w-full h-28 flex items-center justify-center relative">
+            <svg class="w-full h-full max-w-[165px]" viewBox="0 0 160 110" fill="none">
+              <ellipse cx="80" cy="82" rx="48" ry="16" fill="#3B82F6" fill-opacity="0.25" filter="blur(6px)"/>
+              <polygon points="80,56 142,76 80,96 18,76" fill="#DBEAFE" stroke="#BFDBFE" stroke-width="1.2"/>
+              <polygon points="18,76 80,96 80,102 18,82" fill="#93C5FD"/>
+              <polygon points="80,96 142,76 142,82 80,102" fill="#60A5FA"/>
+              <polygon points="80,48 132,65 80,82 28,65" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+              <polygon points="28,65 80,82 80,86 28,69" fill="#E2E8F0"/>
+              <polygon points="80,82 132,65 132,69 80,86" fill="#CBD5E1"/>
+              <g transform="translate(52, 22)">
+                <line x1="28" y1="12" x2="10" y2="36" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="28" y1="12" x2="48" y2="34" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="10" y1="36" x2="48" y2="34" stroke="#60A5FA" stroke-width="2" stroke-dasharray="2 2"/>
+                <circle cx="28" cy="12" r="7" fill="url(#blueSph1)"/>
+                <circle cx="26" cy="10" r="2" fill="#FFFFFF" fill-opacity="0.8"/>
+                <circle cx="10" cy="36" r="6" fill="url(#blueSph2)"/>
+                <circle cx="8" cy="34" r="1.8" fill="#FFFFFF" fill-opacity="0.8"/>
+                <circle cx="48" cy="34" r="6" fill="url(#blueSph3)"/>
+                <circle cx="46" cy="32" r="1.8" fill="#FFFFFF" fill-opacity="0.8"/>
+              </g>
+              <defs>
+                <radialGradient id="blueSph1" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#93C5FD"/>
+                  <stop offset="60%" stop-color="#2563EB"/>
+                  <stop offset="100%" stop-color="#1E3A8A"/>
+                </radialGradient>
+                <radialGradient id="blueSph2" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#93C5FD"/>
+                  <stop offset="60%" stop-color="#2563EB"/>
+                  <stop offset="100%" stop-color="#1E3A8A"/>
+                </radialGradient>
+                <radialGradient id="blueSph3" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#93C5FD"/>
+                  <stop offset="60%" stop-color="#2563EB"/>
+                  <stop offset="100%" stop-color="#1E3A8A"/>
+                </radialGradient>
+              </defs>
+              <circle cx="36" cy="40" r="1.5" fill="#3B82F6"/>
+              <circle cx="126" cy="45" r="1.5" fill="#60A5FA"/>
+            </svg>
           </div>
 
-          <div class="flex-1 min-w-0">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-xs font-bold text-slate-400 uppercase tracking-widest">PHASE 02</span>
-                <span class="text-slate-300">•</span>
-                <span class="font-mono text-xs font-semibold text-blue-600 flex items-center gap-1">
-                  <i class="fas fa-plus text-[10px]"></i> Batch Added
-                </span>
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-3 lg:p-4 shadow-[0_4px_16px_rgba(15,23,42,0.03)] flex flex-col justify-between border-t-2 border-t-blue-500 z-10">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-base lg:text-lg text-blue-600">02</span>
+                <span class="text-slate-300 font-light">—</span>
               </div>
-              <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200/80">
-                <i class="fas fa-plus text-[9px]"></i> POOL EXPANSION
-              </span>
+              <h3 class="font-bold text-xs lg:text-sm text-slate-950 uppercase tracking-tight mt-0.5 truncate">
+                SECOND DROP
+              </h3>
+              <p class="text-[10.5px] lg:text-[11.5px] text-slate-500 mt-1 leading-snug">
+                New challenges released.
+              </p>
             </div>
+          </div>
 
-            <h3 class="font-display font-bold text-lg sm:text-xl text-slate-950 mt-1">
-              SECOND DROP
-            </h3>
-            <p class="text-slate-600 text-xs sm:text-sm mt-1 leading-relaxed">
-              A fresh batch of challenges is added to the available challenge pool.
-            </p>
-
-            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-2 text-[11.5px] text-slate-500 font-mono">
-              <i class="fas fa-layer-group text-blue-500"></i>
-              <span>Expands the challenge pool • First drop challenges remain open</span>
+          <!-- Connector Arrow to Stage 03 -->
+          <div class="absolute -right-2 lg:-right-2.5 top-[63%] -translate-y-1/2 z-20 flex items-center justify-center">
+            <div class="w-5 h-5 lg:w-6 lg:h-6 rounded-full bg-white border border-blue-400 text-blue-600 flex items-center justify-center text-[9px] lg:text-[10px] shadow-sm">
+              <i class="fas fa-arrow-right"></i>
             </div>
           </div>
         </div>
 
         <!-- Stage 03: THIRD DROP -->
-        <div class="relative flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6 bg-white rounded-2xl border border-slate-200/90 hover:border-slate-300 p-5 sm:p-6 shadow-[0_4px_20px_rgba(15,23,42,0.03)] transition-all">
-          <div class="flex items-center justify-between sm:justify-center sm:flex-col flex-shrink-0 z-10">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-indigo-50 border-2 border-indigo-400 flex items-center justify-center text-indigo-600 font-display font-extrabold text-xl shadow-sm">
-              03
-            </div>
-            <span class="sm:hidden font-mono font-bold text-[10.5px] uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200">
-              MID-STAGE RELEASE
-            </span>
+        <div class="iso-card relative flex flex-col justify-between">
+          <!-- 3D Isometric Platform (Violet/Purple) -->
+          <div class="w-full h-28 flex items-center justify-center relative">
+            <svg class="w-full h-full max-w-[165px]" viewBox="0 0 160 110" fill="none">
+              <ellipse cx="80" cy="82" rx="48" ry="16" fill="#8B5CF6" fill-opacity="0.25" filter="blur(6px)"/>
+              <polygon points="80,56 142,76 80,96 18,76" fill="#EDE9FE" stroke="#DDD6FE" stroke-width="1.2"/>
+              <polygon points="18,76 80,96 80,102 18,82" fill="#C4B5FD"/>
+              <polygon points="80,96 142,76 142,82 80,102" fill="#A78BFA"/>
+              <polygon points="80,48 132,65 80,82 28,65" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.5"/>
+              <polygon points="28,65 80,82 80,86 28,69" fill="#E2E8F0"/>
+              <polygon points="80,82 132,65 132,69 80,86" fill="#CBD5E1"/>
+              <g transform="translate(54, 18)">
+                <rect x="36" y="34" width="7" height="22" rx="3.5" transform="rotate(-38 36 34)" fill="#0F172A"/>
+                <rect x="37" y="35" width="3" height="20" rx="1.5" transform="rotate(-38 37 35)" fill="#475569"/>
+                <ellipse cx="24" cy="22" rx="16" ry="14" fill="#EDE9FE" fill-opacity="0.4" stroke="#0F172A" stroke-width="4"/>
+                <path d="M 14,16 Q 24,10 32,15" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <circle cx="18" cy="24" r="2.5" fill="#8B5CF6" fill-opacity="0.8"/>
+              </g>
+              <circle cx="34" cy="44" r="1.5" fill="#8B5CF6"/>
+              <circle cx="128" cy="42" r="1.5" fill="#A78BFA"/>
+            </svg>
           </div>
 
-          <div class="flex-1 min-w-0">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-xs font-bold text-slate-400 uppercase tracking-widest">PHASE 03</span>
-                <span class="text-slate-300">•</span>
-                <span class="font-mono text-xs font-semibold text-indigo-600 flex items-center gap-1">
-                  <i class="fas fa-plus text-[10px]"></i> Mid-Game Release
-                </span>
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-3 lg:p-4 shadow-[0_4px_16px_rgba(15,23,42,0.03)] flex flex-col justify-between border-t-2 border-t-purple-500 z-10">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-base lg:text-lg text-purple-600">03</span>
+                <span class="text-slate-300 font-light">—</span>
               </div>
-              <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/80">
-                <i class="fas fa-bolt text-[9px]"></i> MID-STAGE RELEASE
-              </span>
+              <h3 class="font-bold text-xs lg:text-sm text-slate-950 uppercase tracking-tight mt-0.5 truncate">
+                THIRD DROP
+              </h3>
+              <p class="text-[10.5px] lg:text-[11.5px] text-slate-500 mt-1 leading-snug">
+                New challenges released.
+              </p>
             </div>
+          </div>
 
-            <h3 class="font-display font-bold text-lg sm:text-xl text-slate-950 mt-1">
-              THIRD DROP
-            </h3>
-            <p class="text-slate-600 text-xs sm:text-sm mt-1 leading-relaxed">
-              Another set of challenges becomes available as the competition progresses.
-            </p>
-
-            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-2 text-[11.5px] text-slate-500 font-mono">
-              <i class="fas fa-arrow-trend-up text-indigo-500"></i>
-              <span>Further expands active challenges • Prior challenges remain accessible</span>
+          <!-- Connector Arrow to Stage 04 -->
+          <div class="absolute -right-2 lg:-right-2.5 top-[63%] -translate-y-1/2 z-20 flex items-center justify-center">
+            <div class="w-5 h-5 lg:w-6 lg:h-6 rounded-full bg-white border border-purple-400 text-purple-600 flex items-center justify-center text-[9px] lg:text-[10px] shadow-sm">
+              <i class="fas fa-arrow-right"></i>
             </div>
           </div>
         </div>
 
         <!-- Stage 04: FOURTH DROP -->
-        <div class="relative flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6 bg-white rounded-2xl border border-slate-200/90 hover:border-slate-300 p-5 sm:p-6 shadow-[0_4px_20px_rgba(15,23,42,0.03)] transition-all">
-          <div class="flex items-center justify-between sm:justify-center sm:flex-col flex-shrink-0 z-10">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-50 border-2 border-emerald-500 flex items-center justify-center text-emerald-600 font-display font-extrabold text-xl shadow-sm">
-              04
-            </div>
-            <span class="sm:hidden font-mono font-bold text-[10.5px] uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-              LATE EXPANSION
-            </span>
+        <div class="iso-card relative flex flex-col justify-between">
+          <!-- 3D Isometric Platform (Teal/Green) -->
+          <div class="w-full h-28 flex items-center justify-center relative">
+            <svg class="w-full h-full max-w-[165px]" viewBox="0 0 160 110" fill="none">
+              <ellipse cx="80" cy="82" rx="48" ry="16" fill="#10B981" fill-opacity="0.25" filter="blur(6px)"/>
+              <polygon points="80,56 142,76 80,96 18,76" fill="#D1FAE5" stroke="#A7F3D0" stroke-width="1.2"/>
+              <polygon points="18,76 80,96 80,102 18,82" fill="#6EE7B7"/>
+              <polygon points="80,96 142,76 142,82 80,102" fill="#34D399"/>
+              <polygon points="80,48 132,65 80,82 28,65" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5"/>
+              <polygon points="28,65 80,82 80,86 28,69" fill="#E2E8F0"/>
+              <polygon points="80,82 132,65 132,69 80,86" fill="#CBD5E1"/>
+              <g transform="translate(53, 20)">
+                <polygon points="27,0 54,12 27,24 0,12" fill="#047857"/>
+                <polygon points="0,12 27,24 27,50 0,38" fill="#064E3B"/>
+                <polygon points="27,24 54,12 54,38 27,50" fill="#065F46"/>
+                <line x1="13.5" y1="6" x2="40.5" y2="18" stroke="#34D399" stroke-width="1"/>
+                <line x1="40.5" y1="6" x2="13.5" y2="18" stroke="#34D399" stroke-width="1"/>
+                <path d="M 8,24 Q 13.5,23 19,25 Q 19,33 13.5,38 Q 8,33 8,24 Z" fill="none" stroke="#34D399" stroke-width="1.5"/>
+                <circle cx="13.5" cy="29" r="1.5" fill="#6EE7B7"/>
+                <path d="M 35,25 Q 40.5,23 46,24 Q 46,33 40.5,38 Q 35,33 35,25 Z" fill="none" stroke="#34D399" stroke-width="1.5"/>
+                <circle cx="40.5" cy="29" r="1.5" fill="#6EE7B7"/>
+              </g>
+              <circle cx="38" cy="40" r="1.5" fill="#10B981"/>
+              <circle cx="124" cy="46" r="1.5" fill="#34D399"/>
+            </svg>
           </div>
 
-          <div class="flex-1 min-w-0">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-xs font-bold text-slate-400 uppercase tracking-widest">PHASE 04</span>
-                <span class="text-slate-300">•</span>
-                <span class="font-mono text-xs font-semibold text-emerald-600 flex items-center gap-1">
-                  <i class="fas fa-plus text-[10px]"></i> Fourth Wave
-                </span>
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-3 lg:p-4 shadow-[0_4px_16px_rgba(15,23,42,0.03)] flex flex-col justify-between border-t-2 border-t-emerald-500 z-10">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-base lg:text-lg text-emerald-600">04</span>
+                <span class="text-slate-300 font-light">—</span>
               </div>
-              <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
-                <i class="fas fa-layer-group text-[9px]"></i> LATE EXPANSION
-              </span>
+              <h3 class="font-bold text-xs lg:text-sm text-slate-950 uppercase tracking-tight mt-0.5 truncate">
+                FOURTH DROP
+              </h3>
+              <p class="text-[10.5px] lg:text-[11.5px] text-slate-500 mt-1 leading-snug">
+                New challenges released.
+              </p>
             </div>
+          </div>
 
-            <h3 class="font-display font-bold text-lg sm:text-xl text-slate-950 mt-1">
-              FOURTH DROP
-            </h3>
-            <p class="text-slate-600 text-xs sm:text-sm mt-1 leading-relaxed">
-              The fourth batch expands the set of challenges teams can attempt.
-            </p>
-
-            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-2 text-[11.5px] text-slate-500 font-mono">
-              <i class="fas fa-sliders text-emerald-500"></i>
-              <span>Expands attempt options • All earlier drops continue to accept flag submissions</span>
+          <!-- Connector Arrow to Stage 05 -->
+          <div class="absolute -right-2 lg:-right-2.5 top-[63%] -translate-y-1/2 z-20 flex items-center justify-center">
+            <div class="w-5 h-5 lg:w-6 lg:h-6 rounded-full bg-white border border-emerald-400 text-emerald-600 flex items-center justify-center text-[9px] lg:text-[10px] shadow-sm">
+              <i class="fas fa-arrow-right"></i>
             </div>
           </div>
         </div>
 
-        <!-- Stage 05: FINAL DROP (Distinctive Climax Style) -->
-        <div class="relative flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6 bg-gradient-to-r from-red-50/50 via-white to-white rounded-2xl border-2 border-red-300 hover:border-red-400 p-5 sm:p-6 shadow-[0_8px_30px_rgba(239,68,68,0.08)] transition-all">
-          <div class="flex items-center justify-between sm:justify-center sm:flex-col flex-shrink-0 z-10">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-red-50 border-2 border-red-500 flex items-center justify-center text-red-600 font-display font-extrabold text-xl shadow-md">
-              05
-            </div>
-            <span class="sm:hidden font-mono font-bold text-[10.5px] uppercase tracking-wider text-red-700 bg-red-100/80 px-2.5 py-1 rounded-full border border-red-300">
-              FINAL RELEASE
-            </span>
+        <!-- Stage 05: FINAL DROP -->
+        <div class="iso-card relative flex flex-col justify-between">
+          <!-- 3D Isometric Platform (Red) -->
+          <div class="w-full h-28 flex items-center justify-center relative">
+            <svg class="w-full h-full max-w-[165px]" viewBox="0 0 160 110" fill="none">
+              <ellipse cx="80" cy="82" rx="48" ry="16" fill="#EF4444" fill-opacity="0.25" filter="blur(6px)"/>
+              <polygon points="80,56 142,76 80,96 18,76" fill="#FEE2E2" stroke="#FECACA" stroke-width="1.2"/>
+              <polygon points="18,76 80,96 80,102 18,82" fill="#FCA5A5"/>
+              <polygon points="80,96 142,76 142,82 80,102" fill="#F87171"/>
+              <polygon points="80,48 132,65 80,82 28,65" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.5"/>
+              <polygon points="28,65 80,82 80,86 28,69" fill="#E2E8F0"/>
+              <polygon points="80,82 132,65 132,69 80,86" fill="#CBD5E1"/>
+              <g transform="translate(68, 14)">
+                <ellipse cx="12" cy="50" rx="4.5" ry="2" fill="#0F172A"/>
+                <line x1="12" y1="50" x2="12" y2="4" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="12" cy="3" r="2.5" fill="#0F172A"/>
+                <path d="M 12,5 Q 26,2 34,9 Q 42,16 52,11 L 52,24 Q 40,29 32,22 Q 22,17 12,21 Z" fill="url(#redFlagGrad)"/>
+              </g>
+              <defs>
+                <linearGradient id="redFlagGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#EF4444"/>
+                  <stop offset="60%" stop-color="#DC2626"/>
+                  <stop offset="100%" stop-color="#991B1B"/>
+                </linearGradient>
+              </defs>
+              <circle cx="36" cy="42" r="1.5" fill="#EF4444"/>
+              <circle cx="128" cy="46" r="1.5" fill="#F87171"/>
+            </svg>
           </div>
 
-          <div class="flex-1 min-w-0">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-xs font-bold text-red-600 uppercase tracking-widest">PHASE 05</span>
-                <span class="text-slate-300">•</span>
-                <span class="font-mono text-xs font-semibold text-red-600 flex items-center gap-1">
-                  <i class="fas fa-flag-checkered text-[10px]"></i> Final Drop
-                </span>
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-3 lg:p-4 shadow-[0_4px_16px_rgba(15,23,42,0.03)] flex flex-col justify-between border-t-2 border-t-red-500 z-10">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-base lg:text-lg text-red-600">05</span>
+                <span class="text-slate-300 font-light">—</span>
               </div>
-              <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100/90 text-red-700 border border-red-300">
-                <i class="fas fa-flag-checkered text-[9px]"></i> FINAL DROP
-              </span>
-            </div>
-
-            <h3 class="font-display font-bold text-lg sm:text-xl text-slate-950 mt-1 flex items-center gap-2">
-              <span>FINAL DROP</span>
-              <span class="text-xs font-mono font-normal text-red-700 bg-red-50 px-2 py-0.5 rounded-full border border-red-200">Final Release</span>
-            </h3>
-            <p class="text-slate-700 text-xs sm:text-sm mt-1 leading-relaxed font-medium">
-              The final batch of CTF challenges is released before the competition concludes.
-            </p>
-
-            <div class="mt-3 pt-2.5 border-t border-red-100 flex items-center gap-2 text-[11.5px] text-red-700 font-mono">
-              <i class="fas fa-trophy text-red-500"></i>
-              <span>All five challenge releases are now simultaneously active until competition close</span>
+              <h3 class="font-bold text-xs lg:text-sm text-slate-950 uppercase tracking-tight mt-0.5 truncate">
+                FINAL DROP
+              </h3>
+              <p class="text-[10.5px] lg:text-[11.5px] text-slate-500 mt-1 leading-snug">
+                Final challenge set released.
+              </p>
             </div>
           </div>
         </div>
 
       </div>
     </div>
+
+    <!-- Mobile: Compact Vertical Flowchart with Continuous Connector -->
+    <div class="md:hidden space-y-3 relative z-10 pl-3 sm:pl-4">
+      <!-- Continuous vertical connector line -->
+      <div class="absolute left-8 sm:left-9 top-8 bottom-8 w-0.5 bg-gradient-to-b from-emerald-400 via-blue-400 via-purple-400 to-red-400"></div>
+
+      <!-- Mobile Stage 01 -->
+      <div class="relative flex items-center gap-3 bg-white rounded-xl border border-slate-200/90 p-3 shadow-xs">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-50 border border-emerald-300 flex items-center justify-center text-emerald-600 font-extrabold text-sm sm:text-base flex-shrink-0 z-10 shadow-xs">
+          01
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <h4 class="font-bold text-xs text-slate-950 uppercase tracking-tight truncate">FIRST DROP</h4>
+            <span class="font-mono text-[9.5px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 flex-shrink-0">RELEASE 1</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-0.5">New challenges released.</p>
+        </div>
+      </div>
+
+      <!-- Mobile Stage 02 -->
+      <div class="relative flex items-center gap-3 bg-white rounded-xl border border-slate-200/90 p-3 shadow-xs">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-blue-50 border border-blue-300 flex items-center justify-center text-blue-600 font-extrabold text-sm sm:text-base flex-shrink-0 z-10 shadow-xs">
+          02
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <h4 class="font-bold text-xs text-slate-950 uppercase tracking-tight truncate">SECOND DROP</h4>
+            <span class="font-mono text-[9.5px] text-blue-600 font-bold bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200 flex-shrink-0">RELEASE 2</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-0.5">New challenges released.</p>
+        </div>
+      </div>
+
+      <!-- Mobile Stage 03 -->
+      <div class="relative flex items-center gap-3 bg-white rounded-xl border border-slate-200/90 p-3 shadow-xs">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-purple-50 border border-purple-300 flex items-center justify-center text-purple-600 font-extrabold text-sm sm:text-base flex-shrink-0 z-10 shadow-xs">
+          03
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <h4 class="font-bold text-xs text-slate-950 uppercase tracking-tight truncate">THIRD DROP</h4>
+            <span class="font-mono text-[9.5px] text-purple-600 font-bold bg-purple-50 px-1.5 py-0.5 rounded border border-purple-200 flex-shrink-0">RELEASE 3</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-0.5">New challenges released.</p>
+        </div>
+      </div>
+
+      <!-- Mobile Stage 04 -->
+      <div class="relative flex items-center gap-3 bg-white rounded-xl border border-slate-200/90 p-3 shadow-xs">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-50 border border-emerald-300 flex items-center justify-center text-emerald-600 font-extrabold text-sm sm:text-base flex-shrink-0 z-10 shadow-xs">
+          04
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <h4 class="font-bold text-xs text-slate-950 uppercase tracking-tight truncate">FOURTH DROP</h4>
+            <span class="font-mono text-[9.5px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 flex-shrink-0">RELEASE 4</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-0.5">New challenges released.</p>
+        </div>
+      </div>
+
+      <!-- Mobile Stage 05 -->
+      <div class="relative flex items-center gap-3 bg-white rounded-xl border-2 border-red-300 p-3 shadow-xs">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-red-50 border border-red-400 flex items-center justify-center text-red-600 font-extrabold text-sm sm:text-base flex-shrink-0 z-10 shadow-xs">
+          05
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <h4 class="font-bold text-xs text-slate-950 uppercase tracking-tight truncate">FINAL DROP</h4>
+            <span class="font-mono text-[9.5px] text-red-600 font-bold bg-red-50 px-1.5 py-0.5 rounded border border-red-200 flex-shrink-0">FINAL RELEASE</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-0.5">Final challenge set released.</p>
+        </div>
+      </div>
+    </div>
+
   </section>
 
     <!-- 6. SECTION: EDITORIAL SPOTLIGHTS (GALLERY & RULEBOOK) -->
