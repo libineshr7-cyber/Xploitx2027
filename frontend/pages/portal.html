@@ -329,218 +329,298 @@
     <!-- ==================== 2. AUTHENTICATED DASHBOARD ==================== -->
     <section id="dashboard-section" class="hidden space-y-5">
 
-      <!-- Compact Team Command Header -->
-      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.03)] p-4 sm:p-6">
+      <!-- ==================== A. COMPACT TEAM HEADER ==================== -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-6">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <!-- Badges Row -->
-            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <span id="dash-team-id" class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white font-mono font-bold text-xs tracking-wider">XCTF-26-0000</span>
-              <span id="dash-mode-badge" class="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 font-semibold text-xs flex items-center gap-1.5">
-                <i class="fas fa-network-wired text-[10px]"></i>
-                <span>National Offline • Chennai</span>
+          
+          <!-- Team Identity -->
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Team ID with 1-Click Copy -->
+              <button 
+                onclick="copyTeamId()" 
+                id="btn-copy-team-id" 
+                type="button"
+                title="Click to copy Team ID" 
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-mono font-bold text-xs tracking-wider transition group cursor-pointer shadow-xs"
+              >
+                <span id="dash-team-id">XCTF-26-0000</span>
+                <i class="far fa-copy text-[11px] text-slate-400 group-hover:text-emerald-400 transition" id="icon-copy-id"></i>
+                <span id="label-copy-feedback" class="hidden text-emerald-400 text-[10px] font-sans font-semibold">Copied!</span>
+              </button>
+
+              <!-- Participation Mode Badge -->
+              <span id="dash-mode-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-semibold text-xs">
+                <i class="fas fa-location-dot text-[11px] text-blue-600"></i>
+                <span id="dash-mode-text">National Offline (Chennai)</span>
               </span>
-              <span id="dash-payment-badge" class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold text-xs flex items-center gap-1.5">
-                <i class="fas fa-check-circle text-[10px]"></i>
-                <span>Ready / Verified</span>
+
+              <!-- Registration Status Badge -->
+              <span id="dash-payment-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs">
+                <i class="fas fa-check-circle text-emerald-600 text-[11px]"></i>
+                <span id="dash-status-text">Registration Complete</span>
               </span>
             </div>
-            <!-- Team Name & Institution -->
-            <h2 id="dash-team-name" class="text-2xl sm:text-3xl font-display font-extrabold text-slate-950 tracking-tight pt-1">Team Dossier</h2>
-            <p id="dash-event-subtitle" class="text-xs sm:text-sm text-slate-500 font-medium">Department of Cyber Security • Prathyusha Engineering College</p>
+
+            <!-- Team Name (Prominent & Commanding) -->
+            <h2 id="dash-team-name" class="text-2xl sm:text-3xl font-display font-extrabold text-slate-950 tracking-tight pt-0.5">
+              Team Dossier
+            </h2>
+
+            <!-- Supporting Information (Compact & Readable) -->
+            <p id="dash-event-subtitle" class="text-xs sm:text-sm text-slate-600 font-medium flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span><i class="far fa-calendar-alt text-slate-400 mr-1"></i> Competition: <strong>15–16 Feb 2027</strong> (24-Hour CTF)</span>
+              <span class="text-slate-300">•</span>
+              <span><i class="fas fa-building-columns text-slate-400 mr-1"></i> Prathyusha Engineering College</span>
+            </p>
           </div>
 
-          <!-- Quick Action Buttons -->
-          <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 self-start lg:self-center">
-            <button onclick="switchTab('confirmation')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition">
+          <!-- Important Team Actions Area -->
+          <div class="flex items-center gap-2.5 flex-wrap self-start lg:self-center">
+            <button 
+              id="add-member-header-btn" 
+              onclick="openAddMemberModal()" 
+              type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00D979] hover:bg-[#00c84d] text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-sm cursor-pointer"
+            >
+              <i class="fas fa-user-plus text-xs"></i>
+              <span>Add Teammate</span>
+            </button>
+            <button 
+              onclick="switchTab('resources'); switchResourceView('slip');" 
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer"
+            >
               <i class="fas fa-print text-slate-400 text-xs"></i>
               <span>Print Confirmation</span>
             </button>
-            <button id="add-member-header-btn" onclick="openAddMemberModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#00e659] hover:bg-[#00c84d] text-slate-950 font-bold text-xs transition shadow-xs">
-              <i class="fas fa-user-plus text-[11px]"></i>
-              <span>Add Teammate</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==================== B. SIMPLIFIED NAVIGATION BAR ==================== -->
+      <nav class="border-b border-slate-200 no-print pb-px" aria-label="Team Portal Navigation">
+        
+        <!-- Mobile Segmented Selector (Visible on small screens) -->
+        <div class="sm:hidden mb-2">
+          <label for="mobile-tab-select" class="sr-only">Choose Section</label>
+          <div class="relative">
+            <select 
+              id="mobile-tab-select" 
+              onchange="switchTab(this.value)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs shadow-xs appearance-none pr-8 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
+            >
+              <option value="overview">🏠 Overview — Team Status &amp; Updates</option>
+              <option value="messages">💬 Messages — Organizer Chat</option>
+              <option value="announcements">📢 Announcements — Official Broadcasts</option>
+              <option value="updates">⚡ Event Updates — Schedule &amp; Drops</option>
+              <option value="roster">👥 My Team — Teammates &amp; Roster</option>
+              <option value="requests">📋 Team Requests — Waiting for Review</option>
+              <option value="resources">📂 Resources — Slip, Rules &amp; OD Letter</option>
+            </select>
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+              <i class="fas fa-chevron-down text-xs"></i>
+            </span>
+          </div>
+        </div>
+
+        <!-- Desktop / Tablet Segmented Tab Bar -->
+        <div class="hidden sm:flex items-center justify-between gap-2 overflow-x-auto py-1 scrollbar-none">
+          <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+            <!-- 1. Overview -->
+            <button onclick="switchTab('overview')" id="tab-btn-overview" type="button" class="tab-pill active px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer">
+              <i class="fas fa-house text-xs"></i>
+              <span>Overview</span>
+            </button>
+
+            <!-- 2. Messages -->
+            <button onclick="switchTab('messages')" id="tab-btn-messages" type="button" class="tab-pill px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              <i class="fas fa-comment-dots text-xs"></i>
+              <span>Messages</span>
+              <span id="badge-messages-count" class="hidden px-1.5 py-0.2 rounded-full bg-blue-600 text-white text-[10px] font-mono font-bold"></span>
+            </button>
+
+            <!-- 3. Announcements -->
+            <button onclick="switchTab('announcements')" id="tab-btn-announcements" type="button" class="tab-pill px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              <i class="fas fa-bullhorn text-xs"></i>
+              <span>Announcements</span>
+              <span id="badge-announcements-count" class="hidden px-1.5 py-0.2 rounded-full bg-emerald-600 text-white text-[10px] font-mono font-bold"></span>
+            </button>
+
+            <!-- 4. Event Updates -->
+            <button onclick="switchTab('updates')" id="tab-btn-updates" type="button" class="tab-pill px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              <i class="fas fa-bolt text-xs"></i>
+              <span>Event Updates</span>
+            </button>
+
+            <!-- 5. My Team -->
+            <button onclick="switchTab('roster')" id="tab-btn-roster" type="button" class="tab-pill px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              <i class="fas fa-users text-xs"></i>
+              <span>My Team</span>
+              <span id="badge-roster-count" class="px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[10px] font-mono font-bold">0</span>
+            </button>
+
+            <!-- 6. Team Requests -->
+            <button onclick="switchTab('requests')" id="tab-btn-requests" type="button" class="tab-pill px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              <i class="fas fa-clipboard-check text-xs"></i>
+              <span>Team Requests</span>
+              <span id="badge-pending-count" class="hidden px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px] font-mono font-bold"></span>
+            </button>
+
+            <!-- 7. Resources -->
+            <button onclick="switchTab('resources')" id="tab-btn-resources" type="button" class="tab-pill px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              <i class="fas fa-folder-open text-xs"></i>
+              <span>Resources</span>
+              <span id="badge-resources-ready" class="hidden px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-mono font-bold">READY</span>
             </button>
           </div>
-        </div>
 
-        <!-- Dense, Compact Metric Strip -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 mt-5 pt-5 border-t border-slate-100">
-          
-          <!-- Metric 1: Squad Capacity -->
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-            <span class="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider block">Squad Capacity</span>
-            <div class="flex items-baseline gap-1.5 mt-0.5">
-              <span id="stat-squad-size" class="text-lg sm:text-xl font-mono font-extrabold text-slate-950">0</span>
-              <span class="text-xs text-slate-500 font-mono">/ 4 members</span>
-            </div>
-            <div class="w-full bg-slate-200 h-1.5 rounded-full mt-1.5 overflow-hidden">
-              <div id="stat-squad-progress" class="bg-[#00c84d] h-full rounded-full transition-all" style="width: 50%;"></div>
-            </div>
-          </div>
-
-          <!-- Metric 2: Participation Track -->
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-            <span class="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider block">Participation Track</span>
-            <span id="stat-participation-type" class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5 block truncate">National Offline</span>
-            <span class="text-[11px] text-slate-500 block truncate">PEC Campus, Chennai</span>
-          </div>
-
-          <!-- Metric 3: Roster Change Status -->
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-            <span class="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider block">Roster Change Status</span>
-            <div class="flex items-center gap-1.5 mt-0.5">
-              <span id="stat-pending-requests" class="text-lg sm:text-xl font-mono font-extrabold text-amber-600">0</span>
-              <span class="text-xs text-slate-500 font-medium">Pending Review</span>
-            </div>
-            <span class="text-[10.5px] text-slate-400 block">Requires Admin Approval</span>
-          </div>
-
-          <!-- Metric 4: Competition Dates -->
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-            <span class="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider block">Competition Dates</span>
-            <span class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5 block">15 - 16 Feb 2027</span>
-            <span class="text-[11px] text-slate-500 block">24-Hour Non-stop CTF</span>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Compact Navigation Tabs Bar (Team Communication Command Center) -->
-      <div class="flex items-center justify-between border-b border-slate-200 no-print pb-px gap-2">
-        <div class="flex items-center space-x-1 bg-slate-100 p-1 rounded-xl overflow-x-auto max-w-full">
-          <button onclick="switchTab('overview')" id="tab-btn-overview" class="tab-pill active px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-            <i class="fas fa-chart-pie text-slate-500 text-xs"></i>
-            <span>Overview</span>
-          </button>
-          <button onclick="switchTab('messages')" id="tab-btn-messages" class="tab-pill px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900">
-            <i class="fas fa-comments text-slate-500 text-xs"></i>
-            <span>Messages</span>
-            <span id="badge-messages-count" class="hidden px-1.5 py-0.2 rounded-full bg-blue-600 text-white text-[10px] font-mono font-bold">0</span>
-          </button>
-          <button onclick="switchTab('announcements')" id="tab-btn-announcements" class="tab-pill px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900">
-            <i class="fas fa-bullhorn text-slate-500 text-xs"></i>
-            <span>Announcements</span>
-            <span id="badge-announcements-count" class="hidden px-1.5 py-0.2 rounded-full bg-emerald-600 text-white text-[10px] font-mono font-bold">0</span>
-          </button>
-          <button onclick="switchTab('updates')" id="tab-btn-updates" class="tab-pill px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900">
-            <i class="fas fa-bolt text-slate-500 text-xs"></i>
-            <span>Event Updates</span>
-          </button>
-          <button onclick="switchTab('roster')" id="tab-btn-roster" class="tab-pill px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900">
-            <i class="fas fa-users text-slate-500 text-xs"></i>
-            <span>Team Members</span>
-            <span id="badge-roster-count" class="px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[10px] font-mono">0</span>
-          </button>
-          <button onclick="switchTab('requests')" id="tab-btn-requests" class="tab-pill px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900">
-            <i class="fas fa-clipboard-list text-slate-500 text-xs"></i>
-            <span>Change Requests</span>
-            <span id="badge-pending-count" class="hidden px-1.5 py-0.2 rounded-full bg-amber-200 text-amber-800 text-[10px] font-mono font-bold">0</span>
-          </button>
-          <button onclick="switchTab('resources')" id="tab-btn-resources" class="tab-pill px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900">
-            <i class="fas fa-folder-open text-slate-500 text-xs"></i>
-            <span>Event Resources</span>
+          <!-- Quick Refresh Button -->
+          <button onclick="refreshDashboard()" type="button" title="Refresh Dashboard" class="p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition text-xs flex-shrink-0 cursor-pointer">
+            <i class="fas fa-sync-alt"></i>
+            <span class="sr-only">Refresh Dashboard</span>
           </button>
         </div>
-
-        <button onclick="refreshDashboard()" title="Refresh Dashboard" class="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition text-xs flex-shrink-0">
-          <i class="fas fa-sync-alt"></i>
-        </button>
-      </div>
+      </nav>
 
       <!-- ==================== TAB 1: OVERVIEW ==================== -->
       <div id="tab-content-overview" class="space-y-4">
         
-        <!-- Welcome Command Center Header Strip -->
-        <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs border border-slate-800">
+        <!-- Welcome & Contextual Next-Action Area -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div class="space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="inline-block w-2 h-2 rounded-full bg-[#00e659] animate-pulse"></span>
-              <span class="text-[11px] font-mono tracking-wider uppercase text-slate-300 font-bold">XPLOITX 2027 Command Center</span>
-            </div>
-            <h3 class="text-base sm:text-lg font-display font-extrabold text-white">
-              Welcome, <span id="overview-greeting-name">Team Member</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-mono text-[11px] font-bold border border-emerald-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              Official Team Command Center
+            </span>
+            <h3 class="text-lg sm:text-xl font-display font-extrabold text-slate-900">
+              Welcome, <span id="overview-greeting-name">Participant</span>!
             </h3>
-            <p class="text-xs text-slate-400">Official intermediary between the XPLOITX organizing committee and your team.</p>
+            <p class="text-xs sm:text-sm text-slate-500">
+              Everything related to your XPLOITX team is right here.
+            </p>
           </div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <button onclick="switchTab('messages')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-xs">
-              <i class="fas fa-comment-dots text-xs"></i>
-              <span>Open Messages</span>
-            </button>
-            <button onclick="switchTab('announcements')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs border border-slate-700 transition">
-              <i class="fas fa-bullhorn text-xs text-blue-400"></i>
-              <span>Announcements</span>
+
+          <!-- Dynamic Contextual Next Action Box -->
+          <div id="overview-next-action-box" class="w-full md:w-auto p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3 min-w-[280px]">
+            <div class="flex items-center gap-2.5">
+              <div id="next-action-icon-wrap" class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 text-base">
+                <i class="fas fa-check-circle" id="next-action-icon"></i>
+              </div>
+              <div class="space-y-0.5">
+                <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Suggested Next Step</div>
+                <div id="next-action-title" class="text-xs font-bold text-slate-900">Your squad is ready!</div>
+                <div id="next-action-text" class="text-[11px] text-slate-500 line-clamp-1">Review event rules and resources to prepare.</div>
+              </div>
+            </div>
+            <button id="next-action-btn" onclick="switchTab('resources')" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs whitespace-nowrap transition cursor-pointer flex-shrink-0">
+              Open Resources
             </button>
           </div>
         </div>
 
-        <!-- 3-Column Summary Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          
-          <!-- Card 1: Team & Track Status -->
-          <div class="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Team Registration</span>
-              <span id="overview-verified-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">VERIFIED</span>
-            </div>
-            <div>
-              <span class="text-[10.5px] text-slate-400 block font-mono">TEAM IDENTIFIER</span>
-              <span id="overview-team-id" class="text-lg font-mono font-extrabold text-slate-900">XCTF-26-0000</span>
-            </div>
-            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span class="text-slate-500">Track Division:</span>
-              <span id="overview-track-name" class="font-bold text-slate-800">National Offline</span>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="text-slate-500">Verified Members:</span>
-              <span id="overview-member-count" class="font-bold text-slate-800 font-mono">0 / 4 Members</span>
-            </div>
+        <!-- "Your Team Status" Section (The 4 Core Questions) -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5 px-0.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Your Team Status</h4>
+            <span class="text-xs text-slate-400">Live verified information</span>
           </div>
 
-          <!-- Card 2: Unread Messages & Inquiries -->
-          <div class="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Direct Messages</span>
-              <span id="overview-unread-pill" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200">0 UNREAD</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            
+            <!-- Status Item 1: Registration -->
+            <div class="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between space-y-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-500">Registration</span>
+                  <span id="stat-reg-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Complete</span>
+                </div>
+                <div id="stat-reg-title" class="text-base font-extrabold text-slate-900">Registration Complete</div>
+                <p id="stat-reg-desc" class="text-xs text-slate-500 leading-relaxed">Your team registration is verified for XPLOITX 2027.</p>
+              </div>
+              <div class="pt-2 border-t border-slate-100">
+                <button onclick="switchTab('resources'); switchResourceView('slip');" type="button" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 transition">
+                  <span>Confirmation Slip</span>
+                  <i class="fas fa-arrow-right text-[10px]"></i>
+                </button>
+              </div>
             </div>
-            <div class="flex items-baseline gap-2">
-              <span id="overview-unread-count" class="text-2xl font-mono font-extrabold text-slate-900">0</span>
-              <span class="text-xs text-slate-500 font-medium">unread messages</span>
-            </div>
-            <p id="overview-latest-msg-snippet" class="text-xs text-slate-600 line-clamp-2">No unread direct communications.</p>
-            <div class="pt-2 border-t border-slate-100">
-              <button onclick="switchTab('messages')" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 transition">
-                <span>Go to Private Team Chat</span>
-                <i class="fas fa-arrow-right text-[10px]"></i>
-              </button>
-            </div>
-          </div>
 
-          <!-- Card 3: Pending Roster Requests -->
-          <div class="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Roster Integrity</span>
-              <span id="overview-requests-pill" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 text-slate-700">0 PENDING</span>
+            <!-- Status Item 2: Team Members -->
+            <div class="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between space-y-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-500">Team Members</span>
+                  <span id="stat-members-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 text-slate-700">0 of 4</span>
+                </div>
+                <div class="flex items-baseline gap-1.5">
+                  <span id="stat-members-count" class="text-xl font-mono font-extrabold text-slate-900">0</span>
+                  <span class="text-xs text-slate-500">of 4 teammates</span>
+                </div>
+                <!-- 4-segment visual indicator -->
+                <div class="flex items-center gap-1.5 pt-0.5" id="members-progress-bars">
+                  <div class="flex-1 h-2 rounded-full bg-slate-200 transition-colors" id="prog-bar-1"></div>
+                  <div class="flex-1 h-2 rounded-full bg-slate-200 transition-colors" id="prog-bar-2"></div>
+                  <div class="flex-1 h-2 rounded-full bg-slate-200 transition-colors" id="prog-bar-3"></div>
+                  <div class="flex-1 h-2 rounded-full bg-slate-200 transition-colors" id="prog-bar-4"></div>
+                </div>
+                <p id="stat-members-desc" class="text-xs text-slate-500">Loading squad roster...</p>
+              </div>
+              <div class="pt-2 border-t border-slate-100">
+                <button onclick="switchTab('roster')" type="button" class="text-xs font-bold text-emerald-600 hover:text-emerald-800 flex items-center gap-1 transition">
+                  <span>View My Team</span>
+                  <i class="fas fa-arrow-right text-[10px]"></i>
+                </button>
+              </div>
             </div>
-            <div class="flex items-baseline gap-2">
-              <span id="overview-pending-count" class="text-2xl font-mono font-extrabold text-slate-900">0</span>
-              <span class="text-xs text-slate-500 font-medium">pending admin review</span>
-            </div>
-            <p id="overview-requests-snippet" class="text-xs text-slate-600">All registered member entries are verified.</p>
-            <div class="pt-2 border-t border-slate-100">
-              <button onclick="switchTab('requests')" class="text-xs font-bold text-emerald-600 hover:text-emerald-800 flex items-center gap-1 transition">
-                <span>View Change Request History</span>
-                <i class="fas fa-arrow-right text-[10px]"></i>
-              </button>
-            </div>
-          </div>
 
+            <!-- Status Item 3: Pending Requests -->
+            <div class="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between space-y-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-500">Pending Requests</span>
+                  <span id="stat-requests-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600">None Pending</span>
+                </div>
+                <div id="stat-requests-title" class="text-base font-extrabold text-slate-900">No Pending Changes</div>
+                <p id="stat-requests-desc" class="text-xs text-slate-500 leading-relaxed">All squad details are verified with zero changes waiting.</p>
+              </div>
+              <div class="pt-2 border-t border-slate-100">
+                <button onclick="switchTab('requests')" type="button" class="text-xs font-bold text-slate-700 hover:text-slate-900 flex items-center gap-1 transition">
+                  <span>Check Team Requests</span>
+                  <i class="fas fa-arrow-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Status Item 4: Latest Updates -->
+            <div class="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between space-y-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-500">Latest Updates</span>
+                  <span id="stat-comms-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700">All Caught Up</span>
+                </div>
+                <div id="stat-comms-title" class="text-base font-extrabold text-slate-900">No New Messages</div>
+                <p id="stat-comms-desc" class="text-xs text-slate-500 leading-relaxed line-clamp-2">Direct messages from organizers will appear here.</p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+                <button onclick="switchTab('messages')" type="button" class="font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 transition">
+                  <span>Messages</span>
+                  <i class="fas fa-arrow-right text-[10px]"></i>
+                </button>
+                <button onclick="switchTab('announcements')" type="button" class="font-bold text-slate-600 hover:text-slate-800 flex items-center gap-1 transition">
+                  <span>Announcements</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
         </div>
 
-        <!-- 2-Column Split: Latest Announcement & Recent Operational Updates -->
+        <!-- 2-Column Split: Latest Announcement & Recent Event Updates -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           
-          <!-- Latest Official Announcement -->
+          <!-- Latest Official Announcement Card -->
           <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between">
@@ -548,28 +628,28 @@
                   <i class="fas fa-bullhorn text-blue-600"></i>
                   <span>Latest Announcement</span>
                 </span>
-                <span id="overview-ann-date" class="text-[10.5px] text-slate-400 font-mono">Today</span>
+                <span id="overview-ann-date" class="text-[11px] text-slate-400 font-mono">Today</span>
               </div>
               <div id="overview-ann-badge-container">
                 <span id="overview-ann-category" class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold text-[10px] uppercase">Schedule</span>
               </div>
-              <h4 id="overview-ann-title" class="font-display font-extrabold text-sm sm:text-base text-slate-900">
+              <h4 id="overview-ann-title" class="font-display font-extrabold text-base text-slate-900">
                 Awaiting First Organizer Broadcast
               </h4>
-              <p id="overview-ann-content" class="text-xs text-slate-600 line-clamp-3">
+              <p id="overview-ann-content" class="text-xs text-slate-600 leading-relaxed line-clamp-3">
                 Official announcements published by the organizing committee regarding challenge drops, venue schedules, and scoring clarifications will appear here.
               </p>
             </div>
             <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between">
-              <span id="overview-ann-author" class="text-[11px] text-slate-500 italic">By XPLOITX Operations</span>
-              <button onclick="switchTab('announcements')" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 transition">
-                <span>All Announcements</span>
+              <span id="overview-ann-author" class="text-xs text-slate-500 italic">By XPLOITX Operations</span>
+              <button onclick="switchTab('announcements')" type="button" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 transition">
+                <span>View All Announcements</span>
                 <i class="fas fa-arrow-right text-[10px]"></i>
               </button>
             </div>
           </div>
 
-          <!-- Recent Event Updates -->
+          <!-- Recent Event Updates Card -->
           <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
@@ -577,15 +657,15 @@
                   <i class="fas fa-bolt text-amber-500"></i>
                   <span>Recent Event Updates</span>
                 </span>
-                <button onclick="switchTab('updates')" class="text-[11px] font-bold text-blue-600 hover:text-blue-800">View All</button>
+                <button onclick="switchTab('updates')" type="button" class="text-xs font-bold text-blue-600 hover:text-blue-800">View All</button>
               </div>
               <div id="overview-updates-list" class="space-y-2">
                 <!-- Dynamically populated with latest updates -->
-                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-xs flex items-start gap-2.5">
-                  <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold text-[9.5px] uppercase flex-shrink-0">Schedule</span>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 text-xs flex items-start gap-2.5">
+                  <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold text-[10px] uppercase flex-shrink-0">Schedule</span>
                   <div class="min-w-0">
-                    <span class="font-bold text-slate-800 block truncate">24-Hour Non-stop Battle Timeline Released</span>
-                    <span class="text-[10.5px] text-slate-500">Five challenge releases scheduled across the 24h timeline.</span>
+                    <span class="font-bold text-slate-900 block truncate">24-Hour Non-stop Battle Timeline Released</span>
+                    <span class="text-slate-500 text-[11px]">Five progressive challenge drops scheduled throughout the competition.</span>
                   </div>
                 </div>
               </div>
@@ -610,15 +690,15 @@
           <div class="space-y-0.5">
             <div class="flex items-center gap-2">
               <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
-              <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-900">Organizer Direct Channel</h3>
+              <h3 class="font-display font-extrabold text-base sm:lg text-slate-900">Private Organizer Chat</h3>
               <span id="messages-unread-badge" class="hidden px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-mono font-bold text-[10px]">0 Unread</span>
             </div>
             <p class="text-xs text-slate-500">
-              Direct, private conversation between Team <span id="messages-team-id-label" class="font-mono font-bold text-slate-700">XCTF-26-0000</span> and the XPLOITX Organizing Committee.
+              Direct, private conversation between your team and the XPLOITX Organizing Committee.
             </p>
           </div>
           <div class="flex items-center gap-2 self-start sm:self-center">
-            <button onclick="loadTeamMessages(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+            <button onclick="loadTeamMessages(true)" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition cursor-pointer">
               <i class="fas fa-sync-alt text-xs text-slate-400"></i>
               <span>Refresh Chat</span>
             </button>
@@ -633,7 +713,7 @@
             <!-- Loading state -->
             <div id="messages-loading-state" class="py-16 text-center text-slate-400 text-xs">
               <i class="fas fa-circle-notch fa-spin text-emerald-600 text-base mb-2 block"></i>
-              <span>Loading encrypted team conversation...</span>
+              <span>Loading messages...</span>
             </div>
           </div>
 
@@ -645,7 +725,7 @@
                   id="team-message-input" 
                   rows="2" 
                   maxlength="1000"
-                  placeholder="Type a private message or inquiry to the organizing committee..."
+                  placeholder="Type a message or inquiry to the organizing committee..."
                   class="w-full text-xs sm:text-sm p-3 pr-24 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none resize-none transition bg-slate-50/50 focus:bg-white"
                   oninput="updateMessageCharCount(this)"
                   required
@@ -655,7 +735,7 @@
                   <button 
                     type="submit" 
                     id="team-message-send-btn"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-950 hover:bg-emerald-600 text-white font-bold text-xs transition shadow-xs"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-950 hover:bg-emerald-600 text-white font-bold text-xs transition shadow-xs cursor-pointer"
                   >
                     <span>Send</span>
                     <i class="fas fa-paper-plane text-[10px]"></i>
@@ -663,7 +743,7 @@
                 </div>
               </div>
               <div class="flex items-center justify-between text-[11px] text-slate-400">
-                <span>Replies are delivered directly to organizing staff. Server-verified access only.</span>
+                <span>Messages are private and delivered directly to the organizers.</span>
                 <span id="message-feedback-text" class="font-medium text-emerald-600"></span>
               </div>
             </form>
@@ -679,13 +759,13 @@
         <!-- Header with Filter Pills -->
         <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-900">Official Competition Announcements</h3>
+            <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-900">Official Announcements</h3>
             <p class="text-xs text-slate-500">Official broadcasts published by the organizing committee to all teams.</p>
           </div>
           <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl self-start sm:self-center">
-            <button onclick="filterAnnouncements('ALL')" id="ann-filter-ALL" class="ann-filter-btn active px-3 py-1 rounded-lg text-xs font-semibold">All</button>
-            <button onclick="filterAnnouncements('General')" id="ann-filter-General" class="ann-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900">General</button>
-            <button onclick="filterAnnouncements('Urgent')" id="ann-filter-Urgent" class="ann-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900">Urgent</button>
+            <button onclick="filterAnnouncements('ALL')" id="ann-filter-ALL" type="button" class="ann-filter-btn active px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer">All</button>
+            <button onclick="filterAnnouncements('General')" id="ann-filter-General" type="button" class="ann-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">General</button>
+            <button onclick="filterAnnouncements('Urgent')" id="ann-filter-Urgent" type="button" class="ann-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Urgent</button>
           </div>
         </div>
 
@@ -702,15 +782,15 @@
         <!-- Header with Category Selector -->
         <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-900">Operational Timeline &amp; Event Updates</h3>
-            <p class="text-xs text-slate-500">Live feed of schedule adjustments, challenge drops, and technical notices.</p>
+            <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-900">Event Updates</h3>
+            <p class="text-xs text-slate-500">Live notices for competition schedule adjustments, challenge drops, and technical updates.</p>
           </div>
           <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl flex-wrap">
-            <button onclick="filterUpdates('ALL')" id="upd-filter-ALL" class="upd-filter-btn active px-2.5 py-1 rounded-lg text-xs font-semibold">All</button>
-            <button onclick="filterUpdates('Schedule')" id="upd-filter-Schedule" class="upd-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600">Schedule</button>
-            <button onclick="filterUpdates('Challenge Release')" id="upd-filter-Challenge" class="upd-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600">Drops</button>
-            <button onclick="filterUpdates('Rule Clarification')" id="upd-filter-Rules" class="upd-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600">Rules</button>
-            <button onclick="filterUpdates('Technical Maintenance')" id="upd-filter-Tech" class="upd-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600">Tech</button>
+            <button onclick="filterUpdates('ALL')" id="upd-filter-ALL" type="button" class="upd-filter-btn active px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer">All</button>
+            <button onclick="filterUpdates('Schedule')" id="upd-filter-Schedule" type="button" class="upd-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Schedule</button>
+            <button onclick="filterUpdates('Challenge Release')" id="upd-filter-Challenge" type="button" class="upd-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Drops</button>
+            <button onclick="filterUpdates('Rule Clarification')" id="upd-filter-Rules" type="button" class="upd-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Rules</button>
+            <button onclick="filterUpdates('Technical Maintenance')" id="upd-filter-Tech" type="button" class="upd-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Tech</button>
           </div>
         </div>
 
@@ -721,41 +801,56 @@
 
       </div>
 
-
-      <!-- ==================== TAB 1: OFFICIAL ROSTER ==================== -->
+      <!-- ==================== TAB 5: MY TEAM (formerly Official Roster) ==================== -->
       <div id="tab-content-roster" class="hidden space-y-3.5">
         
-        <!-- Administrative Policy Notice -->
-        <div class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200 text-blue-900 text-xs flex items-start gap-2.5">
-          <i class="fas fa-info-circle text-blue-600 text-sm mt-0.5 flex-shrink-0"></i>
-          <div>
-            <span class="font-bold">Administrative Approval Policy:</span>
-            To maintain competition integrity, all roster modifications (additions, removals, or credential corrections) require explicit administrator approval before they take effect. The official squad roster reflects verified members only.
+        <!-- Plain English Guidance Card -->
+        <div class="p-4 rounded-2xl bg-blue-50/80 border border-blue-200 text-slate-800 text-xs flex items-start gap-3">
+          <i class="fas fa-info-circle text-blue-600 text-base mt-0.5 flex-shrink-0"></i>
+          <div class="space-y-1">
+            <div class="font-bold text-slate-900">How Team Changes Work:</div>
+            <div class="text-slate-600 leading-relaxed">
+              To keep the competition fair and official, any teammate addition, removal, or detail correction is submitted as a request. Once our organizers verify the details, your official team roster updates automatically.
+            </div>
           </div>
         </div>
 
-        <!-- Members Table -->
+        <!-- Members Table / Card Container -->
         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-          <div class="p-3.5 sm:p-4 border-b border-slate-100 flex items-center justify-between">
-            <h3 class="font-display font-bold text-sm sm:text-base text-slate-900">Verified Squad Members</h3>
-            <span class="text-[11px] text-slate-500 font-mono bg-slate-100 px-2 py-0.5 rounded">Max 4 Members</span>
+          <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-900">My Team Roster</h3>
+              <p class="text-xs text-slate-500">Verified participants registered for this team.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="roster-spots-label" class="text-xs text-slate-500 font-medium">0 of 4 spots filled</span>
+              <button 
+                id="roster-add-member-btn" 
+                onclick="openAddMemberModal()" 
+                type="button" 
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#00D979] hover:bg-[#00c84d] text-slate-950 font-bold text-xs transition cursor-pointer"
+              >
+                <i class="fas fa-user-plus text-[11px]"></i>
+                <span>Add Teammate</span>
+              </button>
+            </div>
           </div>
 
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
-                <tr class="bg-slate-50/90 border-b border-slate-200 text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
-                  <th class="py-2.5 px-3 sm:px-5">Role &amp; Member Name</th>
-                  <th class="py-2.5 px-3 sm:px-4">Contact Info</th>
-                  <th class="py-2.5 px-3 sm:px-4">Institution &amp; Department</th>
-                  <th class="py-2.5 px-3 sm:px-4">Year / Country</th>
-                  <th class="py-2.5 px-3 sm:px-5 text-right">Roster Actions</th>
+                <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 px-4 sm:px-5">Teammate</th>
+                  <th class="py-3 px-3 sm:px-4">Contact Info</th>
+                  <th class="py-3 px-3 sm:px-4">College &amp; Department</th>
+                  <th class="py-3 px-3 sm:px-4">Year</th>
+                  <th class="py-3 px-4 sm:px-5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody id="members-table-body" class="divide-y divide-slate-100">
                 <tr>
                   <td colspan="5" class="py-8 text-center text-slate-500">
-                    <i class="fas fa-circle-notch fa-spin text-emerald-600 mr-2"></i> Loading verified team roster...
+                    <i class="fas fa-circle-notch fa-spin text-emerald-600 mr-2"></i> Loading team roster...
                   </td>
                 </tr>
               </tbody>
@@ -764,50 +859,53 @@
         </div>
       </div>
 
-      <!-- ==================== TAB 2: CHANGE REQUESTS ==================== -->
+      <!-- ==================== TAB 6: TEAM REQUESTS (formerly Change Requests) ==================== -->
       <div id="tab-content-requests" class="hidden space-y-3.5">
-        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5 space-y-4">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 class="font-display font-bold text-sm sm:text-base text-slate-900">Roster Change Requests History</h3>
-              <p class="text-xs text-slate-500">Track approval status for submitted teammate additions, removals, and corrections.</p>
+              <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-900">Team Requests</h3>
+              <p class="text-xs text-slate-500">Requests waiting for organizer review and approval.</p>
             </div>
-            <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg text-xs self-start sm:self-auto">
-              <button onclick="filterRequestsList('ALL')" id="rf-all" class="px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-xs">All</button>
-              <button onclick="filterRequestsList('PENDING')" id="rf-pending" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900">Pending</button>
-              <button onclick="filterRequestsList('APPROVED')" id="rf-approved" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900">Approved</button>
-              <button onclick="filterRequestsList('REJECTED')" id="rf-rejected" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900">Rejected</button>
+            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs self-start sm:self-auto">
+              <button onclick="filterRequestsList('ALL')" id="rf-all" type="button" class="px-3 py-1 rounded-lg font-semibold bg-white text-slate-900 shadow-xs cursor-pointer">All</button>
+              <button onclick="filterRequestsList('PENDING')" id="rf-pending" type="button" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer">Pending</button>
+              <button onclick="filterRequestsList('APPROVED')" id="rf-approved" type="button" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer">Approved</button>
+              <button onclick="filterRequestsList('REJECTED')" id="rf-rejected" type="button" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer">Rejected</button>
             </div>
           </div>
 
-          <!-- Important Clarification regarding Cancellation -->
-          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] text-slate-500 mb-3 flex items-center gap-2">
-            <i class="fas fa-info-circle text-blue-500 flex-shrink-0"></i>
-            <span>Submitted change requests are queued for administrator review. If you need to retract a pending request, please contact the organizing team.</span>
+          <!-- Plain English Clarification -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start gap-2.5">
+            <i class="fas fa-info-circle text-blue-500 mt-0.5 flex-shrink-0"></i>
+            <span>Submitted requests are reviewed by the organizing committee. Once approved, the changes apply to your official team immediately.</span>
           </div>
 
-          <div id="requests-list-container" class="space-y-2.5">
+          <!-- Requests List Container -->
+          <div id="requests-list-container" class="space-y-3">
             <div class="py-8 text-center text-slate-500 text-xs">
-              <i class="fas fa-circle-notch fa-spin text-emerald-600 mr-2"></i> Loading change requests...
+              <i class="fas fa-circle-notch fa-spin text-emerald-600 mr-2"></i> Loading team requests...
             </div>
           </div>
+
         </div>
       </div>
 
-            <!-- ==================== TAB 7: EVENT RESOURCES ==================== -->
+      <!-- ==================== TAB 7: RESOURCES (formerly Event Resources) ==================== -->
       <div id="tab-content-resources" class="hidden space-y-4">
         
         <!-- Resource Mode Toggle -->
         <div class="flex items-center gap-2 p-1.5 rounded-xl bg-slate-100 border border-slate-200/80 w-fit no-print">
-          <button onclick="switchResourceView('slip')" id="res-toggle-slip" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs flex items-center gap-1.5">
+          <button onclick="switchResourceView('slip')" id="res-toggle-slip" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs flex items-center gap-1.5 cursor-pointer">
             <i class="fas fa-file-invoice text-emerald-600"></i>
             <span>Official Confirmation Slip</span>
           </button>
-          <button onclick="switchResourceView('rules')" id="res-toggle-rules" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+          <button onclick="switchResourceView('rules')" id="res-toggle-rules" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 cursor-pointer">
             <i class="fas fa-book text-blue-600"></i>
             <span>Rulebook &amp; Instructions</span>
           </button>
-          <button onclick="switchResourceView('od')" id="res-toggle-od" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+          <button onclick="switchResourceView('od')" id="res-toggle-od" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 cursor-pointer">
             <i class="fas fa-file-contract text-emerald-600"></i>
             <span>On-Duty (OD) Letter</span>
             <span id="od-tab-badge" class="hidden px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-mono font-bold">READY</span>
@@ -817,7 +915,7 @@
         <!-- Resource 1: Official Confirmation Slip (Printable) -->
         <div id="resource-panel-slip" class="space-y-3.5">
           <div class="flex justify-end no-print">
-            <button onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+            <button onclick="window.print()" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer">
               <i class="fas fa-print"></i>
               <span>Print Official Slip / PDF</span>
             </button>
@@ -838,14 +936,14 @@
               </div>
               <div class="text-right">
                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">EVENT CODE</span>
-                <span class="text-lg font-mono font-extrabold text-slate-950">XPLOITX 2.0</span>
+                <span class="text-lg font-mono font-extrabold text-slate-950">XPLOITX 2027</span>
                 <span class="text-[10px] text-slate-500 block">15 - 16 FEB 2027</span>
               </div>
             </div>
 
             <!-- Team Confirmation Title -->
             <div class="text-center my-4">
-              <h3 class="text-lg font-display font-extrabold text-slate-950 uppercase tracking-wide">Official Team Registration Dossier</h3>
+              <h3 class="text-lg font-display font-extrabold text-slate-950 uppercase tracking-wide">Official Team Registration Confirmation</h3>
               <p class="text-xs text-slate-500 mt-0.5">Authorized Entry Pass &amp; Verified Participant Roster</p>
             </div>
 
@@ -1021,7 +1119,9 @@
 
       </div>
 
-      <!-- ==================== MODALS ==================== -->
+    </section>
+
+    <!-- ==================== MODALS ==================== -->
 
   <!-- 1. ADD MEMBER MODAL -->
   <div id="modal-add-member" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
@@ -1303,6 +1403,50 @@
     }
 
     // Tab switching (7 Command Center Tabs)
+    
+    // One-Click Team ID Copy with feedback
+    function copyTeamId() {
+      const teamId = (state.team && state.team.team_id) ? state.team.team_id : (document.getElementById('dash-team-id') ? document.getElementById('dash-team-id').textContent.trim() : '');
+      if (!teamId) return;
+
+      const finishCopy = () => {
+        const icon = document.getElementById('icon-copy-id');
+        const label = document.getElementById('label-copy-feedback');
+        if (icon) icon.className = 'fas fa-check text-[11px] text-emerald-400';
+        if (label) label.classList.remove('hidden');
+        showToast('Team ID copied to clipboard: ' + teamId);
+        setTimeout(() => {
+          if (icon) icon.className = 'far fa-copy text-[11px] text-slate-400 group-hover:text-emerald-400 transition';
+          if (label) label.classList.add('hidden');
+        }, 2200);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(teamId).then(finishCopy).catch(() => {
+          fallbackCopy(teamId, finishCopy);
+        });
+      } else {
+        fallbackCopy(teamId, finishCopy);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (cb) cb();
+      } catch (e) {
+        prompt('Copy your Team ID:', text);
+      }
+      document.body.removeChild(ta);
+    }
+
     function switchTab(tabId) {
       state.activeTab = tabId;
       const tabs = ['overview', 'messages', 'announcements', 'updates', 'roster', 'requests', 'resources'];
@@ -1321,6 +1465,12 @@
           }
         }
       });
+
+      // Synchronize mobile dropdown
+      const mobileSelect = document.getElementById('mobile-tab-select');
+      if (mobileSelect && mobileSelect.value !== tabId) {
+        mobileSelect.value = tabId;
+      }
 
       if (tabId === 'overview') {
         renderOverviewTab();
@@ -1415,7 +1565,7 @@
 
         state.token = data.token;
         localStorage.setItem('xploitx_portal_token', data.token);
-        state.currentUser = data.member;
+        state.currentUser = data.user || data.member;
 
         await fetchDashboardData();
         showDashboardView();
@@ -1482,7 +1632,25 @@
         state.members = data.members || [];
         state.changeRequests = data.changeRequests || [];
         state.notifications = data.notifications || [];
-        state.currentUser = data.currentMember || state.currentUser;
+        state.currentUser = data.currentMember || data.user || state.currentUser;
+        if (!state.currentUser && state.token) {
+          try {
+            const payload = JSON.parse(atob(state.token.split('.')[1]));
+            state.currentUser = {
+              id: payload.member_id,
+              member_id: payload.member_id,
+              name: payload.name,
+              email: payload.email,
+              role: payload.role
+            };
+          } catch(e) {}
+        }
+        if (state.currentUser && state.members && state.members.length > 0) {
+          const matched = state.members.find(m => (state.currentUser.id && m.id === state.currentUser.id) || (state.currentUser.email && m.email.toLowerCase() === state.currentUser.email.toLowerCase()));
+          if (matched) {
+            state.currentUser = { ...matched, member_id: matched.id, ...state.currentUser };
+          }
+        }
         state.allowedCapacity = data.allowedCapacity || 4;
 
         renderDashboard();
@@ -1504,54 +1672,62 @@
 
       // Update Nav User info
       if (currentUser) {
-        document.getElementById('nav-user-name').textContent = currentUser.name || 'Participant';
-        document.getElementById('nav-user-role').textContent = currentUser.role || 'MEMBER';
+        const navName = document.getElementById('nav-user-name');
+        const navRole = document.getElementById('nav-user-role');
+        if (navName) navName.textContent = currentUser.name || 'Participant';
+        if (navRole) navRole.textContent = currentUser.role || 'MEMBER';
       }
 
       // Update Header Banner
-      document.getElementById('dash-team-id').textContent = team.team_id || 'XCTF-26-0000';
-      document.getElementById('dash-team-name').textContent = team.name || 'Team Dossier';
+      const elTeamId = document.getElementById('dash-team-id');
+      const elTeamName = document.getElementById('dash-team-name');
+      if (elTeamId) elTeamId.textContent = team.team_id || 'XCTF-26-0000';
+      if (elTeamName) elTeamName.textContent = team.name || 'Team Dossier';
       
       const isOffline = (team.participation_type === 'offline') || (team.event && team.event.toLowerCase().includes('offline'));
-      const modeText = isOffline ? 'National Offline • Chennai' : 'International Online';
-      document.getElementById('dash-mode-badge').innerHTML = `<i class="fas fa-network-wired text-[10px]"></i><span>${modeText}</span>`;
-      document.getElementById('stat-participation-type').textContent = isOffline ? 'National Offline' : 'International Online';
+      const modeText = isOffline ? 'National Offline (Chennai)' : 'International Online';
+      const modeTextEl = document.getElementById('dash-mode-text');
+      if (modeTextEl) modeTextEl.textContent = modeText;
 
       const isVerified = team.payment_verified === 1;
       const statusBadge = document.getElementById('dash-payment-badge');
-      if (isVerified) {
-        statusBadge.className = 'px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold text-xs flex items-center gap-1.5';
-        statusBadge.innerHTML = '<i class="fas fa-check-circle text-[10px]"></i><span>Ready / Verified</span>';
-      } else {
-        statusBadge.className = 'px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-semibold text-xs flex items-center gap-1.5';
-        statusBadge.innerHTML = '<i class="fas fa-clock text-[10px]"></i><span>Standby / Under Verification</span>';
+      const statusText = document.getElementById('dash-status-text');
+      if (statusBadge && statusText) {
+        if (isVerified) {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs';
+          statusBadge.innerHTML = '<i class="fas fa-check-circle text-emerald-600 text-[11px]"></i><span id="dash-status-text">Registration Complete</span>';
+        } else {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-bold text-xs';
+          statusBadge.innerHTML = '<i class="fas fa-clock text-amber-600 text-[11px]"></i><span id="dash-status-text">Verification Pending</span>';
+        }
       }
 
-      // Metrics
-      const memberCount = members.length;
-      document.getElementById('stat-squad-size').textContent = memberCount;
-      const progressPercent = Math.min(100, Math.round((memberCount / allowedCapacity) * 100));
-      document.getElementById('stat-squad-progress').style.width = `${progressPercent}%`;
+      // Member & Request Counts
+      const memberCount = members ? members.length : 0;
+      const pendingCount = (changeRequests || []).filter(r => r.status === 'PENDING').length;
 
-      const pendingCount = changeRequests.filter(r => r.status === 'PENDING').length;
-      document.getElementById('stat-pending-requests').textContent = pendingCount;
-      
-      // Badge Counts
-      document.getElementById('badge-roster-count').textContent = memberCount;
-      const reqBadge = document.getElementById('badge-pending-count');
-      if (pendingCount > 0) {
-        reqBadge.textContent = pendingCount;
-        reqBadge.classList.remove('hidden');
-      } else {
-        reqBadge.classList.add('hidden');
+      // Badges on Tabs
+      const rosterBadge = document.getElementById('badge-roster-count');
+      if (rosterBadge) rosterBadge.textContent = memberCount;
+
+      const pendingBadge = document.getElementById('badge-pending-count');
+      if (pendingBadge) {
+        if (pendingCount > 0) {
+          pendingBadge.textContent = pendingCount;
+          pendingBadge.classList.remove('hidden');
+        } else {
+          pendingBadge.classList.add('hidden');
+        }
       }
 
-      // Squad capacity button control
+      // Header Add Teammate button visibility
       const addBtn = document.getElementById('add-member-header-btn');
-      if (memberCount >= allowedCapacity || (currentUser && currentUser.role !== 'LEADER')) {
-        addBtn.classList.add('hidden');
-      } else {
-        addBtn.classList.remove('hidden');
+      if (addBtn) {
+        if (memberCount >= allowedCapacity || (currentUser && currentUser.role !== 'LEADER')) {
+          addBtn.classList.add('hidden');
+        } else {
+          addBtn.classList.remove('hidden');
+        }
       }
 
       renderRosterTable();
@@ -1574,18 +1750,32 @@
       }
     }
 
-    // Render Roster Table
     function renderRosterTable() {
       const tbody = document.getElementById('members-table-body');
-      const { members, currentUser } = state;
+      const spotsLabel = document.getElementById('roster-spots-label');
+      const rosterAddBtn = document.getElementById('roster-add-member-btn');
+      const { members, currentUser, allowedCapacity } = state;
       const isLeader = currentUser && currentUser.role === 'LEADER';
+      const memberCount = members ? members.length : 0;
+
+      if (spotsLabel) {
+        spotsLabel.textContent = `${memberCount} of ${allowedCapacity} spots filled`;
+      }
+
+      if (rosterAddBtn) {
+        if (memberCount >= allowedCapacity || !isLeader) {
+          rosterAddBtn.classList.add('hidden');
+        } else {
+          rosterAddBtn.classList.remove('hidden');
+        }
+      }
 
       if (!members || members.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500">No members found in official roster.</td></tr>`;
+        tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-500">No teammates found in official roster.</td></tr>';
         return;
       }
 
-      tbody.innerHTML = members.map((m, idx) => {
+      let rowsHtml = members.map((m, idx) => {
         const isSelf = currentUser && m.id === currentUser.member_id;
         const isMemLeader = m.role === 'LEADER';
         const canEdit = isLeader || isSelf;
@@ -1595,16 +1785,16 @@
           <tr class="hover:bg-slate-50/70 transition">
             <td class="py-3 px-3 sm:px-5">
               <div class="flex items-center gap-2.5">
-                <div class="w-7 h-7 rounded-full ${isMemLeader ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'} flex items-center justify-center font-bold text-xs flex-shrink-0">
-                  ${isMemLeader ? '<i class="fas fa-crown text-[10px]"></i>' : (idx + 1)}
+                <div class="w-8 h-8 rounded-full ${isMemLeader ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-100 text-slate-700 border border-slate-200'} flex items-center justify-center font-bold text-xs flex-shrink-0">
+                  ${isMemLeader ? '<i class="fas fa-crown text-emerald-700 text-xs" title="Team Leader"></i>' : (idx + 1)}
                 </div>
                 <div>
                   <div class="font-bold text-slate-900 flex items-center gap-1.5">
                     <span>${escapeHtml(m.name)}</span>
                     ${isSelf ? '<span class="px-1.5 py-0.2 rounded bg-blue-100 text-blue-800 text-[9.5px] font-semibold">You</span>' : ''}
                   </div>
-                  <span class="inline-block mt-0.5 px-1.5 py-0.2 rounded text-[9.5px] font-bold tracking-wider ${isMemLeader ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-600'}">
-                    ${isMemLeader ? 'TEAM LEADER' : 'SQUAD MEMBER'}
+                  <span class="inline-flex items-center gap-1 mt-0.5 px-2 py-0.2 rounded text-[10px] font-bold tracking-wider ${isMemLeader ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-600'}">
+                    ${isMemLeader ? '<i class="fas fa-star text-[9px] text-amber-500"></i> TEAM LEADER' : 'SQUAD MEMBER'}
                   </span>
                 </div>
               </div>
@@ -1615,7 +1805,7 @@
             </td>
             <td class="py-3 px-3 sm:px-4">
               <div class="font-medium text-slate-800 truncate max-w-[190px]" title="${escapeHtml(m.college || '')}">${escapeHtml(m.college || '—')}</div>
-              <div class="text-[11px] text-slate-400">${escapeHtml(m.department || '—')}</div>
+              <div class="text-[11px] text-slate-500">${escapeHtml(m.department || '—')}</div>
             </td>
             <td class="py-3 px-3 sm:px-4 font-mono text-xs text-slate-700">
               <div>${escapeHtml(m.year || '—')}</div>
@@ -1624,14 +1814,14 @@
             <td class="py-3 px-3 sm:px-5 text-right">
               <div class="inline-flex items-center gap-1.5">
                 ${canEdit ? `
-                  <button onclick="openEditMemberModal(${m.id})" class="px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition" title="Submit correction request">
-                    <i class="fas fa-pen text-[10px] mr-1"></i> Edit
+                  <button onclick="openEditMemberModal(${m.id})" class="px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition cursor-pointer" title="Submit correction request">
+                    <i class="fas fa-pen text-[10px] mr-1 text-slate-400"></i> Edit Details
                   </button>
                 ` : `
                   <span class="text-[11px] text-slate-400 italic">Leader only</span>
                 `}
                 ${canRemove ? `
-                  <button onclick="openRemoveMemberModal(${m.id}, '${escapeHtml(m.name)}')" class="px-2 py-1 rounded-lg border border-rose-200 hover:bg-rose-50 text-rose-600 text-xs font-semibold transition" title="Request member removal">
+                  <button onclick="openRemoveMemberModal(${m.id}, '${escapeHtml(m.name)}')" class="px-2.5 py-1 rounded-lg border border-rose-200 hover:bg-rose-50 text-rose-600 text-xs font-semibold transition cursor-pointer" title="Request member removal">
                     <i class="fas fa-user-minus text-[10px]"></i>
                   </button>
                 ` : ''}
@@ -1640,43 +1830,67 @@
           </tr>
         `;
       }).join('');
+
+      // If squad has open slots and currentUser is Leader, show open slot row
+      if (memberCount < allowedCapacity && isLeader) {
+        rowsHtml += `
+          <tr class="bg-emerald-50/30 border-2 border-dashed border-emerald-200/80">
+            <td colspan="4" class="py-3 px-4 sm:px-5">
+              <div class="flex items-center gap-2.5 text-xs text-emerald-800">
+                <i class="fas fa-plus-circle text-emerald-600 text-sm"></i>
+                <span>Open Teammate Slot (${memberCount + 1} of ${allowedCapacity}) — You can invite another teammate to join your squad.</span>
+              </div>
+            </td>
+            <td class="py-3 px-4 sm:px-5 text-right">
+              <button onclick="openAddMemberModal()" class="px-3 py-1 rounded-lg bg-[#00D979] hover:bg-[#00c84d] text-slate-950 font-bold text-xs shadow-xs transition cursor-pointer">
+                Add Teammate
+              </button>
+            </td>
+          </tr>
+        `;
+      }
+
+      tbody.innerHTML = rowsHtml;
     }
 
-    // Render Requests List
     function renderRequestsList() {
       const container = document.getElementById('requests-list-container');
       const { changeRequests, currentFilter } = state;
 
-      let filtered = changeRequests;
+      let filtered = changeRequests || [];
       if (currentFilter !== 'ALL') {
-        filtered = changeRequests.filter(r => r.status === currentFilter);
+        filtered = filtered.filter(r => r.status === currentFilter);
       }
 
       if (!filtered || filtered.length === 0) {
         container.innerHTML = `
-          <div class="py-8 text-center border-2 border-dashed border-slate-200 rounded-xl">
-            <i class="fas fa-inbox text-slate-300 text-2xl mb-1.5"></i>
-            <p class="text-xs text-slate-500">No change requests found in this view.</p>
+          <div class="py-10 text-center border-2 border-dashed border-slate-200 rounded-xl bg-slate-50/50">
+            <i class="fas fa-clipboard-check text-slate-300 text-3xl mb-2 block"></i>
+            <div class="font-bold text-slate-700 text-sm">No requests found in this view</div>
+            <p class="text-xs text-slate-500 mt-0.5">Submitted teammate modifications and corrections will appear here.</p>
           </div>
         `;
         return;
       }
 
       container.innerHTML = filtered.map(r => {
-        let badgeClass = 'badge-pending';
-        let icon = 'fa-clock';
-        if (r.status === 'APPROVED') {
-          badgeClass = 'badge-approved';
-          icon = 'fa-check-circle';
+        let badgeHtml = '';
+        let explainText = '';
+        if (r.status === 'PENDING') {
+          badgeHtml = '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-bold"><i class="fas fa-clock text-[10px]"></i> Waiting for approval</span>';
+          explainText = 'Your request has been submitted. The organizing team still needs to review it.';
+        } else if (r.status === 'APPROVED') {
+          badgeHtml = '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-bold"><i class="fas fa-check-circle text-[10px]"></i> Approved</span>';
+          explainText = 'The organizing team verified and applied this change to your team.';
         } else if (r.status === 'REJECTED') {
-          badgeClass = 'badge-rejected';
-          icon = 'fa-times-circle';
+          badgeHtml = '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300 text-[11px] font-bold"><i class="fas fa-times-circle text-[10px]"></i> Declined</span>';
+          explainText = 'This change request was reviewed and declined by the organizers.';
         }
 
         const typeLabels = {
-          'ADD_MEMBER': '+ Add Squad Member',
-          'REMOVE_MEMBER': '✕ Remove Squad Member',
-          'UPDATE_MEMBER': '✎ Update Member Details'
+          'ADD_MEMBER': '+ Add Teammate',
+          'REMOVE_MEMBER': '✕ Remove Teammate',
+          'UPDATE_MEMBER': '✎ Update Teammate Details'
         };
         const typeLabel = typeLabels[r.request_type] || r.request_type;
 
@@ -1684,87 +1898,54 @@
         if (r.request_type === 'ADD_MEMBER') {
           const req = r.requested_data || {};
           detailsHtml = `
-            <div class="text-xs text-slate-700 mt-2 bg-emerald-50/50 p-2.5 rounded-lg border border-emerald-100 space-y-0.5">
-              <div><span class="font-bold text-emerald-800">New Teammate:</span> <b>${escapeHtml(req.name || '')}</b> (${escapeHtml(req.email || '')})</div>
-              <div class="text-[11px] font-mono text-slate-500">${escapeHtml(req.college || '')} • ${escapeHtml(req.department || '')} • ${escapeHtml(req.year || '')}</div>
+            <div class="text-xs text-slate-700 mt-2 bg-emerald-50/50 p-3 rounded-xl border border-emerald-100 space-y-1">
+              <div><span class="font-bold text-emerald-900">New Teammate:</span> <b>${escapeHtml(req.name || '')}</b> (${escapeHtml(req.email || '')})</div>
+              <div class="text-[11px] text-slate-600">${escapeHtml(req.college || '')} • ${escapeHtml(req.department || '')} • ${escapeHtml(req.year || '')}</div>
             </div>
           `;
         } else if (r.request_type === 'REMOVE_MEMBER') {
           const req = r.requested_data || {};
           detailsHtml = `
-            <div class="text-xs text-slate-700 mt-2 bg-rose-50/50 p-2.5 rounded-lg border border-rose-100">
-              <span class="font-bold text-rose-800">Target Teammate:</span> ${escapeHtml(r.target_member_name || 'Member')} 
-              <span class="text-slate-500">• Reason: ${escapeHtml(req.reason || 'Not specified')}</span>
+            <div class="text-xs text-slate-700 mt-2 bg-rose-50/50 p-3 rounded-xl border border-rose-100">
+              <span class="font-bold text-rose-900">Target Teammate:</span> ${escapeHtml(r.target_member_name || 'Member')} 
+              <span class="text-slate-600">• Reason: ${escapeHtml(req.reason || 'Not specified')}</span>
             </div>
           `;
         } else if (r.request_type === 'UPDATE_MEMBER') {
           const req = r.requested_data || {};
-          const cur = r.current_data || {};
           detailsHtml = `
-            <div class="text-xs text-slate-700 mt-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80 space-y-1">
-              <span class="font-bold text-slate-900">Target: ${escapeHtml(r.target_member_name || 'Member')}</span>
-              <div class="grid grid-cols-2 gap-2 text-[11px] font-mono mt-1">
-                <div class="text-slate-500">Current: ${escapeHtml(cur.phone || '')} | ${escapeHtml(cur.college || '')}</div>
-                <div class="text-blue-700 font-semibold">Requested: ${escapeHtml(req.phone || '')} | ${escapeHtml(req.college || '')}</div>
+            <div class="text-xs text-slate-700 mt-2 bg-blue-50/50 p-3 rounded-xl border border-blue-100">
+              <span class="font-bold text-blue-900">Updated Teammate:</span> ${escapeHtml(r.target_member_name || 'Member')}
+              <div class="text-[11px] text-slate-600 mt-1">
+                Name: ${escapeHtml(req.name || '—')}, Phone: ${escapeHtml(req.phone || '—')}, College: ${escapeHtml(req.college || '—')}
               </div>
-            </div>
-          `;
-        }
-
-        let adminDecisionHtml = '';
-        if (r.status !== 'PENDING') {
-          adminDecisionHtml = `
-            <div class="mt-2.5 pt-2 border-t border-slate-100 text-xs flex flex-wrap items-center justify-between text-slate-600">
-              <div>
-                <span class="font-semibold text-slate-800">Decision by ${escapeHtml(r.reviewed_by || 'Admin')}:</span> 
-                <span>${escapeHtml(r.admin_notes || 'No review notes provided.')}</span>
-              </div>
-              <span class="text-[11px] font-mono text-slate-400">${r.reviewed_at ? new Date(r.reviewed_at).toLocaleString() : ''}</span>
             </div>
           `;
         }
 
         return `
-          <div class="p-3.5 rounded-xl border border-slate-200 bg-white shadow-xs space-y-1">
-            <div class="flex items-center justify-between gap-2">
+          <div class="p-4 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition shadow-xs space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-bold bg-slate-100 text-slate-800">#REQ-${r.id}</span>
                 <span class="font-bold text-slate-900 text-xs sm:text-sm">${typeLabel}</span>
+                <span class="text-slate-400 text-xs">•</span>
+                <span class="text-slate-500 text-xs font-mono">REQ-#${r.id}</span>
               </div>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 ${badgeClass}">
-                <i class="fas ${icon}"></i>
-                <span>${r.status}</span>
-              </span>
+              <div>${badgeHtml}</div>
             </div>
 
-            <div class="text-[10.5px] text-slate-500 font-mono">
-              Submitted by <b class="text-slate-700">${escapeHtml(r.requester_name)}</b> (${escapeHtml(r.requester_role)}) on ${new Date(r.created_at).toLocaleString()}
-            </div>
-
+            <p class="text-xs text-slate-500 italic">${explainText}</p>
             ${detailsHtml}
-            ${adminDecisionHtml}
+
+            <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-100">
+              <span>Submitted by ${escapeHtml(r.submitted_by_name || 'Team Leader')}</span>
+              <span>${formatTimestamp(r.created_at)}</span>
+            </div>
           </div>
         `;
       }).join('');
     }
 
-    function filterRequestsList(status) {
-      state.currentFilter = status;
-      const btns = ['ALL', 'PENDING', 'APPROVED', 'REJECTED'];
-      btns.forEach(b => {
-        const el = document.getElementById(`rf-${b.toLowerCase()}`);
-        if (el) {
-          if (b === status) {
-            el.className = 'px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-xs';
-          } else {
-            el.className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900';
-          }
-        }
-      });
-      renderRequestsList();
-    }
-
-    // Render Printable Dossier
     function renderPrintableDossier() {
       const { team, members } = state;
       if (!team) return;
@@ -2030,17 +2211,44 @@
 
     function renderMessagesThread() {
       const stream = document.getElementById('messages-stream-container');
+      const unreadBadge = document.getElementById('messages-unread-badge');
+      const tabBadge = document.getElementById('badge-messages-count');
       if (!stream) return;
+
+      let unreadCount = 0;
+      if (state.messages && state.messages.length > 0) {
+        state.messages.forEach(m => {
+          if (m.sender_type === 'ORGANIZER' && m.is_read === 0) unreadCount++;
+        });
+      }
+
+      if (unreadBadge) {
+        if (unreadCount > 0) {
+          unreadBadge.textContent = `${unreadCount} Unread`;
+          unreadBadge.classList.remove('hidden');
+        } else {
+          unreadBadge.classList.add('hidden');
+        }
+      }
+
+      if (tabBadge) {
+        if (unreadCount > 0) {
+          tabBadge.textContent = unreadCount;
+          tabBadge.classList.remove('hidden');
+        } else {
+          tabBadge.classList.add('hidden');
+        }
+      }
 
       if (!state.messages || state.messages.length === 0) {
         stream.innerHTML = `
           <div class="h-full flex flex-col items-center justify-center text-center p-6 text-slate-400 text-xs space-y-2">
             <div class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 text-lg">
-              <i class="fas fa-comments"></i>
+              <i class="far fa-comments text-xl"></i>
             </div>
-            <div class="font-bold text-slate-700 text-sm">No Messages Exchanged Yet</div>
+            <div class="font-bold text-slate-800 text-sm">No messages yet.</div>
             <p class="max-w-md text-slate-500 leading-relaxed">
-              Official messages from the XPLOITX organizing committee regarding bench assignment, technical checks, or private queries will appear here. You can also send an inquiry below.
+              Messages from the organizing team will appear here. You can also send a direct question or request to operations below.
             </p>
           </div>
         `;
@@ -2080,18 +2288,14 @@
               <div class="space-y-1 text-right">
                 <div class="flex items-center justify-end gap-2">
                   <span class="text-[10px] text-slate-400">${timeFormatted}</span>
-                  <span class="px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-[9.5px] font-bold font-mono">${escapeHtml(msg.sender_role || 'MEMBER')}</span>
-                  <span class="font-bold text-xs text-slate-900">${escapeHtml(msg.sender_name || 'You')}</span>
+                  <span class="px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[9.5px] font-bold font-mono">YOU</span>
+                  <span class="font-bold text-xs text-slate-900">${escapeHtml(msg.sender_name || 'Team Member')}</span>
                 </div>
-                <div class="p-3.5 rounded-2xl rounded-tr-sm bg-emerald-50/70 border border-emerald-200/80 text-xs text-slate-900 shadow-xs text-left leading-relaxed">
-                  <div>${escapeHtml(msg.message_text)}</div>
-                  <div class="mt-1 text-[9.5px] text-emerald-700 font-mono flex items-center justify-end gap-1">
-                    <i class="fas fa-check-double text-[9px]"></i>
-                    <span>Delivered to Committee</span>
-                  </div>
+                <div class="p-3.5 rounded-2xl rounded-tr-sm bg-emerald-50 border border-emerald-200 text-xs text-slate-900 shadow-xs leading-relaxed text-left">
+                  ${escapeHtml(msg.message_text)}
                 </div>
               </div>
-              <div class="w-8 h-8 rounded-xl bg-[#00c84d] text-slate-950 flex items-center justify-center flex-shrink-0 text-xs font-bold shadow-xs">
+              <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center flex-shrink-0 text-xs shadow-xs font-mono font-bold">
                 <i class="fas fa-user text-[11px]"></i>
               </div>
             </div>
@@ -2413,70 +2617,158 @@
 
     // 3. Render Overview Tab
     function renderOverviewTab() {
-      const { team, members, changeRequests, currentUser, messages, announcements } = state;
+      const { team, members, changeRequests, currentUser, messages, announcements, allowedCapacity } = state;
       if (!team) return;
+
+      const memberCount = members ? members.length : 0;
+      const pendingCount = (changeRequests || []).filter(r => r.status === 'PENDING').length;
+      const isVerified = team.payment_verified === 1;
+      const isLeader = currentUser && currentUser.role === 'LEADER';
+      const isOffline = (team.participation_type === 'offline') || (team.event && team.event.toLowerCase().includes('offline'));
 
       // Greeting
       const greetName = document.getElementById('overview-greeting-name');
       if (greetName && currentUser) {
-        greetName.textContent = `${currentUser.name} (${currentUser.role || 'Member'})`;
+        greetName.textContent = `${currentUser.name || 'Participant'} (${currentUser.role || 'Member'})`;
       }
 
-      // Card 1: Registration
-      const teamIdEl = document.getElementById('overview-team-id');
-      if (teamIdEl) teamIdEl.textContent = team.team_id || 'XCTF-26-0000';
-
-      const trackEl = document.getElementById('overview-track-name');
-      if (trackEl) {
-        const isOffline = (team.participation_type === 'offline') || (team.event && team.event.toLowerCase().includes('offline'));
-        trackEl.textContent = isOffline ? 'National Offline (PEC Chennai)' : 'International Online';
+      // Check unread organizer messages
+      let unreadMsgCount = 0;
+      if (messages && messages.length > 0) {
+        messages.forEach(m => {
+          if (m.sender_type === 'ORGANIZER' && m.is_read === 0) unreadMsgCount++;
+        });
       }
 
-      const memCountEl = document.getElementById('overview-member-count');
-      if (memCountEl) memCountEl.textContent = `${members.length} / 4 Members`;
+      // Dynamic Contextual Next Step Logic
+      const nextBox = document.getElementById('overview-next-action-box');
+      const nextIconWrap = document.getElementById('next-action-icon-wrap');
+      const nextIcon = document.getElementById('next-action-icon');
+      const nextTitle = document.getElementById('next-action-title');
+      const nextText = document.getElementById('next-action-text');
+      const nextBtn = document.getElementById('next-action-btn');
 
-      const verBadge = document.getElementById('overview-verified-badge');
-      if (verBadge) {
-        if (team.payment_verified === 1) {
-          verBadge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
-          verBadge.textContent = 'VERIFIED';
+      if (nextBox && nextTitle && nextText && nextBtn) {
+        if (pendingCount > 0) {
+          nextIconWrap.className = 'w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 text-base';
+          nextIcon.className = 'fas fa-clock';
+          nextTitle.textContent = pendingCount === 1 ? '1 request waiting for review' : `${pendingCount} requests waiting for review`;
+          nextText.textContent = 'The organizing team is reviewing your requested squad changes.';
+          nextBtn.textContent = 'Check Request';
+          nextBtn.onclick = () => switchTab('requests');
+        } else if (unreadMsgCount > 0) {
+          nextIconWrap.className = 'w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center flex-shrink-0 text-base';
+          nextIcon.className = 'fas fa-comment-dots';
+          nextTitle.textContent = 'New message from organizers';
+          nextText.textContent = `You have ${unreadMsgCount} unread message(s) from the committee.`;
+          nextBtn.textContent = 'Read Messages';
+          nextBtn.onclick = () => switchTab('messages');
+        } else if (memberCount < allowedCapacity && isLeader) {
+          nextIconWrap.className = 'w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 text-base';
+          nextIcon.className = 'fas fa-user-plus';
+          nextTitle.textContent = 'Squad has open slots';
+          nextText.textContent = `You have ${memberCount} of ${allowedCapacity} teammates. Add up to ${allowedCapacity - memberCount} more.`;
+          nextBtn.textContent = 'Add Teammate';
+          nextBtn.onclick = () => openAddMemberModal();
+        } else if (isOffline && (!currentODState || currentODState.status === 'NOT_REQUESTED')) {
+          nextIconWrap.className = 'w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 text-base';
+          nextIcon.className = 'fas fa-file-contract';
+          nextTitle.textContent = 'On-Duty (OD) Letter Available';
+          nextText.textContent = 'Official college bonafide letter ready to request.';
+          nextBtn.textContent = 'Request OD Letter';
+          nextBtn.onclick = () => { switchTab('resources'); switchResourceView('od'); };
         } else {
-          verBadge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-50 text-amber-700 border border-amber-200';
-          verBadge.textContent = 'STANDBY';
+          nextIconWrap.className = 'w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 text-base';
+          nextIcon.className = 'fas fa-check-circle';
+          nextTitle.textContent = 'Your squad is ready!';
+          nextText.textContent = 'Review competition rules, challenge drops, and resources.';
+          nextBtn.textContent = 'Open Resources';
+          nextBtn.onclick = () => switchTab('resources');
         }
       }
 
-      // Card 2: Messages Snippet
-      const latestMsgSnippet = document.getElementById('overview-latest-msg-snippet');
-      if (latestMsgSnippet) {
-        if (messages && messages.length > 0) {
-          const last = messages[messages.length - 1];
-          latestMsgSnippet.textContent = `"${last.message_text.substring(0, 75)}${last.message_text.length > 75 ? '...' : ''}"`;
+      // Card 1: Registration Status
+      const regBadge = document.getElementById('stat-reg-badge');
+      const regTitle = document.getElementById('stat-reg-title');
+      const regDesc = document.getElementById('stat-reg-desc');
+      if (regBadge && regTitle && regDesc) {
+        if (isVerified) {
+          regBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+          regBadge.textContent = 'Complete';
+          regTitle.textContent = 'Registration Complete';
+          regDesc.textContent = 'Your team registration is verified for XPLOITX 2027.';
         } else {
-          latestMsgSnippet.textContent = 'No messages exchanged yet.';
+          regBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200';
+          regBadge.textContent = 'Action Needed';
+          regTitle.textContent = 'Verification Pending';
+          regDesc.textContent = 'Please standby while the organizers verify your team registration.';
         }
       }
 
-      // Card 3: Roster Requests Snippet
-      const pendingCount = (changeRequests || []).filter(r => r.status === 'PENDING').length;
-      const reqSnippet = document.getElementById('overview-requests-snippet');
-      const reqPill = document.getElementById('overview-requests-pill');
-      const reqCountEl = document.getElementById('overview-pending-count');
-
-      if (reqCountEl) reqCountEl.textContent = pendingCount;
-      if (reqPill) {
-        reqPill.textContent = `${pendingCount} PENDING`;
-        reqPill.className = pendingCount > 0 
-          ? 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-100 text-amber-800' 
-          : 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 text-slate-700';
+      // Card 2: Team Members
+      const memBadge = document.getElementById('stat-members-badge');
+      const memCountEl = document.getElementById('stat-members-count');
+      const memDesc = document.getElementById('stat-members-desc');
+      if (memBadge) memBadge.textContent = `${memberCount} of ${allowedCapacity}`;
+      if (memCountEl) memCountEl.textContent = memberCount;
+      if (memDesc) {
+        memDesc.textContent = memberCount >= allowedCapacity 
+          ? 'Full 4-member squad registered.' 
+          : `${allowedCapacity - memberCount} open slot(s) remaining for your team.`;
       }
-      if (reqSnippet) {
-        reqSnippet.textContent = pendingCount > 0 
-          ? `${pendingCount} roster modification request(s) awaiting administrator verification.` 
-          : 'Official roster is verified with zero pending changes.';
+      for (let i = 1; i <= 4; i++) {
+        const bar = document.getElementById(`prog-bar-${i}`);
+        if (bar) {
+          if (i <= memberCount) {
+            bar.className = 'flex-1 h-2 rounded-full bg-emerald-500 transition-colors';
+          } else {
+            bar.className = 'flex-1 h-2 rounded-full bg-slate-200 transition-colors';
+          }
+        }
       }
 
-      // Column Left: Latest Announcement
+      // Card 3: Pending Requests
+      const reqBadge = document.getElementById('stat-requests-badge');
+      const reqTitle = document.getElementById('stat-requests-title');
+      const reqDesc = document.getElementById('stat-requests-desc');
+      if (reqBadge && reqTitle && reqDesc) {
+        if (pendingCount > 0) {
+          reqBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200';
+          reqBadge.textContent = `${pendingCount} Pending`;
+          reqTitle.textContent = pendingCount === 1 ? '1 Request in Review' : `${pendingCount} Requests in Review`;
+          reqDesc.textContent = 'The organizers are reviewing your submitted request.';
+        } else {
+          reqBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600';
+          reqBadge.textContent = 'None Pending';
+          reqTitle.textContent = 'No Pending Changes';
+          reqDesc.textContent = 'All squad details are verified with zero changes waiting.';
+        }
+      }
+
+      // Card 4: Latest Updates & Comms
+      const commBadge = document.getElementById('stat-comms-badge');
+      const commTitle = document.getElementById('stat-comms-title');
+      const commDesc = document.getElementById('stat-comms-desc');
+      if (commBadge && commTitle && commDesc) {
+        if (unreadMsgCount > 0) {
+          commBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800';
+          commBadge.textContent = `${unreadMsgCount} Unread`;
+          commTitle.textContent = 'Direct Message Waiting';
+          commDesc.textContent = 'Organizers have sent your team a private update.';
+        } else if (announcements && announcements.length > 0) {
+          commBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700';
+          commBadge.textContent = 'Latest Broadcast';
+          commTitle.textContent = announcements[0].title || 'Announcement';
+          commDesc.textContent = (announcements[0].content || '').substring(0, 65) + '...';
+        } else {
+          commBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700';
+          commBadge.textContent = 'All Caught Up';
+          commTitle.textContent = 'No New Messages';
+          commDesc.textContent = 'Direct messages from organizers will appear here.';
+        }
+      }
+
+      // Latest Announcement Card
       const annTitle = document.getElementById('overview-ann-title');
       const annContent = document.getElementById('overview-ann-content');
       const annCategory = document.getElementById('overview-ann-category');
@@ -2492,25 +2784,23 @@
         if (annAuthor) annAuthor.textContent = `By ${topAnn.author_name || 'XPLOITX Operations'}`;
       }
 
-      // Column Right: Recent Event Updates
+      // Recent Event Updates Card
       const updatesContainer = document.getElementById('overview-updates-list');
-      if (updatesContainer) {
-        if (announcements && announcements.length > 0) {
-          const slice = announcements.slice(0, 3);
-          let html = '';
-          slice.forEach(u => {
-            html += `
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-xs flex items-start gap-2.5">
-                <span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-bold text-[9.5px] uppercase font-mono flex-shrink-0">${escapeHtml(u.category || 'Update')}</span>
-                <div class="min-w-0">
-                  <span class="font-bold text-slate-800 block truncate">${escapeHtml(u.title)}</span>
-                  <span class="text-[10.5px] text-slate-500 line-clamp-1">${escapeHtml(u.content)}</span>
-                </div>
+      if (updatesContainer && announcements && announcements.length > 0) {
+        const slice = announcements.slice(0, 3);
+        let html = '';
+        slice.forEach(u => {
+          html += `
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-xs flex items-start gap-2.5">
+              <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-bold text-[9.5px] uppercase font-mono flex-shrink-0">${escapeHtml(u.category || 'Update')}</span>
+              <div class="min-w-0">
+                <span class="font-bold text-slate-900 block truncate">${escapeHtml(u.title)}</span>
+                <span class="text-[11px] text-slate-500 line-clamp-1">${escapeHtml(u.content)}</span>
               </div>
-            `;
-          });
-          updatesContainer.innerHTML = html;
-        }
+            </div>
+          `;
+        });
+        updatesContainer.innerHTML = html;
       }
     }
 
