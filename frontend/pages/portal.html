@@ -106,6 +106,24 @@
         display: none !important;
       }
     }
+  
+    /* Accessibility: Enhanced Focus Indicators & Reduced Motion */
+    :focus-visible {
+      outline: 2px solid #00D979 !important;
+      outline-offset: 2px !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    .min-touch-target {
+      min-height: 44px;
+      min-width: 44px;
+    }
   </style>
 </head>
 
@@ -381,7 +399,7 @@
               id="add-member-header-btn" 
               onclick="openAddMemberModal()" 
               type="button"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00D979] hover:bg-[#00c84d] text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-sm cursor-pointer"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#00D979] hover:bg-[#00c84d] text-slate-950 font-extrabold text-sm min-h-[44px] transition shadow-sm cursor-pointer"
             >
               <i class="fas fa-user-plus text-xs"></i>
               <span>Add Teammate</span>
@@ -389,7 +407,7 @@
             <button 
               onclick="switchTab('resources'); switchResourceView('slip');" 
               type="button"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm min-h-[44px] transition cursor-pointer"
             >
               <i class="fas fa-print text-slate-400 text-xs"></i>
               <span>Print Confirmation</span>
@@ -409,7 +427,7 @@
             <select 
               id="mobile-tab-select" 
               onchange="switchTab(this.value)"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs shadow-xs appearance-none pr-8 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
+              class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-sm min-h-[48px] shadow-xs appearance-none pr-10 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500 cursor-pointer"
             >
               <option value="overview">🏠 Overview — Team Status &amp; Updates</option>
               <option value="messages">💬 Messages — Organizer Chat</option>
@@ -429,47 +447,47 @@
         <div class="hidden sm:flex items-center justify-between gap-2 overflow-x-auto py-1 scrollbar-none">
           <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
             <!-- 1. Overview -->
-            <button onclick="switchTab('overview')" id="tab-btn-overview" type="button" class="tab-pill active px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer">
+            <button onclick="switchTab('overview')" id="tab-btn-overview" type="button" class="tab-pill active px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 whitespace-nowrap min-h-[44px] transition cursor-pointer">
               <i class="fas fa-house text-xs"></i>
               <span>Overview</span>
             </button>
 
             <!-- 2. Messages -->
-            <button onclick="switchTab('messages')" id="tab-btn-messages" type="button" class="tab-pill px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900 transition cursor-pointer">
+            <button onclick="switchTab('messages')" id="tab-btn-messages" type="button" class="tab-pill px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 whitespace-nowrap min-h-[44px] text-slate-600 hover:text-slate-900 transition cursor-pointer">
               <i class="fas fa-comment-dots text-xs"></i>
               <span>Messages</span>
               <span id="badge-messages-count" class="hidden px-1.5 py-0.2 rounded-full bg-blue-600 text-white text-[10px] font-mono font-bold"></span>
             </button>
 
             <!-- 3. Announcements -->
-            <button onclick="switchTab('announcements')" id="tab-btn-announcements" type="button" class="tab-pill px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900 transition cursor-pointer">
+            <button onclick="switchTab('announcements')" id="tab-btn-announcements" type="button" class="tab-pill px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 whitespace-nowrap min-h-[44px] text-slate-600 hover:text-slate-900 transition cursor-pointer">
               <i class="fas fa-bullhorn text-xs"></i>
               <span>Announcements</span>
               <span id="badge-announcements-count" class="hidden px-1.5 py-0.2 rounded-full bg-emerald-600 text-white text-[10px] font-mono font-bold"></span>
             </button>
 
             <!-- 4. Event Updates -->
-            <button onclick="switchTab('updates')" id="tab-btn-updates" type="button" class="tab-pill px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900 transition cursor-pointer">
+            <button onclick="switchTab('updates')" id="tab-btn-updates" type="button" class="tab-pill px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 whitespace-nowrap min-h-[44px] text-slate-600 hover:text-slate-900 transition cursor-pointer">
               <i class="fas fa-bolt text-xs"></i>
               <span>Event Updates</span>
             </button>
 
             <!-- 5. My Team -->
-            <button onclick="switchTab('roster')" id="tab-btn-roster" type="button" class="tab-pill px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900 transition cursor-pointer">
+            <button onclick="switchTab('roster')" id="tab-btn-roster" type="button" class="tab-pill px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 whitespace-nowrap min-h-[44px] text-slate-600 hover:text-slate-900 transition cursor-pointer">
               <i class="fas fa-users text-xs"></i>
               <span>My Team</span>
               <span id="badge-roster-count" class="px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[10px] font-mono font-bold">0</span>
             </button>
 
             <!-- 6. Team Requests -->
-            <button onclick="switchTab('requests')" id="tab-btn-requests" type="button" class="tab-pill px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900 transition cursor-pointer">
+            <button onclick="switchTab('requests')" id="tab-btn-requests" type="button" class="tab-pill px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 whitespace-nowrap min-h-[44px] text-slate-600 hover:text-slate-900 transition cursor-pointer">
               <i class="fas fa-clipboard-check text-xs"></i>
               <span>Team Requests</span>
               <span id="badge-pending-count" class="hidden px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px] font-mono font-bold"></span>
             </button>
 
             <!-- 7. Resources -->
-            <button onclick="switchTab('resources')" id="tab-btn-resources" type="button" class="tab-pill px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900 transition cursor-pointer">
+            <button onclick="switchTab('resources')" id="tab-btn-resources" type="button" class="tab-pill px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 whitespace-nowrap min-h-[44px] text-slate-600 hover:text-slate-900 transition cursor-pointer">
               <i class="fas fa-folder-open text-xs"></i>
               <span>Resources</span>
               <span id="badge-resources-ready" class="hidden px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-mono font-bold">READY</span>
@@ -514,7 +532,7 @@
                 <div id="next-action-text" class="text-[11px] text-slate-500 line-clamp-1">Review event rules and resources to prepare.</div>
               </div>
             </div>
-            <button id="next-action-btn" onclick="switchTab('resources')" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs whitespace-nowrap transition cursor-pointer flex-shrink-0">
+            <button id="next-action-btn" onclick="switchTab('resources')" type="button" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm min-h-[44px] whitespace-nowrap transition cursor-pointer flex-shrink-0">
               Open Resources
             </button>
           </div>
@@ -540,7 +558,7 @@
                 <p id="stat-reg-desc" class="text-xs text-slate-500 leading-relaxed">Your team registration is verified for XPLOITX 2027.</p>
               </div>
               <div class="pt-2 border-t border-slate-100">
-                <button onclick="switchTab('resources'); switchResourceView('slip');" type="button" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 transition">
+                <button onclick="switchTab('resources'); switchResourceView('slip');" type="button" class="text-sm font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1.5 min-h-[44px] transition">
                   <span>Confirmation Slip</span>
                   <i class="fas fa-arrow-right text-[10px]"></i>
                 </button>
@@ -568,7 +586,7 @@
                 <p id="stat-members-desc" class="text-xs text-slate-500">Loading squad roster...</p>
               </div>
               <div class="pt-2 border-t border-slate-100">
-                <button onclick="switchTab('roster')" type="button" class="text-xs font-bold text-emerald-600 hover:text-emerald-800 flex items-center gap-1 transition">
+                <button onclick="switchTab('roster')" type="button" class="text-sm font-bold text-emerald-600 hover:text-emerald-800 inline-flex items-center gap-1.5 min-h-[44px] transition">
                   <span>View My Team</span>
                   <i class="fas fa-arrow-right text-[10px]"></i>
                 </button>
@@ -586,7 +604,7 @@
                 <p id="stat-requests-desc" class="text-xs text-slate-500 leading-relaxed">All squad details are verified with zero changes waiting.</p>
               </div>
               <div class="pt-2 border-t border-slate-100">
-                <button onclick="switchTab('requests')" type="button" class="text-xs font-bold text-slate-700 hover:text-slate-900 flex items-center gap-1 transition">
+                <button onclick="switchTab('requests')" type="button" class="text-sm font-bold text-slate-700 hover:text-slate-900 inline-flex items-center gap-1.5 min-h-[44px] transition">
                   <span>Check Team Requests</span>
                   <i class="fas fa-arrow-right text-[10px]"></i>
                 </button>
@@ -836,15 +854,16 @@
             </div>
           </div>
 
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
+          <!-- Desktop Table View (Hidden on small screens) -->
+          <div class="hidden sm:block overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
               <thead>
-                <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <th class="py-3 px-4 sm:px-5">Teammate</th>
-                  <th class="py-3 px-3 sm:px-4">Contact Info</th>
-                  <th class="py-3 px-3 sm:px-4">College &amp; Department</th>
-                  <th class="py-3 px-3 sm:px-4">Year</th>
-                  <th class="py-3 px-4 sm:px-5 text-right">Actions</th>
+                <tr class="bg-slate-50/90 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <th class="py-3.5 px-5">Teammate</th>
+                  <th class="py-3.5 px-4">Contact Info</th>
+                  <th class="py-3.5 px-4">College &amp; Department</th>
+                  <th class="py-3.5 px-4">Year</th>
+                  <th class="py-3.5 px-5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody id="members-table-body" class="divide-y divide-slate-100">
@@ -855,6 +874,13 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <!-- Mobile Cards View (Visible on small screens) -->
+          <div id="members-mobile-cards" class="sm:hidden divide-y divide-slate-100 p-3 space-y-3">
+            <div class="py-8 text-center text-slate-500 text-sm">
+              <i class="fas fa-circle-notch fa-spin text-emerald-600 mr-2"></i> Loading team roster...
+            </div>
           </div>
         </div>
       </div>
@@ -1752,6 +1778,7 @@
 
     function renderRosterTable() {
       const tbody = document.getElementById('members-table-body');
+      const mobileCards = document.getElementById('members-mobile-cards');
       const spotsLabel = document.getElementById('roster-spots-label');
       const rosterAddBtn = document.getElementById('roster-add-member-btn');
       const { members, currentUser, allowedCapacity } = state;
@@ -1771,58 +1798,61 @@
       }
 
       if (!members || members.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-500">No teammates found in official roster.</td></tr>';
+        const emptyHtml = '<div class="py-8 text-center text-slate-500 text-sm">No teammates found in official roster.</div>';
+        if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-slate-500">No teammates found in official roster.</td></tr>';
+        if (mobileCards) mobileCards.innerHTML = emptyHtml;
         return;
       }
 
-      let rowsHtml = members.map((m, idx) => {
-        const isSelf = currentUser && m.id === currentUser.member_id;
+      // 1. Build Desktop Table Rows
+      let tableRows = members.map((m, idx) => {
+        const isSelf = currentUser && (m.id === currentUser.id || m.id === currentUser.member_id);
         const isMemLeader = m.role === 'LEADER';
         const canEdit = isLeader || isSelf;
         const canRemove = isLeader && !isMemLeader;
 
         return `
           <tr class="hover:bg-slate-50/70 transition">
-            <td class="py-3 px-3 sm:px-5">
-              <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-full ${isMemLeader ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-100 text-slate-700 border border-slate-200'} flex items-center justify-center font-bold text-xs flex-shrink-0">
-                  ${isMemLeader ? '<i class="fas fa-crown text-emerald-700 text-xs" title="Team Leader"></i>' : (idx + 1)}
+            <td class="py-4 px-5">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full ${isMemLeader ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-100 text-slate-700 border border-slate-200'} flex items-center justify-center font-bold text-sm flex-shrink-0">
+                  ${isMemLeader ? '<i class="fas fa-crown text-emerald-700 text-sm" title="Team Leader"></i>' : (idx + 1)}
                 </div>
                 <div>
-                  <div class="font-bold text-slate-900 flex items-center gap-1.5">
+                  <div class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
                     <span>${escapeHtml(m.name)}</span>
-                    ${isSelf ? '<span class="px-1.5 py-0.2 rounded bg-blue-100 text-blue-800 text-[9.5px] font-semibold">You</span>' : ''}
+                    ${isSelf ? '<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">You</span>' : ''}
                   </div>
-                  <span class="inline-flex items-center gap-1 mt-0.5 px-2 py-0.2 rounded text-[10px] font-bold tracking-wider ${isMemLeader ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-600'}">
+                  <span class="inline-flex items-center gap-1 mt-0.5 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider ${isMemLeader ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-600'}">
                     ${isMemLeader ? '<i class="fas fa-star text-[9px] text-amber-500"></i> TEAM LEADER' : 'SQUAD MEMBER'}
                   </span>
                 </div>
               </div>
             </td>
-            <td class="py-3 px-3 sm:px-4">
-              <div class="text-xs text-slate-800 font-medium">${escapeHtml(m.email)}</div>
-              <div class="text-[11px] font-mono text-slate-400">${escapeHtml(m.phone || '—')}</div>
+            <td class="py-4 px-4">
+              <div class="text-sm text-slate-900 font-medium">${escapeHtml(m.email)}</div>
+              <div class="text-xs font-mono text-slate-500">${escapeHtml(m.phone || '—')}</div>
             </td>
-            <td class="py-3 px-3 sm:px-4">
-              <div class="font-medium text-slate-800 truncate max-w-[190px]" title="${escapeHtml(m.college || '')}">${escapeHtml(m.college || '—')}</div>
-              <div class="text-[11px] text-slate-500">${escapeHtml(m.department || '—')}</div>
+            <td class="py-4 px-4">
+              <div class="font-medium text-slate-900 text-sm truncate max-w-[200px]" title="${escapeHtml(m.college || '')}">${escapeHtml(m.college || '—')}</div>
+              <div class="text-xs text-slate-500">${escapeHtml(m.department || '—')}</div>
             </td>
-            <td class="py-3 px-3 sm:px-4 font-mono text-xs text-slate-700">
-              <div>${escapeHtml(m.year || '—')}</div>
-              <div class="text-[11px] text-slate-400">${escapeHtml(m.country || 'India')}</div>
+            <td class="py-4 px-4 font-mono text-xs text-slate-700">
+              <div class="font-bold">${escapeHtml(m.year || '—')}</div>
+              <div class="text-slate-400">${escapeHtml(m.country || 'India')}</div>
             </td>
-            <td class="py-3 px-3 sm:px-5 text-right">
-              <div class="inline-flex items-center gap-1.5">
+            <td class="py-4 px-5 text-right">
+              <div class="inline-flex items-center gap-2">
                 ${canEdit ? `
-                  <button onclick="openEditMemberModal(${m.id})" class="px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition cursor-pointer" title="Submit correction request">
-                    <i class="fas fa-pen text-[10px] mr-1 text-slate-400"></i> Edit Details
+                  <button onclick="openEditMemberModal(${m.id})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold min-h-[38px] transition cursor-pointer" title="Submit correction request">
+                    <i class="fas fa-pen text-[10px] text-slate-400"></i> Edit Details
                   </button>
                 ` : `
-                  <span class="text-[11px] text-slate-400 italic">Leader only</span>
+                  <span class="text-xs text-slate-400 italic">Leader only</span>
                 `}
                 ${canRemove ? `
-                  <button onclick="openRemoveMemberModal(${m.id}, '${escapeHtml(m.name)}')" class="px-2.5 py-1 rounded-lg border border-rose-200 hover:bg-rose-50 text-rose-600 text-xs font-semibold transition cursor-pointer" title="Request member removal">
-                    <i class="fas fa-user-minus text-[10px]"></i>
+                  <button onclick="openRemoveMemberModal(${m.id}, '${escapeHtml(m.name)}')" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-rose-200 hover:bg-rose-50 text-rose-600 text-xs font-semibold transition cursor-pointer" title="Request member removal">
+                    <i class="fas fa-user-minus text-xs"></i>
                   </button>
                 ` : ''}
               </div>
@@ -1831,26 +1861,102 @@
         `;
       }).join('');
 
-      // If squad has open slots and currentUser is Leader, show open slot row
       if (memberCount < allowedCapacity && isLeader) {
-        rowsHtml += `
-          <tr class="bg-emerald-50/30 border-2 border-dashed border-emerald-200/80">
-            <td colspan="4" class="py-3 px-4 sm:px-5">
-              <div class="flex items-center gap-2.5 text-xs text-emerald-800">
-                <i class="fas fa-plus-circle text-emerald-600 text-sm"></i>
-                <span>Open Teammate Slot (${memberCount + 1} of ${allowedCapacity}) — You can invite another teammate to join your squad.</span>
+        tableRows += `
+          <tr class="bg-emerald-50/30 border-2 border-dashed border-emerald-200">
+            <td colspan="4" class="py-4 px-5">
+              <div class="flex items-center gap-3 text-sm text-emerald-800">
+                <i class="fas fa-plus-circle text-emerald-600 text-base"></i>
+                <span class="font-medium">Open Teammate Slot (${memberCount + 1} of ${allowedCapacity}) — You can invite another teammate to join your squad.</span>
               </div>
             </td>
-            <td class="py-3 px-4 sm:px-5 text-right">
-              <button onclick="openAddMemberModal()" class="px-3 py-1 rounded-lg bg-[#00D979] hover:bg-[#00c84d] text-slate-950 font-bold text-xs shadow-xs transition cursor-pointer">
-                Add Teammate
+            <td class="py-4 px-5 text-right">
+              <button onclick="openAddMemberModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00D979] hover:bg-[#00c84d] text-slate-950 font-bold text-xs sm:text-sm min-h-[40px] shadow-xs transition cursor-pointer">
+                <i class="fas fa-user-plus text-xs"></i> Add Teammate
               </button>
             </td>
           </tr>
         `;
       }
+      if (tbody) tbody.innerHTML = tableRows;
 
-      tbody.innerHTML = rowsHtml;
+      // 2. Build Mobile Cards (Spacious, easy touch targets, no horizontal pinch)
+      if (mobileCards) {
+        let cardsHtml = members.map((m, idx) => {
+          const isSelf = currentUser && (m.id === currentUser.id || m.id === currentUser.member_id);
+          const isMemLeader = m.role === 'LEADER';
+          const canEdit = isLeader || isSelf;
+          const canRemove = isLeader && !isMemLeader;
+
+          return `
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-full ${isMemLeader ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-white text-slate-700 border border-slate-200'} flex items-center justify-center font-bold text-sm flex-shrink-0">
+                    ${isMemLeader ? '<i class="fas fa-crown text-emerald-700 text-sm"></i>' : (idx + 1)}
+                  </div>
+                  <div>
+                    <div class="font-bold text-slate-900 text-base flex items-center gap-1.5">
+                      <span>${escapeHtml(m.name)}</span>
+                      ${isSelf ? '<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">You</span>' : ''}
+                    </div>
+                    <span class="inline-flex items-center gap-1 mt-0.5 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider ${isMemLeader ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-slate-200 text-slate-700'}">
+                      ${isMemLeader ? '<i class="fas fa-star text-[9px] text-amber-500"></i> TEAM LEADER' : 'SQUAD MEMBER'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-xs space-y-1.5 text-slate-600 bg-white p-3 rounded-lg border border-slate-200/60">
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400">Email:</span>
+                  <a href="mailto:${escapeHtml(m.email)}" class="font-medium text-blue-600 hover:underline truncate max-w-[200px]">${escapeHtml(m.email)}</a>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400">Phone:</span>
+                  <a href="tel:${escapeHtml(m.phone || '')}" class="font-mono text-slate-700">${escapeHtml(m.phone || '—')}</a>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400">College:</span>
+                  <span class="font-medium text-slate-800 text-right truncate max-w-[190px]">${escapeHtml(m.college || '—')}</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400">Dept &amp; Year:</span>
+                  <span class="font-mono text-slate-700">${escapeHtml(m.department || '—')}, Yr ${escapeHtml(m.year || '—')}</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 pt-1">
+                ${canEdit ? `
+                  <button onclick="openEditMemberModal(${m.id})" class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold min-h-[44px] transition cursor-pointer">
+                    <i class="fas fa-pen text-[10px]"></i> Edit Details
+                  </button>
+                ` : ''}
+                ${canRemove ? `
+                  <button onclick="openRemoveMemberModal(${m.id}, '${escapeHtml(m.name)}')" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-600 text-xs font-bold min-h-[44px] transition cursor-pointer" title="Remove Teammate">
+                    <i class="fas fa-user-minus mr-1.5"></i> Remove
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        if (memberCount < allowedCapacity && isLeader) {
+          cardsHtml += `
+            <div class="p-4 rounded-xl bg-emerald-50/40 border-2 border-dashed border-emerald-200 space-y-2 text-center">
+              <div class="text-xs text-emerald-800 font-medium">
+                Open Teammate Slot (${memberCount + 1} of ${allowedCapacity})
+              </div>
+              <p class="text-[11px] text-slate-500">You can invite another participant to complete your 4-member squad.</p>
+              <button onclick="openAddMemberModal()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#00D979] hover:bg-[#00c84d] text-slate-950 font-bold text-xs sm:text-sm min-h-[44px] shadow-xs transition cursor-pointer">
+                <i class="fas fa-user-plus text-xs"></i> Add Teammate
+              </button>
+            </div>
+          `;
+        }
+        mobileCards.innerHTML = cardsHtml;
+      }
     }
 
     function renderRequestsList() {
