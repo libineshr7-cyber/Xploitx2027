@@ -3078,7 +3078,7 @@ const registrationPayloadSchema = z.object({
     event: z.string().max(120).optional().default('XPLOITX 2027 (International Online)'),
     day: z.string().max(60).optional().default('15 - 16 FEBRUARY 2027'),
     utrNumber: z.string().min(6, 'UTR / Transaction ID must be at least 6 characters').max(40, 'UTR / Transaction ID too long').regex(/^[a-zA-Z0-9_\-\s]+$/, 'UTR contains invalid characters').trim(),
-    members: z.array(memberValidationSchema).min(2, 'Team size must be between 2 and 4 members (1 Leader + 1 to 3 Squad Members).').max(4, 'Team cannot exceed 4 members.')
+    members: z.array(memberValidationSchema).min(1, 'Team size must be between 1 and 4 members (1 Leader and up to 3 Squad Members).').max(4, 'Team cannot exceed 4 members.')
 });
 
 app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('paymentProof'), async (req, res) => {
@@ -4223,7 +4223,12 @@ app.get('/api/portal/team', verifyTeamAuth, async (req, res) => {
             notifications,
             currentUser: req.teamUser,
             allowedCapacity: 4,
-            currentSize: members.length
+            minCapacity: 1,
+            currentSize: members.length,
+            feePerMember: 150,
+            currency: 'INR',
+            paymentUpi: '8122079494@pthdfc',
+            paymentPayee: 'XploitX 2027 CTF Registration'
         });
     } catch (e) {
         console.error('Fetch Portal Team Error:', e);
@@ -4238,7 +4243,7 @@ app.post('/api/portal/change-requests', verifyTeamAuth, portalRequestLimiter, as
 
         const requestType = req.body.requestType || req.body.request_type;
         const targetMemberId = req.body.targetMemberId || req.body.target_member_id;
-        const data = req.body.data || req.body.requested_data || {};
+        const data = req.body.data || req.body.requested_data || req.body.proposedData || {};
         const reason = req.body.reason || req.body.change_reason || '';
         const validTypes = ['ADD_MEMBER', 'REMOVE_MEMBER', 'UPDATE_MEMBER'];
         if (!validTypes.includes(requestType)) {
@@ -4293,7 +4298,47 @@ app.post('/api/portal/change-requests', verifyTeamAuth, portalRequestLimiter, as
                 return res.status(400).json({ error: `A member with email "${email}" is already in your team roster.` });
             }
 
-            sanitizedRequestedData = { name, email, phone, college, department, year, country, age };
+            const pendingEmailExists = await db.get(
+                `SELECT id FROM team_change_requests WHERE team_db_id = ? AND request_type = 'ADD_MEMBER' AND status = 'PENDING' AND requested_data LIKE ?`,
+                [team.id, `%"email":"${email}"%`]
+            );
+            if (pendingEmailExists) {
+                return res.status(400).json({ error: `A pending add-member request for email "${email}" already exists.` });
+            }
+
+            // Server-side strict pricing & payment validation (₹150 per member)
+            const FEE_PER_MEMBER = 150;
+            const utr = sanitizeCleanText(data.utr || data.utrNumber || '', 40).trim();
+            if (!utr || utr.length < 6) {
+                return res.status(400).json({ error: 'Valid payment UTR / Transaction Reference number is required for teammate addition.' });
+            }
+
+            const existingUTRInTeams = await db.get(`SELECT id FROM teams WHERE transaction_id = ?`, [utr]);
+            if (existingUTRInTeams) {
+                return res.status(400).json({ error: 'This payment UTR / Transaction Reference has already been used.' });
+            }
+            const existingUTRInRequests = await db.get(
+                `SELECT id FROM team_change_requests WHERE status IN ('PENDING', 'APPROVED') AND requested_data LIKE ?`,
+                [`%"utr":"${utr}"%`]
+            );
+            if (existingUTRInRequests) {
+                return res.status(400).json({ error: 'This payment UTR / Transaction Reference has already been submitted for a change request.' });
+            }
+
+            sanitizedRequestedData = {
+                name,
+                email,
+                phone,
+                college,
+                department,
+                year,
+                country,
+                age,
+                fee: FEE_PER_MEMBER,
+                currency: 'INR',
+                utr: utr,
+                payment_status: 'PENDING_VERIFICATION'
+            };
         } else if (requestType === 'REMOVE_MEMBER') {
             if (!isLeader) {
                 return res.status(403).json({ error: 'Permission Denied: Only the Team Leader can submit requests to remove members.' });
