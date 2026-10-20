@@ -6930,4 +6930,291 @@ body.intro-locked {
 
 
 
-
+
+
+/* ==========================================================================
+   SITE-WIDE 3D CYBER CORE BACKGROUND SYSTEM (OPTION 2 — LIGHT MOTION)
+   ========================================================================== */
+
+:root {
+  --cyber-green: #00D979;
+  --cyber-green-glow: rgba(0, 217, 121, 0.22);
+  --cyber-blue: #3985FF;
+  --cyber-blue-glow: rgba(57, 133, 255, 0.18);
+  --cyber-grid-line: rgba(148, 163, 184, 0.09);
+  --cyber-grid-cross: rgba(100, 116, 139, 0.28);
+  --cyber-border-subtle: rgba(226, 232, 240, 0.85);
+}
+
+/* Ambient Site-Wide Background Layer */
+.cyber-core-ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Layer 1: High-Definition Precision Technical Grid */
+.cyber-core-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, var(--cyber-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cyber-grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Layer 2: Restrained Radial Ambient Glows */
+.cyber-core-glow-topright {
+  position: absolute;
+  top: -120px;
+  right: -100px;
+  width: 680px;
+  height: 680px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(57, 133, 255, 0.06) 0%, rgba(57, 133, 255, 0.015) 45%, transparent 70%);
+  filter: blur(50px);
+}
+
+.cyber-core-glow-bottomleft {
+  position: absolute;
+  bottom: 40px;
+  left: -100px;
+  width: 620px;
+  height: 620px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(0, 217, 121, 0.05) 0%, rgba(0, 217, 121, 0.01) 45%, transparent 70%);
+  filter: blur(50px);
+}
+
+/* Layer 3: Faint Technical Circuit Trace SVGs in Margins */
+.cyber-core-circuits-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.75;
+}
+
+/* Layer 4: Ambient Isometric Cyber Core Watermark (Sub-pages & Content Margins) */
+.cyber-core-watermark {
+  position: absolute;
+  top: 90px;
+  right: -50px;
+  width: 440px;
+  height: 440px;
+  opacity: 0.16;
+  filter: drop-shadow(0 20px 45px rgba(0, 217, 121, 0.14)) drop-shadow(0 10px 25px rgba(57, 133, 255, 0.1));
+  animation: cyberCoreFloatAmbient 24s ease-in-out infinite alternate;
+  transform-origin: center center;
+  pointer-events: none;
+}
+
+@media (max-width: 1200px) {
+  .cyber-core-watermark {
+    width: 320px;
+    height: 320px;
+    right: -60px;
+    opacity: 0.12;
+  }
+}
+
+@media (max-width: 768px) {
+  .cyber-core-watermark {
+    display: none; /* Hide ambient watermark on mobile subpages to maintain maximum legibility */
+  }
+  .cyber-core-circuits-svg {
+    opacity: 0.4;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   HERO 3D CYBER CORE SHOWCASE COMPONENT
+   -------------------------------------------------------------------------- */
+.hero-cyber-core-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  aspect-square;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  user-select: none;
+}
+
+/* Orbital Coordinate Rings */
+.cyber-core-orbital-ring {
+  position: absolute;
+  inset: 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: inset 0 0 35px rgba(0, 217, 121, 0.05);
+  pointer-events: none;
+}
+
+.cyber-core-orbital-dashed {
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1px dashed rgba(57, 133, 255, 0.3);
+  animation: cyberRingRotate 55s linear infinite;
+  pointer-events: none;
+}
+
+/* The Core Visual Container with Slow Floating and Rotation */
+.cyber-core-motion-chassis {
+  position: relative;
+  width: 86%;
+  height: 86%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cyberCoreFloat 7s ease-in-out infinite, cyberCoreTilt 24s ease-in-out infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.cyber-core-visual-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 40px rgba(0, 217, 121, 0.18)) drop-shadow(0 12px 25px rgba(57, 133, 255, 0.12));
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-cyber-core-wrapper:hover .cyber-core-visual-img {
+  transform: scale(1.03);
+}
+
+/* Technical Corner HUD Brackets */
+.cyber-hud-bracket {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-color: rgba(100, 116, 139, 0.45);
+  pointer-events: none;
+}
+.cyber-hud-tl { top: 0; left: 0; border-top: 1.5px solid; border-left: 1.5px solid; }
+.cyber-hud-tr { top: 0; right: 0; border-top: 1.5px solid; border-right: 1.5px solid; }
+.cyber-hud-bl { bottom: 0; left: 0; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+.cyber-hud-br { bottom: 0; right: 0; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+/* Micro Technical Badges */
+.cyber-core-badge-top {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--cyber-border-subtle);
+  border-radius: 9999px;
+  padding: 3.5px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #1e293b;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 10;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.cyber-core-badge-bottom {
+  position: absolute;
+  bottom: 0px;
+  right: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--cyber-border-subtle);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #334155;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.core-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--cyber-green);
+  box-shadow: 0 0 8px var(--cyber-green);
+  animation: coreDotPulse 2s infinite;
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT MOTION KEYFRAMES
+   -------------------------------------------------------------------------- */
+@keyframes cyberCoreFloat {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes cyberCoreTilt {
+  0% {
+    rotate: 0deg;
+  }
+  30% {
+    rotate: 1.6deg;
+  }
+  75% {
+    rotate: -1.3deg;
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+
+@keyframes cyberCoreFloatAmbient {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.2deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+@keyframes cyberRingRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes coreDotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .cyber-core-motion-chassis,
+  .cyber-core-watermark,
+  .cyber-core-orbital-dashed,
+  .core-pulse-dot {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

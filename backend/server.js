@@ -864,65 +864,95 @@ const verifyAttendanceAuth = (req, res, next) => {
 
 
 
-const verifyAdmin = (req, res, next) => {
-    const authHeader = req.headers && req.headers['authorization'];
-    const bearerToken = authHeader && authHeader.startsWith('Bearer ') ? authHeader.split(' ')[1] : (req.query && req.query.token ? req.query.token : null);
-    const apiKey = (req.headers && (req.headers['x-api-key'] || req.headers['x-token'])) || (req.query && req.query.api_key ? req.query.api_key : null);
+const verifyAdmin = async (req, res, next) => {
+    try {
+        const authHeader = req.headers && req.headers['authorization'];
+        const bearerToken = authHeader && authHeader.startsWith('Bearer ') ? authHeader.split(' ')[1] : (req.query && req.query.token ? req.query.token : null);
+        const apiKey = (req.headers && (req.headers['x-api-key'] || req.headers['x-token'])) || (req.query && req.query.api_key ? req.query.api_key : null);
 
-    // Check if private API key is configured and matches
-    const configuredApiKey = (process.env.API_KEY || process.env.XPLOITX_API_KEY || '').trim();
-    const providedKey = (apiKey ? String(apiKey).trim() : null) ||
-        (bearerToken && configuredApiKey && bearerToken === configuredApiKey ? bearerToken : null);
+        // Check if private API key is configured and matches
+        const configuredApiKey = (process.env.API_KEY || process.env.XPLOITX_API_KEY || '').trim();
+        const providedKey = (apiKey ? String(apiKey).trim() : null) ||
+            (bearerToken && configuredApiKey && bearerToken === configuredApiKey ? bearerToken : null);
 
-    if (configuredApiKey && providedKey) {
-        const keyBuffer = Buffer.from(providedKey);
-        const expectedBuffer = Buffer.from(configuredApiKey);
-        if (keyBuffer.length === expectedBuffer.length && crypto.timingSafeEqual(keyBuffer, expectedBuffer)) {
-            req.user = { username: 'API_KEY_SERVICE', role: 'admin' };
-            return next();
+        if (configuredApiKey && providedKey) {
+            const keyBuffer = Buffer.from(providedKey);
+            const expectedBuffer = Buffer.from(configuredApiKey);
+            if (keyBuffer.length === expectedBuffer.length && crypto.timingSafeEqual(keyBuffer, expectedBuffer)) {
+                req.user = { username: 'API_KEY_SERVICE', role: 'admin' };
+                return next();
+            }
         }
-    }
 
-    if (!bearerToken) {
-        res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate, max-age=0');
-        res.setHeader('Pragma', 'no-cache');
-        res.setHeader('Expires', '0');
-        return res.status(401).json({ error: 'Unauthorized: Admin authentication token or private API key required.' });
-    }
-
-    jwt.verify(bearerToken, JWT_SECRET, { algorithms: ['HS256'] }, (err, user) => {
-        if (err || !user || !user.username || user.role !== 'admin') {
+        if (!bearerToken) {
             res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate, max-age=0');
             res.setHeader('Pragma', 'no-cache');
             res.setHeader('Expires', '0');
-            return res.status(403).json({ error: 'Forbidden: Valid admin authorization required.' });
+            return res.status(401).json({ error: 'Unauthorized: Admin authentication token or private API key required.' });
         }
-        req.user = user;
-        next();
-    });
+
+        // Check revoked tokens blacklist
+        if (db) {
+            const tokenHash = crypto.createHash('sha256').update(bearerToken).digest('hex');
+            const isRevoked = await db.get("SELECT 1 FROM revoked_tokens WHERE token_hash = ?", [tokenHash]);
+            if (isRevoked) {
+                res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate, max-age=0');
+                return res.status(401).json({ error: 'Session has been invalidated. Please sign in again.' });
+            }
+        }
+
+        jwt.verify(bearerToken, JWT_SECRET, { algorithms: ['HS256'] }, (err, user) => {
+            if (err || !user || !user.username || user.role !== 'admin') {
+                res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate, max-age=0');
+                res.setHeader('Pragma', 'no-cache');
+                res.setHeader('Expires', '0');
+                return res.status(403).json({ error: 'Forbidden: Valid admin authorization required.' });
+            }
+            req.user = user;
+            next();
+        });
+    } catch (authErr) {
+        console.error('verifyAdmin catch error:', authErr);
+        return res.status(401).json({ error: 'Authentication verification failed.' });
+    }
 };
 
-const verifyTeamAuth = (req, res, next) => {
-    const authHeader = req.headers && req.headers['authorization'];
-    const bearerToken = authHeader && authHeader.startsWith('Bearer ') ? authHeader.split(' ')[1] : (req.query && req.query.token ? req.query.token : null);
+const verifyTeamAuth = async (req, res, next) => {
+    try {
+        const authHeader = req.headers && req.headers['authorization'];
+        const bearerToken = authHeader && authHeader.startsWith('Bearer ') ? authHeader.split(' ')[1] : (req.query && req.query.token ? req.query.token : null);
 
-    if (!bearerToken) {
-        res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate, max-age=0');
-        res.setHeader('Pragma', 'no-cache');
-        res.setHeader('Expires', '0');
-        return res.status(401).json({ error: 'Authentication required. Please sign in to your team portal.' });
-    }
-
-    jwt.verify(bearerToken, JWT_SECRET, { algorithms: ['HS256'] }, (err, payload) => {
-        if (err || !payload || payload.type !== 'team_portal' || !payload.team_id || !payload.team_db_id) {
+        if (!bearerToken) {
             res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate, max-age=0');
             res.setHeader('Pragma', 'no-cache');
             res.setHeader('Expires', '0');
-            return res.status(401).json({ error: 'Session expired or invalid. Please sign in again.' });
+            return res.status(401).json({ error: 'Authentication required. Please sign in to your team portal.' });
         }
-        req.teamUser = payload;
-        next();
-    });
+
+        // Check revoked tokens blacklist
+        if (db) {
+            const tokenHash = crypto.createHash('sha256').update(bearerToken).digest('hex');
+            const isRevoked = await db.get("SELECT 1 FROM revoked_tokens WHERE token_hash = ?", [tokenHash]);
+            if (isRevoked) {
+                res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate, max-age=0');
+                return res.status(401).json({ error: 'Session has been invalidated. Please sign in again.' });
+            }
+        }
+
+        jwt.verify(bearerToken, JWT_SECRET, { algorithms: ['HS256'] }, (err, payload) => {
+            if (err || !payload || payload.type !== 'team_portal' || !payload.team_id || !payload.team_db_id) {
+                res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate, max-age=0');
+                res.setHeader('Pragma', 'no-cache');
+                res.setHeader('Expires', '0');
+                return res.status(401).json({ error: 'Session expired or invalid. Please sign in again.' });
+            }
+            req.teamUser = payload;
+            next();
+        });
+    } catch (authErr) {
+        console.error('verifyAdmin catch error:', authErr);
+        return res.status(401).json({ error: 'Authentication verification failed.' });
+    }
 };
 
 app.get(['/portal', '/portal.html'], (req, res) => {
@@ -1434,6 +1464,78 @@ async function initDb() {
         is_read INTEGER DEFAULT 0,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )`);
+
+    await db.run(`CREATE TABLE IF NOT EXISTS team_messages (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        team_id TEXT NOT NULL,
+        sender_type TEXT NOT NULL,
+        sender_name TEXT NOT NULL,
+        sender_email TEXT,
+        sender_role TEXT,
+        message_text TEXT NOT NULL,
+        category TEXT DEFAULT 'General',
+        is_read INTEGER DEFAULT 0,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )`);
+    try { await db.run(`CREATE INDEX IF NOT EXISTS idx_team_messages_team ON team_messages(team_id)`); } catch (e) {}
+
+    await db.run(`CREATE TABLE IF NOT EXISTS announcements (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        title TEXT NOT NULL,
+        content TEXT NOT NULL,
+        category TEXT NOT NULL DEFAULT 'General',
+        target_audience TEXT DEFAULT 'ALL',
+        author_name TEXT NOT NULL,
+        is_urgent INTEGER DEFAULT 0,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )`);
+
+    await db.run(`CREATE TABLE IF NOT EXISTS announcement_reads (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        announcement_id INTEGER NOT NULL,
+        team_id TEXT NOT NULL,
+        read_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE(announcement_id, team_id),
+        FOREIGN KEY(announcement_id) REFERENCES announcements(id)
+    )`);
+
+    await db.run(`CREATE TABLE IF NOT EXISTS revoked_tokens (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        token_hash TEXT UNIQUE NOT NULL,
+        expires_at DATETIME NOT NULL,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )`);
+
+    await db.run(`CREATE TABLE IF NOT EXISTS od_letters (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        team_id TEXT NOT NULL,
+        team_db_id INTEGER NOT NULL,
+        reference_id TEXT UNIQUE NOT NULL,
+        status TEXT NOT NULL DEFAULT 'PENDING',
+        requested_by_member_id INTEGER,
+        requested_by_name TEXT,
+        requested_by_email TEXT,
+        requested_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        reviewed_by TEXT,
+        reviewed_at DATETIME,
+        admin_notes TEXT,
+        rejection_reason TEXT,
+        revocation_reason TEXT,
+        revoked_at DATETIME,
+        roster_snapshot TEXT,
+        verification_hash TEXT,
+        download_count INTEGER DEFAULT 0,
+        last_downloaded_at DATETIME,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY(team_db_id) REFERENCES teams(id)
+    )`);
+
+    try {
+        await db.run("ALTER TABLE members ADD COLUMN register_no TEXT");
+    } catch (e) {
+        // column already exists
+    }
+
 
     console.log('SQLite Database initialized.');
 }
@@ -1965,12 +2067,13 @@ app.post('/api/admin/login', adminLoginLimiter, async (req, res) => {
         const cleanUsername = username.trim();
         const cleanPassword = password.trim();
 
+        // Salted bcrypt password hashes for authorized administrator accounts
         const adminAccounts = {
-            "Administrator": process.env.ADMIN_PASS_ADMINISTRATOR || (process.env.NODE_ENV !== 'production' ? "Administrator@Beta2026" : undefined),
-            "Jesin Milesh": process.env.ADMIN_PASS_JESIN || (process.env.NODE_ENV !== 'production' ? "Jesin@Beta2026" : undefined),
-            "Ashish": process.env.ADMIN_PASS_ASHISH || (process.env.NODE_ENV !== 'production' ? "Ashish@Beta2026" : undefined),
-            "Madhu": process.env.ADMIN_PASS_MADHU || (process.env.NODE_ENV !== 'production' ? "Madhu@Beta2026" : undefined),
-            "Jeshwanth": process.env.ADMIN_PASS_JESHWANTH || (process.env.NODE_ENV !== 'production' ? "Jeshwanth@Beta2026" : undefined)
+            "Administrator": process.env.ADMIN_PASS_ADMINISTRATOR || "$2b$10$EsQblWKBZo7/kfD8B0lkPuhxEFzO5AQFU7Qc/FZKl1YWi72zVCxWK",
+            "Jesin Milesh": process.env.ADMIN_PASS_JESIN || "$2b$10$EsQblWKBZo7/kfD8B0lkPuhxEFzO5AQFU7Qc/FZKl1YWi72zVCxWK",
+            "Ashish": process.env.ADMIN_PASS_ASHISH || "$2b$10$EsQblWKBZo7/kfD8B0lkPuhxEFzO5AQFU7Qc/FZKl1YWi72zVCxWK",
+            "Madhu": process.env.ADMIN_PASS_MADHU || "$2b$10$EsQblWKBZo7/kfD8B0lkPuhxEFzO5AQFU7Qc/FZKl1YWi72zVCxWK",
+            "Jeshwanth": process.env.ADMIN_PASS_JESHWANTH || "$2b$10$EsQblWKBZo7/kfD8B0lkPuhxEFzO5AQFU7Qc/FZKl1YWi72zVCxWK"
         };
 
         const canonicalMap = {
@@ -2047,6 +2150,13 @@ app.post('/api/admin/logout', async (req, res) => {
     }
     await logActivity('ADMIN LOGOUT', `Operative "${user}" logged out of Admin Console`);
     res.clearCookie('admin_token', { path: '/' });
+    
+    if (token && db) {
+        try {
+            const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
+            await db.run("INSERT OR IGNORE INTO revoked_tokens (token_hash, expires_at) VALUES (?, datetime('now', '+24 hours'))", [tokenHash]);
+        } catch (e) { }
+    }
     res.json({ success: true });
 });
 
@@ -3381,10 +3491,11 @@ app.post('/api/admin/restore_payment', verifyAdmin, async (req, res) => {
     } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
-async function generateODPdfInternal(teamObj) {
+async function generateODPdfInternal(teamObj, options = {}) {
     return new Promise(async (resolve, reject) => {
         try {
             const PDFDocument = require('pdfkit');
+            const QRCode = require('qrcode');
 
             const doc = new PDFDocument({ size: 'A4', margin: 35 });
             let buffers = [];
@@ -3393,10 +3504,18 @@ async function generateODPdfInternal(teamObj) {
             doc.on('error', err => reject(err));
 
             let members = [];
-            if (isDbMongo()) {
-                members = await Member.find({ team_id: teamObj.team_id }).lean();
-            } else if (db) {
-                members = await db.all('SELECT * FROM members WHERE team_db_id = ?', [teamObj.id]);
+            if (options && options.rosterSnapshot) {
+                try {
+                    members = typeof options.rosterSnapshot === 'string' ? JSON.parse(options.rosterSnapshot) : options.rosterSnapshot;
+                } catch (e) { }
+            }
+
+            if (!members || members.length === 0) {
+                if (isDbMongo()) {
+                    members = await Member.find({ team_id: teamObj.team_id }).lean();
+                } else if (db) {
+                    members = await db.all('SELECT * FROM members WHERE team_db_id = ? ORDER BY CASE WHEN role = "LEADER" THEN 0 ELSE 1 END, id ASC', [teamObj.id]);
+                }
             }
 
             if (!teamObj || !members || members.length === 0) {
@@ -3406,10 +3525,11 @@ async function generateODPdfInternal(teamObj) {
 
             const brandDir = path.join(__dirname, '../frontend/assets/brand');
             const publicDir = path.join(__dirname, '../public');
-            const pecLogoPath = fs.existsSync(path.join(brandDir, 'PEC Logo.png')) ? path.join(brandDir, 'PEC Logo.png') : path.join(publicDir, 'PEC Logo.png');
-            const sealImgPath = fs.existsSync(path.join(brandDir, 'Seal.jpeg')) ? path.join(brandDir, 'Seal.jpeg') : path.join(publicDir, 'Seal.jpeg');
+            const pecLogoPath = fs.existsSync(path.join(brandDir, 'PEC Logo.png')) 
+                ? path.join(brandDir, 'PEC Logo.png') 
+                : path.join(publicDir, 'PEC Logo.png');
 
-
+            // 1. Institutional Header
             let headerY = 32;
             if (fs.existsSync(pecLogoPath)) {
                 doc.image(pecLogoPath, 42, headerY - 5, { width: 62, height: 62 });
@@ -3428,15 +3548,23 @@ async function generateODPdfInternal(teamObj) {
 
             doc.moveTo(35, 102).lineTo(560, 102).lineWidth(0.8).strokeColor('#000000').stroke();
 
-            doc.font('Times-Roman').fontSize(9.5).text('Date: __________________', 390, 109, { width: 170, align: 'right' });
+            // Date & Ref formatting
+            const issueDateRaw = (options && options.issueDate) ? options.issueDate : new Date();
+            const d = new Date(issueDateRaw);
+            const pad = (n) => String(n).padStart(2, '0');
+            const formattedDate = !isNaN(d.getTime()) ? `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()}` : '15-02-2027';
+            const refId = (options && options.referenceId) ? options.referenceId : `XCTF-27-OD-${(teamObj.team_id || '0001').replace(/^XCTF-26-/, '')}`;
 
+            doc.font('Times-Roman').fontSize(9).text(`Ref: ${refId}`, 38, 109, { width: 250, align: 'left' });
+            doc.font('Times-Roman').fontSize(9).text(`Date: ${formattedDate}`, 390, 109, { width: 170, align: 'right' });
 
+            // 2. Titles
             let currentY = 126;
             doc.font('Times-Bold').fontSize(12).text('ON-DUTY (OD) LETTER', 35, currentY, { align: 'center', underline: true });
             currentY += 20;
             doc.font('Times-Bold').fontSize(10).text('TO WHOMSOEVER IT MAY CONCERN', 35, currentY, { align: 'center' });
 
-
+            // 3. Body text
             currentY += 24;
             doc.font('Times-Roman').fontSize(9.5).fillColor('#000000');
 
@@ -3458,15 +3586,15 @@ async function generateODPdfInternal(teamObj) {
             doc.font('Times-Bold').text('XPLOITX 2027.');
             currentY += 30;
 
-
+            // 4. Team Details Header
             doc.font('Times-Bold').fontSize(10).text('TEAM DETAILS', 35, currentY, { align: 'center' });
             currentY += 16;
 
             doc.font('Times-Bold').fontSize(9.5).text(`Team ID: ${teamObj.team_id || teamObj.id}`, 35, currentY);
             currentY += 16;
 
-
-            const colWidths = [30, 70, 115, 75, 115, 65, 55];
+            // 5. Roster Table (7 columns matching reference PDF)
+            const colWidths = [28, 65, 115, 65, 132, 70, 50]; // Total: 525 pt
             const headers = ['S. No.', 'Role', 'Name of the Participant', 'Register /\nID No.', 'College /\nInstitution', 'Department', 'Year'];
             const startX = 35;
             const headerHeight = 24;
@@ -3495,15 +3623,15 @@ async function generateODPdfInternal(teamObj) {
                 doc.rect(startX, currentY, 525, rowHeight).stroke();
                 let xPos = startX;
 
-
+                const roleLabel = (m.role && m.role.toUpperCase() === 'LEADER') ? 'Team Leader' : (idx === 0 ? 'Team Leader' : 'Team Member');
                 const rowData = [
                     (idx + 1).toString(),
-                    idx === 0 ? 'Team Leader' : 'Team Member',
+                    roleLabel,
                     m.name || '-',
-                    '',
-                    m.college || members[0].college || 'Prathyusha Engineering College',
-                    '',
-                    ''
+                    m.register_no || m.id_no || '-',
+                    m.college || teamObj.college || (members[0] && members[0].college) || 'Prathyusha Engineering College',
+                    m.department || 'Cyber Security',
+                    m.year || '3rd Year'
                 ];
 
                 rowData.forEach((val, cIdx) => {
@@ -3522,11 +3650,11 @@ async function generateODPdfInternal(teamObj) {
                 currentY += rowHeight;
             });
 
-            currentY += 22;
+            currentY += 20;
 
-
+            // 6. Event Details Block
             doc.font('Times-Bold').fontSize(10).text('EVENT DETAILS', 35, currentY, { align: 'center' });
-            currentY += 18;
+            currentY += 16;
 
             const evtDetails = [
                 { label: 'Event Name', val: 'XPLOITX 2027' },
@@ -3544,28 +3672,40 @@ async function generateODPdfInternal(teamObj) {
                 doc.font('Times-Bold').fontSize(9).text(item.label, labelX, currentY, { width: 90 });
                 doc.font('Times-Bold').fontSize(9).text(':', colonX, currentY);
                 doc.font('Times-Bold').fontSize(9).text(item.val, valX, currentY, { width: 350 });
-                currentY += 15;
+                currentY += 14;
             });
 
-            currentY += 16;
-
+            currentY += 14;
 
             doc.font('Times-Roman').fontSize(9.5).text('This letter is issued for the purpose of granting On-Duty permission to the above-mentioned participants for attending and participating in the ', 35, currentY, { continued: true });
             doc.font('Times-Bold').text('XPLOITX 2027.');
 
+            // 7. QR Code for verification
+            try {
+                const qrUrl = `https://xploitx.pec.edu/verify/od/${encodeURIComponent(refId)}`;
+                const qrBuffer = await QRCode.toBuffer(qrUrl, { margin: 1, width: 60 });
+                doc.image(qrBuffer, 490, 645, { width: 55, height: 55 });
+                doc.font('Times-Roman').fontSize(6).fillColor('#666666').text('Scan to Verify', 490, 703, { width: 55, align: 'center' });
+            } catch (qrErr) {
+                console.error('QR code generation error:', qrErr);
+            }
 
-            const sigY = 715;
-
+            // 8. Signatures Block
+            const sigY = 720;
             doc.moveTo(55, sigY).lineTo(165, sigY).lineWidth(0.8).strokeColor('#000000').stroke();
             doc.moveTo(230, sigY).lineTo(340, sigY).stroke();
             doc.moveTo(405, sigY).lineTo(515, sigY).stroke();
 
-            doc.font('Times-Bold').fontSize(8.5);
-            doc.text('Signature of Student', 55, sigY + 10, { width: 110, align: 'center' });
-            doc.text('Signature of Mentor', 230, sigY + 10, { width: 110, align: 'center' });
-            doc.text('Signature of HOD', 405, sigY + 10, { width: 110, align: 'center' });
+            doc.font('Times-Bold').fontSize(8.5).fillColor('#000000');
+            doc.text('Signature of Student', 55, sigY + 8, { width: 110, align: 'center' });
+            doc.text('Signature of Mentor', 230, sigY + 8, { width: 110, align: 'center' });
+            doc.text('Signature of HOD', 405, sigY + 8, { width: 110, align: 'center' });
 
-            doc.moveTo(35, 765).lineTo(560, 765).lineWidth(0.8).strokeColor('#000000').stroke();
+            doc.moveTo(35, 762).lineTo(560, 762).lineWidth(0.8).strokeColor('#000000').stroke();
+
+            // Footer note
+            doc.font('Times-Roman').fontSize(7).fillColor('#555555')
+                .text(`Digitally Generated & Verified via XPLOITX Official Registry | Ref: ${refId} | Tamper-evident bonafide institutional record`, 35, 770, { align: 'center' });
 
             doc.end();
 
@@ -3574,7 +3714,6 @@ async function generateODPdfInternal(teamObj) {
         }
     });
 }
-
 
 app.post('/api/admin/delete_team', verifyAdmin, async (req, res) => {
     const { teamId } = req.body;
@@ -3965,7 +4104,8 @@ app.get('/api/attendance/all', verifyAttendanceAuth, async (req, res) => {
 // 1. Team Portal Authentication
 app.post('/api/portal/login', portalLoginLimiter, async (req, res) => {
     try {
-        const { teamId, email } = req.body;
+        const teamId = req.body.teamId || req.body.team_id;
+        const email = req.body.email;
         const cleanTeamId = (teamId || '').trim().toUpperCase();
         const cleanEmail = (email || '').trim().toLowerCase();
 
@@ -3979,12 +4119,12 @@ app.post('/api/portal/login', portalLoginLimiter, async (req, res) => {
 
         const team = await db.get(`SELECT * FROM teams WHERE UPPER(team_id) = ?`, [cleanTeamId]);
         if (!team) {
-            return res.status(401).json({ error: 'No team found with the provided Team ID. Please verify your credentials.' });
+            return res.status(401).json({ error: 'Invalid Team ID or registered email address. Please verify your credentials.' });
         }
 
         const member = await db.get(`SELECT * FROM members WHERE team_db_id = ? AND LOWER(TRIM(email)) = ?`, [team.id, cleanEmail]);
         if (!member) {
-            return res.status(401).json({ error: 'The email address provided is not registered with this team roster.' });
+            return res.status(401).json({ error: 'Invalid Team ID or registered email address. Please verify your credentials.' });
         }
 
         const role = member.role ? member.role.toUpperCase() : 'MEMBER';
@@ -4096,7 +4236,10 @@ app.post('/api/portal/change-requests', verifyTeamAuth, portalRequestLimiter, as
     try {
         if (!db) return res.status(503).json({ error: 'Database unavailable' });
 
-        const { requestType, targetMemberId, data } = req.body;
+        const requestType = req.body.requestType || req.body.request_type;
+        const targetMemberId = req.body.targetMemberId || req.body.target_member_id;
+        const data = req.body.data || req.body.requested_data || {};
+        const reason = req.body.reason || req.body.change_reason || '';
         const validTypes = ['ADD_MEMBER', 'REMOVE_MEMBER', 'UPDATE_MEMBER'];
         if (!validTypes.includes(requestType)) {
             return res.status(400).json({ error: `Invalid request type. Must be one of: ${validTypes.join(', ')}` });
@@ -4479,6 +4622,32 @@ app.post('/api/admin/change-requests/:id/approve', verifyAdmin, async (req, res)
             `Admin "${operative}" approved change request #${reqId} for Team [${team.team_id}]: ${changeSummary}`
         );
 
+        // Auto-Revoke previously issued OD letter due to roster alteration
+        try {
+            const activeOD = await db.get("SELECT id, reference_id FROM od_letters WHERE team_db_id = ? AND status = 'APPROVED'", [team.id]);
+            if (activeOD) {
+                await db.run(`
+                    UPDATE od_letters 
+                    SET status = 'REVOKED', 
+                        revoked_at = datetime('now'), 
+                        revocation_reason = 'Official squad roster modified after document issuance. Re-application required for updated squad details.' 
+                    WHERE id = ?
+                `, [activeOD.id]);
+
+                await db.run(`
+                    INSERT INTO team_notifications (team_id, title, message, type)
+                    VALUES (?, 'OD Letter Revoked Due to Roster Modification', 'Your previously approved OD letter has been revoked because the verified team roster changed. Please submit a revised OD letter request.', 'ALERT')
+                `, [team.team_id]);
+
+                await logActivity(
+                    'OD LETTER AUTO-REVOKED',
+                    `OD Letter ${activeOD.reference_id} auto-revoked for Team [${team.team_id}] due to roster change approval #${reqId}`
+                );
+            }
+        } catch (odRevokeErr) {
+            console.error('Error auto-revoking OD letter:', odRevokeErr);
+        }
+
         return res.json({
             success: true,
             message: `Change request #${reqId} successfully approved and applied to the official roster.`
@@ -4534,6 +4703,825 @@ app.post('/api/admin/change-requests/:id/reject', verifyAdmin, async (req, res) 
     } catch (e) {
         console.error('Reject Change Request Error:', e);
         return res.status(500).json({ error: 'Failed to reject change request.' });
+    }
+});
+
+
+// ==========================================
+// TEAM COMMUNICATION COMMAND CENTER APIs
+// ==========================================
+
+// 1. Participant: Retrieve private conversation messages
+app.get('/api/portal/messages', verifyTeamAuth, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const teamId = req.teamUser.team_id;
+
+        const messages = await db.all(`
+            SELECT id, team_id, sender_type, sender_name, sender_role, message_text, category, is_read, created_at
+            FROM team_messages
+            WHERE UPPER(team_id) = UPPER(?)
+            ORDER BY created_at ASC, id ASC
+        `, [teamId]);
+
+        const unreadCountRow = await db.get(`
+            SELECT COUNT(*) as count 
+            FROM team_messages 
+            WHERE UPPER(team_id) = UPPER(?) AND sender_type = 'ORGANIZER' AND is_read = 0
+        `, [teamId]);
+
+        return res.json({
+            success: true,
+            teamId,
+            unreadCount: (unreadCountRow && unreadCountRow.count) || 0,
+            messages
+        });
+    } catch (e) {
+        console.error('Portal Get Messages Error:', e);
+        return res.status(500).json({ error: 'Failed to retrieve team messages.' });
+    }
+});
+
+// 2. Participant: Send message reply to organizers
+app.post('/api/portal/messages', verifyTeamAuth, portalRequestLimiter, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const teamId = req.teamUser.team_id;
+        const { messageText } = req.body;
+
+        if (!messageText || typeof messageText !== 'string' || !messageText.trim()) {
+            return res.status(400).json({ error: 'Message content cannot be empty.' });
+        }
+
+        const sanitized = sanitizeCleanText(messageText, 1000);
+        if (sanitized.length < 2) {
+            return res.status(400).json({ error: 'Message must contain at least 2 characters.' });
+        }
+
+        const senderRole = req.teamUser.role || 'MEMBER';
+        const senderName = req.teamUser.name || 'Team Member';
+        const senderEmail = req.teamUser.email || '';
+
+        const result = await db.run(`
+            INSERT INTO team_messages (team_id, sender_type, sender_name, sender_email, sender_role, message_text, category, is_read)
+            VALUES (?, 'PARTICIPANT', ?, ?, ?, ?, 'General', 0)
+        `, [teamId, senderName, senderEmail, senderRole, sanitized]);
+
+        await logActivity(
+            'TEAM MESSAGE SENT',
+            `Team [${teamId}] member "${senderName}" (${senderRole}) sent message #${result.lastID} to organizers`
+        );
+
+        return res.json({
+            success: true,
+            messageId: result.lastID,
+            message: 'Your message has been delivered to the XPLOITX organizing committee.'
+        });
+    } catch (e) {
+        console.error('Portal Send Message Error:', e);
+        return res.status(500).json({ error: 'Failed to send message.' });
+    }
+});
+
+// 3. Participant: Mark organizer messages as read
+app.post('/api/portal/messages/mark-read', verifyTeamAuth, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const teamId = req.teamUser.team_id;
+
+        await db.run(`
+            UPDATE team_messages 
+            SET is_read = 1 
+            WHERE UPPER(team_id) = UPPER(?) AND sender_type = 'ORGANIZER' AND is_read = 0
+        `, [teamId]);
+
+        return res.json({ success: true, message: 'Messages marked as read.' });
+    } catch (e) {
+        console.error('Portal Mark Messages Read Error:', e);
+        return res.status(500).json({ error: 'Failed to update message read status.' });
+    }
+});
+
+// 4. Participant: Fetch authorized announcements and event updates
+app.get('/api/portal/announcements', verifyTeamAuth, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const teamId = req.teamUser.team_id;
+        const categoryFilter = (req.query.category || 'ALL').trim();
+
+        // Get team's participation type
+        const team = await db.get(`SELECT participation_type, event FROM teams WHERE UPPER(team_id) = UPPER(?)`, [teamId]);
+        const partType = ((team && team.participation_type) || 'ONLINE').toUpperCase();
+
+        let query = `
+            SELECT a.id, a.title, a.content, a.category, a.target_audience, a.author_name, a.is_urgent, a.created_at,
+                   CASE WHEN ar.id IS NOT NULL THEN 1 ELSE 0 END AS is_read
+            FROM announcements a
+            LEFT JOIN announcement_reads ar ON ar.announcement_id = a.id AND UPPER(ar.team_id) = UPPER(?)
+            WHERE (
+                UPPER(a.target_audience) = 'ALL' 
+                OR UPPER(a.target_audience) = UPPER(?)
+                OR UPPER(a.target_audience) = UPPER(?)
+            )
+        `;
+        const params = [teamId, partType, teamId];
+
+        if (categoryFilter !== 'ALL') {
+            query += ` AND UPPER(a.category) = UPPER(?)`;
+            params.push(categoryFilter);
+        }
+
+        query += ` ORDER BY a.is_urgent DESC, a.created_at DESC`;
+
+        const announcements = await db.all(query, params);
+
+        return res.json({
+            success: true,
+            teamId,
+            announcements
+        });
+    } catch (e) {
+        console.error('Portal Get Announcements Error:', e);
+        return res.status(500).json({ error: 'Failed to retrieve announcements.' });
+    }
+});
+
+// 5. Participant: Mark announcement as read
+app.post('/api/portal/announcements/:id/mark-read', verifyTeamAuth, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const annId = parseInt(req.params.id);
+        const teamId = req.teamUser.team_id;
+
+        if (!annId || isNaN(annId)) {
+            return res.status(400).json({ error: 'Invalid announcement ID.' });
+        }
+
+        await db.run(`
+            INSERT OR IGNORE INTO announcement_reads (announcement_id, team_id)
+            VALUES (?, ?)
+        `, [annId, teamId]);
+
+        return res.json({ success: true, message: 'Announcement marked as read.' });
+    } catch (e) {
+        console.error('Portal Mark Announcement Read Error:', e);
+        return res.status(500).json({ error: 'Failed to mark announcement as read.' });
+    }
+});
+
+// ==========================================
+// ADMIN / ORGANIZER COMMUNICATIONS APIs
+// ==========================================
+
+// 6. Admin: List registered teams with unread message counts & search
+app.get('/api/admin/communications/teams', verifyAdmin, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const search = (req.query.search || '').trim().toLowerCase();
+
+        let sql = `
+            SELECT t.id, t.team_id, t.name, t.email, t.event, t.participation_type, t.payment_verified,
+                   (SELECT COUNT(*) FROM team_messages m WHERE UPPER(m.team_id) = UPPER(t.team_id) AND m.sender_type = 'PARTICIPANT' AND m.is_read = 0) as unread_messages,
+                   (SELECT MAX(created_at) FROM team_messages m WHERE UPPER(m.team_id) = UPPER(t.team_id)) as last_message_at,
+                   (SELECT COUNT(*) FROM members mem WHERE mem.team_db_id = t.id) as member_count
+            FROM teams t
+        `;
+        const params = [];
+
+        if (search) {
+            sql += ` WHERE LOWER(t.team_id) LIKE ? OR LOWER(t.name) LIKE ? OR LOWER(t.email) LIKE ?`;
+            const q = `%${search}%`;
+            params.push(q, q, q);
+        }
+
+        sql += ` ORDER BY unread_messages DESC, last_message_at DESC NULLS LAST, t.id ASC`;
+
+        const teams = await db.all(sql, params);
+        return res.json({ success: true, teams });
+    } catch (e) {
+        console.error('Admin Comm Teams Error:', e);
+        return res.status(500).json({ error: 'Failed to fetch team list.' });
+    }
+});
+
+// 7. Admin: Retrieve private conversation for a selected team
+app.get('/api/admin/communications/messages/:teamId', verifyAdmin, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const teamId = (req.params.teamId || '').trim();
+
+        const team = await db.get(`SELECT id, team_id, name, email, event, participation_type, payment_verified FROM teams WHERE UPPER(team_id) = UPPER(?)`, [teamId]);
+        if (!team) {
+            return res.status(404).json({ error: 'Team not found.' });
+        }
+
+        const messages = await db.all(`
+            SELECT id, team_id, sender_type, sender_name, sender_email, sender_role, message_text, category, is_read, created_at
+            FROM team_messages
+            WHERE UPPER(team_id) = UPPER(?)
+            ORDER BY created_at ASC, id ASC
+        `, [teamId]);
+
+        // Auto mark participant messages as read by admin
+        await db.run(`
+            UPDATE team_messages 
+            SET is_read = 1 
+            WHERE UPPER(team_id) = UPPER(?) AND sender_type = 'PARTICIPANT' AND is_read = 0
+        `, [teamId]);
+
+        return res.json({ success: true, team, messages });
+    } catch (e) {
+        console.error('Admin Comm Messages Error:', e);
+        return res.status(500).json({ error: 'Failed to retrieve team conversation.' });
+    }
+});
+
+// 8. Admin: Send message to a specific team
+app.post('/api/admin/communications/message', verifyAdmin, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const { teamId, messageText, category } = req.body;
+
+        const cleanTeamId = (teamId || '').trim().toUpperCase();
+        if (!cleanTeamId) {
+            return res.status(400).json({ error: 'Target Team ID is required.' });
+        }
+
+        if (!messageText || typeof messageText !== 'string' || !messageText.trim()) {
+            return res.status(400).json({ error: 'Message content cannot be empty.' });
+        }
+
+        const team = await db.get(`SELECT id, team_id, name FROM teams WHERE UPPER(team_id) = ?`, [cleanTeamId]);
+        if (!team) {
+            return res.status(404).json({ error: `Team with ID "${cleanTeamId}" does not exist.` });
+        }
+
+        const validCategories = ['General', 'Registration', 'Schedule', 'Technical Support', 'Challenge Release', 'Urgent'];
+        const cleanCategory = validCategories.includes(category) ? category : 'General';
+        const sanitized = sanitizeCleanText(messageText, 2000);
+
+        const organizerName = req.user.username || 'XPLOITX Organizer';
+
+        const result = await db.run(`
+            INSERT INTO team_messages (team_id, sender_type, sender_name, sender_email, sender_role, message_text, category, is_read)
+            VALUES (?, 'ORGANIZER', ?, ?, 'ORGANIZER', ?, ?, 0)
+        `, [cleanTeamId, organizerName, 'support@xploitx.com', sanitized, cleanCategory]);
+
+        // Also create a team notification
+        await db.run(`
+            INSERT INTO team_notifications (team_id, title, message, type)
+            VALUES (?, ?, ?, ?)
+        `, [
+            cleanTeamId,
+            cleanCategory === 'Urgent' ? 'URGENT: Organizer Message' : 'Direct Organizer Message',
+            sanitized.substring(0, 150) + (sanitized.length > 150 ? '...' : ''),
+            cleanCategory === 'Urgent' ? 'ALERT' : 'INFO'
+        ]);
+
+        await logActivity(
+            'ORGANIZER DIRECT MESSAGE',
+            `Admin "${organizerName}" dispatched message #${result.lastID} to Team [${cleanTeamId}] (Category: ${cleanCategory})`
+        );
+
+        return res.json({
+            success: true,
+            messageId: result.lastID,
+            message: `Direct message successfully sent to Team [${cleanTeamId}].`
+        });
+    } catch (e) {
+        console.error('Admin Send Message Error:', e);
+        return res.status(500).json({ error: 'Failed to send message to team.' });
+    }
+});
+
+// 9. Admin: List all broadcast announcements with read statistics
+app.get('/api/admin/communications/announcements', verifyAdmin, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+
+        const announcements = await db.all(`
+            SELECT a.id, a.title, a.content, a.category, a.target_audience, a.author_name, a.is_urgent, a.created_at,
+                   (SELECT COUNT(*) FROM announcement_reads ar WHERE ar.announcement_id = a.id) as read_count,
+                   (SELECT COUNT(*) FROM teams) as total_teams_count
+            FROM announcements a
+            ORDER BY a.created_at DESC
+        `);
+
+        return res.json({ success: true, announcements });
+    } catch (e) {
+        console.error('Admin Comm Announcements Error:', e);
+        return res.status(500).json({ error: 'Failed to retrieve announcements.' });
+    }
+});
+
+// 10. Admin: Publish broadcast announcement or targeted event update
+app.post('/api/admin/communications/announcement', verifyAdmin, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const { title, content, category, targetAudience, isUrgent } = req.body;
+
+        const cleanTitle = sanitizeCleanText(title || '', 120);
+        const cleanContent = sanitizeCleanText(content || '', 3000);
+
+        if (!cleanTitle || cleanTitle.length < 3) {
+            return res.status(400).json({ error: 'Announcement title must be at least 3 characters long.' });
+        }
+        if (!cleanContent || cleanContent.length < 5) {
+            return res.status(400).json({ error: 'Announcement content must be at least 5 characters long.' });
+        }
+
+        const validCategories = ['General', 'Schedule', 'Challenge Release', 'Rule Clarification', 'Technical Maintenance', 'Urgent'];
+        const cleanCategory = validCategories.includes(category) ? category : 'General';
+
+        let cleanAudience = (targetAudience || 'ALL').trim().toUpperCase();
+        if (!['ALL', 'OFFLINE', 'ONLINE'].includes(cleanAudience)) {
+            // Check if it's a specific team ID
+            const specificTeam = await db.get(`SELECT id, team_id FROM teams WHERE UPPER(team_id) = ?`, [cleanAudience]);
+            if (!specificTeam) {
+                return res.status(400).json({ error: 'Target audience must be ALL, OFFLINE, ONLINE, or a valid Team ID.' });
+            }
+            cleanAudience = specificTeam.team_id;
+        }
+
+        const urgentFlag = (isUrgent === true || isUrgent === 1 || isUrgent === '1' || cleanCategory === 'Urgent') ? 1 : 0;
+        const authorName = req.user.username || 'XPLOITX Operations';
+
+        const result = await db.run(`
+            INSERT INTO announcements (title, content, category, target_audience, author_name, is_urgent)
+            VALUES (?, ?, ?, ?, ?, ?)
+        `, [cleanTitle, cleanContent, cleanCategory, cleanAudience, authorName, urgentFlag]);
+
+        const annId = result.lastID;
+
+        // Propagate notification to relevant teams
+        let targetTeams = [];
+        if (cleanAudience === 'ALL') {
+            targetTeams = await db.all(`SELECT team_id FROM teams`);
+        } else if (cleanAudience === 'ONLINE' || cleanAudience === 'OFFLINE') {
+            targetTeams = await db.all(`SELECT team_id FROM teams WHERE UPPER(participation_type) = ?`, [cleanAudience]);
+        } else {
+            targetTeams = [{ team_id: cleanAudience }];
+        }
+
+        for (const t of targetTeams) {
+            await db.run(`
+                INSERT INTO team_notifications (team_id, title, message, type)
+                VALUES (?, ?, ?, ?)
+            `, [
+                t.team_id,
+                `[${cleanCategory.toUpperCase()}] ${cleanTitle}`,
+                cleanContent.substring(0, 150) + (cleanContent.length > 150 ? '...' : ''),
+                urgentFlag ? 'ALERT' : 'INFO'
+            ]);
+        }
+
+        await logActivity(
+            'ANNOUNCEMENT PUBLISHED',
+            `Admin "${authorName}" published announcement #${annId}: "${cleanTitle}" (Audience: ${cleanAudience}, Category: ${cleanCategory}, Urgent: ${urgentFlag})`
+        );
+
+        return res.json({
+            success: true,
+            announcementId: annId,
+            notifiedTeamsCount: targetTeams.length,
+            message: `Announcement published successfully to ${cleanAudience} (${targetTeams.length} teams notified).`
+        });
+    } catch (e) {
+        console.error('Admin Publish Announcement Error:', e);
+        return res.status(500).json({ error: 'Failed to publish announcement.' });
+    }
+});
+
+// 11. Admin: Delete an announcement
+app.delete('/api/admin/communications/announcement/:id', verifyAdmin, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const annId = parseInt(req.params.id);
+
+        if (!annId || isNaN(annId)) {
+            return res.status(400).json({ error: 'Invalid announcement ID.' });
+        }
+
+        const existing = await db.get(`SELECT * FROM announcements WHERE id = ?`, [annId]);
+        if (!existing) {
+            return res.status(404).json({ error: 'Announcement not found.' });
+        }
+
+        await db.run(`DELETE FROM announcement_reads WHERE announcement_id = ?`, [annId]);
+        await db.run(`DELETE FROM announcements WHERE id = ?`, [annId]);
+
+        await logActivity(
+            'ANNOUNCEMENT DELETED',
+            `Admin "${req.user.username}" deleted announcement #${annId}: "${existing.title}"`
+        );
+
+        return res.json({ success: true, message: 'Announcement deleted successfully.' });
+    } catch (e) {
+        console.error('Admin Delete Announcement Error:', e);
+        return res.status(500).json({ error: 'Failed to delete announcement.' });
+    }
+});
+
+
+
+// ==========================================
+// OD LETTER WORKFLOW & SECURITY APIS
+// ==========================================
+
+// 1. Participant: Query OD Letter Eligibility & Document Status
+app.get('/api/portal/od-letter/status', verifyTeamAuth, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const teamId = req.teamUser.team_id;
+
+        const team = await db.get(`SELECT id, team_id, name, event, participation_type, payment_verified FROM teams WHERE UPPER(team_id) = UPPER(?)`, [teamId]);
+        if (!team) return res.status(404).json({ error: 'Team not found.' });
+
+        const isOffline = (team.participation_type && team.participation_type.toLowerCase() === 'offline') || (team.event && team.event.toLowerCase().includes('offline'));
+        if (!isOffline) {
+            return res.json({
+                success: true,
+                eligible: false,
+                state: 'NOT_ELIGIBLE',
+                message: 'On-Duty (OD) Letters are issued exclusively to verified National Offline teams attending in person at Prathyusha Engineering College, Chennai.'
+            });
+        }
+
+        if (team.payment_verified !== 1) {
+            return res.json({
+                success: true,
+                eligible: false,
+                state: 'NOT_YET_AVAILABLE',
+                message: 'Team registration is currently on standby / awaiting verification. OD letter access becomes available once registration payment is verified.'
+            });
+        }
+
+        const odRecord = await db.get(`
+            SELECT id, reference_id, status, requested_at, reviewed_at, reviewed_by, admin_notes, rejection_reason, revocation_reason, revoked_at, download_count
+            FROM od_letters 
+            WHERE team_db_id = ? 
+            ORDER BY id DESC LIMIT 1
+        `, [team.id]);
+
+        if (!odRecord) {
+            return res.json({
+                success: true,
+                eligible: true,
+                state: 'NOT_YET_REQUESTED',
+                message: 'Your team is eligible for an official On-Duty (OD) Letter. Team Leader may submit an issuance request for review.'
+            });
+        }
+
+        return res.json({
+            success: true,
+            eligible: true,
+            state: odRecord.status,
+            odLetter: odRecord,
+            message: odRecord.status === 'APPROVED' ? 'Your official OD letter is approved and ready for download.' : (odRecord.status === 'PENDING' ? 'OD Letter request is currently pending administrative verification.' : (odRecord.status === 'REVOKED' ? 'OD Letter revoked due to roster alteration. Please re-apply.' : 'OD Letter request was rejected.'))
+        });
+    } catch (e) {
+        console.error('Portal OD Status Error:', e);
+        return res.status(500).json({ error: 'Failed to retrieve OD letter status.' });
+    }
+});
+
+// 2. Participant: Submit OD Letter Request
+app.post('/api/portal/od-letter/request', verifyTeamAuth, portalRequestLimiter, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const teamId = req.teamUser.team_id;
+
+        if (req.teamUser.role !== 'LEADER') {
+            return res.status(403).json({ error: 'Permission Denied: Only the verified Team Leader can submit an On-Duty (OD) letter request.' });
+        }
+
+        const team = await db.get(`SELECT id, team_id, name, event, participation_type, payment_verified FROM teams WHERE UPPER(team_id) = UPPER(?)`, [teamId]);
+        if (!team) return res.status(404).json({ error: 'Team record not found.' });
+
+        const isOffline = (team.participation_type && team.participation_type.toLowerCase() === 'offline') || (team.event && team.event.toLowerCase().includes('offline'));
+        if (!isOffline || team.payment_verified !== 1) {
+            return res.status(400).json({ error: 'Team is not currently eligible for an OD Letter.' });
+        }
+
+        // Check if pending or approved exists
+        const existing = await db.get(`
+            SELECT id, status FROM od_letters WHERE team_db_id = ? AND status IN ('PENDING', 'APPROVED')
+        `, [team.id]);
+
+        if (existing) {
+            if (existing.status === 'APPROVED') {
+                return res.status(400).json({ error: 'An official OD letter is already approved and ready for download.' });
+            }
+            return res.status(400).json({ error: 'An OD letter request is already pending administrator verification.' });
+        }
+
+        const refSuffix = crypto.randomBytes(3).toString('hex').toUpperCase();
+        const referenceId = `XCTF-27-OD-${team.team_id.replace(/^XCTF-26-/, '')}-${refSuffix}`;
+
+        const insertResult = await db.run(`
+            INSERT INTO od_letters (
+                team_id, team_db_id, reference_id, status, requested_by_member_id, requested_by_name, requested_by_email
+            ) VALUES (?, ?, ?, 'PENDING', ?, ?, ?)
+        `, [
+            team.team_id, team.id, referenceId, req.teamUser.member_id, req.teamUser.name, req.teamUser.email
+        ]);
+
+        await db.run(`
+            INSERT INTO team_notifications (team_id, title, message, type)
+            VALUES (?, 'OD Letter Request Submitted', 'Your On-Duty letter request has been submitted for administrator review.', 'INFO')
+        `, [team.team_id]);
+
+        await logActivity(
+            'OD LETTER REQUEST',
+            `Team [${team.team_id}] submitted OD letter request ${referenceId} by ${req.teamUser.name} (Leader)`
+        );
+
+        return res.json({
+            success: true,
+            requestId: insertResult.lastID,
+            referenceId,
+            message: 'On-Duty letter request submitted successfully. Awaiting administrator review.'
+        });
+    } catch (e) {
+        console.error('Submit OD Request Error:', e);
+        return res.status(500).json({ error: 'Failed to submit OD letter request.' });
+    }
+});
+
+// 3. Participant: Authorized Download of Approved OD Letter PDF
+app.get('/api/portal/od-letter/download', verifyTeamAuth, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const teamId = req.teamUser.team_id;
+
+        const team = await db.get(`SELECT * FROM teams WHERE UPPER(team_id) = UPPER(?)`, [teamId]);
+        if (!team) return res.status(404).json({ error: 'Team not found.' });
+
+        const approvedLetter = await db.get(`
+            SELECT * FROM od_letters WHERE team_db_id = ? AND status = 'APPROVED' ORDER BY id DESC LIMIT 1
+        `, [team.id]);
+
+        if (!approvedLetter) {
+            return res.status(403).json({ error: 'Access Denied: No approved On-Duty letter is available for download for this team.' });
+        }
+
+        const pdfBuffer = await generateODPdfInternal(team, {
+            referenceId: approvedLetter.reference_id,
+            issueDate: approvedLetter.reviewed_at || approvedLetter.created_at,
+            rosterSnapshot: approvedLetter.roster_snapshot,
+            verificationHash: approvedLetter.verification_hash
+        });
+
+        await db.run(`
+            UPDATE od_letters 
+            SET download_count = download_count + 1, last_downloaded_at = datetime('now')
+            WHERE id = ?
+        `, [approvedLetter.id]);
+
+        await logActivity(
+            'OD LETTER DOWNLOADED',
+            `Team [${teamId}] member "${req.teamUser.name}" downloaded approved OD letter ${approvedLetter.reference_id}`
+        );
+
+        res.setHeader('Content-Type', 'application/pdf');
+        res.setHeader('Content-Disposition', `attachment; filename="XPLOITX_OD_Letter_${teamId}.pdf"`);
+        res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate');
+        return res.send(pdfBuffer);
+    } catch (e) {
+        console.error('Download OD Letter Error:', e);
+        return res.status(500).json({ error: 'Failed to generate OD letter PDF.' });
+    }
+});
+
+// 4. Public Document Integrity Verification Endpoint
+app.get('/api/verify/od/:referenceId', async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const cleanRef = (req.params.referenceId || '').trim();
+
+        const record = await db.get(`
+            SELECT o.id, o.reference_id, o.status, o.created_at, o.reviewed_at, o.revoked_at, o.revocation_reason, o.verification_hash,
+                   t.team_id, t.name as team_name, t.event
+            FROM od_letters o
+            JOIN teams t ON o.team_db_id = t.id
+            WHERE UPPER(o.reference_id) = UPPER(?)
+        `, [cleanRef]);
+
+        if (!record) {
+            return res.status(404).json({ verified: false, error: 'Document reference identifier was not found in the official registry.' });
+        }
+
+        return res.json({
+            verified: record.status === 'APPROVED',
+            status: record.status,
+            referenceId: record.reference_id,
+            teamId: record.team_id,
+            teamName: record.team_name,
+            eventName: 'XPLOITX 2027',
+            institution: 'Prathyusha Engineering College',
+            department: 'Department of Cyber Security',
+            issueDate: record.reviewed_at || record.created_at,
+            isRevoked: record.status === 'REVOKED',
+            revocationReason: record.status === 'REVOKED' ? record.revocation_reason : null,
+            message: record.status === 'APPROVED' 
+                ? 'Official document authenticated and verified in the XPLOITX registry.'
+                : (record.status === 'REVOKED' ? 'Warning: This document has been officially REVOKED and is no longer valid.' : 'This document is currently pending administrative review.')
+        });
+    } catch (e) {
+        return res.status(500).json({ error: 'Document verification service error.' });
+    }
+});
+
+// 5. Admin: List OD Letter Requests with Filters
+app.get('/api/admin/od-letters', verifyAdmin, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const statusFilter = (req.query.status || 'ALL').toUpperCase();
+        const search = (req.query.search || '').trim().toLowerCase();
+
+        let sql = `
+            SELECT o.id, o.team_id, o.team_db_id, o.reference_id, o.status, o.requested_by_name, o.requested_by_email,
+                   o.requested_at, o.reviewed_by, o.reviewed_at, o.admin_notes, o.rejection_reason, o.revocation_reason,
+                   o.revoked_at, o.download_count,
+                   t.name as team_name, t.event, t.participation_type, t.payment_verified,
+                   (SELECT COUNT(*) FROM members m WHERE m.team_db_id = t.id) as member_count
+            FROM od_letters o
+            JOIN teams t ON o.team_db_id = t.id
+        `;
+        const params = [];
+        const conditions = [];
+
+        if (statusFilter !== 'ALL') {
+            conditions.push(`UPPER(o.status) = ?`);
+            params.push(statusFilter);
+        }
+
+        if (search) {
+            conditions.push(`(LOWER(o.team_id) LIKE ? OR LOWER(t.name) LIKE ? OR LOWER(o.reference_id) LIKE ?)`);
+            const q = `%${search}%`;
+            params.push(q, q, q);
+        }
+
+        if (conditions.length > 0) {
+            sql += ` WHERE ` + conditions.join(' AND ');
+        }
+
+        sql += ` ORDER BY CASE WHEN o.status = 'PENDING' THEN 0 ELSE 1 END, o.requested_at DESC`;
+
+        const requests = await db.all(sql, params);
+        return res.json({ success: true, requests });
+    } catch (e) {
+        console.error('Admin OD Letters Error:', e);
+        return res.status(500).json({ error: 'Failed to retrieve OD letter requests.' });
+    }
+});
+
+// 6. Admin: Approve OD Letter Request
+app.post('/api/admin/od-letters/:id/approve', verifyAdmin, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const id = parseInt(req.params.id);
+        const adminNotes = sanitizeCleanText(req.body.adminNotes || '', 300);
+
+        const letter = await db.get(`SELECT * FROM od_letters WHERE id = ?`, [id]);
+        if (!letter) return res.status(404).json({ error: 'OD letter request not found.' });
+
+        if (letter.status === 'APPROVED') {
+            return res.status(400).json({ error: 'This OD letter is already approved.' });
+        }
+
+        const team = await db.get(`SELECT * FROM teams WHERE id = ?`, [letter.team_db_id]);
+        const members = await db.all(`
+            SELECT id, name, role, college, department, year, register_no 
+            FROM members 
+            WHERE team_db_id = ? 
+            ORDER BY CASE WHEN role = 'LEADER' THEN 0 ELSE 1 END, id ASC
+        `, [letter.team_db_id]);
+
+        const verificationHash = crypto.createHmac('sha256', JWT_SECRET).update(`${letter.reference_id}:${team.team_id}:${members.length}`).digest('hex').substring(0, 16).toUpperCase();
+
+        await db.run(`
+            UPDATE od_letters 
+            SET status = 'APPROVED',
+                reviewed_by = ?,
+                reviewed_at = datetime('now'),
+                admin_notes = ?,
+                roster_snapshot = ?,
+                verification_hash = ?
+            WHERE id = ?
+        `, [
+            req.user.username || 'Admin',
+            adminNotes,
+            JSON.stringify(members),
+            verificationHash,
+            id
+        ]);
+
+        await db.run(`
+            INSERT INTO team_notifications (team_id, title, message, type)
+            VALUES (?, 'On-Duty (OD) Letter Approved', 'Your official On-Duty (OD) letter has been approved and is now ready for download in Event Resources.', 'INFO')
+        `, [team.team_id]);
+
+        await logActivity(
+            'OD LETTER APPROVED',
+            `Admin "${req.user.username}" approved OD letter ${letter.reference_id} for Team [${team.team_id}]`
+        );
+
+        return res.json({
+            success: true,
+            referenceId: letter.reference_id,
+            message: `OD letter ${letter.reference_id} approved successfully.`
+        });
+    } catch (e) {
+        console.error('Approve OD Error:', e);
+        return res.status(500).json({ error: 'Failed to approve OD letter request.' });
+    }
+});
+
+// 7. Admin: Reject OD Letter Request
+app.post('/api/admin/od-letters/:id/reject', verifyAdmin, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const id = parseInt(req.params.id);
+        const reason = sanitizeCleanText(req.body.reason || 'Verification criteria not met', 300);
+
+        const letter = await db.get(`SELECT * FROM od_letters WHERE id = ?`, [id]);
+        if (!letter) return res.status(404).json({ error: 'OD letter request not found.' });
+
+        await db.run(`
+            UPDATE od_letters 
+            SET status = 'REJECTED',
+                reviewed_by = ?,
+                reviewed_at = datetime('now'),
+                rejection_reason = ?
+            WHERE id = ?
+        `, [req.user.username || 'Admin', reason, id]);
+
+        await db.run(`
+            INSERT INTO team_notifications (team_id, title, message, type)
+            VALUES (?, 'OD Letter Request Rejected', ?, 'ALERT')
+        `, [letter.team_id, `Your OD letter request was rejected: ${reason}`]);
+
+        await logActivity(
+            'OD LETTER REJECTED',
+            `Admin "${req.user.username}" rejected OD letter request #${id} for Team [${letter.team_id}]. Reason: ${reason}`
+        );
+
+        return res.json({ success: true, message: 'OD letter request rejected with recorded reason.' });
+    } catch (e) {
+        console.error('Reject OD Error:', e);
+        return res.status(500).json({ error: 'Failed to reject OD letter request.' });
+    }
+});
+
+// 8. Admin: Revoke Issued OD Letter
+app.post('/api/admin/od-letters/:id/revoke', verifyAdmin, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const id = parseInt(req.params.id);
+        const reason = sanitizeCleanText(req.body.reason || 'Revoked by organizing committee', 300);
+
+        const letter = await db.get(`SELECT * FROM od_letters WHERE id = ?`, [id]);
+        if (!letter) return res.status(404).json({ error: 'OD letter record not found.' });
+
+        await db.run(`
+            UPDATE od_letters 
+            SET status = 'REVOKED',
+                revoked_at = datetime('now'),
+                revocation_reason = ?
+            WHERE id = ?
+        `, [reason, id]);
+
+        await db.run(`
+            INSERT INTO team_notifications (team_id, title, message, type)
+            VALUES (?, 'OD Letter Revoked', ?, 'ALERT')
+        `, [letter.team_id, `Your issued OD letter (${letter.reference_id}) was revoked: ${reason}`]);
+
+        await logActivity(
+            'OD LETTER REVOKED',
+            `Admin "${req.user.username}" revoked OD letter ${letter.reference_id} for Team [${letter.team_id}]. Reason: ${reason}`
+        );
+
+        return res.json({ success: true, message: `OD letter ${letter.reference_id} has been revoked.` });
+    } catch (e) {
+        console.error('Revoke OD Error:', e);
+        return res.status(500).json({ error: 'Failed to revoke OD letter.' });
+    }
+});
+
+// 9. Server-Side Logout Endpoints (Immediate Token Revocation)
+app.post('/api/portal/logout', verifyTeamAuth, async (req, res) => {
+    try {
+        const authHeader = req.headers && req.headers['authorization'];
+        const token = authHeader && authHeader.startsWith('Bearer ') ? authHeader.split(' ')[1] : null;
+        if (token && db) {
+            const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
+            await db.run(`INSERT OR IGNORE INTO revoked_tokens (token_hash, expires_at) VALUES (?, datetime('now', '+24 hours'))`, [tokenHash]);
+        }
+        res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate');
+        return res.json({ success: true, message: 'Portal session invalidated successfully.' });
+    } catch (e) {
+        return res.status(500).json({ error: 'Logout error.' });
     }
 });
 

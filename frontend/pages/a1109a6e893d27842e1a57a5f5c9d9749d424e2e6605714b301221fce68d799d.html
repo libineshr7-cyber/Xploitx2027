@@ -719,6 +719,28 @@
 </head>
 
 <body>
+    <!-- SITE-WIDE 3D CYBER CORE AMBIENT BACKGROUND SYSTEM (RESTRAINED OPERATIONAL MODE) -->
+    <div class="cyber-core-ambient-layer" aria-hidden="true">
+        <div class="cyber-core-grid"></div>
+        <div class="cyber-core-glow-topright"></div>
+        <div class="cyber-core-glow-bottomleft"></div>
+        <svg class="cyber-core-circuits-svg" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+            <defs>
+                <linearGradient id="cyberTraceGradBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#3985FF" stop-opacity="0.25" />
+                    <stop offset="50%" stop-color="#3985FF" stop-opacity="0.08" />
+                    <stop offset="100%" stop-color="#00D979" stop-opacity="0.2" />
+                </linearGradient>
+            </defs>
+            <path d="M 0,220 L 120,220 L 160,260 L 280,260" fill="none" stroke="url(#cyberTraceGradBlue)" stroke-width="1.2" stroke-dasharray="4,4" />
+            <circle cx="280" cy="260" r="3" fill="#3985FF" opacity="0.5" />
+        </svg>
+        <picture class="cyber-core-watermark" style="opacity: 0.08; width: 340px; height: 340px; top: 140px; right: -70px;">
+            <source srcset="cyber_core_art.webp" type="image/webp" />
+            <img src="cyber_core_art.png" alt="" class="w-full h-full object-contain select-none" />
+        </picture>
+    </div>
+
 
 
     
@@ -983,6 +1005,14 @@
                         <i class="fas fa-users-cog"></i> ROSTER REQUESTS
                         <span id="admin-pending-badge" style="display:none; position: absolute; top: -6px; right: -6px; background: #ef4444; color: #ffffff; font-size: 10px; font-weight: bold; border-radius: 9999px; padding: 1px 6px; box-shadow: 0 0 6px #ef4444;">0</span>
                     </button>
+                    <button id="od-letters-btn" onclick="openODLettersModal()" class="action-btn-hud action-btn-gold" style="position: relative;">
+                        <i class="fas fa-file-contract"></i> OD LETTERS
+                        <span id="admin-od-badge" style="display:none; position: absolute; top: -6px; right: -6px; background: #f59e0b; color: #000000; font-size: 10px; font-weight: bold; border-radius: 9999px; padding: 1px 6px; box-shadow: 0 0 6px #f59e0b;">0</span>
+                    </button>
+                    <button id="comms-hub-btn" onclick="openCommunicationsModal()" class="action-btn-hud action-btn-cyan" style="position: relative;">
+                        <i class="fas fa-headset"></i> COMMUNICATIONS
+                        <span id="admin-comms-badge" style="display:none; position: absolute; top: -6px; right: -6px; background: #3b82f6; color: #ffffff; font-size: 10px; font-weight: bold; border-radius: 9999px; padding: 1px 6px; box-shadow: 0 0 6px #3b82f6;">0</span>
+                    </button>
                     <button onclick="openCSVModal()" class="action-btn-hud action-btn-green">
                         <i class="fas fa-file-csv"></i> DOWNLOAD CSV
                     </button>
@@ -1213,6 +1243,172 @@
     </div>
 
     
+        
+    <!-- ORGANIZER COMMUNICATIONS MODAL -->
+    <div id="communications-modal" class="modal-overlay-hud" style="display:none;">
+        <div class="modal-content-hud" style="max-width: 1200px; width: 96%; height: 88vh; display: flex; flex-direction: column;">
+            
+            <!-- Modal Header -->
+            <div class="modal-header-hud" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; margin-bottom: 12px;">
+                <div class="modal-title-hud" style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-headset text-cyan"></i>
+                    <span>TEAM COMMUNICATION COMMAND CENTER</span>
+                    <span id="comms-modal-unread-count" class="badge-count" style="background: #3b82f6; color: #fff; font-size: 11px; font-weight: bold; border-radius: 9999px; padding: 2px 8px; margin-left: 6px;">0 UNREAD</span>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button onclick="refreshCommunications()" class="action-btn-hud action-btn-cyan" style="font-size: 0.8rem; padding: 4px 10px;">
+                        <i class="fas fa-sync-alt"></i> REFRESH
+                    </button>
+                    <button onclick="closeCommunicationsModal()" class="modal-close-btn" style="font-size: 0.8rem; padding: 4px 10px;">✕ CLOSE</button>
+                </div>
+            </div>
+
+            <!-- Sub-tab Navigation -->
+            <div style="display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 8px;">
+                <button id="comms-subtab-teams-btn" onclick="switchCommsSubTab('teams')" class="filter-btn active-gold" style="font-size: 0.8rem; padding: 6px 14px;">
+                    <i class="fas fa-comments"></i> DIRECT TEAM MESSAGES
+                </button>
+                <button id="comms-subtab-ann-btn" onclick="switchCommsSubTab('announcements')" class="filter-btn" style="font-size: 0.8rem; padding: 6px 14px;">
+                    <i class="fas fa-bullhorn"></i> BROADCAST ANNOUNCEMENTS
+                </button>
+            </div>
+
+            <!-- Panel 1: Direct Team Messaging (Split View) -->
+            <div id="comms-panel-teams" style="display: flex; gap: 14px; flex: 1; min-height: 0; overflow: hidden;">
+                
+                <!-- Left Sidebar: Searchable Team List -->
+                <div style="width: 320px; display: flex; flex-direction: column; background: rgba(0,0,0,0.25); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 10px;">
+                    <div style="margin-bottom: 8px;">
+                        <input type="text" id="comms-team-search" class="search-input-field" placeholder="Search team ID, name..." oninput="filterCommsTeamsList()" style="width: 100%; font-size: 0.8rem; padding: 6px 10px;">
+                    </div>
+                    <div id="comms-teams-container" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px;">
+                        <!-- Teams dynamically populated -->
+                        <div style="text-align: center; color: var(--text-muted); font-size: 0.75rem; padding: 20px;">
+                            Loading teams...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Main: Active Chat Thread & Composer -->
+                <div style="flex: 1; display: flex; flex-direction: column; background: rgba(0,0,0,0.25); border: 1px solid var(--border-subtle); border-radius: 8px; overflow: hidden;">
+                    
+                    <!-- Selected Team Info Bar -->
+                    <div id="comms-selected-team-bar" style="padding: 10px 14px; border-bottom: 1px solid var(--border-subtle); background: rgba(0,0,0,0.4); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                        <div>
+                            <span id="comms-selected-team-id" style="font-family: var(--font-mono); font-weight: bold; color: var(--green); font-size: 0.9rem;">Select a team</span>
+                            <span id="comms-selected-team-name" style="margin-left: 8px; font-weight: 600; font-size: 0.85rem; color: #fff;"></span>
+                        </div>
+                        <div id="comms-selected-team-tags" style="display: flex; gap: 6px;"></div>
+                    </div>
+
+                    <!-- Messages Stream -->
+                    <div id="comms-chat-stream" style="flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: rgba(5,5,10,0.4);">
+                        <div style="text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 40px; font-family: var(--font-mono);">
+                            SELECT A REGISTERED TEAM ON THE LEFT TO VIEW PRIVATE CHAT HISTORY
+                        </div>
+                    </div>
+
+                    <!-- Admin Message Composer -->
+                    <div id="comms-composer-bar" style="padding: 10px 14px; border-top: 1px solid var(--border-subtle); background: rgba(0,0,0,0.4); display: none;">
+                        <form onsubmit="handleAdminSendMessage(event)" style="display: flex; flex-direction: column; gap: 8px;">
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                                <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: bold;">CATEGORY:</span>
+                                <select id="admin-msg-category" style="background: #111; color: #fff; border: 1px solid #444; border-radius: 4px; padding: 4px 8px; font-size: 0.75rem;">
+                                    <option value="General">General</option>
+                                    <option value="Registration">Registration</option>
+                                    <option value="Schedule">Schedule</option>
+                                    <option value="Technical Support">Technical Support</option>
+                                    <option value="Challenge Release">Challenge Release</option>
+                                    <option value="Urgent">Urgent</option>
+                                </select>
+                            </div>
+                            <div style="display: flex; gap: 8px;">
+                                <textarea id="admin-msg-text" rows="2" placeholder="Compose message to team..." style="flex: 1; background: #0a0a10; color: #fff; border: 1px solid #333; border-radius: 6px; padding: 8px; font-size: 0.8rem; resize: none;" required></textarea>
+                                <button type="submit" id="admin-msg-send-btn" class="action-btn-hud action-btn-green" style="padding: 0 16px; font-size: 0.8rem; font-weight: bold;">
+                                    <i class="fas fa-paper-plane"></i> SEND
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Panel 2: Broadcast Announcements -->
+            <div id="comms-panel-announcements" style="display: none; gap: 14px; flex: 1; min-height: 0; overflow: hidden;">
+                
+                <!-- Left: Announcement Composer -->
+                <div style="width: 380px; display: flex; flex-direction: column; background: rgba(0,0,0,0.25); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 14px; overflow-y: auto;">
+                    <div style="font-family: var(--font-display); font-weight: bold; font-size: 0.85rem; color: var(--cyan); margin-bottom: 10px; display: flex; items-center; gap: 6px;">
+                        <i class="fas fa-bullhorn"></i> PUBLISH ANNOUNCEMENT / UPDATE
+                    </div>
+                    
+                    <form onsubmit="handleAdminPublishAnnouncement(event)" style="display: flex; flex-direction: column; gap: 10px;">
+                        <div>
+                            <label style="display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: bold; margin-bottom: 3px;">ANNOUNCEMENT TITLE</label>
+                            <input type="text" id="admin-ann-title" class="search-input-field" placeholder="e.g. Phase 01 First Drop Live" style="width: 100%; font-size: 0.8rem; padding: 6px 8px;" required>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                            <div>
+                                <label style="display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: bold; margin-bottom: 3px;">CATEGORY</label>
+                                <select id="admin-ann-category" style="width: 100%; background: #111; color: #fff; border: 1px solid #444; border-radius: 4px; padding: 6px; font-size: 0.75rem;">
+                                    <option value="General">General</option>
+                                    <option value="Schedule">Schedule</option>
+                                    <option value="Challenge Release">Challenge Release</option>
+                                    <option value="Rule Clarification">Rule Clarification</option>
+                                    <option value="Technical Maintenance">Technical Maintenance</option>
+                                    <option value="Urgent">Urgent</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: bold; margin-bottom: 3px;">AUDIENCE</label>
+                                <select id="admin-ann-audience" style="width: 100%; background: #111; color: #fff; border: 1px solid #444; border-radius: 4px; padding: 6px; font-size: 0.75rem;">
+                                    <option value="ALL">ALL TEAMS (Broadcast)</option>
+                                    <option value="OFFLINE">Offline Division Only</option>
+                                    <option value="ONLINE">Online Division Only</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label style="display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: bold; margin-bottom: 3px;">ANNOUNCEMENT CONTENT</label>
+                            <textarea id="admin-ann-content" rows="4" placeholder="Detailed announcement text..." style="width: 100%; background: #0a0a10; color: #fff; border: 1px solid #333; border-radius: 6px; padding: 8px; font-size: 0.8rem; resize: vertical;" required></textarea>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" id="admin-ann-urgent" style="cursor: pointer;">
+                            <label for="admin-ann-urgent" style="font-size: 0.75rem; color: #f87171; font-weight: bold; cursor: pointer;">
+                                Mark as URGENT (Displays priority alert banner)
+                            </label>
+                        </div>
+
+                        <div style="margin-top: 6px;">
+                            <button type="submit" id="admin-ann-pub-btn" class="action-btn-hud action-btn-green" style="width: 100%; padding: 8px; font-size: 0.8rem; font-weight: bold;">
+                                <i class="fas fa-broadcast-tower"></i> BROADCAST ANNOUNCEMENT
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right: Published Announcements Stream & Statistics -->
+                <div style="flex: 1; display: flex; flex-direction: column; background: rgba(0,0,0,0.25); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 12px; overflow-y: auto;">
+                    <div style="font-family: var(--font-display); font-weight: bold; font-size: 0.85rem; color: #fff; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+                        <span>PUBLISHED ANNOUNCEMENTS HISTORY</span>
+                        <span id="admin-ann-total-count" style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);">0 Total</span>
+                    </div>
+
+                    <div id="admin-announcements-list" style="display: flex; flex-direction: column; gap: 8px;">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
         <!-- ROSTER CHANGE APPROVAL MODAL -->
     <div id="requests-modal" class="modal-overlay-hud" style="display:none;">
         <div class="modal-content-hud" style="max-width: 1100px; width: 95%; height: 85vh; display: flex; flex-direction: column;">
@@ -1251,6 +1447,50 @@
                     CONNECTING TO CHANGE REQUEST STREAM...
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- ON-DUTY (OD) LETTERS REGISTRY MODAL -->
+    <div id="od-letters-modal" class="modal-overlay-hud" style="display:none;">
+        <div class="modal-content-hud" style="max-width: 1150px; width: 96%; height: 86vh; display: flex; flex-direction: column;">
+            
+            <div class="modal-header-hud" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; margin-bottom: 12px;">
+                <div class="modal-title-hud" style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-file-contract text-gold" style="color: #f59e0b;"></i>
+                    <span>ON-DUTY (OD) LETTERS REGISTRY &amp; VERIFICATION</span>
+                    <span id="od-modal-pending-count" class="badge-count" style="background: #f59e0b; color: #000; font-size: 11px; font-weight: bold; border-radius: 9999px; padding: 2px 8px; margin-left: 6px;">0 PENDING</span>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button onclick="refreshODLetters()" class="action-btn-hud action-btn-cyan" style="font-size: 0.8rem; padding: 4px 10px;">
+                        <i class="fas fa-sync-alt"></i> REFRESH
+                    </button>
+                    <button onclick="closeODLettersModal()" class="modal-close-btn" style="font-size: 0.8rem; padding: 4px 10px;">✕ CLOSE</button>
+                </div>
+            </div>
+
+            <!-- Controls: Search & Filters -->
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; align-items: center;">
+                <div class="search-box-wrapper" style="flex: 1; min-width: 240px;">
+                    <i class="fas fa-search search-icon-inside"></i>
+                    <input type="text" id="od-search-input" class="search-input-field" placeholder="Search Team ID, Reference ID, Leader..." oninput="filterODLettersTable()">
+                </div>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;" id="od-filter-bar">
+                    <button id="od-filter-btn-all" onclick="setODFilter('ALL')" class="filter-btn active-gold" style="font-size: 0.8rem; padding: 6px 12px;">ALL LETTERS</button>
+                    <button id="od-filter-btn-pending" onclick="setODFilter('PENDING')" class="filter-btn" style="font-size: 0.8rem; padding: 6px 12px;">PENDING ONLY</button>
+                    <button id="od-filter-btn-approved" onclick="setODFilter('APPROVED')" class="filter-btn" style="font-size: 0.8rem; padding: 6px 12px;">APPROVED</button>
+                    <button id="od-filter-btn-revoked" onclick="setODFilter('REVOKED')" class="filter-btn" style="font-size: 0.8rem; padding: 6px 12px;">REVOKED</button>
+                    <button id="od-filter-btn-rejected" onclick="setODFilter('REJECTED')" class="filter-btn" style="font-size: 0.8rem; padding: 6px 12px;">REJECTED</button>
+                </div>
+            </div>
+
+            <!-- OD Registry Table Container -->
+            <div id="od-letters-body" style="flex: 1; overflow-y: auto; padding-right: 5px;">
+                <div style="text-align: center; color: var(--text-muted); padding: 40px; font-family: var(--font-mono);">
+                    <i class="fas fa-spinner fa-spin text-green" style="font-size: 1.5rem; margin-bottom: 8px; display:block;"></i>
+                    CONNECTING TO OD LETTER REGISTRY...
+                </div>
+            </div>
+
         </div>
     </div>
 
@@ -2165,6 +2405,7 @@
             }
             applyFilters();
             if (typeof fetchPendingRequestsCount === 'function') fetchPendingRequestsCount();
+            if (typeof fetchPendingODCount === 'function') fetchPendingODCount();
         };
 
         window.filterEvent = function (eventType, btnEl) {
@@ -3178,6 +3419,309 @@
                 bindAdminLoginEvents();
             }
         });
+
+        // ==========================================
+        // OD LETTERS REGISTRY ADMIN WORKFLOW
+        // ==========================================
+
+        window.adminODLetters = [];
+        window.adminODFilter = 'ALL';
+
+        async function fetchPendingODCount() {
+            try {
+                const token = getAdminToken();
+                if (!token) return;
+                const res = await fetch(`${API_BASE_URL}/api/admin/od-letters?status=PENDING`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    const count = (data.requests || []).length;
+                    const badgeEl = document.getElementById('admin-od-badge');
+                    const modalBadgeEl = document.getElementById('od-modal-pending-count');
+                    if (badgeEl) {
+                        if (count > 0) {
+                            badgeEl.textContent = count;
+                            badgeEl.style.display = 'inline-block';
+                        } else {
+                            badgeEl.style.display = 'none';
+                        }
+                    }
+                    if (modalBadgeEl) {
+                        modalBadgeEl.textContent = `${count} PENDING`;
+                    }
+                }
+            } catch (e) {
+                console.warn('Failed to fetch pending OD count:', e);
+            }
+        }
+
+        async function openODLettersModal() {
+            const modal = document.getElementById('od-letters-modal');
+            if (modal) modal.style.display = 'flex';
+            await refreshODLetters();
+        }
+
+        function closeODLettersModal() {
+            const modal = document.getElementById('od-letters-modal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function setODFilter(status) {
+            window.adminODFilter = status;
+            const filters = ['ALL', 'PENDING', 'APPROVED', 'REVOKED', 'REJECTED'];
+            filters.forEach(f => {
+                const btn = document.getElementById('od-filter-btn-' + f.toLowerCase());
+                if (btn) {
+                    btn.className = (f === status) ? 'filter-btn active-gold' : 'filter-btn';
+                }
+            });
+            renderODLettersTable();
+        }
+
+        function filterODLettersTable() {
+            renderODLettersTable();
+        }
+
+        async function refreshODLetters() {
+            const container = document.getElementById('od-letters-body');
+            if (!container) return;
+            const token = getAdminToken();
+            if (!token) {
+                showToast('Authentication required.', 'error');
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/od-letters?status=ALL`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!res.ok) {
+                    container.innerHTML = `<div style="text-align:center; padding:30px; color:#f87171;">Failed to load OD Letters registry.</div>`;
+                    return;
+                }
+                const data = await res.json();
+                window.adminODLetters = data.requests || [];
+                renderODLettersTable();
+                await fetchPendingODCount();
+            } catch (err) {
+                container.innerHTML = `<div style="text-align:center; padding:30px; color:#f87171;">Network error while fetching OD Letters.</div>`;
+            }
+        }
+
+        function renderODLettersTable() {
+            const container = document.getElementById('od-letters-body');
+            if (!container) return;
+
+            const searchVal = (document.getElementById('od-search-input')?.value || '').trim().toLowerCase();
+            const currentFilter = window.adminODFilter || 'ALL';
+
+            let list = window.adminODLetters || [];
+
+            if (currentFilter !== 'ALL') {
+                list = list.filter(r => (r.status || '').toUpperCase() === currentFilter);
+            }
+
+            if (searchVal) {
+                list = list.filter(r => 
+                    (r.team_id || '').toLowerCase().includes(searchVal) ||
+                    (r.team_name || '').toLowerCase().includes(searchVal) ||
+                    (r.reference_id || '').toLowerCase().includes(searchVal) ||
+                    (r.requested_by_name || '').toLowerCase().includes(searchVal) ||
+                    (r.requested_by_email || '').toLowerCase().includes(searchVal)
+                );
+            }
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; color: var(--text-muted); padding: 50px; font-family: var(--font-mono);">
+                        <i class="fas fa-folder-open" style="font-size: 2rem; margin-bottom: 10px; color: #475569; display:block;"></i>
+                        NO ON-DUTY LETTER RECORDS MATCHING CURRENT FILTERS
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.8rem; font-family: var(--font-mono);">
+                    <thead>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.15); color: #94a3b8; text-align: left;">
+                            <th style="padding: 10px 8px;">TEAM ID &amp; NAME</th>
+                            <th style="padding: 10px 8px;">REFERENCE CODE</th>
+                            <th style="padding: 10px 8px;">REQUESTED BY</th>
+                            <th style="padding: 10px 8px;">DATE</th>
+                            <th style="padding: 10px 8px;">STATUS</th>
+                            <th style="padding: 10px 8px; text-align: right;">OPERATIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            list.forEach(r => {
+                const status = (r.status || 'PENDING').toUpperCase();
+                let statusBadge = '';
+                if (status === 'APPROVED') {
+                    statusBadge = '<span style="background:rgba(16,185,129,0.2); color:#10b981; border:1px solid rgba(16,185,129,0.4); padding:2px 8px; border-radius:4px; font-weight:bold; font-size:10px;">APPROVED</span>';
+                } else if (status === 'PENDING') {
+                    statusBadge = '<span style="background:rgba(245,158,11,0.2); color:#f59e0b; border:1px solid rgba(245,158,11,0.4); padding:2px 8px; border-radius:4px; font-weight:bold; font-size:10px;">PENDING</span>';
+                } else if (status === 'REVOKED') {
+                    statusBadge = '<span style="background:rgba(239,68,68,0.2); color:#ef4444; border:1px solid rgba(239,68,68,0.4); padding:2px 8px; border-radius:4px; font-weight:bold; font-size:10px;">REVOKED</span>';
+                } else {
+                    statusBadge = '<span style="background:rgba(148,163,184,0.2); color:#94a3b8; border:1px solid rgba(148,163,184,0.4); padding:2px 8px; border-radius:4px; font-weight:bold; font-size:10px;">REJECTED</span>';
+                }
+
+                let actions = '';
+                if (status === 'PENDING') {
+                    actions = `
+                        <div style="display: flex; gap: 6px; justify-content: flex-end;">
+                            <button onclick="approveODLetter(${r.id}, '${r.team_id}', '${r.reference_id}')" class="action-btn-hud action-btn-green" style="font-size: 0.72rem; padding: 4px 10px;">
+                                <i class="fas fa-check"></i> APPROVE
+                            </button>
+                            <button onclick="rejectODLetter(${r.id}, '${r.team_id}')" class="action-btn-hud" style="font-size: 0.72rem; padding: 4px 10px; border-color: #ef4444; color: #ef4444;">
+                                <i class="fas fa-times"></i> REJECT
+                            </button>
+                        </div>
+                    `;
+                } else if (status === 'APPROVED') {
+                    actions = `
+                        <div style="display: flex; gap: 6px; justify-content: flex-end; align-items: center;">
+                            <a href="/api/verify/od/${encodeURIComponent(r.reference_id)}" target="_blank" class="action-btn-hud action-btn-cyan" style="font-size: 0.72rem; padding: 4px 10px; text-decoration: none;">
+                                <i class="fas fa-shield-alt"></i> VERIFY
+                            </a>
+                            <button onclick="revokeODLetter(${r.id}, '${r.team_id}', '${r.reference_id}')" class="action-btn-hud" style="font-size: 0.72rem; padding: 4px 10px; border-color: #ef4444; color: #ef4444;">
+                                <i class="fas fa-ban"></i> REVOKE
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    actions = `
+                        <span style="color: #64748b; font-size: 11px;">Archived</span>
+                    `;
+                }
+
+                const dateStr = (r.requested_at || '').substring(0, 16).replace('T', ' ');
+
+                html += `
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.06); transition: background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.02)'" onmouseout="this.style.background='transparent'">
+                        <td style="padding: 10px 8px;">
+                            <div style="font-weight: bold; color: #fff;">${escapeHtml(r.team_id)}</div>
+                            <div style="color: #94a3b8; font-size: 11px;">${escapeHtml(r.team_name || 'Team')} (${r.member_count || 0} members)</div>
+                        </td>
+                        <td style="padding: 10px 8px;">
+                            <code style="color: #38bdf8; background: rgba(56,189,248,0.1); padding: 2px 6px; border-radius: 4px;">${escapeHtml(r.reference_id)}</code>
+                        </td>
+                        <td style="padding: 10px 8px;">
+                            <div style="color: #f1f5f9;">${escapeHtml(r.requested_by_name || 'Leader')}</div>
+                            <div style="color: #64748b; font-size: 11px;">${escapeHtml(r.requested_by_email || '')}</div>
+                        </td>
+                        <td style="padding: 10px 8px; color: #94a3b8; font-size: 11px;">
+                            ${dateStr}
+                        </td>
+                        <td style="padding: 10px 8px;">
+                            ${statusBadge}
+                            ${r.download_count > 0 ? `<div style="color: #10b981; font-size: 10px; margin-top: 2px;">${r.download_count} dl</div>` : ''}
+                        </td>
+                        <td style="padding: 10px 8px; text-align: right;">
+                            ${actions}
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        async function approveODLetter(id, teamId, refId) {
+            const token = getAdminToken();
+            if (!token) return;
+
+            const notes = prompt(`Confirm approval of OD Letter ${refId} for Team [${teamId}]:\nOptional administrative audit note:`, 'Verified Bonafide National Offline CTF Participant');
+            if (notes === null) return; // user cancelled
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/od-letters/${id}/approve`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ adminNotes: notes })
+                });
+
+                const data = await res.json();
+                if (!res.ok) {
+                    showToast(data.error || 'Failed to approve OD letter.', 'error');
+                    return;
+                }
+
+                showToast(`OD Letter ${refId} approved successfully!`, 'success');
+                await refreshODLetters();
+            } catch (e) {
+                showToast('Network error approving OD letter.', 'error');
+            }
+        }
+
+        async function rejectODLetter(id, teamId) {
+            const token = getAdminToken();
+            if (!token) return;
+
+            const reason = prompt(`Reject OD letter request for Team [${teamId}]?\nEnter rejection reason for participants:`, 'Attendance criteria or bonafide verification not satisfied');
+            if (!reason) return;
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/od-letters/${id}/reject`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ reason: reason })
+                });
+
+                const data = await res.json();
+                if (!res.ok) {
+                    showToast(data.error || 'Failed to reject OD letter.', 'error');
+                    return;
+                }
+
+                showToast('OD letter request rejected with recorded reason.', 'info');
+                await refreshODLetters();
+            } catch (e) {
+                showToast('Network error rejecting OD letter.', 'error');
+            }
+        }
+
+        async function revokeODLetter(id, teamId, refId) {
+            const token = getAdminToken();
+            if (!token) return;
+
+            const reason = prompt(`REVOKE approved OD letter ${refId} for Team [${teamId}]?\nWarning: This immediately invalidates the document in the verification registry.\nEnter revocation reason:`, 'Official squad details or attendance status modified by organizing committee');
+            if (!reason) return;
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/od-letters/${id}/revoke`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ reason: reason })
+                });
+
+                const data = await res.json();
+                if (!res.ok) {
+                    showToast(data.error || 'Failed to revoke OD letter.', 'error');
+                    return;
+                }
+
+                showToast(`OD letter ${refId} has been REVOKED.`, 'warning');
+                await refreshODLetters();
+            } catch (e) {
+                showToast('Network error revoking OD letter.', 'error');
+            }
+        }
+
     </script>
     <script src="script.js"></script>
     <script>
@@ -3517,6 +4061,371 @@
                 alert('Rejection Error: ' + err.message);
             }
         }
+
+
+        // ==========================================
+        // ORGANIZER COMMUNICATIONS & CHAT LOGIC
+        // ==========================================
+        window.adminCommsTeams = [];
+        window.selectedCommsTeamId = null;
+        window.adminCommsAnnouncements = [];
+        window.adminCommsSubTab = 'teams';
+
+        async function openCommunicationsModal() {
+            const modal = document.getElementById('communications-modal');
+            if (modal) modal.style.display = 'flex';
+            await refreshCommunications();
+        }
+
+        function closeCommunicationsModal() {
+            const modal = document.getElementById('communications-modal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function switchCommsSubTab(tab) {
+            window.adminCommsSubTab = tab;
+            const teamsBtn = document.getElementById('comms-subtab-teams-btn');
+            const annBtn = document.getElementById('comms-subtab-ann-btn');
+            const teamsPanel = document.getElementById('comms-panel-teams');
+            const annPanel = document.getElementById('comms-panel-announcements');
+
+            if (tab === 'teams') {
+                if (teamsBtn) teamsBtn.className = 'filter-btn active-gold';
+                if (annBtn) annBtn.className = 'filter-btn';
+                if (teamsPanel) teamsPanel.style.display = 'flex';
+                if (annPanel) annPanel.style.display = 'none';
+            } else {
+                if (annBtn) annBtn.className = 'filter-btn active-gold';
+                if (teamsBtn) teamsBtn.className = 'filter-btn';
+                if (annPanel) annPanel.style.display = 'flex';
+                if (teamsPanel) teamsPanel.style.display = 'none';
+                loadAdminAnnouncements();
+            }
+        }
+
+        async function refreshCommunications() {
+            await fetchAdminCommsTeams();
+            if (window.selectedCommsTeamId) {
+                await loadAdminTeamMessages(window.selectedCommsTeamId);
+            }
+            if (window.adminCommsSubTab === 'announcements') {
+                await loadAdminAnnouncements();
+            }
+        }
+
+        async function fetchAdminCommsTeams() {
+            try {
+                const token = inMemoryAdminToken;
+                if (!token) return;
+
+                const res = await fetch(`${API_BASE_URL}/api/admin/communications/teams`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    window.adminCommsTeams = data.teams || [];
+                    renderAdminCommsTeamsList();
+
+                    // Update unread count badge
+                    const totalUnread = window.adminCommsTeams.reduce((sum, t) => sum + (t.unread_messages || 0), 0);
+                    const badge = document.getElementById('admin-comms-badge');
+                    const modalBadge = document.getElementById('comms-modal-unread-count');
+                    if (badge) {
+                        badge.textContent = totalUnread;
+                        badge.style.display = totalUnread > 0 ? 'inline-block' : 'none';
+                    }
+                    if (modalBadge) {
+                        modalBadge.textContent = `${totalUnread} UNREAD`;
+                        modalBadge.style.background = totalUnread > 0 ? '#3b82f6' : '#64748b';
+                    }
+                }
+            } catch (e) {
+                console.error('Fetch Admin Comms Teams Error:', e);
+            }
+        }
+
+        function filterCommsTeamsList() {
+            renderAdminCommsTeamsList();
+        }
+
+        function renderAdminCommsTeamsList() {
+            const container = document.getElementById('comms-teams-container');
+            if (!container) return;
+
+            const search = (document.getElementById('comms-team-search')?.value || '').toLowerCase().trim();
+            let teams = window.adminCommsTeams || [];
+
+            if (search) {
+                teams = teams.filter(t => 
+                    (t.team_id || '').toLowerCase().includes(search) ||
+                    (t.name || '').toLowerCase().includes(search) ||
+                    (t.email || '').toLowerCase().includes(search)
+                );
+            }
+
+            if (teams.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: var(--text-muted); font-size: 0.75rem; padding: 20px;">No teams match search</div>';
+                return;
+            }
+
+            let html = '';
+            teams.forEach(t => {
+                const isSelected = window.selectedCommsTeamId === t.team_id;
+                const unread = t.unread_messages || 0;
+
+                html += `
+                    <div onclick="selectCommsTeam('${t.team_id}')" style="padding: 8px 10px; border-radius: 6px; cursor: pointer; transition: all 0.2s; background: ${isSelected ? 'rgba(0, 230, 89, 0.15)' : 'rgba(255,255,255,0.03)'}; border: 1px solid ${isSelected ? 'var(--green)' : 'rgba(255,255,255,0.06)'};">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+                            <span style="font-family: var(--font-mono); font-weight: bold; font-size: 0.8rem; color: ${isSelected ? 'var(--green)' : '#fff'};">${escapeHtml(t.team_id)}</span>
+                            ${unread > 0 ? `<span style="background: #3b82f6; color: #fff; font-size: 9px; font-weight: bold; border-radius: 9999px; padding: 1px 6px;">${unread} NEW</span>` : ''}
+                        </div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                            ${escapeHtml(t.name)}
+                        </div>
+                        <div style="font-size: 0.7rem; color: #64748b; margin-top: 2px; display: flex; justify-content: space-between;">
+                            <span>${escapeHtml(t.participation_type || 'offline').toUpperCase()}</span>
+                            <span>${t.member_count || 0} members</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        async function selectCommsTeam(teamId) {
+            window.selectedCommsTeamId = teamId;
+            renderAdminCommsTeamsList();
+            await loadAdminTeamMessages(teamId);
+        }
+
+        async function loadAdminTeamMessages(teamId) {
+            const chatStream = document.getElementById('comms-chat-stream');
+            const teamIdLabel = document.getElementById('comms-selected-team-id');
+            const teamNameLabel = document.getElementById('comms-selected-team-name');
+            const teamTags = document.getElementById('comms-selected-team-tags');
+            const composerBar = document.getElementById('comms-composer-bar');
+
+            if (!teamId || !inMemoryAdminToken) return;
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/communications/messages/${teamId}`, {
+                    headers: { 'Authorization': `Bearer ${inMemoryAdminToken}` }
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    const team = data.team;
+                    const messages = data.messages || [];
+
+                    if (teamIdLabel) teamIdLabel.textContent = team.team_id;
+                    if (teamNameLabel) teamNameLabel.textContent = team.name;
+                    if (teamTags) {
+                        teamTags.innerHTML = `
+                            <span style="font-size: 10px; font-family: var(--font-mono); padding: 2px 6px; border-radius: 4px; background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3);">${escapeHtml(team.participation_type || 'offline').toUpperCase()}</span>
+                            <span style="font-size: 10px; font-family: var(--font-mono); padding: 2px 6px; border-radius: 4px; background: ${team.payment_verified ? 'rgba(0,230,89,0.15)' : 'rgba(245,158,11,0.15)'}; color: ${team.payment_verified ? '#4ade80' : '#fbbf24'}; border: 1px solid ${team.payment_verified ? 'rgba(0,230,89,0.3)' : 'rgba(245,158,11,0.3)'};">${team.payment_verified ? 'VERIFIED' : 'PENDING'}</span>
+                        `;
+                    }
+                    if (composerBar) composerBar.style.display = 'block';
+
+                    // Render Messages
+                    if (messages.length === 0) {
+                        chatStream.innerHTML = '<div style="text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 40px; font-family: var(--font-mono);">NO MESSAGES WITH THIS TEAM YET. COMPOSE A MESSAGE BELOW.</div>';
+                    } else {
+                        let html = '';
+                        messages.forEach(m => {
+                            const isOrg = m.sender_type === 'ORGANIZER';
+                            html += `
+                                <div style="display: flex; flex-direction: column; align-items: ${isOrg ? 'flex-end' : 'flex-start'}; max-width: 80%; align-self: ${isOrg ? 'flex-end' : 'flex-start'};">
+                                    <div style="font-size: 0.7rem; color: var(--text-muted); margin-bottom: 2px; display: flex; gap: 6px;">
+                                        <span style="font-weight: bold; color: ${isOrg ? 'var(--cyan)' : 'var(--green)'};">${escapeHtml(m.sender_name)} (${escapeHtml(m.sender_role || m.sender_type)})</span>
+                                        <span>${m.created_at || ''}</span>
+                                        ${m.category ? `<span style="background: rgba(255,255,255,0.1); padding: 0 4px; border-radius: 3px; font-size: 9px;">${escapeHtml(m.category)}</span>` : ''}
+                                    </div>
+                                    <div style="padding: 10px 12px; border-radius: 8px; font-size: 0.8rem; line-height: 1.4; background: ${isOrg ? 'rgba(6, 182, 212, 0.15)' : 'rgba(255,255,255,0.06)'}; border: 1px solid ${isOrg ? 'rgba(6, 182, 212, 0.4)' : 'rgba(255,255,255,0.12)'}; color: #fff;">
+                                        ${escapeHtml(m.message_text)}
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        chatStream.innerHTML = html;
+                        chatStream.scrollTop = chatStream.scrollHeight;
+                    }
+                }
+            } catch (e) {
+                console.error('Load Admin Team Messages Error:', e);
+            }
+        }
+
+        async function handleAdminSendMessage(e) {
+            e.preventDefault();
+            const textInput = document.getElementById('admin-msg-text');
+            const catSelect = document.getElementById('admin-msg-category');
+            const sendBtn = document.getElementById('admin-msg-send-btn');
+
+            if (!window.selectedCommsTeamId || !textInput || !inMemoryAdminToken) return;
+
+            const text = textInput.value.trim();
+            if (!text) return;
+
+            sendBtn.disabled = true;
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/communications/message`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${inMemoryAdminToken}`
+                    },
+                    body: JSON.stringify({
+                        teamId: window.selectedCommsTeamId,
+                        messageText: text,
+                        category: catSelect ? catSelect.value : 'General'
+                    })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    textInput.value = '';
+                    await loadAdminTeamMessages(window.selectedCommsTeamId);
+                } else {
+                    alert(data.error || 'Failed to send message.');
+                }
+            } catch (err) {
+                console.error('Send message error:', err);
+                alert('Network error sending message.');
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+
+        async function loadAdminAnnouncements() {
+            if (!inMemoryAdminToken) return;
+            const container = document.getElementById('admin-announcements-list');
+            const countLabel = document.getElementById('admin-ann-total-count');
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/communications/announcements`, {
+                    headers: { 'Authorization': `Bearer ${inMemoryAdminToken}` }
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    window.adminCommsAnnouncements = data.announcements || [];
+                    if (countLabel) countLabel.textContent = `${window.adminCommsAnnouncements.length} Total`;
+
+                    if (window.adminCommsAnnouncements.length === 0) {
+                        if (container) container.innerHTML = '<div style="text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 30px;">NO ANNOUNCEMENTS PUBLISHED YET.</div>';
+                        return;
+                    }
+
+                    let html = '';
+                    window.adminCommsAnnouncements.forEach(a => {
+                        const isUrgent = a.is_urgent === 1 || a.category === 'Urgent';
+                        html += `
+                            <div style="padding: 10px 12px; background: rgba(0,0,0,0.3); border: 1px solid ${isUrgent ? 'rgba(239,68,68,0.5)' : 'rgba(255,255,255,0.08)'}; border-radius: 6px; display: flex; flex-direction: column; gap: 4px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div style="display: flex; align-items: center; gap: 6px;">
+                                        ${isUrgent ? '<span style="background: #ef4444; color: #fff; font-size: 9px; font-weight: bold; border-radius: 3px; padding: 1px 4px;">URGENT</span>' : ''}
+                                        <span style="font-family: var(--font-display); font-weight: bold; font-size: 0.85rem; color: #fff;">${escapeHtml(a.title)}</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-mono);">${a.read_count || 0} / ${a.total_teams_count || 0} read</span>
+                                        <button onclick="deleteAdminAnnouncement(${a.id})" style="background: transparent; border: none; color: #f87171; cursor: pointer; font-size: 0.75rem;" title="Delete Announcement"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                                <div style="font-size: 0.75rem; color: #cbd5e1; line-height: 1.3;">${escapeHtml(a.content)}</div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); margin-top: 4px; border-top: 1px solid rgba(255,255,255,0.04); padding-top: 4px;">
+                                    <span>Audience: <b>${escapeHtml(a.target_audience || 'ALL')}</b> | Cat: <b>${escapeHtml(a.category)}</b></span>
+                                    <span>By ${escapeHtml(a.author_name || 'Admin')} at ${a.created_at || ''}</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    if (container) container.innerHTML = html;
+                }
+            } catch (e) {
+                console.error('Load Admin Announcements Error:', e);
+            }
+        }
+
+        async function handleAdminPublishAnnouncement(e) {
+            e.preventDefault();
+            const titleInput = document.getElementById('admin-ann-title');
+            const catSelect = document.getElementById('admin-ann-category');
+            const audSelect = document.getElementById('admin-ann-audience');
+            const contentInput = document.getElementById('admin-ann-content');
+            const urgentBox = document.getElementById('admin-ann-urgent');
+            const pubBtn = document.getElementById('admin-ann-pub-btn');
+
+            if (!titleInput || !contentInput || !inMemoryAdminToken) return;
+
+            const title = titleInput.value.trim();
+            const content = contentInput.value.trim();
+            const category = catSelect ? catSelect.value : 'General';
+            const targetAudience = audSelect ? audSelect.value : 'ALL';
+            const isUrgent = urgentBox ? urgentBox.checked : false;
+
+            if (title.length < 3 || content.length < 5) {
+                alert('Please provide a complete title and announcement text.');
+                return;
+            }
+
+            // Confirmation modal/dialog for bulk or urgent dispatches
+            if (targetAudience === 'ALL' || isUrgent || category === 'Urgent') {
+                const confirmed = confirm(`⚠️ CONFIRM BROADCAST:\n\nYou are about to publish this ${isUrgent ? 'URGENT ' : ''}announcement to ${targetAudience}.\n\nTitle: "${title}"\n\nDo you want to proceed with dispatching to all registered teams?`);
+                if (!confirmed) return;
+            }
+
+            pubBtn.disabled = true;
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/communications/announcement`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${inMemoryAdminToken}`
+                    },
+                    body: JSON.stringify({
+                        title, content, category, targetAudience, isUrgent
+                    })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    titleInput.value = '';
+                    contentInput.value = '';
+                    if (urgentBox) urgentBox.checked = false;
+                    alert(data.message || 'Announcement published successfully.');
+                    await loadAdminAnnouncements();
+                } else {
+                    alert(data.error || 'Failed to publish announcement.');
+                }
+            } catch (err) {
+                console.error('Publish error:', err);
+                alert('Network error publishing announcement.');
+            } finally {
+                pubBtn.disabled = false;
+            }
+        }
+
+        async function deleteAdminAnnouncement(annId) {
+            if (!confirm('Are you sure you want to delete this announcement?')) return;
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/communications/announcement/${annId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${inMemoryAdminToken}` }
+                });
+                if (res.ok) {
+                    await loadAdminAnnouncements();
+                } else {
+                    alert('Failed to delete announcement.');
+                }
+            } catch (e) {
+                console.error('Delete error:', e);
+            }
+        }
+
 </script>
 </body>
 
