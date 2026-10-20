@@ -1068,64 +1068,129 @@
     </div>
   </section>
 
-  <!-- 6. BOTTOM 2 DARK 3D FEATURE CARDS (GALLERY, RULEBOOK) -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-8 pb-16">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- 6. SECTION: EDITORIAL SPOTLIGHTS (GALLERY & RULEBOOK) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-8 pb-16" aria-label="Event Highlights and Rules">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
 
-      <!-- Dark Card 1: GALLERY -->
-      <a href="gallery.html" data-tilt class="tilt-card cursor-pointer group relative rounded-2xl bg-[#070B14] border border-slate-800 p-6 sm:p-7 overflow-hidden min-h-[210px] flex flex-col justify-between shadow-[0_18px_40px_rgba(7,11,20,0.28)]">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_55%,rgba(168,85,247,0.32),rgba(56,189,248,0.22),transparent_68%)] pointer-events-none"></div>
+      <!-- Card 1: EVENT GALLERY (Image-Led Editorial) -->
+      <div class="group relative rounded-2xl bg-slate-950 border border-slate-200/80 overflow-hidden shadow-[0_4px_24px_rgba(15,23,42,0.05)] flex flex-col justify-between min-h-[380px] sm:min-h-[420px] transition-all hover:shadow-[0_12px_36px_rgba(15,23,42,0.1)]">
+        <!-- Background Authentic Event Photo -->
+        <img 
+          src="gallery/0D4A0839.JPG" 
+          alt="XPLOITX Cyber Arena Participants" 
+          class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out" 
+          loading="lazy"
+        />
+        
+        <!-- Subtle Dark Editorial Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-slate-950/25"></div>
 
-        <!-- 3D Cyber Holographic Stage & Frames Visual -->
-        <div class="tilt-art-pop absolute right-2 bottom-2 w-40 sm:w-44 h-40 sm:h-44 pointer-events-none flex items-center justify-center">
-          <svg class="w-full h-full group-hover:scale-105 transition-transform duration-500" viewBox="0 0 180 170" fill="none">
-            <g transform="translate(22,22) rotate(-8)">
-              <rect x="20" y="15" width="110" height="78" rx="8" fill="#1E1B4B" stroke="#38BDF8" stroke-width="2"/>
-              <rect x="8" y="30" width="110" height="78" rx="8" fill="#0F172A" stroke="#A855F7" stroke-width="2.2"/>
-              <circle cx="38" cy="56" r="9" fill="#38BDF8"/>
-              <path d="M18 96 L48 68 L74 88 L92 74 L108 96 Z" fill="#00E676" fill-opacity="0.65"/>
-            </g>
-          </svg>
+        <!-- Top Header: Eyebrow + Live Event Tag -->
+        <div class="relative z-10 p-6 sm:p-8 flex items-center justify-between">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white font-mono text-[11px] font-bold uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            LIVE ARCHIVE
+          </div>
+          <span class="font-mono text-xs text-white/75 font-semibold">15+ MOMENTS</span>
         </div>
 
-        <div class="tilt-card-inner relative z-10 max-w-[62%]">
-          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide uppercase">GALLERY</h3>
-          <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">Moments that define XPLOITX.</p>
-        </div>
+        <!-- Bottom Content & CTAs -->
+        <div class="relative z-10 p-6 sm:p-8 pt-0 flex flex-col justify-end">
+          <div class="mb-4">
+            <span class="font-mono text-xs font-bold text-emerald-400 uppercase tracking-widest block mb-1">
+              CAMPUS &amp; ARENA
+            </span>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight">
+              EVENT GALLERY
+            </h3>
+            <p class="text-slate-200 text-sm sm:text-[15px] mt-1.5 max-w-md leading-relaxed font-normal">
+              The people, the pressure, the moments.
+            </p>
+          </div>
 
-        <div class="tilt-card-inner relative z-10 mt-6">
-          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/90 border border-xGreen/70 text-xGreen font-mono font-semibold text-xs group-hover:bg-xGreen group-hover:text-slate-950 transition shadow-[0_0_16px_rgba(0,230,118,0.25)]">
-            <span>Explore Gallery</span>
-            <span>→</span>
+          <!-- Genuine Thumbnail Preview Strip -->
+          <div class="flex items-center gap-2 mb-6">
+            <img src="gallery/0D4A0741.JPG" alt="Inauguration Ceremony" class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg object-cover border border-white/30 shadow-sm" loading="lazy" />
+            <img src="gallery/0D4A0818.JPG" alt="Technical Arena" class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg object-cover border border-white/30 shadow-sm" loading="lazy" />
+            <img src="gallery/0D4A0862.JPG" alt="Flag Submission" class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg object-cover border border-white/30 shadow-sm" loading="lazy" />
+            <img src="gallery/0D4A1034.JPG" alt="Trophy Presentation" class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg object-cover border border-white/30 shadow-sm" loading="lazy" />
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white text-xs font-mono font-bold">
+              +11
+            </div>
+          </div>
+
+          <!-- Action Button -->
+          <div>
+            <a href="gallery.html" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-white text-slate-950 font-bold text-xs sm:text-sm tracking-wide uppercase shadow-lg hover:bg-slate-100 transition-all hover:gap-3">
+              <span>VIEW GALLERY</span>
+              <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: OFFICIAL RULEBOOK (Light Editorial Document-Preview) -->
+      <div class="group relative rounded-2xl bg-white border border-slate-200/90 p-6 sm:p-8 flex flex-col justify-between min-h-[380px] sm:min-h-[420px] shadow-[0_4px_24px_rgba(15,23,42,0.03)] hover:border-slate-300 transition-all">
+        
+        <!-- Top: Eyebrow + Compliance Tag -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-mono text-[11px] font-bold uppercase tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+              DIRECTIVES
+            </div>
+            <span class="font-mono text-xs text-slate-400 font-semibold uppercase">ETHICS CHARTER</span>
+          </div>
+
+          <span class="font-mono text-xs font-bold text-blue-600 uppercase tracking-widest block mb-1">
+            CODE OF CONDUCT
           </span>
-        </div>
-      </a>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-950 tracking-tight">
+            OFFICIAL RULEBOOK
+          </h3>
+          <p class="text-slate-600 text-sm sm:text-[15px] mt-1.5 max-w-md leading-relaxed">
+            Rules, scoring, eligibility and fair play.
+          </p>
 
-      <!-- Dark Card 2: RULEBOOK -->
-      <a href="rules.html" data-tilt class="tilt-card cursor-pointer group relative rounded-2xl bg-[#070B14] border border-slate-800 p-6 sm:p-7 overflow-hidden min-h-[210px] flex flex-col justify-between shadow-[0_18px_40px_rgba(7,11,20,0.28)]">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_82%_55%,rgba(239,68,68,0.28),rgba(0,230,118,0.22),transparent_68%)] pointer-events-none"></div>
+          <!-- Refined Document-Preview Illustration -->
+          <div class="mt-6 p-4 rounded-xl bg-slate-50 border border-slate-200/80 shadow-2xs">
+            <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-200/70">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="font-mono text-[11px] font-bold text-slate-500 ml-1">RULES_OF_ENGAGEMENT.PDF</span>
+              </div>
+              <span class="font-mono text-[10px] text-slate-400 font-semibold uppercase">VERIFIED</span>
+            </div>
 
-        <!-- 3D Cyber Ledger / Rulebook Visual -->
-        <div class="tilt-art-pop absolute right-2 bottom-2 w-40 sm:w-44 h-40 sm:h-44 pointer-events-none flex items-center justify-center">
-          <svg class="w-full h-full group-hover:scale-105 transition-transform duration-500" viewBox="0 0 180 170" fill="none">
-            <polygon points="35,115 95,85 160,115 100,148" fill="#1E293B" stroke="#EF4444" stroke-width="2"/>
-            <polygon points="45,92 98,64 152,92 99,122" fill="#0F172A" stroke="#00E676" stroke-width="2.2"/>
-            <path d="M78 88 L95 98 L122 82" stroke="#00E676" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+            <!-- Preview lines of core rules -->
+            <div class="space-y-2 text-xs font-mono text-slate-600">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-700 font-medium truncate">§ 01. White-Hat Target Scope</span>
+                <span class="text-[10.5px] text-emerald-600 font-bold flex-shrink-0">MANDATORY</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-700 font-medium truncate">§ 02. Squad Capacity (1–4 Operatives)</span>
+                <span class="text-[10.5px] text-blue-600 font-bold flex-shrink-0">ENFORCED</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-700 font-medium truncate">§ 03. Zero Collusion &amp; Anti-Flag Sharing</span>
+                <span class="text-[10.5px] text-red-600 font-bold flex-shrink-0">STRICT</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="tilt-card-inner relative z-10 max-w-[62%]">
-          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide uppercase">RULEBOOK</h3>
-          <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">Fair play. Real challenges.</p>
+        <!-- Bottom CTA -->
+        <div class="mt-6 pt-4 border-t border-slate-100">
+          <a href="rules.html" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-slate-950 text-white font-bold text-xs sm:text-sm tracking-wide uppercase shadow-md hover:bg-slate-800 transition-all hover:gap-3">
+            <span>READ THE RULES</span>
+            <i class="fas fa-arrow-right text-xs text-xGreen"></i>
+          </a>
         </div>
 
-        <div class="tilt-card-inner relative z-10 mt-6">
-          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/90 border border-xGreen/70 text-xGreen font-mono font-semibold text-xs group-hover:bg-xGreen group-hover:text-slate-950 transition shadow-[0_0_16px_rgba(0,230,118,0.25)]">
-            <span>Read Rulebook</span>
-            <span>→</span>
-          </span>
-        </div>
-      </a>
+      </div>
 
     </div>
   </section>
