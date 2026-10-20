@@ -540,40 +540,24 @@
         </div>
       </div>
 
-      <!-- Right Column: 3D Cyber Core Showcase (Desktop, Tablet & Mobile) -->
+      <!-- Right Column: Interactive Cyber Globe (Visible on Desktop, Tablet & Mobile) -->
       <div class="flex col-span-1 md:col-span-5 relative items-center justify-center min-h-[300px] xs:min-h-[340px] sm:min-h-[380px] md:min-h-[420px] max-w-full overflow-hidden py-4 mt-6 md:mt-0">
-        <!-- 3D Cyber Core Showcase Wrapper -->
-        <div class="hero-cyber-core-wrapper select-none group" data-tilt title="XPLOITX 2027 3D Cyber Security Core">
+        <!-- Floating Globe Showcase Wrapper with 3D Tilt -->
+        <div class="relative flex items-center justify-center w-[270px] xs:w-[310px] sm:w-[350px] md:w-[380px] lg:w-[430px] aspect-square select-none group" data-tilt title="XPLOITX 2027 Global Cyber CTF Network">
           
-          <!-- Outer Orbital Coordinate Rings -->
-          <div class="cyber-core-orbital-ring"></div>
-          <div class="cyber-core-orbital-dashed"></div>
+          <!-- Outer Pulsing HUD Rings -->
+          <div class="pointer-events-none absolute inset-2 rounded-full border border-slate-300/80 shadow-[inset_0_0_25px_rgba(0,230,118,0.12)]"></div>
+          <div class="pointer-events-none absolute -inset-1 rounded-full border border-dashed border-slate-300/70 animate-[spin_55s_linear_infinite]"></div>
+          
+          <!-- Cyber Globe Artwork (Exact Reference Image: Transparent WebP / PNG) -->
+          <picture class="relative z-10 w-full h-full flex items-center justify-center">
+            <source srcset="cyber_globe_art.webp" type="image/webp" />
+            <img src="cyber_globe_art.png" alt="XPLOITX 2027 Global Cyber CTF Network" class="w-full h-full object-contain filter drop-shadow-[0_12px_32px_rgba(0,230,118,0.22)] transition-transform duration-500 group-hover:scale-105 animate-float-globe" />
+          </picture>
 
-          <!-- Technical Corner HUD Brackets -->
-          <div class="cyber-hud-bracket cyber-hud-tl"></div>
-          <div class="cyber-hud-bracket cyber-hud-tr"></div>
-          <div class="cyber-hud-bracket cyber-hud-bl"></div>
-          <div class="cyber-hud-bracket cyber-hud-br"></div>
-
-          <!-- Top Status Pill -->
-          <div class="cyber-core-badge-top">
-            <span class="core-pulse-dot"></span>
-            <span>SEC-CORE // ONLINE</span>
-          </div>
-
-          <!-- Motion Chassis with Floating & Subtle Rotation -->
-          <div class="cyber-core-motion-chassis">
-            <picture class="w-full h-full flex items-center justify-center">
-              <source srcset="cyber_core_art.webp" type="image/webp" />
-              <img src="cyber_core_art.png" alt="XPLOITX 2027 3D Cyber Security Core" class="cyber-core-visual-img" width="430" height="430" />
-            </picture>
-          </div>
-
-          <!-- Bottom Micro HUD Marker -->
-          <div class="cyber-core-badge-bottom">
-            <span class="text-[#00D979] font-bold">NODE-01</span>
-            <span class="text-slate-400">•</span>
-            <span class="text-[#3985FF] font-mono">24H CTF</span>
+          <!-- Bottom-Right "// 2027" Marker -->
+          <div class="absolute bottom-2 right-2 font-mono font-bold text-xs sm:text-sm text-slate-700 tracking-wider bg-white/85 backdrop-blur-sm px-2 py-0.5 rounded border border-slate-200 shadow-sm z-20">
+            // 2027
           </div>
         </div>
       </div>

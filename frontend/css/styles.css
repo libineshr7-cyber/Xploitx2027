@@ -7218,3 +7218,20 @@ body.intro-locked {
     transition: none !important;
   }
 }
+
+
+/* Cyber Globe Showcase Animations */
+@keyframes floatGlobeSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(0.8deg); }
+}
+
+.animate-float-globe {
+  animation: floatGlobeSlow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-globe {
+    animation: none !important;
+  }
+}
