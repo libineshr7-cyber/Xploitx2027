@@ -185,6 +185,60 @@ async function logActivity(action, details = '') {
 const inMemoryOtps = new Map();
 
 
+
+// ==========================================
+// MESSAGE CRYPTO ENGINE (AES-256-GCM AT REST)
+// ==========================================
+const MESSAGE_ENCRYPTION_PREFIX = 'v1:';
+
+function getMessageCryptoKey() {
+    const rawKey = process.env.MESSAGE_ENCRYPTION_KEY || JWT_SECRET || 'xploitx_message_crypto_master_key_2027';
+    return crypto.createHash('sha256').update(String(rawKey).trim()).digest();
+}
+
+function encryptMessagePayload(plainText) {
+    if (plainText === null || plainText === undefined) return '';
+    const textStr = String(plainText);
+    try {
+        const key = getMessageCryptoKey();
+        const iv = crypto.randomBytes(12); // Standard 96-bit IV
+        const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
+        let encrypted = cipher.update(textStr, 'utf8', 'hex');
+        encrypted += cipher.final('hex');
+        const tag = cipher.getAuthTag().toString('hex');
+        return `${MESSAGE_ENCRYPTION_PREFIX}${iv.toString('hex')}:${tag}:${encrypted}`;
+    } catch (err) {
+        console.error('[Crypto Error] Failed to encrypt message payload:', err.message);
+        return textStr;
+    }
+}
+
+function decryptMessagePayload(storedText) {
+    if (!storedText || typeof storedText !== 'string') return '';
+    if (!storedText.startsWith(MESSAGE_ENCRYPTION_PREFIX)) {
+        // Return legacy plaintext directly
+        return storedText;
+    }
+    try {
+        const parts = storedText.substring(MESSAGE_ENCRYPTION_PREFIX.length).split(':');
+        if (parts.length !== 3) {
+            return storedText;
+        }
+        const [ivHex, tagHex, cipherHex] = parts;
+        const key = getMessageCryptoKey();
+        const iv = Buffer.from(ivHex, 'hex');
+        const tag = Buffer.from(tagHex, 'hex');
+        const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
+        decipher.setAuthTag(tag);
+        let decrypted = decipher.update(cipherHex, 'hex', 'utf8');
+        decrypted += decipher.final('utf8');
+        return decrypted;
+    } catch (err) {
+        console.error('[Crypto Error] Decryption failure (integrity tag mismatch):', err.message);
+        return '[Encrypted message - Decryption unavailable]';
+    }
+}
+
 function hashOtp(identifier, rawOtp) {
     const salt = (process.env.OTP_SALT || JWT_SECRET || 'xploitx_otp_secure_salt_2027').trim();
     return crypto.createHmac('sha256', salt).update(String(identifier).trim().toLowerCase() + ':' + String(rawOtp).trim()).digest('hex');
@@ -1695,8 +1749,23 @@ async function initDb() {
         message_text TEXT NOT NULL,
         category TEXT DEFAULT 'General',
         is_read INTEGER DEFAULT 0,
+        idempotency_key TEXT,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )`);
+
+    try { await db.run(`ALTER TABLE team_messages ADD COLUMN idempotency_key TEXT`); } catch (e) { }
+
+    await db.exec(`
+        PRAGMA journal_mode = WAL;
+        PRAGMA busy_timeout = 5000;
+        PRAGMA synchronous = NORMAL;
+        CREATE INDEX IF NOT EXISTS idx_team_messages_team_created ON team_messages(team_id, created_at DESC, id DESC);
+        CREATE INDEX IF NOT EXISTS idx_team_messages_unread ON team_messages(team_id, sender_type, is_read);
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_team_messages_idempotency ON team_messages(idempotency_key) WHERE idempotency_key IS NOT NULL;
+        CREATE INDEX IF NOT EXISTS idx_announcements_audience ON announcements(target_audience, is_urgent DESC, created_at DESC, id DESC);
+        CREATE INDEX IF NOT EXISTS idx_announcement_reads_lookup ON announcement_reads(team_id, announcement_id);
+        CREATE INDEX IF NOT EXISTS idx_team_notifications_lookup ON team_notifications(team_id, is_read, created_at DESC);
+    `);
     try { await db.run(`CREATE INDEX IF NOT EXISTS idx_team_messages_team ON team_messages(team_id)`); } catch (e) {}
 
     await db.run(`CREATE TABLE IF NOT EXISTS announcements (
@@ -5502,13 +5571,34 @@ app.get('/api/portal/messages', verifyTeamAuth, async (req, res) => {
     try {
         if (!db) return res.status(503).json({ error: 'Database service unavailable' });
         const teamId = req.teamUser.team_id;
+        const sinceId = req.query.since_id || req.query.after_id;
+        const beforeId = req.query.before_id;
+        const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 50, 1), 200);
 
-        const messages = await db.all(`
+        let query = `
             SELECT id, team_id, sender_type, sender_name, sender_role, message_text, category, is_read, created_at
             FROM team_messages
             WHERE UPPER(team_id) = UPPER(?)
-            ORDER BY created_at ASC, id ASC
-        `, [teamId]);
+        `;
+        const params = [teamId];
+
+        if (sinceId && !isNaN(parseInt(sinceId, 10))) {
+            query += ` AND id > ? ORDER BY created_at ASC, id ASC`;
+            params.push(parseInt(sinceId, 10));
+        } else if (beforeId && !isNaN(parseInt(beforeId, 10))) {
+            query += ` AND id < ? ORDER BY created_at DESC, id DESC LIMIT ?`;
+            params.push(parseInt(beforeId, 10), limit);
+        } else {
+            query += ` ORDER BY created_at ASC, id ASC LIMIT ?`;
+            params.push(limit);
+        }
+
+        const rawMessages = await db.all(query, params);
+
+        const messages = rawMessages.map(m => ({
+            ...m,
+            message_text: decryptMessagePayload(m.message_text)
+        }));
 
         const unreadCountRow = await db.get(`
             SELECT COUNT(*) as count 
@@ -5520,7 +5610,12 @@ app.get('/api/portal/messages', verifyTeamAuth, async (req, res) => {
             success: true,
             teamId,
             unreadCount: (unreadCountRow && unreadCountRow.count) || 0,
-            messages
+            messages,
+            pagination: {
+                count: messages.length,
+                newestId: messages.length > 0 ? messages[messages.length - 1].id : null,
+                oldestId: messages.length > 0 ? messages[0].id : null
+            }
         });
     } catch (e) {
         console.error('Portal Get Messages Error:', e);
@@ -5533,25 +5628,53 @@ app.post('/api/portal/messages', verifyTeamAuth, portalRequestLimiter, async (re
     try {
         if (!db) return res.status(503).json({ error: 'Database service unavailable' });
         const teamId = req.teamUser.team_id;
-        const { messageText } = req.body;
+        const messageRaw = req.body.messageText || req.body.message || req.body.text;
+        const idempotencyKey = (req.body.idempotencyKey || req.body.clientMessageId || req.headers['x-idempotency-key'] || '').trim();
 
-        if (!messageText || typeof messageText !== 'string' || !messageText.trim()) {
+        if (!messageRaw || typeof messageRaw !== 'string' || !messageRaw.trim()) {
             return res.status(400).json({ error: 'Message content cannot be empty.' });
         }
 
-        const sanitized = sanitizeCleanText(messageText, 1000);
+        const sanitized = sanitizeCleanText(messageRaw, 2000);
         if (sanitized.length < 2) {
             return res.status(400).json({ error: 'Message must contain at least 2 characters.' });
+        }
+
+        // Idempotency check: if client retries with identical idempotencyKey, return existing message record
+        if (idempotencyKey) {
+            const existing = await db.get(`
+                SELECT id, team_id, sender_type, sender_name, sender_role, message_text, category, is_read, created_at, idempotency_key
+                FROM team_messages
+                WHERE idempotency_key = ? AND UPPER(team_id) = UPPER(?)
+            `, [idempotencyKey, teamId]);
+            if (existing) {
+                return res.json({
+                    success: true,
+                    idempotent: true,
+                    message: {
+                        id: existing.id,
+                        team_id: existing.team_id,
+                        sender_type: existing.sender_type,
+                        sender_name: existing.sender_name,
+                        sender_role: existing.sender_role,
+                        message_text: decryptMessagePayload(existing.message_text),
+                        category: existing.category,
+                        is_read: existing.is_read,
+                        created_at: existing.created_at
+                    }
+                });
+            }
         }
 
         const senderRole = req.teamUser.role || 'MEMBER';
         const senderName = req.teamUser.name || 'Team Member';
         const senderEmail = req.teamUser.email || '';
+        const encryptedText = encryptMessagePayload(sanitized);
 
         const result = await db.run(`
-            INSERT INTO team_messages (team_id, sender_type, sender_name, sender_email, sender_role, message_text, category, is_read)
-            VALUES (?, 'PARTICIPANT', ?, ?, ?, ?, 'General', 0)
-        `, [teamId, senderName, senderEmail, senderRole, sanitized]);
+            INSERT INTO team_messages (team_id, sender_type, sender_name, sender_email, sender_role, message_text, category, is_read, idempotency_key)
+            VALUES (?, 'PARTICIPANT', ?, ?, ?, ?, 'General', 0, ?)
+        `, [teamId, senderName, senderEmail, senderRole, encryptedText, idempotencyKey || null]);
 
         await logActivity(
             'TEAM MESSAGE SENT',
@@ -5560,16 +5683,22 @@ app.post('/api/portal/messages', verifyTeamAuth, portalRequestLimiter, async (re
 
         return res.json({
             success: true,
-            messageId: result.lastID,
-            message: 'Your message has been delivered to the XPLOITX organizing committee.'
+            message: {
+                id: result.lastID,
+                teamId,
+                sender_type: 'PARTICIPANT',
+                sender_name: senderName,
+                sender_role: senderRole,
+                message_text: sanitized,
+                created_at: new Date().toISOString()
+            }
         });
     } catch (e) {
         console.error('Portal Send Message Error:', e);
-        return res.status(500).json({ error: 'Failed to send message.' });
+        return res.status(500).json({ error: 'Failed to send team message.' });
     }
 });
 
-// 3. Participant: Mark organizer messages as read
 app.post('/api/portal/messages/mark-read', verifyTeamAuth, async (req, res) => {
     try {
         if (!db) return res.status(503).json({ error: 'Database service unavailable' });
@@ -5617,7 +5746,9 @@ app.get('/api/portal/announcements', verifyTeamAuth, async (req, res) => {
             params.push(categoryFilter);
         }
 
-        query += ` ORDER BY a.is_urgent DESC, a.created_at DESC`;
+        const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 50, 1), 100);
+        query += ` ORDER BY a.is_urgent DESC, a.created_at DESC, a.id DESC LIMIT ?`;
+        params.push(limit);
 
         const announcements = await db.all(query, params);
 
@@ -5701,86 +5832,148 @@ app.get('/api/admin/communications/messages/:teamId', verifyAdmin, async (req, r
             return res.status(404).json({ error: 'Team not found.' });
         }
 
-        const messages = await db.all(`
+        const sinceId = req.query.since_id || req.query.after_id;
+        const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 100, 1), 300);
+
+        let query = `
             SELECT id, team_id, sender_type, sender_name, sender_email, sender_role, message_text, category, is_read, created_at
             FROM team_messages
             WHERE UPPER(team_id) = UPPER(?)
-            ORDER BY created_at ASC, id ASC
-        `, [teamId]);
+        `;
+        const params = [teamId];
 
-        // Auto mark participant messages as read by admin
+        if (sinceId && !isNaN(parseInt(sinceId, 10))) {
+            query += ` AND id > ? ORDER BY created_at ASC, id ASC`;
+            params.push(parseInt(sinceId, 10));
+        } else {
+            query += ` ORDER BY created_at ASC, id ASC LIMIT ?`;
+            params.push(limit);
+        }
+
+        const rawMessages = await db.all(query, params);
+
+        const messages = rawMessages.map(m => ({
+            ...m,
+            message_text: decryptMessagePayload(m.message_text)
+        }));
+
+        // Auto-mark incoming participant messages as read by admin
         await db.run(`
-            UPDATE team_messages 
-            SET is_read = 1 
+            UPDATE team_messages
+            SET is_read = 1
             WHERE UPPER(team_id) = UPPER(?) AND sender_type = 'PARTICIPANT' AND is_read = 0
         `, [teamId]);
 
-        return res.json({ success: true, team, messages });
+        return res.json({
+            success: true,
+            team,
+            messages
+        });
     } catch (e) {
-        console.error('Admin Comm Messages Error:', e);
-        return res.status(500).json({ error: 'Failed to retrieve team conversation.' });
+        console.error('Admin Comm Team Messages Error:', e);
+        return res.status(500).json({ error: 'Failed to retrieve team messages.' });
     }
 });
 
-// 8. Admin: Send message to a specific team
 app.post('/api/admin/communications/message', verifyAdmin, async (req, res) => {
     try {
         if (!db) return res.status(503).json({ error: 'Database service unavailable' });
-        const { teamId, messageText, category } = req.body;
+        const { teamId, category } = req.body;
+        const messageRaw = req.body.messageText || req.body.message || req.body.text;
+        const idempotencyKey = (req.body.idempotencyKey || req.body.clientMessageId || req.headers['x-idempotency-key'] || '').trim();
 
         const cleanTeamId = (teamId || '').trim().toUpperCase();
         if (!cleanTeamId) {
             return res.status(400).json({ error: 'Target Team ID is required.' });
         }
 
-        if (!messageText || typeof messageText !== 'string' || !messageText.trim()) {
+        if (!messageRaw || typeof messageRaw !== 'string' || !messageRaw.trim()) {
             return res.status(400).json({ error: 'Message content cannot be empty.' });
         }
 
         const team = await db.get(`SELECT id, team_id, name FROM teams WHERE UPPER(team_id) = ?`, [cleanTeamId]);
         if (!team) {
-            return res.status(404).json({ error: `Team with ID "${cleanTeamId}" does not exist.` });
+            return res.status(404).json({ error: 'Target team was not found in the official registry.' });
         }
 
-        const validCategories = ['General', 'Registration', 'Schedule', 'Technical Support', 'Challenge Release', 'Urgent'];
+        const sanitized = sanitizeCleanText(messageRaw, 3000);
+        const validCategories = ['General', 'Registration', 'Payment Query', 'Technical Issue', 'Challenge Help', 'Urgent'];
         const cleanCategory = validCategories.includes(category) ? category : 'General';
-        const sanitized = sanitizeCleanText(messageText, 2000);
+        const organizerName = req.user.fullName || req.user.username || 'XPLOITX Organizer';
 
-        const organizerName = req.user.username || 'XPLOITX Organizer';
+        if (idempotencyKey) {
+            const existing = await db.get(`
+                SELECT id, team_id, sender_type, sender_name, sender_role, message_text, category, is_read, created_at, idempotency_key
+                FROM team_messages
+                WHERE idempotency_key = ? AND UPPER(team_id) = ?
+            `, [idempotencyKey, cleanTeamId]);
+            if (existing) {
+                return res.json({
+                    success: true,
+                    idempotent: true,
+                    message: {
+                        id: existing.id,
+                        teamId: cleanTeamId,
+                        messageText: decryptMessagePayload(existing.message_text),
+                        category: existing.category,
+                        sender: existing.sender_name,
+                        created_at: existing.created_at
+                    }
+                });
+            }
+        }
 
-        const result = await db.run(`
-            INSERT INTO team_messages (team_id, sender_type, sender_name, sender_email, sender_role, message_text, category, is_read)
-            VALUES (?, 'ORGANIZER', ?, ?, 'ORGANIZER', ?, ?, 0)
-        `, [cleanTeamId, organizerName, 'support@xploitx.com', sanitized, cleanCategory]);
+        const encryptedText = encryptMessagePayload(sanitized);
 
-        // Also create a team notification
-        await db.run(`
-            INSERT INTO team_notifications (team_id, title, message, type)
-            VALUES (?, ?, ?, ?)
-        `, [
-            cleanTeamId,
-            cleanCategory === 'Urgent' ? 'URGENT: Organizer Message' : 'Direct Organizer Message',
-            sanitized.substring(0, 150) + (sanitized.length > 150 ? '...' : ''),
-            cleanCategory === 'Urgent' ? 'ALERT' : 'INFO'
-        ]);
+        // Atomic transaction: Insert message and create notification together
+        await db.run('BEGIN IMMEDIATE TRANSACTION');
+        let messageId = null;
+        try {
+            const result = await db.run(`
+                INSERT INTO team_messages (team_id, sender_type, sender_name, sender_email, sender_role, message_text, category, is_read, idempotency_key)
+                VALUES (?, 'ORGANIZER', ?, ?, 'ORGANIZER', ?, ?, 0, ?)
+            `, [cleanTeamId, organizerName, 'support@xploitx.com', encryptedText, cleanCategory, idempotencyKey || null]);
+
+            messageId = result.lastID;
+
+            await db.run(`
+                INSERT INTO team_notifications (team_id, title, message, type)
+                VALUES (?, ?, ?, ?)
+            `, [
+                cleanTeamId,
+                cleanCategory === 'Urgent' ? 'URGENT: Organizer Message' : 'Direct Organizer Message',
+                sanitized.substring(0, 150) + (sanitized.length > 150 ? '...' : ''),
+                cleanCategory === 'Urgent' ? 'ALERT' : 'MESSAGE'
+            ]);
+
+            await db.run('COMMIT');
+        } catch (txErr) {
+            await db.run('ROLLBACK');
+            throw txErr;
+        }
 
         await logActivity(
-            'ORGANIZER DIRECT MESSAGE',
-            `Admin "${organizerName}" dispatched message #${result.lastID} to Team [${cleanTeamId}] (Category: ${cleanCategory})`
+            'ORGANIZER MESSAGE SENT',
+            `Operative "${organizerName}" dispatched message #${messageId} (${cleanCategory}) to Team [${cleanTeamId}]`
         );
 
         return res.json({
             success: true,
-            messageId: result.lastID,
-            message: `Direct message successfully sent to Team [${cleanTeamId}].`
+            message: {
+                id: messageId,
+                teamId: cleanTeamId,
+                messageText: sanitized,
+                category: cleanCategory,
+                sender: organizerName,
+                created_at: new Date().toISOString()
+            }
         });
     } catch (e) {
         console.error('Admin Send Message Error:', e);
-        return res.status(500).json({ error: 'Failed to send message to team.' });
+        return res.status(500).json({ error: 'Failed to dispatch organizer message.' });
     }
 });
 
-// 9. Admin: List all broadcast announcements with read statistics
 app.get('/api/admin/communications/announcements', verifyAdmin, async (req, res) => {
     try {
         if (!db) return res.status(503).json({ error: 'Database service unavailable' });

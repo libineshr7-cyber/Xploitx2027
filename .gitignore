@@ -24,3 +24,7 @@ admin_activity.log
 **/admin_activity.log
 tunnel.log
 **/tunnel.log
+*.db-wal
+*.db-shm
+**/*.db-wal
+**/*.db-shm
