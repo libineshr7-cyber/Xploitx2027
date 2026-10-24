@@ -1768,7 +1768,9 @@ async function initDb() {
     `);
     try { await db.run(`CREATE INDEX IF NOT EXISTS idx_team_messages_team ON team_messages(team_id)`); } catch (e) {}
 
-    await db.run(`CREATE TABLE IF NOT EXISTS announcements (
+        try { await db.run(`ALTER TABLE announcements ADD COLUMN idempotency_key TEXT`); } catch (e) { }
+    try { await db.run(`CREATE UNIQUE INDEX IF NOT EXISTS idx_announcements_idempotency ON announcements(idempotency_key) WHERE idempotency_key IS NOT NULL`); } catch (e) { }
+await db.run(`CREATE TABLE IF NOT EXISTS announcements (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
         content TEXT NOT NULL,
@@ -5723,6 +5725,7 @@ app.get('/api/portal/announcements', verifyTeamAuth, async (req, res) => {
         if (!db) return res.status(503).json({ error: 'Database service unavailable' });
         const teamId = req.teamUser.team_id;
         const categoryFilter = (req.query.category || 'ALL').trim();
+        const sinceId = parseInt(req.query.since_id || req.query.after_id, 10);
 
         // Get team's participation type
         const team = await db.get(`SELECT participation_type, event FROM teams WHERE UPPER(team_id) = UPPER(?)`, [teamId]);
@@ -5740,6 +5743,11 @@ app.get('/api/portal/announcements', verifyTeamAuth, async (req, res) => {
             )
         `;
         const params = [teamId, partType, teamId];
+
+        if (sinceId && !isNaN(sinceId) && sinceId > 0) {
+            query += ` AND a.id > ?`;
+            params.push(sinceId);
+        }
 
         if (categoryFilter !== 'ALL') {
             query += ` AND UPPER(a.category) = UPPER(?)`;
@@ -5978,18 +5986,132 @@ app.get('/api/admin/communications/announcements', verifyAdmin, async (req, res)
     try {
         if (!db) return res.status(503).json({ error: 'Database service unavailable' });
 
+        const search = (req.query.search || '').trim();
+        const rawAudience = (req.query.audience || 'ALL').trim().toUpperCase();
+        const category = (req.query.category || 'ALL').trim();
+        const days = req.query.days || req.query.date_filter;
+        const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
+        const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 20, 1), 100);
+        const offset = (page - 1) * limit;
+
+        // Audience mapping
+        let filterAudience = rawAudience;
+        if (filterAudience === 'NATIONAL') filterAudience = 'OFFLINE';
+        else if (filterAudience === 'INTERNATIONAL') filterAudience = 'ONLINE';
+        else if (filterAudience === 'BOTH') filterAudience = 'ALL';
+
+        let whereClauses = [];
+        let params = [];
+
+        if (search) {
+            whereClauses.push('(a.title LIKE ? OR a.content LIKE ? OR a.author_name LIKE ?)');
+            params.push(`%${search}%`, `%${search}%`, `%${search}%`);
+        }
+
+        if (filterAudience !== 'ALL' && filterAudience !== 'ANY' && filterAudience !== '') {
+            whereClauses.push('UPPER(a.target_audience) = ?');
+            params.push(filterAudience);
+        }
+
+        if (category !== 'ALL' && category !== '') {
+            whereClauses.push('a.category = ?');
+            params.push(category);
+        }
+
+        if (days === 'today') {
+            whereClauses.push("DATE(a.created_at) = DATE('now')");
+        } else if (days === '7d') {
+            whereClauses.push("a.created_at >= datetime('now', '-7 days')");
+        } else if (days === '30d') {
+            whereClauses.push("a.created_at >= datetime('now', '-30 days')");
+        }
+
+        const whereSql = whereClauses.length > 0 ? ('WHERE ' + whereClauses.join(' AND ')) : '';
+
+        // Count filtered records
+        const countRow = await db.get(`SELECT COUNT(*) as count FROM announcements a ${whereSql}`, params);
+        const totalFiltered = countRow ? countRow.count : 0;
+
+        // Fetch paginated announcements
+        const queryParams = [...params, limit, offset];
         const announcements = await db.all(`
             SELECT a.id, a.title, a.content, a.category, a.target_audience, a.author_name, a.is_urgent, a.created_at,
                    (SELECT COUNT(*) FROM announcement_reads ar WHERE ar.announcement_id = a.id) as read_count,
                    (SELECT COUNT(*) FROM teams) as total_teams_count
             FROM announcements a
-            ORDER BY a.created_at DESC
+            ${whereSql}
+            ORDER BY a.created_at DESC, a.id DESC
+            LIMIT ? OFFSET ?
+        `, queryParams);
+
+        // Fetch aggregate telemetry statistics
+        const statsRow = await db.get(`
+            SELECT 
+                COUNT(*) as total,
+                SUM(CASE WHEN UPPER(target_audience) = 'ALL' THEN 1 ELSE 0 END) as both_count,
+                SUM(CASE WHEN UPPER(target_audience) = 'OFFLINE' THEN 1 ELSE 0 END) as national_count,
+                SUM(CASE WHEN UPPER(target_audience) = 'ONLINE' THEN 1 ELSE 0 END) as international_count,
+                SUM(CASE WHEN is_urgent = 1 THEN 1 ELSE 0 END) as urgent_count,
+                MAX(created_at) as latest_created_at
+            FROM announcements
         `);
 
-        return res.json({ success: true, announcements });
+        const stats = {
+            total: statsRow ? (statsRow.total || 0) : 0,
+            both: statsRow ? (statsRow.both_count || 0) : 0,
+            national: statsRow ? (statsRow.national_count || 0) : 0,
+            international: statsRow ? (statsRow.international_count || 0) : 0,
+            urgent: statsRow ? (statsRow.urgent_count || 0) : 0,
+            latest: statsRow ? statsRow.latest_created_at : null
+        };
+
+        return res.json({
+            success: true,
+            announcements,
+            pagination: {
+                total: totalFiltered,
+                page,
+                limit,
+                totalPages: Math.ceil(totalFiltered / limit) || 1
+            },
+            stats
+        });
     } catch (e) {
         console.error('Admin Comm Announcements Error:', e);
         return res.status(500).json({ error: 'Failed to retrieve announcements.' });
+    }
+});
+
+// Admin: Get single announcement details & read recipients
+app.get('/api/admin/communications/announcement/:id', verifyAdmin, async (req, res) => {
+    try {
+        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        const annId = parseInt(req.params.id, 10);
+        if (!annId || isNaN(annId)) return res.status(400).json({ error: 'Invalid announcement ID.' });
+
+        const announcement = await db.get(`
+            SELECT a.id, a.title, a.content, a.category, a.target_audience, a.author_name, a.is_urgent, a.created_at,
+                   (SELECT COUNT(*) FROM announcement_reads ar WHERE ar.announcement_id = a.id) as read_count,
+                   (SELECT COUNT(*) FROM teams) as total_teams_count
+            FROM announcements a
+            WHERE a.id = ?
+        `, [annId]);
+
+        if (!announcement) return res.status(404).json({ error: 'Announcement not found.' });
+
+        const reads = await db.all(`
+            SELECT ar.team_id, ar.read_at, t.name as team_name, t.participation_type
+            FROM announcement_reads ar
+            LEFT JOIN teams t ON UPPER(t.team_id) = UPPER(ar.team_id)
+            WHERE ar.announcement_id = ?
+            ORDER BY ar.read_at DESC
+            LIMIT 50
+        `, [annId]);
+
+        return res.json({ success: true, announcement, reads });
+    } catch (e) {
+        console.error('Admin Announcement Detail Error:', e);
+        return res.status(500).json({ error: 'Failed to retrieve announcement details.' });
     }
 });
 
@@ -6028,11 +6150,39 @@ app.post('/api/admin/communications/announcement', verifyAdmin, async (req, res)
 
         const urgentFlag = (isUrgent === true || isUrgent === 1 || isUrgent === '1' || cleanCategory === 'Urgent') ? 1 : 0;
         const authorName = req.user.username || 'XPLOITX Operations';
+        const idempotencyKey = (req.body.idempotencyKey || req.headers['x-idempotency-key'] || '').trim();
+
+        // Server-side Idempotency Check: if key provided and already processed, return existing
+        if (idempotencyKey) {
+            const existing = await db.get("SELECT id, title, target_audience FROM announcements WHERE idempotency_key = ?", [idempotencyKey]);
+            if (existing) {
+                return res.json({
+                    success: true,
+                    announcementId: existing.id,
+                    idempotent: true,
+                    message: `Announcement already broadcasted (idempotency token matched).`
+                });
+            }
+        }
+
+        // Duplicate suppression: if identical title, content, audience sent within 10s by same author, reuse
+        const recentDup = await db.get(
+            "SELECT id FROM announcements WHERE title = ? AND content = ? AND target_audience = ? AND author_name = ? AND created_at >= datetime('now', '-10 seconds')",
+            [cleanTitle, cleanContent, cleanAudience, authorName]
+        );
+        if (recentDup) {
+            return res.json({
+                success: true,
+                announcementId: recentDup.id,
+                idempotent: true,
+                message: `Announcement received (rapid duplicate suppressed).`
+            });
+        }
 
         const result = await db.run(`
-            INSERT INTO announcements (title, content, category, target_audience, author_name, is_urgent)
-            VALUES (?, ?, ?, ?, ?, ?)
-        `, [cleanTitle, cleanContent, cleanCategory, cleanAudience, authorName, urgentFlag]);
+            INSERT INTO announcements (title, content, category, target_audience, author_name, is_urgent, idempotency_key)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        `, [cleanTitle, cleanContent, cleanCategory, cleanAudience, authorName, urgentFlag, idempotencyKey || null]);
 
         const annId = result.lastID;
 

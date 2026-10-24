@@ -458,7 +458,7 @@
           <button onclick="switchAdminTab('announcements')" id="nav-tab-announcements" type="button" class="sb-nav-item">
             <span class="flex items-center gap-2.5">
               <i class="fas fa-bullhorn text-sm w-4 text-center"></i>
-              <span>Announcements</span>
+              <span>Messages &amp; Announcements</span>
             </span>
             <span id="sb-badge-announcements" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-mono font-bold border border-emerald-200">0</span>
           </button>
@@ -467,7 +467,7 @@
           <button onclick="switchAdminTab('messages')" id="nav-tab-messages" type="button" class="sb-nav-item">
             <span class="flex items-center gap-2.5">
               <i class="fas fa-comments text-sm w-4 text-center"></i>
-              <span>Message History</span>
+              <span>Direct Team Chat</span>
             </span>
             <span id="sb-badge-messages" class="hidden px-2 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-mono font-bold">0</span>
           </button>
@@ -787,28 +787,161 @@
         <!-- ==================== TAB 3: ANNOUNCEMENTS ==================== -->
         <section id="view-announcements" class="hidden space-y-6">
           
-          <!-- Broadcast Composer Card -->
-          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-5">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div class="space-y-0.5">
+          <!-- Section Masthead & Actions -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
-                  <i class="fas fa-bullhorn text-[#00D979]"></i> Broadcast Command
+                  <i class="fas fa-bullhorn text-[#00D979]"></i>
+                  <span>Broadcast Operations</span>
                 </span>
-                <h3 class="text-lg font-display font-extrabold text-slate-900 tracking-tight">
-                  Publish Official Announcement
-                </h3>
+                <span class="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  <span>Persistent Storage (AES-256-GCM)</span>
+                </span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-display font-extrabold text-slate-950 tracking-tight">
+                Messages &amp; Announcements Command Center
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 font-medium">
+                Publish targeted event bulletins, manage National and International audience scopes, and audit real-time team reads.
+              </p>
+            </div>
+            <div class="flex items-center gap-2.5 self-start sm:self-center">
+              <button 
+                onclick="loadAdminAnnouncements(true)" 
+                type="button" 
+                id="btn-refresh-announcements"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition cursor-pointer"
+              >
+                <i class="fas fa-sync-alt text-slate-400 text-xs" id="icon-ann-refresh"></i>
+                <span>Refresh Data</span>
+              </button>
+              <button 
+                onclick="document.getElementById('admin-ann-composer-card').scrollIntoView({ behavior: 'smooth' }); document.getElementById('admin-ann-title').focus();" 
+                type="button" 
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition shadow-xs cursor-pointer"
+              >
+                <i class="fas fa-plus text-[#00D979] text-xs"></i>
+                <span>Compose New</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ==================== MESSAGING DASHBOARD: TELEMETRY KPI METRICS ==================== -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <!-- 1. Total Announcements -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 flex flex-col justify-between space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                  <i class="fas fa-layer-group text-slate-600"></i>
+                  <span>Total Broadcasts</span>
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-100 text-slate-700">All Time</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span id="kpi-ann-total" class="text-2xl sm:text-3xl font-mono font-extrabold text-slate-900">0</span>
+                <span class="text-xs text-slate-500 font-medium" id="kpi-ann-latest-time">No broadcasts</span>
+              </div>
+              <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+                <span>Database persistence: Active</span>
+                <i class="fas fa-database text-slate-300"></i>
               </div>
             </div>
 
-            <form onsubmit="handleAdminPublishAnnouncement(event)" class="space-y-5">
+            <!-- 2. Both Divisions -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 flex flex-col justify-between space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                  <i class="fas fa-globe text-blue-600"></i>
+                  <span>Both Divisions (All)</span>
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200">Broadcast</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span id="kpi-ann-both" class="text-2xl sm:text-3xl font-mono font-extrabold text-blue-700">0</span>
+                <span class="text-xs text-slate-500 font-medium">National + Int'l</span>
+              </div>
+              <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+                <span>Targets all registered squads</span>
+                <i class="fas fa-users text-blue-400"></i>
+              </div>
+            </div>
+
+            <!-- 3. National Division -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 flex flex-col justify-between space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                  <i class="fas fa-location-dot text-emerald-600"></i>
+                  <span>National (Offline)</span>
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">On-Site</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span id="kpi-ann-national" class="text-2xl sm:text-3xl font-mono font-extrabold text-emerald-700">0</span>
+                <span class="text-xs text-slate-500 font-medium">Chennai Venue</span>
+              </div>
+              <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+                <span>PEC Campus operatives only</span>
+                <i class="fas fa-building-columns text-emerald-400"></i>
+              </div>
+            </div>
+
+            <!-- 4. International Division -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 flex flex-col justify-between space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                  <i class="fas fa-laptop-code text-purple-600"></i>
+                  <span>International (Online)</span>
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-purple-50 text-purple-700 border border-purple-200">Remote</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span id="kpi-ann-international" class="text-2xl sm:text-3xl font-mono font-extrabold text-purple-700">0</span>
+                <span class="text-xs text-slate-500 font-medium">Global Teams</span>
+              </div>
+              <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+                <span>Remote virtual portal feed</span>
+                <i class="fas fa-network-wired text-purple-400"></i>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ==================== COMPOSE AND PUBLISH ANNOUNCEMENT CARD ==================== -->
+          <div id="admin-ann-composer-card" class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-5">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div class="space-y-0.5">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
+                  <i class="fas fa-paper-plane text-[#00D979]"></i>
+                  <span>Announcement Composer</span>
+                </span>
+                <h3 class="text-lg font-display font-extrabold text-slate-900 tracking-tight">
+                  Compose &amp; Publish Official Broadcast
+                </h3>
+              </div>
+              <div class="text-right">
+                <span class="text-[11px] text-slate-500 font-mono">Sender: <strong class="text-slate-900" id="ann-composer-author-badge">Administrator</strong></span>
+              </div>
+            </div>
+
+            <form id="admin-broadcast-form" onsubmit="handleOpenAnnouncementPreview(event)" class="space-y-5">
               
-              <!-- Announcement Title -->
+              <!-- Title & Character Count -->
               <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Announcement Title</label>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                    Announcement Title <span class="text-rose-500">*</span>
+                  </label>
+                  <span id="ann-title-char-counter" class="text-[11px] font-mono text-slate-400">0 / 120</span>
+                </div>
                 <input 
                   type="text" 
                   id="admin-ann-title" 
-                  placeholder="e.g. Phase 01 First Drop Live / Rule Clarification" 
+                  maxlength="120"
+                  placeholder="e.g. Phase 01 First Drop Live / Important Rule Clarification" 
+                  oninput="updateCharCount('admin-ann-title', 'ann-title-char-counter', 120)"
                   class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-[#00D979] focus:ring-2 focus:ring-[#00D979]/20 transition"
                   required
                 />
@@ -892,59 +1025,212 @@
                 </div>
               </div>
 
-              <!-- Message Body -->
+              <!-- Message Body & Character Counter -->
               <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Announcement Content</label>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                    Announcement Content <span class="text-rose-500">*</span>
+                  </label>
+                  <span id="ann-content-char-counter" class="text-[11px] font-mono text-slate-400">0 / 3000</span>
+                </div>
                 <textarea 
                   id="admin-ann-content" 
-                  rows="4" 
+                  rows="5" 
+                  maxlength="3000"
                   placeholder="Compose official broadcast message. Avoid unnecessary jargon; keep instructions clear and actionable." 
+                  oninput="updateCharCount('admin-ann-content', 'ann-content-char-counter', 3000)"
                   class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-[#00D979] focus:ring-2 focus:ring-[#00D979]/20 transition"
                   required
                 ></textarea>
               </div>
 
-              <!-- Submit -->
-              <div class="flex items-center justify-end gap-3 pt-2">
-                <button 
-                  type="submit" 
-                  id="admin-ann-pub-btn"
-                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#00D979] hover:bg-[#00c84d] text-slate-950 font-extrabold text-sm transition shadow-sm cursor-pointer"
-                >
-                  <i class="fas fa-paper-plane text-xs"></i>
-                  <span>Publish &amp; Broadcast Announcement</span>
-                </button>
+              <!-- Action Buttons -->
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                <span class="text-[11px] text-slate-500">
+                  <i class="fas fa-shield-halved text-emerald-600 mr-1"></i>
+                  Server-side authorization and double-submission protection enforced.
+                </span>
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                  <button 
+                    type="button" 
+                    onclick="handleOpenAnnouncementPreview(event)"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-sm transition cursor-pointer"
+                  >
+                    <i class="fas fa-eye text-xs text-slate-500"></i>
+                    <span>Preview Before Publishing</span>
+                  </button>
+                  <button 
+                    type="submit" 
+                    id="admin-ann-pub-btn"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#00D979] hover:bg-[#00c84d] text-slate-950 font-extrabold text-sm transition shadow-sm cursor-pointer"
+                  >
+                    <i class="fas fa-paper-plane text-xs"></i>
+                    <span>Publish &amp; Broadcast</span>
+                  </button>
+                </div>
               </div>
 
             </form>
           </div>
 
-          <!-- Announcement History Card -->
+          <!-- ==================== ANNOUNCEMENT HISTORY, SEARCH & DETAILS ==================== -->
           <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            
+            <!-- History Card Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
               <div class="space-y-0.5">
-                <h3 class="font-display font-extrabold text-slate-900 text-base">
-                  Published Broadcast History
+                <h3 class="font-display font-extrabold text-slate-900 text-base flex items-center gap-2">
+                  <span>Published Broadcast History</span>
+                  <span id="admin-ann-filtered-count-badge" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-mono font-bold text-xs">0 Total</span>
                 </h3>
                 <p class="text-xs text-slate-500">
-                  Inspect previously sent broadcasts, target audiences, and verified team read ratios.
+                  Search, filter, inspect recipient delivery reach, and view complete announcement bodies.
                 </p>
               </div>
-              <span id="admin-ann-total-count" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-mono font-bold text-xs">
-                0 Total
-              </span>
-            </div>
-
-            <!-- List of announcements -->
-            <div id="admin-announcements-list" class="space-y-3">
-              <div class="py-12 text-center text-slate-400 text-xs">
-                <i class="fas fa-spinner fa-spin text-emerald-600 text-base mb-2 block"></i>
-                Loading past announcements...
+              <div class="flex items-center gap-2">
+                <button 
+                  onclick="resetAnnouncementsFilters()" 
+                  type="button" 
+                  class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-semibold transition cursor-pointer"
+                  title="Reset all filters"
+                >
+                  <i class="fas fa-rotate-left mr-1"></i> Reset
+                </button>
               </div>
             </div>
+
+            <!-- Search and Filter Bar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 pt-1">
+              
+              <!-- Search Input (5 cols) -->
+              <div class="lg:col-span-5 relative">
+                <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input 
+                  type="text" 
+                  id="admin-ann-search" 
+                  placeholder="Search by title, content, or author..." 
+                  oninput="handleAnnouncementsSearchDebounced()"
+                  class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 bg-white focus:outline-none focus:border-[#00D979] focus:ring-1 focus:ring-[#00D979]/30 transition"
+                />
+              </div>
+
+              <!-- Audience Filter (3 cols) -->
+              <div class="lg:col-span-3">
+                <select 
+                  id="admin-ann-filter-aud" 
+                  onchange="loadAdminAnnouncements(true)"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 bg-white focus:outline-none focus:border-[#00D979] transition"
+                >
+                  <option value="ALL">All Audiences</option>
+                  <option value="BOTH">Both Divisions (National + Int'l)</option>
+                  <option value="NATIONAL">National Only (Offline)</option>
+                  <option value="INTERNATIONAL">International Only (Online)</option>
+                </select>
+              </div>
+
+              <!-- Category Filter (2 cols) -->
+              <div class="lg:col-span-2">
+                <select 
+                  id="admin-ann-filter-cat" 
+                  onchange="loadAdminAnnouncements(true)"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 bg-white focus:outline-none focus:border-[#00D979] transition"
+                >
+                  <option value="ALL">All Categories</option>
+                  <option value="General">General</option>
+                  <option value="Schedule">Schedule</option>
+                  <option value="Challenge Release">Challenge Release</option>
+                  <option value="Rule Clarification">Rule Clarification</option>
+                  <option value="Technical Maintenance">Technical Maintenance</option>
+                  <option value="Urgent">Urgent</option>
+                </select>
+              </div>
+
+              <!-- Date Filter (2 cols) -->
+              <div class="lg:col-span-2">
+                <select 
+                  id="admin-ann-filter-date" 
+                  onchange="loadAdminAnnouncements(true)"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 bg-white focus:outline-none focus:border-[#00D979] transition"
+                >
+                  <option value="">All Dates</option>
+                  <option value="today">Today Only</option>
+                  <option value="7d">Last 7 Days</option>
+                  <option value="30d">Last 30 Days</option>
+                </select>
+              </div>
+
+            </div>
+
+            <!-- Announcements Table (Desktop/Tablet) -->
+            <div class="hidden md:block overflow-x-auto border border-slate-200/90 rounded-xl">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600 font-semibold uppercase tracking-wider text-[10px] border-b border-slate-200">
+                  <tr>
+                    <th class="py-3 px-4">Title &amp; Snippet</th>
+                    <th class="py-3 px-3">Audience Scope</th>
+                    <th class="py-3 px-3">Category</th>
+                    <th class="py-3 px-3">Published By</th>
+                    <th class="py-3 px-3">Published At</th>
+                    <th class="py-3 px-3">Read Ratio</th>
+                    <th class="py-3 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-announcements-table-body" class="divide-y divide-slate-100 bg-white">
+                  <tr>
+                    <td colspan="7" class="py-12 text-center text-slate-400">
+                      <i class="fas fa-circle-notch fa-spin text-emerald-600 text-base mb-2 block"></i>
+                      Loading broadcast announcements...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Announcements Mobile Cards (Phone screens) -->
+            <div id="admin-announcements-mobile-cards" class="md:hidden space-y-3">
+              <div class="py-12 text-center text-slate-400 text-xs">
+                <i class="fas fa-circle-notch fa-spin text-emerald-600 text-base mb-2 block"></i>
+                Loading broadcast announcements...
+              </div>
+            </div>
+
+            <!-- Pagination & Page Controls -->
+            <div id="admin-ann-pagination-bar" class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-100 text-xs text-slate-600">
+              <div class="flex items-center gap-2">
+                <span>Show</span>
+                <select id="admin-ann-limit-select" onchange="changeAnnouncementPageSize(this.value)" class="px-2 py-1 rounded-lg border border-slate-300 text-xs bg-white">
+                  <option value="10">10</option>
+                  <option value="20" selected>20</option>
+                  <option value="50">50</option>
+                </select>
+                <span id="admin-ann-pagination-summary">Showing 0 of 0 announcements</span>
+              </div>
+              <div class="flex items-center gap-1.5" id="admin-ann-pagination-buttons">
+                <button 
+                  id="btn-ann-page-prev" 
+                  onclick="changeAnnouncementPage(-1)" 
+                  type="button" 
+                  class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs disabled:opacity-40 disabled:cursor-not-allowed transition"
+                  disabled
+                >
+                  <i class="fas fa-chevron-left mr-1"></i> Previous
+                </button>
+                <span id="admin-ann-page-indicator" class="px-3 py-1 text-xs font-mono font-bold text-slate-800">Page 1 of 1</span>
+                <button 
+                  id="btn-ann-page-next" 
+                  onclick="changeAnnouncementPage(1)" 
+                  type="button" 
+                  class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs disabled:opacity-40 disabled:cursor-not-allowed transition"
+                  disabled
+                >
+                  Next <i class="fas fa-chevron-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+
           </div>
 
-        </section>
+        </section></section>
 
         <!-- ==================== TAB 4: MESSAGE HISTORY ==================== -->
         <section id="view-messages" class="hidden space-y-4">
@@ -2121,78 +2407,345 @@
       window.print();
     }
 
-    // Announcements Logic
-    async function loadAdminAnnouncements() {
-      if (!inMemoryAdminToken) return;
-      try {
-        const res = await fetch(`${API_BASE_URL}/api/admin/communications/announcements`, {
-          headers: { 'Authorization': 'Bearer ' + inMemoryAdminToken }
-        });
-        if (res.ok) {
-          const data = await res.json();
-          window.adminCommsAnnouncements = data.announcements || [];
-          renderAnnouncementsList();
-          renderDashboardOverview();
+    // ==================== MESSAGES & ANNOUNCEMENTS ADVANCED LOGIC ====================
+    window.adminAnnState = {
+      page: 1,
+      limit: 20,
+      total: 0,
+      totalPages: 1,
+      search: '',
+      audience: 'ALL',
+      category: 'ALL',
+      dateFilter: '',
+      pendingPublish: null,
+      searchDebounceTimer: null
+    };
+
+    function updateCharCount(inputId, counterId, maxLen) {
+      const el = document.getElementById(inputId);
+      const counter = document.getElementById(counterId);
+      if (el && counter) {
+        const len = el.value.length;
+        counter.textContent = `${len} / ${maxLen}`;
+        if (len >= maxLen) {
+          counter.classList.add('text-rose-500', 'font-bold');
+        } else {
+          counter.classList.remove('text-rose-500', 'font-bold');
         }
-      } catch (e) {
-        console.warn('Error loading announcements:', e);
       }
     }
 
-    function renderAnnouncementsList() {
-      const container = document.getElementById('admin-announcements-list');
-      const countLabel = document.getElementById('admin-ann-total-count');
-      const sbBadge = document.getElementById('sb-badge-announcements');
-      const statDashCount = document.getElementById('stat-dash-ann-count');
+    function handleAnnouncementsSearchDebounced() {
+      clearTimeout(window.adminAnnState.searchDebounceTimer);
+      window.adminAnnState.searchDebounceTimer = setTimeout(() => {
+        const input = document.getElementById('admin-ann-search');
+        window.adminAnnState.search = input ? input.value.trim() : '';
+        window.adminAnnState.page = 1;
+        loadAdminAnnouncements(true);
+      }, 250);
+    }
 
-      const total = window.adminCommsAnnouncements ? window.adminCommsAnnouncements.length : 0;
-      if (countLabel) countLabel.textContent = `${total} Total`;
-      if (sbBadge) sbBadge.textContent = total;
-      if (statDashCount) statDashCount.textContent = total;
+    function resetAnnouncementsFilters() {
+      const searchInp = document.getElementById('admin-ann-search');
+      const audSel = document.getElementById('admin-ann-filter-aud');
+      const catSel = document.getElementById('admin-ann-filter-cat');
+      const dateSel = document.getElementById('admin-ann-filter-date');
+      if (searchInp) searchInp.value = '';
+      if (audSel) audSel.value = 'ALL';
+      if (catSel) catSel.value = 'ALL';
+      if (dateSel) dateSel.value = '';
+      window.adminAnnState.search = '';
+      window.adminAnnState.audience = 'ALL';
+      window.adminAnnState.category = 'ALL';
+      window.adminAnnState.dateFilter = '';
+      window.adminAnnState.page = 1;
+      loadAdminAnnouncements(true);
+    }
 
-      if (!container) return;
-      if (!window.adminCommsAnnouncements || window.adminCommsAnnouncements.length === 0) {
-        container.innerHTML = '<div class="py-12 text-center text-slate-400 text-xs">No broadcast announcements published yet.</div>';
+    function changeAnnouncementPage(delta) {
+      const newPage = window.adminAnnState.page + delta;
+      if (newPage >= 1 && newPage <= window.adminAnnState.totalPages) {
+        window.adminAnnState.page = newPage;
+        loadAdminAnnouncements(true);
+      }
+    }
+
+    function changeAnnouncementPageSize(size) {
+      window.adminAnnState.limit = parseInt(size, 10) || 20;
+      window.adminAnnState.page = 1;
+      loadAdminAnnouncements(true);
+    }
+
+    async function loadAdminAnnouncements(silent = false) {
+      if (!inMemoryAdminToken) return;
+
+      const refreshIcon = document.getElementById('icon-ann-refresh');
+      if (refreshIcon) refreshIcon.classList.add('fa-spin');
+
+      const tbody = document.getElementById('admin-announcements-table-body');
+      const mobContainer = document.getElementById('admin-announcements-mobile-cards');
+      if (!silent) {
+        if (tbody) tbody.innerHTML = '<tr><td colspan="7" class="py-12 text-center text-slate-400"><i class="fas fa-circle-notch fa-spin text-emerald-600 text-base mb-2 block"></i>Loading broadcast announcements...</td></tr>';
+        if (mobContainer) mobContainer.innerHTML = '<div class="py-12 text-center text-slate-400 text-xs"><i class="fas fa-circle-notch fa-spin text-emerald-600 text-base mb-2 block"></i>Loading broadcast announcements...</div>';
+      }
+
+      // Read current filters
+      const searchInp = document.getElementById('admin-ann-search');
+      const audSel = document.getElementById('admin-ann-filter-aud');
+      const catSel = document.getElementById('admin-ann-filter-cat');
+      const dateSel = document.getElementById('admin-ann-filter-date');
+
+      const search = searchInp ? searchInp.value.trim() : window.adminAnnState.search;
+      const audience = audSel ? audSel.value : window.adminAnnState.audience;
+      const category = catSel ? catSel.value : window.adminAnnState.category;
+      const days = dateSel ? dateSel.value : window.adminAnnState.dateFilter;
+      const page = window.adminAnnState.page;
+      const limit = window.adminAnnState.limit;
+
+      const params = new URLSearchParams({
+        page: String(page),
+        limit: String(limit)
+      });
+      if (search) params.set('search', search);
+      if (audience && audience !== 'ALL') params.set('audience', audience);
+      if (category && category !== 'ALL') params.set('category', category);
+      if (days) params.set('days', days);
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/admin/communications/announcements?${params.toString()}`, {
+          headers: { 'Authorization': 'Bearer ' + inMemoryAdminToken }
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          window.adminCommsAnnouncements = data.announcements || [];
+          
+          if (data.pagination) {
+            window.adminAnnState.total = data.pagination.total;
+            window.adminAnnState.page = data.pagination.page;
+            window.adminAnnState.totalPages = data.pagination.totalPages;
+          } else {
+            window.adminAnnState.total = window.adminCommsAnnouncements.length;
+            window.adminAnnState.totalPages = 1;
+          }
+
+          // Update KPI Metrics Cards
+          if (data.stats) {
+            const kpiTotal = document.getElementById('kpi-ann-total');
+            const kpiBoth = document.getElementById('kpi-ann-both');
+            const kpiNat = document.getElementById('kpi-ann-national');
+            const kpiInt = document.getElementById('kpi-ann-international');
+            const kpiTime = document.getElementById('kpi-ann-latest-time');
+            const sbBadge = document.getElementById('sb-badge-announcements');
+
+            if (kpiTotal) kpiTotal.textContent = data.stats.total;
+            if (kpiBoth) kpiBoth.textContent = data.stats.both;
+            if (kpiNat) kpiNat.textContent = data.stats.national;
+            if (kpiInt) kpiInt.textContent = data.stats.international;
+            if (sbBadge) sbBadge.textContent = data.stats.total;
+            if (kpiTime) {
+              kpiTime.textContent = data.stats.latest ? `Latest: ${data.stats.latest.split(' ')[0]}` : 'No broadcasts';
+            }
+          }
+
+          // Author display in composer
+          const authorBadge = document.getElementById('ann-composer-author-badge');
+          if (authorBadge) authorBadge.textContent = inMemoryAdminUser || 'Administrator';
+
+          renderAnnouncementsTableAndCards();
+        } else {
+          showAnnouncementErrorState('Failed to load announcements from server.');
+        }
+      } catch (err) {
+        console.warn('Error loading announcements:', err);
+        showAnnouncementErrorState('Network connection error fetching announcements.');
+      } finally {
+        if (refreshIcon) refreshIcon.classList.remove('fa-spin');
+      }
+    }
+
+    function showAnnouncementErrorState(msg) {
+      const tbody = document.getElementById('admin-announcements-table-body');
+      const mobContainer = document.getElementById('admin-announcements-mobile-cards');
+      const errHtml = `
+        <div class="py-12 text-center space-y-2">
+          <i class="fas fa-triangle-exclamation text-rose-500 text-lg block"></i>
+          <p class="text-xs text-slate-700 font-semibold">${escapeHtml(msg)}</p>
+          <button onclick="loadAdminAnnouncements(true)" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition">
+            <i class="fas fa-sync-alt mr-1"></i> Retry
+          </button>
+        </div>
+      `;
+      if (tbody) tbody.innerHTML = `<tr><td colspan="7">${errHtml}</td></tr>`;
+      if (mobContainer) mobContainer.innerHTML = errHtml;
+    }
+
+    function renderAnnouncementsTableAndCards() {
+      const tbody = document.getElementById('admin-announcements-table-body');
+      const mobContainer = document.getElementById('admin-announcements-mobile-cards');
+      const filteredBadge = document.getElementById('admin-ann-filtered-count-badge');
+      const paginationSummary = document.getElementById('admin-ann-pagination-summary');
+      const pageIndicator = document.getElementById('admin-ann-page-indicator');
+      const prevBtn = document.getElementById('btn-ann-page-prev');
+      const nextBtn = document.getElementById('btn-ann-page-next');
+
+      const total = window.adminAnnState.total;
+      const page = window.adminAnnState.page;
+      const limit = window.adminAnnState.limit;
+      const totalPages = window.adminAnnState.totalPages;
+      const items = window.adminCommsAnnouncements || [];
+
+      if (filteredBadge) filteredBadge.textContent = `${total} Total`;
+      
+      const startItem = total > 0 ? (page - 1) * limit + 1 : 0;
+      const endItem = Math.min(page * limit, total);
+      if (paginationSummary) paginationSummary.textContent = `Showing ${startItem}–${endItem} of ${total} announcements`;
+      if (pageIndicator) pageIndicator.textContent = `Page ${page} of ${totalPages || 1}`;
+
+      if (prevBtn) prevBtn.disabled = page <= 1;
+      if (nextBtn) nextBtn.disabled = page >= totalPages;
+
+      if (items.length === 0) {
+        const emptyHtml = `
+          <div class="py-12 text-center space-y-2">
+            <i class="fas fa-inbox text-slate-300 text-2xl block mb-1"></i>
+            <p class="text-xs font-semibold text-slate-700">No announcements found matching current filters.</p>
+            <p class="text-[11px] text-slate-400">Try clearing the search query or resetting filters.</p>
+          </div>
+        `;
+        if (tbody) tbody.innerHTML = `<tr><td colspan="7">${emptyHtml}</td></tr>`;
+        if (mobContainer) mobContainer.innerHTML = emptyHtml;
         return;
       }
 
-      let html = '';
-      window.adminCommsAnnouncements.forEach(a => {
+      // Render Desktop Rows
+      let tableHtml = '';
+      let cardsHtml = '';
+
+      items.forEach(a => {
         const isUrgent = a.is_urgent === 1 || a.category === 'Urgent';
-        const audText = a.target_audience === 'OFFLINE' ? 'National (Offline Division)' : (a.target_audience === 'ONLINE' ? 'International (Online Division)' : 'All Divisions (National + International)');
-        html += `
-          <div class="p-4 rounded-xl border ${isUrgent ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-slate-50/50'} space-y-2">
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2">
-                ${isUrgent ? '<span class="px-2 py-0.5 rounded bg-rose-600 text-white font-mono font-bold text-[10px]">URGENT</span>' : ''}
-                <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(a.title)}</h4>
+        
+        let audBadgeClass = 'bg-blue-50 text-blue-800 border-blue-200';
+        let audLabel = 'Both Divisions (All)';
+        let audIcon = 'fa-globe text-blue-600';
+        if (a.target_audience === 'OFFLINE') {
+          audBadgeClass = 'bg-emerald-50 text-emerald-800 border-emerald-200';
+          audLabel = 'National (Offline)';
+          audIcon = 'fa-location-dot text-emerald-600';
+        } else if (a.target_audience === 'ONLINE') {
+          audBadgeClass = 'bg-purple-50 text-purple-800 border-purple-200';
+          audLabel = 'International (Online)';
+          audIcon = 'fa-laptop-code text-purple-600';
+        }
+
+        const readRatio = `${a.read_count || 0} / ${a.total_teams_count || 0}`;
+        const snippet = (a.content || '').substring(0, 90) + ((a.content || '').length > 90 ? '...' : '');
+
+        // Desktop row
+        tableHtml += `
+          <tr class="hover:bg-slate-50/70 transition">
+            <td class="py-3 px-4 max-w-xs">
+              <div class="flex items-start gap-2">
+                ${isUrgent ? '<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white font-mono font-bold text-[9px] flex-shrink-0 mt-0.5">URGENT</span>' : ''}
+                <div class="min-w-0">
+                  <div class="font-extrabold text-slate-900 truncate" title="${escapeHtml(a.title)}">${escapeHtml(a.title)}</div>
+                  <div class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(snippet)}</div>
+                </div>
               </div>
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-mono font-bold text-slate-600 px-2 py-0.5 rounded-full bg-slate-200">${a.read_count || 0} / ${a.total_teams_count || 0} read</span>
-                <button onclick="deleteAdminAnnouncement(${a.id})" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-100 transition" title="Delete Announcement"><i class="fas fa-trash text-xs"></i></button>
+            </td>
+            <td class="py-3 px-3">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${audBadgeClass}">
+                <i class="fas ${audIcon} text-[10px]"></i>
+                <span>${audLabel}</span>
+              </span>
+            </td>
+            <td class="py-3 px-3">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px] font-medium">${escapeHtml(a.category)}</span>
+            </td>
+            <td class="py-3 px-3 text-slate-700 font-medium">
+              <i class="far fa-user text-slate-400 mr-1"></i>${escapeHtml(a.author_name || 'Admin')}
+            </td>
+            <td class="py-3 px-3 text-slate-500 font-mono text-[11px]">
+              ${a.created_at || ''}
+            </td>
+            <td class="py-3 px-3">
+              <span class="inline-flex items-center gap-1 font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-800">
+                <i class="fas fa-check-double text-[10px] text-emerald-600"></i> ${readRatio}
+              </span>
+            </td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <button 
+                  onclick="openAnnouncementDetail(${a.id})" 
+                  type="button" 
+                  class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition cursor-pointer"
+                  title="View full broadcast body and team read status"
+                >
+                  <i class="fas fa-expand text-[10px] mr-1 text-slate-400"></i> Details
+                </button>
+                <button 
+                  onclick="deleteAdminAnnouncement(${a.id})" 
+                  type="button" 
+                  class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 transition cursor-pointer" 
+                  title="Delete Announcement"
+                >
+                  <i class="fas fa-trash text-xs"></i>
+                </button>
               </div>
+            </td>
+          </tr>
+        `;
+
+        // Mobile card
+        cardsHtml += `
+          <div class="p-4 rounded-xl border ${isUrgent ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-white'} space-y-2.5 shadow-xs">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${isUrgent ? '<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white font-mono font-bold text-[9px]">URGENT</span>' : ''}
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${audBadgeClass}">
+                    <i class="fas ${audIcon} text-[9px]"></i>
+                    <span>${audLabel}</span>
+                  </span>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-mono">${escapeHtml(a.category)}</span>
+                </div>
+                <h4 class="font-extrabold text-slate-900 text-sm">${escapeHtml(a.title)}</h4>
+              </div>
+              <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 flex-shrink-0">
+                ${readRatio}
+              </span>
             </div>
-            <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(a.content)}</p>
-            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-200/60">
-              <span>Audience: <strong>${audText}</strong> • Category: ${escapeHtml(a.category)}</span>
+            <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(snippet)}</p>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
               <span>By ${escapeHtml(a.author_name || 'Admin')} • ${a.created_at || ''}</span>
+              <div class="flex items-center gap-2">
+                <button onclick="openAnnouncementDetail(${a.id})" class="text-xs font-bold text-[#00D979] hover:underline">
+                  Details
+                </button>
+                <button onclick="deleteAdminAnnouncement(${a.id})" class="text-rose-600 hover:text-rose-800">
+                  <i class="fas fa-trash text-xs"></i>
+                </button>
+              </div>
             </div>
           </div>
         `;
       });
-      container.innerHTML = html;
+
+      if (tbody) tbody.innerHTML = tableHtml;
+      if (mobContainer) mobContainer.innerHTML = cardsHtml;
     }
 
-    async function handleAdminPublishAnnouncement(e) {
-      e.preventDefault();
+    // Modal: Preview before Publishing
+    function handleOpenAnnouncementPreview(e) {
+      if (e && e.preventDefault) e.preventDefault();
+
       const titleInput = document.getElementById('admin-ann-title');
       const catSelect = document.getElementById('admin-ann-category');
       const audSelect = document.getElementById('admin-ann-audience');
       const contentInput = document.getElementById('admin-ann-content');
       const urgentBox = document.getElementById('admin-ann-urgent');
-      const pubBtn = document.getElementById('admin-ann-pub-btn');
 
-      if (!titleInput || !contentInput || !inMemoryAdminToken) return;
+      if (!titleInput || !contentInput) return;
 
       const title = titleInput.value.trim();
       const content = contentInput.value.trim();
@@ -2200,47 +2753,214 @@
       const targetAudience = audSelect ? audSelect.value : 'BOTH';
       const isUrgent = urgentBox ? urgentBox.checked : false;
 
-      if (title.length < 3 || content.length < 5) {
-        showCustomAlert('Please provide a complete title and announcement text.');
+      if (title.length < 3) {
+        showCustomAlert('Announcement title must be at least 3 characters long.');
+        titleInput.focus();
+        return;
+      }
+      if (content.length < 5) {
+        showCustomAlert('Announcement content must be at least 5 characters long.');
+        contentInput.focus();
         return;
       }
 
-      const audLabels = {
-        'BOTH': 'All National and International Participants',
-        'NATIONAL': 'Eligible National (Offline) Participants Only',
-        'INTERNATIONAL': 'Eligible International (Online) Participants Only'
+      window.adminAnnState.pendingPublish = {
+        title,
+        content,
+        category,
+        targetAudience,
+        isUrgent
       };
-      const desc = audLabels[targetAudience] || targetAudience;
 
-      if (!confirm(`⚠️ CONFIRM BROADCAST:\n\nYou are about to broadcast this announcement to:\n${desc}\n\nTitle: "${title}"\n\nDo you want to proceed?`)) {
-        return;
+      // Populate preview modal
+      const modalAudBadge = document.getElementById('prev-modal-audience-badge');
+      const modalCatBadge = document.getElementById('prev-modal-category-badge');
+      const modalUrgentBanner = document.getElementById('prev-modal-urgent-banner');
+      const modalTitle = document.getElementById('prev-modal-title');
+      const modalContent = document.getElementById('prev-modal-content');
+      const modalAuthor = document.getElementById('prev-modal-author');
+      const modalReach = document.getElementById('prev-modal-reach');
+
+      if (modalAudBadge) {
+        if (targetAudience === 'NATIONAL') {
+          modalAudBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
+          modalAudBadge.textContent = 'NATIONAL (OFFLINE)';
+        } else if (targetAudience === 'INTERNATIONAL') {
+          modalAudBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-50 text-purple-800 border border-purple-200';
+          modalAudBadge.textContent = 'INTERNATIONAL (ONLINE)';
+        } else {
+          modalAudBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200';
+          modalAudBadge.textContent = 'BOTH DIVISIONS (ALL)';
+        }
       }
 
-      pubBtn.disabled = true;
+      if (modalCatBadge) modalCatBadge.textContent = category.toUpperCase();
+      if (modalUrgentBanner) {
+        if (isUrgent) modalUrgentBanner.classList.remove('hidden');
+        else modalUrgentBanner.classList.add('hidden');
+      }
+      if (modalTitle) modalTitle.textContent = title;
+      if (modalContent) modalContent.textContent = content;
+      if (modalAuthor) modalAuthor.textContent = inMemoryAdminUser || 'Administrator';
+      if (modalReach) {
+        const reachText = targetAudience === 'NATIONAL' ? 'On-site National teams attending in Chennai' : (targetAudience === 'INTERNATIONAL' ? 'Remote International teams competing online' : 'All registered squads across both divisions');
+        modalReach.textContent = `Target: ${reachText}`;
+      }
+
+      const modal = document.getElementById('modal-announcement-preview');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeAnnouncementPreviewModal() {
+      const modal = document.getElementById('modal-announcement-preview');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // Modal: Execute Publish with Idempotency Key
+    async function handleExecutePublishAnnouncement() {
+      const payload = window.adminAnnState.pendingPublish;
+      if (!payload || !inMemoryAdminToken) return;
+
+      const confirmBtn = document.getElementById('btn-confirm-broadcast-publish');
+      const label = document.getElementById('label-confirm-publish');
+      if (confirmBtn) confirmBtn.disabled = true;
+      if (label) label.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-1"></i> Broadcasting...';
+
+      // Generate UUIDv4 idempotency key
+      const idempotencyKey = 'ann_' + Date.now() + '_' + Math.random().toString(36).substring(2, 10);
+
       try {
         const res = await fetch(`${API_BASE_URL}/api/admin/communications/announcement`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + inMemoryAdminToken
+            'Authorization': 'Bearer ' + inMemoryAdminToken,
+            'X-Idempotency-Key': idempotencyKey
           },
-          body: JSON.stringify({ title, content, category, targetAudience, isUrgent })
+          body: JSON.stringify({
+            ...payload,
+            idempotencyKey
+          })
         });
+
         const data = await res.json();
-        if (data.success) {
-          titleInput.value = '';
-          contentInput.value = '';
+        if (res.ok && data.success) {
+          closeAnnouncementPreviewModal();
+          
+          // Clear form fields
+          const titleInput = document.getElementById('admin-ann-title');
+          const contentInput = document.getElementById('admin-ann-content');
+          const urgentBox = document.getElementById('admin-ann-urgent');
+          if (titleInput) titleInput.value = '';
+          if (contentInput) contentInput.value = '';
           if (urgentBox) urgentBox.checked = false;
-          showCustomAlert(data.message || 'Announcement broadcast successfully.');
-          await loadAdminAnnouncements();
+          updateCharCount('admin-ann-title', 'ann-title-char-counter', 120);
+          updateCharCount('admin-ann-content', 'ann-content-char-counter', 3000);
+
+          showCustomAlert(data.message || 'Announcement broadcast published successfully!');
+          window.adminAnnState.pendingPublish = null;
+          await loadAdminAnnouncements(true);
         } else {
-          showCustomAlert(data.error || 'Failed to publish announcement.');
+          showCustomAlert(data.error || 'Failed to publish announcement broadcast.');
         }
       } catch (err) {
-        showCustomAlert('Network error broadcasting announcement.');
+        showCustomAlert('Network failure broadcasting announcement.');
       } finally {
-        pubBtn.disabled = false;
+        if (confirmBtn) confirmBtn.disabled = false;
+        if (label) label.textContent = 'Confirm & Broadcast Now';
       }
+    }
+
+    // Modal: Open Announcement Full Details & Read Audit
+    async function openAnnouncementDetail(annId) {
+      if (!inMemoryAdminToken || !annId) return;
+
+      const modal = document.getElementById('modal-announcement-detail');
+      if (modal) modal.classList.remove('hidden');
+
+      const heading = document.getElementById('detail-modal-heading');
+      const subheading = document.getElementById('detail-modal-subheading');
+      const audBadge = document.getElementById('detail-modal-aud-badge');
+      const catBadge = document.getElementById('detail-modal-cat-badge');
+      const urgentBadge = document.getElementById('detail-modal-urgent-badge');
+      const timestamp = document.getElementById('detail-modal-timestamp');
+      const title = document.getElementById('detail-modal-title');
+      const content = document.getElementById('detail-modal-content');
+      const ratio = document.getElementById('detail-modal-read-ratio');
+      const readsContainer = document.getElementById('detail-modal-reads-container');
+
+      if (heading) heading.textContent = 'Loading broadcast details...';
+      if (content) content.textContent = 'Retrieving data from server...';
+      if (readsContainer) readsContainer.innerHTML = '<div class="py-4 text-center text-slate-400 text-xs">Querying read telemetry...</div>';
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/admin/communications/announcement/${annId}`, {
+          headers: { 'Authorization': 'Bearer ' + inMemoryAdminToken }
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          const a = data.announcement;
+          const reads = data.reads || [];
+
+          if (heading) heading.textContent = a.title;
+          if (subheading) subheading.textContent = `Broadcast #${a.id} • Authored by ${a.author_name || 'Admin'}`;
+          if (title) title.textContent = a.title;
+          if (content) content.textContent = a.content;
+          if (timestamp) timestamp.textContent = `Published: ${a.created_at || 'Recently'}`;
+
+          if (audBadge) {
+            if (a.target_audience === 'OFFLINE') {
+              audBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
+              audBadge.textContent = 'NATIONAL (OFFLINE)';
+            } else if (a.target_audience === 'ONLINE') {
+              audBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-50 text-purple-800 border border-purple-200';
+              audBadge.textContent = 'INTERNATIONAL (ONLINE)';
+            } else {
+              audBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200';
+              audBadge.textContent = 'BOTH DIVISIONS (ALL)';
+            }
+          }
+
+          if (catBadge) catBadge.textContent = a.category;
+          if (urgentBadge) {
+            if (a.is_urgent === 1 || a.category === 'Urgent') urgentBadge.classList.remove('hidden');
+            else urgentBadge.classList.add('hidden');
+          }
+
+          if (ratio) ratio.textContent = `${a.read_count || 0} of ${a.total_teams_count || 0} teams`;
+
+          if (readsContainer) {
+            if (reads.length === 0) {
+              readsContainer.innerHTML = '<div class="py-4 text-center text-slate-400 text-xs">No team has marked this announcement as read yet.</div>';
+            } else {
+              let rHtml = '';
+              reads.forEach(r => {
+                rHtml += `
+                  <div class="px-3 py-2 flex items-center justify-between">
+                    <div>
+                      <span class="font-mono font-bold text-slate-800 text-xs">${escapeHtml(r.team_id)}</span>
+                      <span class="ml-1 text-slate-600 text-xs">${escapeHtml(r.team_name || '')}</span>
+                      <span class="ml-1 px-1.5 py-0.2 rounded text-[10px] font-mono ${r.participation_type === 'offline' ? 'bg-emerald-50 text-emerald-700' : 'bg-purple-50 text-purple-700'}">${escapeHtml(r.participation_type || '')}</span>
+                    </div>
+                    <span class="text-[10.5px] font-mono text-slate-400">${r.read_at || ''}</span>
+                  </div>
+                `;
+              });
+              readsContainer.innerHTML = rHtml;
+            }
+          }
+        } else {
+          if (content) content.textContent = 'Failed to load announcement details.';
+        }
+      } catch (err) {
+        if (content) content.textContent = 'Error connecting to server for details.';
+      }
+    }
+
+    function closeAnnouncementDetailModal() {
+      const modal = document.getElementById('modal-announcement-detail');
+      if (modal) modal.classList.add('hidden');
     }
 
     async function deleteAdminAnnouncement(annId) {
@@ -2251,7 +2971,7 @@
           headers: { 'Authorization': 'Bearer ' + inMemoryAdminToken }
         });
         if (res.ok) {
-          loadAdminAnnouncements();
+          loadAdminAnnouncements(true);
           showCustomAlert('Announcement removed.');
         }
       } catch (e) {}
@@ -2810,6 +3530,132 @@
       return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
   </script>
+
+
+  <!-- ==================== MODAL: ANNOUNCEMENT PREVIEW & CONFIRMATION ==================== -->
+  <div id="modal-announcement-preview" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full border border-slate-200 shadow-2xl p-6 space-y-5 animate-in fade-in zoom-in-95 duration-150">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+            <i class="fas fa-eye text-sm"></i>
+          </span>
+          <div>
+            <h3 class="font-display font-extrabold text-slate-950 text-base">Broadcast Preview</h3>
+            <p class="text-[11px] text-slate-500">Confirm audience reach and formatting before publishing.</p>
+          </div>
+        </div>
+        <button onclick="closeAnnouncementPreviewModal()" type="button" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">
+          <i class="fas fa-times text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Preview Rendering Box -->
+      <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <span id="prev-modal-audience-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">BOTH DIVISIONS</span>
+          <span id="prev-modal-category-badge" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-slate-200 text-slate-800">GENERAL</span>
+        </div>
+        <div id="prev-modal-urgent-banner" class="hidden px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold flex items-center gap-1.5">
+          <i class="fas fa-exclamation-triangle"></i>
+          <span>URGENT PRIORITY BROADCAST</span>
+        </div>
+        <h4 id="prev-modal-title" class="font-extrabold text-slate-950 text-base tracking-tight">Announcement Title Preview</h4>
+        <div id="prev-modal-content" class="text-xs text-slate-800 whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto p-3 bg-white rounded-lg border border-slate-200">
+          Content preview goes here...
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-200">
+          <span>Author: <strong id="prev-modal-author">Administrator</strong></span>
+          <span id="prev-modal-reach">Estimated reach: All teams</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button 
+          onclick="closeAnnouncementPreviewModal()" 
+          type="button" 
+          class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold transition cursor-pointer"
+        >
+          Back to Edit
+        </button>
+        <button 
+          id="btn-confirm-broadcast-publish"
+          onclick="handleExecutePublishAnnouncement()" 
+          type="button" 
+          class="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#00D979] hover:bg-[#00c84d] text-slate-950 font-extrabold text-xs transition shadow-sm cursor-pointer"
+        >
+          <i class="fas fa-paper-plane text-xs"></i>
+          <span id="label-confirm-publish">Confirm &amp; Broadcast Now</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ANNOUNCEMENT FULL DETAILS & READ AUDIT ==================== -->
+  <div id="modal-announcement-detail" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full border border-slate-200 shadow-2xl p-6 space-y-5 animate-in fade-in zoom-in-95 duration-150">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-slate-900 text-[#00D979] flex items-center justify-center">
+            <i class="fas fa-file-lines text-sm"></i>
+          </span>
+          <div>
+            <h3 class="font-display font-extrabold text-slate-950 text-base" id="detail-modal-heading">Announcement Details</h3>
+            <p class="text-[11px] text-slate-500" id="detail-modal-subheading">ID: #0 • Published by Admin</p>
+          </div>
+        </div>
+        <button onclick="closeAnnouncementDetailModal()" type="button" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">
+          <i class="fas fa-times text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Detail Body Box -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-2">
+            <span id="detail-modal-aud-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">BOTH DIVISIONS</span>
+            <span id="detail-modal-cat-badge" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-slate-100 text-slate-800">General</span>
+            <span id="detail-modal-urgent-badge" class="hidden px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-rose-600 text-white">URGENT</span>
+          </div>
+          <span id="detail-modal-timestamp" class="text-xs font-mono text-slate-500">2026-10-24 12:00:00</span>
+        </div>
+
+        <h4 id="detail-modal-title" class="text-base font-extrabold text-slate-900 tracking-tight">Announcement Title</h4>
+
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 max-h-72 overflow-y-auto">
+          <p id="detail-modal-content" class="text-xs text-slate-800 leading-relaxed whitespace-pre-wrap font-sans">
+            Full announcement content text...
+          </p>
+        </div>
+
+        <!-- Read Receipts Breakdown Section -->
+        <div class="pt-3 border-t border-slate-100 space-y-2">
+          <div class="flex items-center justify-between">
+            <h5 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fas fa-check-double text-emerald-600"></i>
+              <span>Verified Team Read Receipts</span>
+            </h5>
+            <span id="detail-modal-read-ratio" class="text-xs font-mono font-bold text-slate-600">0 of 0 teams</span>
+          </div>
+          <div id="detail-modal-reads-container" class="max-h-40 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 bg-slate-50/30 text-xs">
+            <div class="py-4 text-center text-slate-400 text-[11px]">Loading read receipts...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
+        <button 
+          onclick="closeAnnouncementDetailModal()" 
+          type="button" 
+          class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer"
+        >
+          Close Detail View
+        </button>
+      </div>
+    </div>
+  </div>
 
 </body>
 </html>

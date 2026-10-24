@@ -717,12 +717,80 @@
           <!-- ==================== TAB 1: OVERVIEW ==================== -->
           <div id="tab-content-overview" class="space-y-4">
             
-            <!-- Page Heading & Participant Welcome -->
-            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5">
-              <h2 class="text-xl sm:text-2xl font-display font-extrabold text-slate-900 tracking-tight">Overview</h2>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                Welcome, <span id="overview-greeting-name" class="font-bold text-slate-900">Participant</span>! Here is your team's live status.
-              </p>
+            <!-- ==================== ROLE-AWARE PARTICIPANT IDENTITY STRIP ==================== -->
+            
+            <!-- 1. SQUAD MEMBER PERSONAL PROFILE CARD (Visible for MEMBER role) -->
+            <div id="overview-member-profile-card" class="hidden bg-white rounded-2xl border border-blue-200/80 shadow-xs p-4 sm:p-5 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base font-extrabold font-mono flex-shrink-0" id="ov-member-avatar">
+                    M
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h3 class="font-display font-extrabold text-slate-900 text-base" id="ov-member-name">Participant Name</h3>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200">SQUAD MEMBER</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-medium" id="ov-member-institution">Institution &amp; Department</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 self-start sm:self-center">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold" id="ov-member-contact">
+                    <i class="far fa-envelope text-slate-400"></i>
+                    <span id="ov-member-email">member@example.com</span>
+                  </span>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <i class="fas fa-info-circle text-blue-500 text-sm flex-shrink-0"></i>
+                  <span id="ov-member-leader-note">
+                    You are signed in as a registered squad member. Team administration, roster additions, and On-Duty requests are managed by your Team Leader.
+                  </span>
+                </div>
+                <button onclick="switchTab('messages')" type="button" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 whitespace-nowrap self-start sm:self-center cursor-pointer">
+                  <span>Contact Organizers</span>
+                  <i class="fas fa-arrow-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. TEAM LEADER COMMAND CONTROLS STRIP (Visible for LEADER role) -->
+            <div id="overview-leader-strip" class="bg-white rounded-2xl border border-emerald-200/80 shadow-xs p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#00D979] flex items-center justify-center text-base font-extrabold font-mono flex-shrink-0">
+                  <i class="fas fa-crown text-emerald-600 text-sm"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="font-display font-extrabold text-slate-900 text-base">
+                      Welcome, <span id="overview-greeting-name">Team Leader</span>!
+                    </h3>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">TEAM LEADER</span>
+                  </div>
+                  <p class="text-xs text-slate-500 font-medium">
+                    You have full team administrative authority for roster changes, On-Duty requests, and official communications.
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap self-start sm:self-center">
+                <button 
+                  onclick="switchTab('roster')" 
+                  type="button" 
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold transition cursor-pointer"
+                >
+                  <i class="fas fa-users text-slate-400"></i>
+                  <span>Manage Squad</span>
+                </button>
+                <button 
+                  onclick="switchTab('resources'); switchResourceView('od');" 
+                  type="button" 
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer"
+                >
+                  <i class="fas fa-file-signature text-[#00D979]"></i>
+                  <span>On-Duty Request</span>
+                </button>
+              </div>
             </div>
 
             <!-- Two-Column Grid: Team Members & Registration Status (Desktop 2-col, Mobile single-col) -->
@@ -814,6 +882,33 @@
                 <span>Go to Team Requests</span>
                 <i class="fas fa-arrow-right text-[10px]"></i>
               </button>
+            </div>
+
+            <!-- 4. Latest Official Announcements Preview Card on Overview Tab -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-4">
+              <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="space-y-0.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <h3 class="font-display font-extrabold text-base text-slate-900">Latest Event Broadcasts</h3>
+                    <span id="ov-unread-ann-badge" class="hidden px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono font-bold text-[10px]">New</span>
+                  </div>
+                  <p class="text-xs text-slate-500">
+                    Official bulletins targeted to your participation division.
+                  </p>
+                </div>
+                <button onclick="switchTab('announcements')" type="button" class="text-xs font-bold text-[#00D979] hover:text-emerald-700 inline-flex items-center gap-1 transition cursor-pointer">
+                  <span>View All Announcements</span>
+                  <i class="fas fa-arrow-right text-[10px]"></i>
+                </button>
+              </div>
+
+              <!-- Compact announcements list -->
+              <div id="overview-latest-announcements-list" class="space-y-2.5">
+                <div class="py-6 text-center text-slate-400 text-xs">
+                  <i class="fas fa-circle-notch fa-spin text-emerald-600 mr-2"></i> Loading recent broadcasts...
+                </div>
+              </div>
             </div>
 
           </div>
@@ -2837,6 +2932,73 @@
       renderUpdatesFeed();
     }
 
+    function renderOverviewAnnouncementsFeed() {
+      const container = document.getElementById('overview-latest-announcements-list');
+      const unreadBadge = document.getElementById('ov-unread-ann-badge');
+      if (!container) return;
+
+      const items = (state.announcements || []).slice(0, 2);
+      const unreadCount = (state.announcements || []).filter(a => a.is_read === 0).length;
+
+      if (unreadBadge) {
+        if (unreadCount > 0) {
+          unreadBadge.textContent = `${unreadCount} Unread`;
+          unreadBadge.classList.remove('hidden');
+        } else {
+          unreadBadge.classList.add('hidden');
+        }
+      }
+
+      if (items.length === 0) {
+        container.innerHTML = '<div class="py-6 text-center text-slate-400 text-xs">No announcements broadcast yet. Check back during competition phases.</div>';
+        return;
+      }
+
+      let html = '';
+      items.forEach(a => {
+        const isUrgent = a.is_urgent === 1 || a.category === 'Urgent';
+        const isUnread = a.is_read === 0;
+
+        let audBadgeClass = 'bg-blue-50 text-blue-700 border-blue-200';
+        let audText = 'Both Divisions';
+        if (a.target_audience === 'OFFLINE') {
+          audBadgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+          audText = 'National (Offline)';
+        } else if (a.target_audience === 'ONLINE') {
+          audBadgeClass = 'bg-purple-50 text-purple-700 border-purple-200';
+          audText = 'International (Online)';
+        }
+
+        const snippet = (a.content || '').substring(0, 110) + ((a.content || '').length > 110 ? '...' : '');
+
+        html += `
+          <div class="p-3.5 rounded-xl border ${isUnread ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200 bg-slate-50/50'} space-y-1.5 transition">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${isUrgent ? '<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white font-mono font-bold text-[9px]">URGENT</span>' : ''}
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${audBadgeClass}">
+                  ${audText}
+                </span>
+                <span class="text-[10px] font-mono text-slate-500">${escapeHtml(a.category)}</span>
+              </div>
+              <span class="text-[10.5px] font-mono text-slate-400">${formatTimestamp(a.created_at)}</span>
+            </div>
+            <h4 class="font-extrabold text-slate-900 text-xs sm:text-sm">${escapeHtml(a.title)}</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(snippet)}</p>
+            ${isUnread ? `
+              <div class="pt-1 flex justify-end">
+                <button onclick="markAnnouncementRead(${a.id})" class="text-[11px] font-bold text-emerald-700 hover:text-emerald-900 flex items-center gap-1 cursor-pointer">
+                  <i class="fas fa-check text-[10px]"></i> Mark as Read
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
     function renderAnnouncementsFeed() {
       const container = document.getElementById('announcements-stream-container');
       if (!container) return;
@@ -2978,19 +3140,49 @@
 
     // 3. Render Overview Tab
     function renderOverviewTab() {
-      const { team, members, changeRequests, currentUser } = state;
+      const { team, members, changeRequests, currentUser, announcements } = state;
       if (!team) return;
 
       const memberCount = members ? members.length : 0;
       const allowedCapacity = state.allowedCapacity || 4;
       const pendingCount = (changeRequests || []).filter(r => r.status === 'PENDING').length;
       const isVerified = team.payment_verified === 1;
+      const isLeader = currentUser && currentUser.role === 'LEADER';
 
-      // 1. Welcome text with participant's actual name
+      // 1. Role-Aware Profile Card vs Leader Command Strip
+      const memberCard = document.getElementById('overview-member-profile-card');
+      const leaderStrip = document.getElementById('overview-leader-strip');
       const greetName = document.getElementById('overview-greeting-name');
-      if (greetName && currentUser) {
-        greetName.textContent = currentUser.name || 'Participant';
+
+      if (isLeader) {
+        if (leaderStrip) leaderStrip.classList.remove('hidden');
+        if (memberCard) memberCard.classList.add('hidden');
+        if (greetName && currentUser) greetName.textContent = currentUser.name || 'Team Leader';
+      } else {
+        if (leaderStrip) leaderStrip.classList.add('hidden');
+        if (memberCard) {
+          memberCard.classList.remove('hidden');
+          const ovName = document.getElementById('ov-member-name');
+          const ovInst = document.getElementById('ov-member-institution');
+          const ovEmail = document.getElementById('ov-member-email');
+          const ovAvatar = document.getElementById('ov-member-avatar');
+          const ovNote = document.getElementById('ov-member-leader-note');
+
+          if (ovName && currentUser) ovName.textContent = currentUser.name || 'Squad Member';
+          if (ovInst && currentUser) ovInst.textContent = `${currentUser.college || 'Participant Institution'} • ${currentUser.department || 'Department'}`;
+          if (ovEmail && currentUser) ovEmail.textContent = currentUser.email || '';
+          if (ovAvatar && currentUser && currentUser.name) ovAvatar.textContent = currentUser.name.charAt(0).toUpperCase();
+
+          const leaderMember = (members || []).find(m => m.role === 'LEADER');
+          const leaderName = leaderMember ? leaderMember.name : 'Team Leader';
+          if (ovNote) {
+            ovNote.innerHTML = `You are signed in as a registered squad member of team <strong>${escapeHtml(team.name || team.team_id)}</strong>. Team management, member additions, and official On-Duty requests are managed by your Team Leader <strong>${escapeHtml(leaderName)}</strong>.`;
+          }
+        }
       }
+
+      // Render Top 2 Announcements into Overview Feed
+      renderOverviewAnnouncementsFeed();
 
       // 2. Team Members card
       const memBadge = document.getElementById('stat-members-badge');
