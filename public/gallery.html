@@ -2,318 +2,194 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Visual Archive — XPLOITX 2027</title>
-  <meta name="description" content="Cinematic photo archive of XPLOITX 2027 at Prathyusha Engineering College. Explore high-stakes moments from ceremonies, CTF hacking sprints, keynote speakers, and award presentations.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Gallery | XPLOITX 2027 - International Hybrid CTF</title>
+    <meta name="description"
+        content="Visual gallery and photo archive of XPLOITX cybersecurity hackathons, workshops, and competitions at Prathyusha Engineering College.">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            xGreen: '#00E676',
-            xGreenDark: '#00C853',
-            xDark: '#0A0E17',
-            xNavy: '#0F172A',
-            xCard: '#1E293B',
-            xNeon: '#00D979',
-            xCyan: '#38BDF8',
-            xBlue: '#3985FF'
-          },
-          fontFamily: {
-            mono: ['"Share Tech Mono"', 'monospace'],
-            sans: ['"Inter"', 'sans-serif'],
-            display: ['"Plus Jakarta Sans"', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- Google Fonts & Font Awesome Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800;900&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <!-- Main Website Stylesheet for Headers/Footers -->
-  <link rel="stylesheet" href="styles.css?v=3.2">
-
-  <style>
-    /* Strict Color Preservation: Scoped Theme */
-    .gallery-cyber-wrapper {
-      background-color: #030712;
-      color: #E2E8F0;
-      min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* Ambient Subtle Cyber Glow */
-    .gallery-hero-glow {
-      position: absolute;
-      width: 500px;
-      height: 500px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 217, 121, 0.08) 0%, rgba(56, 189, 248, 0.03) 50%, transparent 70%);
-      filter: blur(80px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Unified Filter Toolbar & Pills */
-    .gallery-filter-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 13px;
-      border-radius: 9999px;
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(15, 23, 42, 0.6);
-      color: #94A3B8;
-      backdrop-filter: blur(8px);
-      white-space: nowrap;
-      user-select: none;
-    }
-
-    .gallery-filter-pill:hover {
-      color: #FFFFFF;
-      border-color: rgba(0, 217, 121, 0.35);
-      background: rgba(15, 23, 42, 0.9);
-      transform: translateY(-1px);
-    }
-
-    .gallery-filter-pill.active {
-      background: #00D979;
-      color: #030712;
-      border-color: #00D979;
-      font-weight: 700;
-      box-shadow: 0 0 14px rgba(0, 217, 121, 0.3);
-    }
-
-    .gallery-filter-pill .pill-count {
-      display: inline-block;
-      padding: 1px 5px;
-      border-radius: 9999px;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 10px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #CBD5E1;
-      font-weight: 700;
-    }
-
-    .gallery-filter-pill.active .pill-count {
-      background: rgba(0, 0, 0, 0.2);
-      color: #030712;
-    }
-
-    /* Balanced & Consistent Card Grid */
-    .gallery-card {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #0B1120;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .gallery-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(0, 217, 121, 0.45);
-      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.7), 0 0 16px rgba(0, 217, 121, 0.12);
-    }
-
-    .gallery-card:focus-visible {
-      outline: 2px solid #00D979;
-      outline-offset: 3px;
-    }
-
-    .gallery-card-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .gallery-card:hover .gallery-card-img {
-      transform: scale(1.04);
-    }
-
-    .gallery-card-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, rgba(3, 7, 18, 0.4) 0%, transparent 40%, rgba(3, 7, 18, 0.2) 100%);
-      pointer-events: none;
-    }
-
-    /* Cinematic Lightbox Modal */
-    .cinematic-lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      background: rgba(3, 7, 18, 0.96);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 14px sm:padding: 20px;
-      opacity: 0;
-      transition: opacity 0.25s ease-out;
-    }
-
-    .cinematic-lightbox.active {
-      display: flex;
-      opacity: 1;
-    }
-
-    .lightbox-nav-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 44px;
-      height: 44px;
-      border-radius: 9999px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      backdrop-filter: blur(8px);
-      z-index: 20;
-    }
-
-    .lightbox-nav-arrow:hover {
-      background: #00D979;
-      color: #030712;
-      border-color: #00D979;
-      box-shadow: 0 0 18px rgba(0, 217, 121, 0.4);
-    }
-  </style>
+    <link rel="stylesheet" href="styles.css?v=3.6">
+    <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
+    <link rel="apple-touch-icon" href="Favicon.jpeg">
+  <script src="tailwind.min.js"></script>
 </head>
 
-<body class="bg-[#030712] text-slate-100 font-sans antialiased selection:bg-[#00D979] selection:text-slate-950">
-
-  <!-- ========================================================================= -->
-  <!-- OFFICIAL TOP IDENTITY BAR                                                -->
-  <!-- ========================================================================= -->
-  <header class="swiss-header" style="position: sticky; top: 0; z-index: 1000; background: #ffffff; border-bottom: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
-    <div class="swiss-top-bar" style="max-width: 1400px; margin: 0 auto; padding: 6px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f1f5f9;">
-      
-      <!-- Left: Prathyusha Engineering College Official Seal -->
-      <a href="index.html" class="swiss-brand" style="display: flex; align-items: center; gap: 10px; text-decoration: none;" aria-label="Prathyusha Engineering College Home">
-        <img 
-          src="PEC Logo.png" 
-          alt="Prathyusha Engineering College Seal" 
-          class="swiss-logo" 
-          style="height: 38px; width: auto; object-fit: contain; display: block;" 
-          height="38"
-        >
-        <div class="swiss-brand-text" style="display: flex; flex-direction: column;">
-          <span class="swiss-title" style="font-size: 13px; font-weight: 800; color: #0f172a; letter-spacing: -0.01em; line-height: 1.15;">PRATHYUSHA</span>
-          <span class="swiss-subtitle" style="font-size: 9.5px; font-weight: 600; color: #64748b; letter-spacing: 0.04em;">ENGINEERING COLLEGE</span>
-        </div>
-      </a>
-
-      <!-- Center: Partner Banner Strip -->
-      <div class="header-partner-strip hidden md:flex items-center justify-center">
-        <img 
-          src="Header(2nd).jpeg" 
-          alt="XPLOITX 2027 Official Academic and Industry Partners" 
-          class="partner-strip-img" 
-          style="height: 32px; width: auto; object-fit: contain; max-width: 440px;" 
-          height="32"
-        >
-      </div>
-
-      <!-- Right: XPLOITX 2027 Brand Emblem -->
-      <a href="index.html" class="swiss-brand flex items-center gap-2" aria-label="XPLOITX 2027 Homepage">
-        <img 
-          src="xploitx_logo.png" 
-          alt="XPLOITX 2027 Logo" 
-          style="height: 32px; width: auto; object-fit: contain; display: block;" 
-          height="32"
-        >
-        <span class="font-mono font-bold text-xs tracking-wider text-slate-800 hidden sm:inline">2027</span>
-      </a>
-
+<body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
+    <!-- SITE-WIDE 3D CYBER CORE AMBIENT BACKGROUND SYSTEM -->
+    <div class="cyber-core-ambient-layer" aria-hidden="true">
+        <div class="cyber-core-grid"></div>
+        <div class="cyber-core-glow-topright"></div>
+        <div class="cyber-core-glow-bottomleft"></div>
+        <svg class="cyber-core-circuits-svg" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+            <defs>
+                <linearGradient id="cyberTraceGradBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#3985FF" stop-opacity="0.3" />
+                    <stop offset="50%" stop-color="#3985FF" stop-opacity="0.1" />
+                    <stop offset="100%" stop-color="#00D979" stop-opacity="0.25" />
+                </linearGradient>
+            </defs>
+            <path d="M 0,220 L 120,220 L 160,260 L 280,260" fill="none" stroke="url(#cyberTraceGradBlue)" stroke-width="1.2" stroke-dasharray="4,4" />
+            <circle cx="280" cy="260" r="3" fill="#3985FF" opacity="0.6" />
+            <path d="M 0,650 L 80,650 L 120,690 L 200,690" fill="none" stroke="rgba(0, 217, 121, 0.25)" stroke-width="1.2" />
+            <circle cx="200" cy="690" r="2.5" fill="#00D979" opacity="0.7" />
+        </svg>
+        <picture class="cyber-core-watermark">
+            <source srcset="cyber_globe_art.webp" type="image/webp" />
+            <img src="cyber_globe_art.png" alt="" class="w-full h-full object-contain select-none" />
+        </picture>
     </div>
 
-    <!-- MAIN NAVBAR WITH ACTIVE STATE ON GALLERY -->
-    <nav class="main-navbar" style="max-width: 1400px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; height: 50px;">
-      
-      <!-- Primary Navigation Links -->
-      <div class="navbar-links hidden lg:flex items-center gap-1" style="font-size: 13px; font-weight: 600;">
-        <a href="index.html" class="nav-link px-3 py-1.5 rounded-lg text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition">Home</a>
-        <a href="about.html" class="nav-link px-3 py-1.5 rounded-lg text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition">About</a>
-        <a href="challenges.html" class="nav-link px-3 py-1.5 rounded-lg text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition">Challenges</a>
-        <a href="schedule.html" class="nav-link px-3 py-1.5 rounded-lg text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition">Schedule</a>
-        <a href="rules.html" class="nav-link px-3 py-1.5 rounded-lg text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition">Rules</a>
-        <a href="prizes.html" class="nav-link px-3 py-1.5 rounded-lg text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition">Prizes</a>
-        <a href="gallery.html" class="nav-link px-3 py-1.5 rounded-lg text-emerald-600 bg-emerald-50/80 font-bold transition">Gallery</a>
-        <a href="faq.html" class="nav-link px-3 py-1.5 rounded-lg text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition">FAQ</a>
-      </div>
 
-      <!-- Action Buttons -->
-      <div class="flex items-center gap-2.5">
-        <a href="portal.html" class="px-3.5 py-1.5 rounded-lg border border-slate-200 text-slate-800 text-xs font-bold hover:bg-slate-50 transition shadow-sm">
-          Team Portal
+    <a href="register.html" class="register-floating-btn" id="floating-reg-btn" title="Enlist for XPLOITX 2027">
+        <span class="reg-btn-offer">🔥 REGISTER NOW</span>
+        <span class="reg-btn-status"><span class="pulse-dot"></span> REGISTRATION OPEN</span>
+        <span class="reg-btn-label">[ REGISTER NOW ] <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+            <!-- TOP INSTITUTIONAL COLLEGE HEADER (CLEAN SWISS LIGHT 3-TIER ARCHITECTURE) -->
+  <header class="swiss-institutional-header" role="banner">
+    <!-- Tier 1: College Branding Strip -->
+    <div class="swiss-college-branding">
+      <div class="swiss-branding-container">
+        <a href="https://prathyusha.edu.in" target="_blank" rel="noopener noreferrer" class="swiss-college-seal-link" title="Prathyusha Engineering College - Estd. 2001">
+          <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="105" height="105" />
         </a>
-        <a href="register.html" class="px-4 py-1.5 rounded-lg bg-xGreen font-extrabold text-slate-950 text-xs shadow-[0_2px_10px_rgba(0,230,118,0.3)] hover:bg-xGreenDark transition">
-          Register Now →
-        </a>
-
-        <!-- Mobile Menu Toggle Button -->
-        <button 
-          id="mobile-menu-btn" 
-          class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 transition focus:outline-none" 
-          aria-label="Toggle Mobile Menu"
-        >
-          <i class="fas fa-bars text-base"></i>
-        </button>
+        <div class="swiss-college-details">
+          <h1 class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</h1>
+          <div class="swiss-college-autonomous">(AN AUTONOMOUS INSTITUTION)</div>
+          <div class="swiss-college-accreditation">
+            <span class="accred-line">Approved by AICTE &amp; Affiliated to Anna University, NAAC "A" Grade Accredited Institution</span>
+            <span class="accred-line-sep">•</span>
+            <span class="accred-line">National Board of Accreditation (NBA) Accredited Programmes</span>
+          </div>
+        </div>
       </div>
+    </div>
 
-    </nav>
+    <!-- Tier 2: Institutional & Partner Logo Strip -->
+    <div class="swiss-partner-strip">
+      <div class="swiss-partner-container">
+        <img src="Header(2nd).jpeg" alt="Institutional Accreditations &amp; Recognitions: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" />
+      </div>
+    </div>
+
+    <!-- Tier 3: XPLOITX Event Ticker -->
+    <div class="swiss-event-ticker" role="region" aria-label="Event Announcements">
+      <div class="swiss-ticker-track">
+        <div class="swiss-ticker-group">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+        <div class="swiss-ticker-group" aria-hidden="true">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+        <div class="swiss-ticker-group" aria-hidden="true">
+          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY COMPETITION</span>
+          <span class="ticker-dot">•</span>
+          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <!-- MOBILE NAVIGATION DRAWER -->
-  <div id="mobile-drawer" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden lg:hidden">
-    <div class="fixed inset-y-0 right-0 w-72 bg-white p-6 shadow-2xl flex flex-col justify-between">
+  <!-- SWISS LIGHT TOP NAVIGATION (RESPONSIVE WHITE NAVBAR) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.05)] py-2 sm:py-3 px-3 sm:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <!-- Left: XPLOITX Logo -->
+      <a href="index.html" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
+        <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
+      </a>
+
+            <!-- Center: Navigation Links to Separate Pages (Desktop) -->
+      <nav class="hidden lg:flex items-center bg-slate-50 border border-slate-200/90 rounded-full px-6 py-2 space-x-5 text-[13.5px] font-semibold text-slate-700" id="desktop-navbar-links" aria-label="Main Navigation">
+        <a href="index.html" class="swiss-nav-pill">Home<span class="nav-active-indicator"></span></a>
+        <a href="about.html" class="swiss-nav-pill">About<span class="nav-active-indicator"></span></a>
+        <a href="challenges.html" class="swiss-nav-pill">Challenges<span class="nav-active-indicator"></span></a>
+        <a href="schedule.html" class="swiss-nav-pill">Schedule<span class="nav-active-indicator"></span></a>
+        <a href="rules.html" class="swiss-nav-pill">Rulebook<span class="nav-active-indicator"></span></a>
+        <a href="gallery.html" class="swiss-nav-pill active" aria-current="page">Gallery<span class="nav-active-indicator"></span></a>
+        <a href="prizes.html" class="swiss-nav-pill">Prizes<span class="nav-active-indicator"></span></a>
+        <a href="faq.html" class="swiss-nav-pill">FAQ<span class="nav-active-indicator"></span></a>
+      </nav>
+
+      <!-- Right: Team Portal, Register & Mobile Hamburger -->
+      <div class="flex items-center space-x-1.5 sm:space-x-3">
+        <a href="portal.html" class="inline-flex items-center px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 text-slate-800 hover:text-slate-950 font-bold text-xs sm:text-sm transition shadow-sm flex-shrink-0">
+          Team Portal
+        </a>
+        <a href="register.html" class="inline-flex px-3 sm:px-6 py-1.5 sm:py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)] flex-shrink-0">
+          Register
+        </a>
+        <!-- Mobile Hamburger Button -->
+        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none" aria-label="Toggle navigation menu">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-OUT NAVIGATION DRAWER -->
+  <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-nav-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
+    <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-          <div class="flex items-center gap-2">
-            <img src="xploitx_logo.png" alt="XPLOITX 2027" class="h-6 w-auto">
-            <span class="font-bold text-slate-900 text-sm">XPLOITX 2027</span>
+          <div class="flex items-center">
+            <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-10 sm:h-12 w-auto object-contain" />
           </div>
-          <button id="close-drawer-btn" class="p-2 text-slate-500 hover:text-slate-800" aria-label="Close Mobile Navigation">
-            <i class="fas fa-times text-base"></i>
-          </button>
+          <button id="mobile-nav-close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition">✕</button>
         </div>
 
-        <nav class="flex flex-col gap-1.5 mt-6 font-semibold text-sm text-slate-700">
-          <a href="index.html" class="p-2 rounded-lg hover:bg-slate-100">Home</a>
-          <a href="about.html" class="p-2 rounded-lg hover:bg-slate-100">About</a>
-          <a href="challenges.html" class="p-2 rounded-lg hover:bg-slate-100">Challenges</a>
-          <a href="schedule.html" class="p-2 rounded-lg hover:bg-slate-100">Schedule</a>
-          <a href="rules.html" class="p-2 rounded-lg hover:bg-slate-100">Rules</a>
-          <a href="prizes.html" class="p-2 rounded-lg hover:bg-slate-100">Prizes</a>
-          <a href="gallery.html" class="p-2 rounded-lg bg-emerald-50 text-emerald-700 font-bold">Gallery</a>
-          <a href="faq.html" class="p-2 rounded-lg hover:bg-slate-100">FAQ</a>
+        <nav class="mt-5 flex flex-col space-y-1.5 text-sm font-semibold">
+          <a href="index.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-home text-blue-600 text-xs"></i> Home
+          </a>
+          <a href="about.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-info-circle text-slate-400 text-xs"></i> About
+          </a>
+          <a href="challenges.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-flag text-emerald-500 text-xs"></i> Challenges
+          </a>
+          <a href="schedule.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-calendar-alt text-blue-500 text-xs"></i> Schedule
+          </a>
+          <a href="rules.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-book text-red-500 text-xs"></i> Rulebook
+          </a>
+          <a href="gallery.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-950 font-bold">
+            <span class="flex items-center gap-2.5"><i class="fas fa-images text-purple-500 text-xs"></i> Gallery</span>
+            <span class="w-2 h-2 rounded-full bg-xGreen"></span>
+          </a>
+          <a href="prizes.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-trophy text-amber-500 text-xs"></i> Prizes
+          </a>
+          <a href="faq.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-question-circle text-teal-500 text-xs"></i> FAQ
+          </a>
+          <a href="portal.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-users-cog text-emerald-500 text-xs"></i> Team Portal
+          </a>
         </nav>
       </div>
 
@@ -328,1825 +204,281 @@
     </div>
   </div>
 
-  <!-- ========================================================================= -->
-  <!-- MAIN CINEMATIC CYBERSECURITY GALLERY CONTAINER                           -->
-  <!-- ========================================================================= -->
-  <div class="gallery-cyber-wrapper">
-    
-    <!-- Ambient Cyber Glow Nodes -->
-    <div class="gallery-hero-glow -top-32 -left-32"></div>
-    <div class="gallery-hero-glow top-1/2 -right-40" style="background: radial-gradient(circle, rgba(57, 133, 255, 0.08) 0%, rgba(0, 217, 121, 0.03) 60%, transparent 75%);"></div>
-
-    <!-- ==================== 1. COMPACT & BALANCED HERO SECTION ==================== -->
-    <section class="relative z-10 pt-8 sm:pt-12 pb-8 sm:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b border-slate-800/80">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-        
-        <!-- Left Column: Editorial Headline & Meta -->
-        <div class="lg:col-span-7 space-y-4">
-          
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[#00D979] text-xs font-mono font-bold uppercase tracking-wider">
-              <i class="fas fa-camera text-[11px]"></i>
-              <span>VISUAL ARCHIVE</span>
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-mono font-bold tracking-wider">
-              <i class="fas fa-shield-halved text-[11px]"></i>
-              <span>XPLOITX 2027</span>
-            </span>
-          </div>
-
-          <div class="space-y-2">
-            <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-display font-extrabold text-white tracking-tight leading-tight">
-              Moments That <br class="hidden sm:inline" />
-              <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00D979] via-[#38BDF8] to-[#3985FF]">
-                Made History
-              </span>
+    <!-- PAGE HERO HEADER -->
+    <header class="swiss-page-header">
+        <div class="container">
+            <div class="swiss-page-tag text-blue">
+                <i class="fas fa-camera"></i> // VISUAL ARCHIVE & MEMORIES
+            </div>
+            <h1 class="swiss-page-title">
+                EVENT <span class="cyber-text-black">GALLERY</span> & <span class="cyber-text-green">CAMPUS LIFE</span>
             </h1>
-            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-xl font-normal">
-              Official photographic archive of XPLOITX at Prathyusha Engineering College—documenting ceremonies, keynotes, 24-hour CTF sprints, and championship honors.
+            <p class="swiss-page-subtitle">
+                Explore memories from previous XPLOITX editions, cutting-edge cyber research centers, student presentations, and award ceremonies at Prathyusha Engineering College.
             </p>
-          </div>
+        </div>
+    </header>
 
-          <!-- Metadata Tags -->
-          <div class="grid grid-cols-3 gap-2.5 pt-1 max-w-lg">
-            <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800/90 flex flex-col justify-center">
-              <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                <i class="fas fa-images text-[#00D979]"></i> Photos
-              </span>
-              <span class="text-base sm:text-lg font-mono font-extrabold text-white mt-0.5" id="hero-total-captures">15 Captures</span>
-            </div>
-            <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800/90 flex flex-col justify-center">
-              <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                <i class="fas fa-stopwatch text-blue-400"></i> Format
-              </span>
-              <span class="text-base sm:text-lg font-mono font-extrabold text-white mt-0.5">24h Live</span>
-            </div>
-            <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800/90 flex flex-col justify-center">
-              <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                <i class="fas fa-location-dot text-rose-400"></i> Venue
-              </span>
-              <span class="text-xs sm:text-sm font-bold text-white mt-0.5 truncate" title="Prathyusha Engineering College">PEC Chennai</span>
-            </div>
-          </div>
+    <!-- MAIN CONTENT -->
+    <main class="swiss-page-content">
+        <div class="container">
 
-          <!-- Action Buttons -->
-          <div class="flex items-center gap-2.5 pt-1 flex-wrap">
-            <a href="#gallery-archive" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00D979] hover:bg-[#00c84d] text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-[0_0_16px_rgba(0,217,121,0.3)] cursor-pointer group">
-              <span>Explore Captures</span>
-              <i class="fas fa-arrow-down text-xs transition-transform group-hover:translate-y-0.5"></i>
-            </a>
-            <a href="register.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-700 hover:border-slate-500 bg-slate-900/80 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
-              <span>Enlist for 2027</span>
-              <i class="fas fa-user-plus text-xs text-slate-400"></i>
-            </a>
-          </div>
+            <div class="swiss-section-header-split">
+                <div>
+                    <h2 class="swiss-section-title">PHOTO <span class="cyber-text-blue">ARCHIVE</span></h2>
+                    <p class="swiss-section-subtitle">Click any image to view in high-resolution lightbox.</p>
+                </div>
+                <span class="cyber-badge cyber-badge-black">15 CAPTURES</span>
+            </div>
+
+            <!-- GALLERY GRID -->
+            <div class="swiss-gallery-grid" id="gallery-container">
+
+                <div class="swiss-gallery-item" onclick="openLightbox('gallery/0D4A0741.JPG', 'Inauguration Ceremony & Keynote')">
+                    <div class="swiss-gallery-thumb">
+                        <img src="gallery/0D4A0741.JPG" alt="Inauguration Ceremony" loading="lazy">
+                    </div>
+                    <div class="swiss-gallery-caption">
+                        <h4 class="swiss-gallery-title">Inaugural Lighting</h4>
+                        <span class="cyber-badge cyber-badge-blue">CEREMONY</span>
+                    </div>
+                </div>
+
+                <div class="swiss-gallery-item" onclick="openLightbox('gallery/0D4A0770.JPG', 'Dignitaries & Chief Guests')">
+                    <div class="swiss-gallery-thumb">
+                        <img src="gallery/0D4A0770.JPG" alt="Dignitaries & Guests" loading="lazy">
+                    </div>
+                    <div class="swiss-gallery-caption">
+                        <h4 class="swiss-gallery-title">Keynote Address</h4>
+                        <span class="cyber-badge cyber-badge-black">GUESTS</span>
+                    </div>
+                </div>
+
+                <div class="swiss-gallery-item" onclick="openLightbox('gallery/0D4A0788.JPG', 'Auditorium Gathering')">
+                    <div class="swiss-gallery-thumb">
+                        <img src="gallery/0D4A0788.JPG" alt="Auditorium Gathering" loading="lazy">
+                    </div>
+                    <div class="swiss-gallery-caption">
+                        <h4 class="swiss-gallery-title">Grand Assembly</h4>
+                        <span class="cyber-badge cyber-badge-green">ASSEMBLY</span>
+                    </div>
+                </div>
+
+                <div class="swiss-gallery-item" onclick="openLightbox('gallery/0D4A0793.JPG', 'Faculty Leadership & Organizers')">
+                    <div class="swiss-gallery-thumb">
+                        <img src="gallery/0D4A0793.JPG" alt="Faculty Leadership" loading="lazy">
+                    </div>
+                    <div class="swiss-gallery-caption">
+                        <h4 class="swiss-gallery-title">Cyber Security Faculty</h4>
+                        <span class="cyber-badge cyber-badge-blue">FACULTY</span>
+                    </div>
+                </div>
+
+                <div class="swiss-gallery-item" onclick="openLightbox('gallery/0D4A0798.JPG', 'Participant Registration & Badging')">
+                    <div class="swiss-gallery-thumb">
+                        <img src="gallery/0D4A0798.JPG" alt="Participant Registration" loading="lazy">
+                    </div>
+                    <div class="swiss-gallery-caption">
+                        <h4 class="swiss-gallery-title">Registration Desk</h4>
+                        <span class="cyber-badge cyber-badge-green">ONBOARDING</span>
+                    </div>
+                </div>
+
+                <div class="swiss-gallery-item" onclick="openLightbox('gallery/0D4A0818.JPG', 'Technical Incursion Arena')">
+                    <div class="swiss-gallery-thumb">
+                        <img src="gallery/0D4A0818.JPG" alt="Technical Arena" loading="lazy">
+                    </div>
+                    <div class="swiss-gallery-caption">
+                        <h4 class="swiss-gallery-title">CTF Arena In Action</h4>
+                        <span class="cyber-badge cyber-badge-red">ARENA</span>
+                    </div>
+                </div>
+
+                <div class="swiss-gallery-item" onclick="openLightbox('gallery/0D4A0824.JPG', 'Squad Collaboration & Exploitation')">
+                    <div class="swiss-gallery-thumb">
+                        <img src="gallery/0D4A0824.JPG" alt="Squad Collaboration" loading="lazy">
+                    </div>
+                    <div class="swiss-gallery-caption">
+                        <h4 class="swiss-gallery-title">Offensive Operations</h4>
+                        <span class="cyber-badge cyber-badge-red">TEAMS</span>
+                    </div>
+                </div>
+
+                <div class="swiss-gallery-item" onclick="openLightbox('gallery/0D4A0839.JPG', 'Lab Workstations & Mentorship')">
+                    <div class="swiss-gallery-thumb">
+                        <img src="gallery/0D4A0839.JPG" alt="Lab Workstations" loading="lazy">
+                    </div>
+                    <div class="swiss-gallery-caption">
+                        <h4 class="swiss-gallery-title">Lab Workstations</h4>
+                        <span class="cyber-badge cyber-badge-blue">LABS</span>
+                    </div>
+                </div>
+
+                <div class="swiss-gallery-item" onclick="openLightbox('gallery/0D4A0862.JPG', 'Flag Submission & Telemetry Review')">
+                    <div class="swiss-gallery-thumb">
+                        <img src="gallery/0D4A0862.JPG" alt="Flag Submission" loading="lazy">
+                    </div>
+                    <div class="swiss-gallery-caption">
+                        <h4 class="swiss-gallery-title">Telemetry Review</h4>
+                        <span class="cyber-badge cyber-badge-green">FLAGS</span>
+                    </div>
+                </div>
+
+                <div class="swiss-gallery-item" onclick="openLightbox('gallery/0D4A0865.JPG', 'Security Researchers In Discussion')">
+                    <div class="swiss-gallery-thumb">
+                        <img src="gallery/0D4A0865.JPG" alt="Security Researchers" loading="lazy">
+                    </div>
+                    <div class="swiss-gallery-caption">
+                        <h4 class="swiss-gallery-title">Exploit Strategy</h4>
+                        <span class="cyber-badge cyber-badge-black">STRATEGY</span>
+                    </div>
+                </div>
+
+                <div class="swiss-gallery-item" onclick="openLightbox('gallery/0D4A0981.JPG', 'Late Night Hacking Sprint')">
+                    <div class="swiss-gallery-thumb">
+                        <img src="gallery/0D4A0981.JPG" alt="Late Night Hacking" loading="lazy">
+                    </div>
+                    <div class="swiss-gallery-caption">
+                        <h4 class="swiss-gallery-title">Midnight Sprint</h4>
+                        <span class="cyber-badge cyber-badge-red">MIDNIGHT</span>
+                    </div>
+                </div>
+
+                <div class="swiss-gallery-item" onclick="openLightbox('gallery/0D4A1005.JPG', 'Jury Evaluation & Write-Up Audit')">
+                    <div class="swiss-gallery-thumb">
+                        <img src="gallery/0D4A1005.JPG" alt="Jury Evaluation" loading="lazy">
+                    </div>
+                    <div class="swiss-gallery-caption">
+                        <h4 class="swiss-gallery-title">Jury Verification</h4>
+                        <span class="cyber-badge cyber-badge-blue">AUDIT</span>
+                    </div>
+                </div>
+
+                <div class="swiss-gallery-item" onclick="openLightbox('gallery/0D4A1034.JPG', 'Trophy Presentation & Honors')">
+                    <div class="swiss-gallery-thumb">
+                        <img src="gallery/0D4A1034.JPG" alt="Trophy Presentation" loading="lazy">
+                    </div>
+                    <div class="swiss-gallery-caption">
+                        <h4 class="swiss-gallery-title">Trophy Honors</h4>
+                        <span class="cyber-badge cyber-badge-green">AWARDS</span>
+                    </div>
+                </div>
+
+                <div class="swiss-gallery-item" onclick="openLightbox('gallery/0D4A1038.JPG', 'Cash Prize & Certificate Felicitation')">
+                    <div class="swiss-gallery-thumb">
+                        <img src="gallery/0D4A1038.JPG" alt="Prize Felicitation" loading="lazy">
+                    </div>
+                    <div class="swiss-gallery-caption">
+                        <h4 class="swiss-gallery-title">Prize Distribution</h4>
+                        <span class="cyber-badge cyber-badge-green">WINNERS</span>
+                    </div>
+                </div>
+
+                <div class="swiss-gallery-item" onclick="openLightbox('gallery/0D4A1045.JPG', 'Group Valedictory & Closing Commemoration')">
+                    <div class="swiss-gallery-thumb">
+                        <img src="gallery/0D4A1045.JPG" alt="Group Valedictory" loading="lazy">
+                    </div>
+                    <div class="swiss-gallery-caption">
+                        <h4 class="swiss-gallery-title">Closing Ceremony</h4>
+                        <span class="cyber-badge cyber-badge-black">VALEDICTORY</span>
+                    </div>
+                </div>
+
+            </div>
 
         </div>
-
-        <!-- Right Column: Featured Showcase Card -->
-        <div class="lg:col-span-5">
-          <div 
-            onclick="openLightboxById(1)" 
-            class="group relative rounded-xl overflow-hidden border border-emerald-500/40 bg-slate-900 shadow-[0_0_30px_rgba(0,217,121,0.15)] cursor-pointer transition-all duration-300 hover:border-emerald-400 hover:shadow-[0_0_40px_rgba(0,217,121,0.25)] aspect-[16/10]"
-            title="Click to view featured photo in high-resolution lightbox"
-            tabindex="0"
-            role="button"
-            aria-label="View featured photo: Inaugural Lamp Lighting Ceremony"
-          >
-            <img 
-              src="gallery/0D4A0741.JPG" 
-              alt="Inaugural Lamp Lighting Ceremony at XPLOITX" 
-              class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-104" 
-              width="800"
-              height="500"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-
-            <!-- Showcase Top Badge -->
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/10 text-white text-[10.5px] font-mono font-bold tracking-wider">
-                <span class="w-2 h-2 rounded-full bg-[#00D979] animate-pulse"></span>
-                <span>FEATURED CAPTURE</span>
-              </span>
-              <span class="w-8 h-8 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/10 text-white flex items-center justify-center text-xs opacity-75 group-hover:opacity-100 group-hover:bg-[#00D979] group-hover:text-slate-950 transition-all">
-                <i class="fas fa-expand text-[10px]"></i>
-              </span>
-            </div>
-
-            <!-- Showcase Caption Overlay -->
-            <div class="absolute bottom-3 left-3 right-3 space-y-0.5">
-              <span class="px-2 py-0.5 rounded text-[9.5px] font-mono font-bold bg-emerald-500/20 text-[#00D979] border border-emerald-500/30">
-                CEREMONY
-              </span>
-              <h3 class="text-sm sm:text-base font-extrabold text-white tracking-tight group-hover:text-[#00D979] transition-colors line-clamp-1">
-                Inaugural Lamp Lighting Ceremony
-              </h3>
-              <p class="text-[11.5px] text-slate-300 line-clamp-1 font-normal">
-                Dignitaries and leadership inaugurating XPLOITX at Prathyusha Engineering College.
-              </p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==================== 2. UNIFIED CONTROLS TOOLBAR: FILTERS & SEARCH ==================== -->
-    <section id="gallery-archive" class="relative z-10 py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
-      
-      <!-- Unified Clean Controls Bar -->
-      <div class="bg-[#0B1120] border border-slate-800 rounded-xl p-2.5 sm:p-3 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 shadow-sm">
-        
-        <!-- Category Filter Pills (Horizontal scroll on mobile, flex row on desktop) -->
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none" role="tablist" aria-label="Photo Category Filters">
-          <button 
-            type="button" 
-            role="tab" 
-            aria-selected="true" 
-            class="gallery-filter-pill active" 
-            data-category="all" 
-            data-filter="all"
-            onclick="setGalleryCategory('all')"
-          >
-            <span>All</span>
-            <span class="pill-count" id="count-all">15</span>
-          </button>
-          <button 
-            type="button" 
-            role="tab" 
-            aria-selected="false" 
-            class="gallery-filter-pill" 
-            data-category="ceremonies" 
-            data-filter="ceremonies"
-            onclick="setGalleryCategory('ceremonies')"
-          >
-            <i class="fas fa-candle-holder text-[10px] opacity-70"></i>
-            <span>Ceremonies</span>
-            <span class="pill-count" id="count-ceremonies">3</span>
-          </button>
-          <button 
-            type="button" 
-            role="tab" 
-            aria-selected="false" 
-            class="gallery-filter-pill" 
-            data-category="speakers" 
-            data-filter="speakers"
-            onclick="setGalleryCategory('speakers')"
-          >
-            <i class="fas fa-microphone-lines text-[10px] opacity-70"></i>
-            <span>Speakers</span>
-            <span class="pill-count" id="count-speakers">2</span>
-          </button>
-          <button 
-            type="button" 
-            role="tab" 
-            aria-selected="false" 
-            class="gallery-filter-pill" 
-            data-category="ctf" 
-            data-filter="ctf"
-            onclick="setGalleryCategory('ctf')"
-          >
-            <i class="fas fa-terminal text-[10px] opacity-70"></i>
-            <span>CTF &amp; Labs</span>
-            <span class="pill-count" id="count-ctf">3</span>
-          </button>
-          <button 
-            type="button" 
-            role="tab" 
-            aria-selected="false" 
-            class="gallery-filter-pill" 
-            data-category="teams" 
-            data-filter="teams"
-            onclick="setGalleryCategory('teams')"
-          >
-            <i class="fas fa-users text-[10px] opacity-70"></i>
-            <span>Teams</span>
-            <span class="pill-count" id="count-teams">4</span>
-          </button>
-          <button 
-            type="button" 
-            role="tab" 
-            aria-selected="false" 
-            class="gallery-filter-pill" 
-            data-category="awards" 
-            data-filter="awards"
-            onclick="setGalleryCategory('awards')"
-          >
-            <i class="fas fa-trophy text-[10px] opacity-70"></i>
-            <span>Awards</span>
-            <span class="pill-count" id="count-awards">3</span>
-          </button>
-        </div>
-
-        <!-- Real-Time Search & Results Count -->
-        <div class="flex items-center gap-2.5 self-end md:self-auto w-full md:w-auto">
-          <div class="relative w-full md:w-60 lg:w-64">
-            <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input 
-              type="text" 
-              id="gallerySearch" 
-              name="gallerySearch"
-              placeholder="Search captures..." 
-              oninput="handleGallerySearch()"
-              class="w-full pl-8 pr-7 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#00D979] focus:ring-1 focus:ring-[#00D979]/40 transition"
-              aria-label="Search gallery captures"
-            />
-            <button 
-              id="gallery-search-clear" 
-              onclick="clearGallerySearch()" 
-              type="button" 
-              class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs p-1"
-              title="Clear search"
-            >
-              <i class="fas fa-times"></i>
-            </button>
-          </div>
-          <span id="gallery-results-count" class="font-mono text-xs text-slate-400 whitespace-nowrap hidden sm:inline-block">
-            15 / 15
-          </span>
-        </div>
-
-      </div>
-
-      <!-- ==================== 3. BALANCED & CONSISTENT GALLERY GRID ==================== -->
-      <div 
-        id="gallery-grid-container" 
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
-        aria-live="polite"
-      >
-
-        <div 
-          class="gallery-card group" 
-          data-id="1"
-          data-category="ceremonies"
-          data-title="Inaugural Lamp Lighting Ceremony"
-          data-caption="Traditional lighting of the lamp inaugurating the 24-hour national cybersecurity hackathon."
-          onclick="openLightboxById(1)"
-          onkeydown="handleCardKeydown(event, 1)"
-          tabindex="0"
-          role="button"
-          aria-label="View capture: Inaugural Lamp Lighting Ceremony"
-        >
-          <!-- 1. Dedicated Image Viewport (Clean 16:10 Ratio, No Stretched Pixels) -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
-            <img 
-              src="gallery/0D4A0741.JPG" 
-              alt="Inaugural Lamp Lighting Ceremony" 
-              loading="lazy" 
-              class="gallery-card-img"
-              width="600"
-              height="375"
-            />
-            
-            <!-- Subtle Top Shadow for Badge Contrast -->
-            <div class="gallery-card-gradient"></div>
-
-            <!-- Top Header Badges -->
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border bg-emerald-500/20 text-[#00D979] border-emerald-500/30 backdrop-blur-md">
-                Ceremony
-              </span>
-              <span class="w-7 h-7 rounded-full bg-slate-950/80 border border-white/10 text-white flex items-center justify-center text-xs opacity-75 group-hover:opacity-100 group-hover:bg-[#00D979] group-hover:text-slate-950 group-hover:border-[#00D979] transition-all">
-                <i class="fas fa-expand text-[10px]"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- 2. Dedicated Text Block (Guaranteed Readability on #0B1120 Background) -->
-          <div class="p-4 sm:p-5 flex flex-col justify-between flex-1 bg-[#0B1120]">
-            <div class="space-y-1">
-              <h4 class="text-white font-bold text-sm sm:text-base tracking-tight leading-snug group-hover:text-[#00D979] transition-colors line-clamp-1">
-                Inaugural Lamp Lighting Ceremony
-              </h4>
-              <p class="text-slate-300 text-xs leading-relaxed line-clamp-2">
-                Traditional lighting of the lamp inaugurating the 24-hour national cybersecurity hackathon.
-              </p>
-            </div>
-
-            <!-- Card Footer Metadata & Action -->
-            <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
-                <i class="fas fa-camera text-[#00D979] text-[9px]"></i>
-                <span>ceremonies</span>
-              </span>
-              <span class="text-[#00D979] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform text-[10.5px]">
-                <span>Enlarge</span>
-                <i class="fas fa-arrow-right text-[9px]"></i>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div 
-          class="gallery-card group" 
-          data-id="2"
-          data-category="speakers"
-          data-title="Keynote Address on Cyber Defense"
-          data-caption="Chief guest delivering the inaugural address on national cyber defense preparedness and red teaming."
-          onclick="openLightboxById(2)"
-          onkeydown="handleCardKeydown(event, 2)"
-          tabindex="0"
-          role="button"
-          aria-label="View capture: Keynote Address on Cyber Defense"
-        >
-          <!-- 1. Dedicated Image Viewport (Clean 16:10 Ratio, No Stretched Pixels) -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
-            <img 
-              src="gallery/0D4A0770.JPG" 
-              alt="Keynote Address on Cyber Defense" 
-              loading="lazy" 
-              class="gallery-card-img"
-              width="600"
-              height="375"
-            />
-            
-            <!-- Subtle Top Shadow for Badge Contrast -->
-            <div class="gallery-card-gradient"></div>
-
-            <!-- Top Header Badges -->
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border bg-blue-500/20 text-blue-400 border-blue-500/30 backdrop-blur-md">
-                Keynote
-              </span>
-              <span class="w-7 h-7 rounded-full bg-slate-950/80 border border-white/10 text-white flex items-center justify-center text-xs opacity-75 group-hover:opacity-100 group-hover:bg-[#00D979] group-hover:text-slate-950 group-hover:border-[#00D979] transition-all">
-                <i class="fas fa-expand text-[10px]"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- 2. Dedicated Text Block (Guaranteed Readability on #0B1120 Background) -->
-          <div class="p-4 sm:p-5 flex flex-col justify-between flex-1 bg-[#0B1120]">
-            <div class="space-y-1">
-              <h4 class="text-white font-bold text-sm sm:text-base tracking-tight leading-snug group-hover:text-[#00D979] transition-colors line-clamp-1">
-                Keynote Address on Cyber Defense
-              </h4>
-              <p class="text-slate-300 text-xs leading-relaxed line-clamp-2">
-                Chief guest delivering the inaugural address on national cyber defense preparedness and red teaming.
-              </p>
-            </div>
-
-            <!-- Card Footer Metadata & Action -->
-            <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
-                <i class="fas fa-camera text-[#00D979] text-[9px]"></i>
-                <span>speakers</span>
-              </span>
-              <span class="text-[#00D979] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform text-[10.5px]">
-                <span>Enlarge</span>
-                <i class="fas fa-arrow-right text-[9px]"></i>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div 
-          class="gallery-card group" 
-          data-id="3"
-          data-category="ceremonies"
-          data-title="Auditorium Grand Assembly Briefing"
-          data-caption="Full auditorium of participating cybersecurity operatives and team leads during rules briefing."
-          onclick="openLightboxById(3)"
-          onkeydown="handleCardKeydown(event, 3)"
-          tabindex="0"
-          role="button"
-          aria-label="View capture: Auditorium Grand Assembly Briefing"
-        >
-          <!-- 1. Dedicated Image Viewport (Clean 16:10 Ratio, No Stretched Pixels) -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
-            <img 
-              src="gallery/0D4A0788.JPG" 
-              alt="Auditorium Grand Assembly Briefing" 
-              loading="lazy" 
-              class="gallery-card-img"
-              width="600"
-              height="375"
-            />
-            
-            <!-- Subtle Top Shadow for Badge Contrast -->
-            <div class="gallery-card-gradient"></div>
-
-            <!-- Top Header Badges -->
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border bg-emerald-500/20 text-[#00D979] border-emerald-500/30 backdrop-blur-md">
-                Assembly
-              </span>
-              <span class="w-7 h-7 rounded-full bg-slate-950/80 border border-white/10 text-white flex items-center justify-center text-xs opacity-75 group-hover:opacity-100 group-hover:bg-[#00D979] group-hover:text-slate-950 group-hover:border-[#00D979] transition-all">
-                <i class="fas fa-expand text-[10px]"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- 2. Dedicated Text Block (Guaranteed Readability on #0B1120 Background) -->
-          <div class="p-4 sm:p-5 flex flex-col justify-between flex-1 bg-[#0B1120]">
-            <div class="space-y-1">
-              <h4 class="text-white font-bold text-sm sm:text-base tracking-tight leading-snug group-hover:text-[#00D979] transition-colors line-clamp-1">
-                Auditorium Grand Assembly Briefing
-              </h4>
-              <p class="text-slate-300 text-xs leading-relaxed line-clamp-2">
-                Full auditorium of participating cybersecurity operatives and team leads during rules briefing.
-              </p>
-            </div>
-
-            <!-- Card Footer Metadata & Action -->
-            <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
-                <i class="fas fa-camera text-[#00D979] text-[9px]"></i>
-                <span>ceremonies</span>
-              </span>
-              <span class="text-[#00D979] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform text-[10.5px]">
-                <span>Enlarge</span>
-                <i class="fas fa-arrow-right text-[9px]"></i>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div 
-          class="gallery-card group" 
-          data-id="4"
-          data-category="speakers"
-          data-title="Cyber Security Faculty Leadership"
-          data-caption="Department of Cyber Security faculty coordinators and organizing committee leads at PEC."
-          onclick="openLightboxById(4)"
-          onkeydown="handleCardKeydown(event, 4)"
-          tabindex="0"
-          role="button"
-          aria-label="View capture: Cyber Security Faculty Leadership"
-        >
-          <!-- 1. Dedicated Image Viewport (Clean 16:10 Ratio, No Stretched Pixels) -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
-            <img 
-              src="gallery/0D4A0793.JPG" 
-              alt="Cyber Security Faculty Leadership" 
-              loading="lazy" 
-              class="gallery-card-img"
-              width="600"
-              height="375"
-            />
-            
-            <!-- Subtle Top Shadow for Badge Contrast -->
-            <div class="gallery-card-gradient"></div>
-
-            <!-- Top Header Badges -->
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border bg-blue-500/20 text-blue-400 border-blue-500/30 backdrop-blur-md">
-                Faculty
-              </span>
-              <span class="w-7 h-7 rounded-full bg-slate-950/80 border border-white/10 text-white flex items-center justify-center text-xs opacity-75 group-hover:opacity-100 group-hover:bg-[#00D979] group-hover:text-slate-950 group-hover:border-[#00D979] transition-all">
-                <i class="fas fa-expand text-[10px]"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- 2. Dedicated Text Block (Guaranteed Readability on #0B1120 Background) -->
-          <div class="p-4 sm:p-5 flex flex-col justify-between flex-1 bg-[#0B1120]">
-            <div class="space-y-1">
-              <h4 class="text-white font-bold text-sm sm:text-base tracking-tight leading-snug group-hover:text-[#00D979] transition-colors line-clamp-1">
-                Cyber Security Faculty Leadership
-              </h4>
-              <p class="text-slate-300 text-xs leading-relaxed line-clamp-2">
-                Department of Cyber Security faculty coordinators and organizing committee leads at PEC.
-              </p>
-            </div>
-
-            <!-- Card Footer Metadata & Action -->
-            <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
-                <i class="fas fa-camera text-[#00D979] text-[9px]"></i>
-                <span>speakers</span>
-              </span>
-              <span class="text-[#00D979] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform text-[10.5px]">
-                <span>Enlarge</span>
-                <i class="fas fa-arrow-right text-[9px]"></i>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div 
-          class="gallery-card group" 
-          data-id="5"
-          data-category="teams"
-          data-title="On-Site Registration &amp; Badging"
-          data-caption="On-site credential issuance, squad kit distribution, and ID badging at the main reception desk."
-          onclick="openLightboxById(5)"
-          onkeydown="handleCardKeydown(event, 5)"
-          tabindex="0"
-          role="button"
-          aria-label="View capture: On-Site Registration &amp; Badging"
-        >
-          <!-- 1. Dedicated Image Viewport (Clean 16:10 Ratio, No Stretched Pixels) -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
-            <img 
-              src="gallery/0D4A0798.JPG" 
-              alt="On-Site Registration &amp; Badging" 
-              loading="lazy" 
-              class="gallery-card-img"
-              width="600"
-              height="375"
-            />
-            
-            <!-- Subtle Top Shadow for Badge Contrast -->
-            <div class="gallery-card-gradient"></div>
-
-            <!-- Top Header Badges -->
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border bg-purple-500/20 text-purple-400 border-purple-500/30 backdrop-blur-md">
-                Onboarding
-              </span>
-              <span class="w-7 h-7 rounded-full bg-slate-950/80 border border-white/10 text-white flex items-center justify-center text-xs opacity-75 group-hover:opacity-100 group-hover:bg-[#00D979] group-hover:text-slate-950 group-hover:border-[#00D979] transition-all">
-                <i class="fas fa-expand text-[10px]"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- 2. Dedicated Text Block (Guaranteed Readability on #0B1120 Background) -->
-          <div class="p-4 sm:p-5 flex flex-col justify-between flex-1 bg-[#0B1120]">
-            <div class="space-y-1">
-              <h4 class="text-white font-bold text-sm sm:text-base tracking-tight leading-snug group-hover:text-[#00D979] transition-colors line-clamp-1">
-                On-Site Registration &amp; Badging
-              </h4>
-              <p class="text-slate-300 text-xs leading-relaxed line-clamp-2">
-                On-site credential issuance, squad kit distribution, and ID badging at the main reception desk.
-              </p>
-            </div>
-
-            <!-- Card Footer Metadata & Action -->
-            <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
-                <i class="fas fa-camera text-[#00D979] text-[9px]"></i>
-                <span>teams</span>
-              </span>
-              <span class="text-[#00D979] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform text-[10.5px]">
-                <span>Enlarge</span>
-                <i class="fas fa-arrow-right text-[9px]"></i>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div 
-          class="gallery-card group" 
-          data-id="6"
-          data-category="ctf"
-          data-title="Live 24-Hour CTF Arena in Action"
-          data-caption="Competitors locked into the high-intensity 24-hour offensive and defensive challenge arena."
-          onclick="openLightboxById(6)"
-          onkeydown="handleCardKeydown(event, 6)"
-          tabindex="0"
-          role="button"
-          aria-label="View capture: Live 24-Hour CTF Arena in Action"
-        >
-          <!-- 1. Dedicated Image Viewport (Clean 16:10 Ratio, No Stretched Pixels) -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
-            <img 
-              src="gallery/0D4A0818.JPG" 
-              alt="Live 24-Hour CTF Arena in Action" 
-              loading="lazy" 
-              class="gallery-card-img"
-              width="600"
-              height="375"
-            />
-            
-            <!-- Subtle Top Shadow for Badge Contrast -->
-            <div class="gallery-card-gradient"></div>
-
-            <!-- Top Header Badges -->
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border bg-rose-500/20 text-rose-400 border-rose-500/30 backdrop-blur-md">
-                CTF Arena
-              </span>
-              <span class="w-7 h-7 rounded-full bg-slate-950/80 border border-white/10 text-white flex items-center justify-center text-xs opacity-75 group-hover:opacity-100 group-hover:bg-[#00D979] group-hover:text-slate-950 group-hover:border-[#00D979] transition-all">
-                <i class="fas fa-expand text-[10px]"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- 2. Dedicated Text Block (Guaranteed Readability on #0B1120 Background) -->
-          <div class="p-4 sm:p-5 flex flex-col justify-between flex-1 bg-[#0B1120]">
-            <div class="space-y-1">
-              <h4 class="text-white font-bold text-sm sm:text-base tracking-tight leading-snug group-hover:text-[#00D979] transition-colors line-clamp-1">
-                Live 24-Hour CTF Arena in Action
-              </h4>
-              <p class="text-slate-300 text-xs leading-relaxed line-clamp-2">
-                Competitors locked into the high-intensity 24-hour offensive and defensive challenge arena.
-              </p>
-            </div>
-
-            <!-- Card Footer Metadata & Action -->
-            <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
-                <i class="fas fa-camera text-[#00D979] text-[9px]"></i>
-                <span>ctf</span>
-              </span>
-              <span class="text-[#00D979] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform text-[10.5px]">
-                <span>Enlarge</span>
-                <i class="fas fa-arrow-right text-[9px]"></i>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div 
-          class="gallery-card group" 
-          data-id="7"
-          data-category="teams"
-          data-title="Offensive Squad Operations &amp; Exploitation"
-          data-caption="Squad collaboration tackling binary exploitation, heap manipulation, and cryptography tracks."
-          onclick="openLightboxById(7)"
-          onkeydown="handleCardKeydown(event, 7)"
-          tabindex="0"
-          role="button"
-          aria-label="View capture: Offensive Squad Operations &amp; Exploitation"
-        >
-          <!-- 1. Dedicated Image Viewport (Clean 16:10 Ratio, No Stretched Pixels) -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
-            <img 
-              src="gallery/0D4A0824.JPG" 
-              alt="Offensive Squad Operations &amp; Exploitation" 
-              loading="lazy" 
-              class="gallery-card-img"
-              width="600"
-              height="375"
-            />
-            
-            <!-- Subtle Top Shadow for Badge Contrast -->
-            <div class="gallery-card-gradient"></div>
-
-            <!-- Top Header Badges -->
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border bg-purple-500/20 text-purple-400 border-purple-500/30 backdrop-blur-md">
-                Squad Ops
-              </span>
-              <span class="w-7 h-7 rounded-full bg-slate-950/80 border border-white/10 text-white flex items-center justify-center text-xs opacity-75 group-hover:opacity-100 group-hover:bg-[#00D979] group-hover:text-slate-950 group-hover:border-[#00D979] transition-all">
-                <i class="fas fa-expand text-[10px]"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- 2. Dedicated Text Block (Guaranteed Readability on #0B1120 Background) -->
-          <div class="p-4 sm:p-5 flex flex-col justify-between flex-1 bg-[#0B1120]">
-            <div class="space-y-1">
-              <h4 class="text-white font-bold text-sm sm:text-base tracking-tight leading-snug group-hover:text-[#00D979] transition-colors line-clamp-1">
-                Offensive Squad Operations &amp; Exploitation
-              </h4>
-              <p class="text-slate-300 text-xs leading-relaxed line-clamp-2">
-                Squad collaboration tackling binary exploitation, heap manipulation, and cryptography tracks.
-              </p>
-            </div>
-
-            <!-- Card Footer Metadata & Action -->
-            <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
-                <i class="fas fa-camera text-[#00D979] text-[9px]"></i>
-                <span>teams</span>
-              </span>
-              <span class="text-[#00D979] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform text-[10.5px]">
-                <span>Enlarge</span>
-                <i class="fas fa-arrow-right text-[9px]"></i>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div 
-          class="gallery-card group" 
-          data-id="8"
-          data-category="ctf"
-          data-title="Lab Workstations &amp; Hardware Analysis"
-          data-caption="Dedicated cybersecurity hardware workstations and network telemetry consoles in active operation."
-          onclick="openLightboxById(8)"
-          onkeydown="handleCardKeydown(event, 8)"
-          tabindex="0"
-          role="button"
-          aria-label="View capture: Lab Workstations &amp; Hardware Analysis"
-        >
-          <!-- 1. Dedicated Image Viewport (Clean 16:10 Ratio, No Stretched Pixels) -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
-            <img 
-              src="gallery/0D4A0839.JPG" 
-              alt="Lab Workstations &amp; Hardware Analysis" 
-              loading="lazy" 
-              class="gallery-card-img"
-              width="600"
-              height="375"
-            />
-            
-            <!-- Subtle Top Shadow for Badge Contrast -->
-            <div class="gallery-card-gradient"></div>
-
-            <!-- Top Header Badges -->
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border bg-rose-500/20 text-rose-400 border-rose-500/30 backdrop-blur-md">
-                Hardware Lab
-              </span>
-              <span class="w-7 h-7 rounded-full bg-slate-950/80 border border-white/10 text-white flex items-center justify-center text-xs opacity-75 group-hover:opacity-100 group-hover:bg-[#00D979] group-hover:text-slate-950 group-hover:border-[#00D979] transition-all">
-                <i class="fas fa-expand text-[10px]"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- 2. Dedicated Text Block (Guaranteed Readability on #0B1120 Background) -->
-          <div class="p-4 sm:p-5 flex flex-col justify-between flex-1 bg-[#0B1120]">
-            <div class="space-y-1">
-              <h4 class="text-white font-bold text-sm sm:text-base tracking-tight leading-snug group-hover:text-[#00D979] transition-colors line-clamp-1">
-                Lab Workstations &amp; Hardware Analysis
-              </h4>
-              <p class="text-slate-300 text-xs leading-relaxed line-clamp-2">
-                Dedicated cybersecurity hardware workstations and network telemetry consoles in active operation.
-              </p>
-            </div>
-
-            <!-- Card Footer Metadata & Action -->
-            <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
-                <i class="fas fa-camera text-[#00D979] text-[9px]"></i>
-                <span>ctf</span>
-              </span>
-              <span class="text-[#00D979] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform text-[10.5px]">
-                <span>Enlarge</span>
-                <i class="fas fa-arrow-right text-[9px]"></i>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div 
-          class="gallery-card group" 
-          data-id="9"
-          data-category="teams"
-          data-title="Flag Submissions &amp; Scoreboard Monitoring"
-          data-caption="Real-time dynamic scoreboard telemetry updates and automated flag capture verification."
-          onclick="openLightboxById(9)"
-          onkeydown="handleCardKeydown(event, 9)"
-          tabindex="0"
-          role="button"
-          aria-label="View capture: Flag Submissions &amp; Scoreboard Monitoring"
-        >
-          <!-- 1. Dedicated Image Viewport (Clean 16:10 Ratio, No Stretched Pixels) -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
-            <img 
-              src="gallery/0D4A0862.JPG" 
-              alt="Flag Submissions &amp; Scoreboard Monitoring" 
-              loading="lazy" 
-              class="gallery-card-img"
-              width="600"
-              height="375"
-            />
-            
-            <!-- Subtle Top Shadow for Badge Contrast -->
-            <div class="gallery-card-gradient"></div>
-
-            <!-- Top Header Badges -->
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border bg-purple-500/20 text-purple-400 border-purple-500/30 backdrop-blur-md">
-                Telemetry
-              </span>
-              <span class="w-7 h-7 rounded-full bg-slate-950/80 border border-white/10 text-white flex items-center justify-center text-xs opacity-75 group-hover:opacity-100 group-hover:bg-[#00D979] group-hover:text-slate-950 group-hover:border-[#00D979] transition-all">
-                <i class="fas fa-expand text-[10px]"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- 2. Dedicated Text Block (Guaranteed Readability on #0B1120 Background) -->
-          <div class="p-4 sm:p-5 flex flex-col justify-between flex-1 bg-[#0B1120]">
-            <div class="space-y-1">
-              <h4 class="text-white font-bold text-sm sm:text-base tracking-tight leading-snug group-hover:text-[#00D979] transition-colors line-clamp-1">
-                Flag Submissions &amp; Scoreboard Monitoring
-              </h4>
-              <p class="text-slate-300 text-xs leading-relaxed line-clamp-2">
-                Real-time dynamic scoreboard telemetry updates and automated flag capture verification.
-              </p>
-            </div>
-
-            <!-- Card Footer Metadata & Action -->
-            <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
-                <i class="fas fa-camera text-[#00D979] text-[9px]"></i>
-                <span>teams</span>
-              </span>
-              <span class="text-[#00D979] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform text-[10.5px]">
-                <span>Enlarge</span>
-                <i class="fas fa-arrow-right text-[9px]"></i>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div 
-          class="gallery-card group" 
-          data-id="10"
-          data-category="teams"
-          data-title="Security Researchers Strategy Discussion"
-          data-caption="Teammates analyzing packet captures and reverse engineering malware samples during the afternoon push."
-          onclick="openLightboxById(10)"
-          onkeydown="handleCardKeydown(event, 10)"
-          tabindex="0"
-          role="button"
-          aria-label="View capture: Security Researchers Strategy Discussion"
-        >
-          <!-- 1. Dedicated Image Viewport (Clean 16:10 Ratio, No Stretched Pixels) -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
-            <img 
-              src="gallery/0D4A0865.JPG" 
-              alt="Security Researchers Strategy Discussion" 
-              loading="lazy" 
-              class="gallery-card-img"
-              width="600"
-              height="375"
-            />
-            
-            <!-- Subtle Top Shadow for Badge Contrast -->
-            <div class="gallery-card-gradient"></div>
-
-            <!-- Top Header Badges -->
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border bg-purple-500/20 text-purple-400 border-purple-500/30 backdrop-blur-md">
-                Strategy
-              </span>
-              <span class="w-7 h-7 rounded-full bg-slate-950/80 border border-white/10 text-white flex items-center justify-center text-xs opacity-75 group-hover:opacity-100 group-hover:bg-[#00D979] group-hover:text-slate-950 group-hover:border-[#00D979] transition-all">
-                <i class="fas fa-expand text-[10px]"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- 2. Dedicated Text Block (Guaranteed Readability on #0B1120 Background) -->
-          <div class="p-4 sm:p-5 flex flex-col justify-between flex-1 bg-[#0B1120]">
-            <div class="space-y-1">
-              <h4 class="text-white font-bold text-sm sm:text-base tracking-tight leading-snug group-hover:text-[#00D979] transition-colors line-clamp-1">
-                Security Researchers Strategy Discussion
-              </h4>
-              <p class="text-slate-300 text-xs leading-relaxed line-clamp-2">
-                Teammates analyzing packet captures and reverse engineering malware samples during the afternoon push.
-              </p>
-            </div>
-
-            <!-- Card Footer Metadata & Action -->
-            <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
-                <i class="fas fa-camera text-[#00D979] text-[9px]"></i>
-                <span>teams</span>
-              </span>
-              <span class="text-[#00D979] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform text-[10.5px]">
-                <span>Enlarge</span>
-                <i class="fas fa-arrow-right text-[9px]"></i>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div 
-          class="gallery-card group" 
-          data-id="11"
-          data-category="ctf"
-          data-title="Late Night Midnight Hacking Sprint"
-          data-caption="The grueling 02:00 AM push as difficult reverse-engineering challenges unlock on the scoreboard."
-          onclick="openLightboxById(11)"
-          onkeydown="handleCardKeydown(event, 11)"
-          tabindex="0"
-          role="button"
-          aria-label="View capture: Late Night Midnight Hacking Sprint"
-        >
-          <!-- 1. Dedicated Image Viewport (Clean 16:10 Ratio, No Stretched Pixels) -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
-            <img 
-              src="gallery/0D4A0981.JPG" 
-              alt="Late Night Midnight Hacking Sprint" 
-              loading="lazy" 
-              class="gallery-card-img"
-              width="600"
-              height="375"
-            />
-            
-            <!-- Subtle Top Shadow for Badge Contrast -->
-            <div class="gallery-card-gradient"></div>
-
-            <!-- Top Header Badges -->
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border bg-rose-500/20 text-rose-400 border-rose-500/30 backdrop-blur-md">
-                Midnight CTF
-              </span>
-              <span class="w-7 h-7 rounded-full bg-slate-950/80 border border-white/10 text-white flex items-center justify-center text-xs opacity-75 group-hover:opacity-100 group-hover:bg-[#00D979] group-hover:text-slate-950 group-hover:border-[#00D979] transition-all">
-                <i class="fas fa-expand text-[10px]"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- 2. Dedicated Text Block (Guaranteed Readability on #0B1120 Background) -->
-          <div class="p-4 sm:p-5 flex flex-col justify-between flex-1 bg-[#0B1120]">
-            <div class="space-y-1">
-              <h4 class="text-white font-bold text-sm sm:text-base tracking-tight leading-snug group-hover:text-[#00D979] transition-colors line-clamp-1">
-                Late Night Midnight Hacking Sprint
-              </h4>
-              <p class="text-slate-300 text-xs leading-relaxed line-clamp-2">
-                The grueling 02:00 AM push as difficult reverse-engineering challenges unlock on the scoreboard.
-              </p>
-            </div>
-
-            <!-- Card Footer Metadata & Action -->
-            <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
-                <i class="fas fa-camera text-[#00D979] text-[9px]"></i>
-                <span>ctf</span>
-              </span>
-              <span class="text-[#00D979] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform text-[10.5px]">
-                <span>Enlarge</span>
-                <i class="fas fa-arrow-right text-[9px]"></i>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div 
-          class="gallery-card group" 
-          data-id="12"
-          data-category="awards"
-          data-title="Jury Evaluation &amp; Write-Up Audit"
-          data-caption="Distinguished jury and industry experts inspecting participant exploit write-ups and verifying proof of concepts."
-          onclick="openLightboxById(12)"
-          onkeydown="handleCardKeydown(event, 12)"
-          tabindex="0"
-          role="button"
-          aria-label="View capture: Jury Evaluation &amp; Write-Up Audit"
-        >
-          <!-- 1. Dedicated Image Viewport (Clean 16:10 Ratio, No Stretched Pixels) -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
-            <img 
-              src="gallery/0D4A1005.JPG" 
-              alt="Jury Evaluation &amp; Write-Up Audit" 
-              loading="lazy" 
-              class="gallery-card-img"
-              width="600"
-              height="375"
-            />
-            
-            <!-- Subtle Top Shadow for Badge Contrast -->
-            <div class="gallery-card-gradient"></div>
-
-            <!-- Top Header Badges -->
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border bg-amber-500/20 text-amber-400 border-amber-500/30 backdrop-blur-md">
-                Jury Review
-              </span>
-              <span class="w-7 h-7 rounded-full bg-slate-950/80 border border-white/10 text-white flex items-center justify-center text-xs opacity-75 group-hover:opacity-100 group-hover:bg-[#00D979] group-hover:text-slate-950 group-hover:border-[#00D979] transition-all">
-                <i class="fas fa-expand text-[10px]"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- 2. Dedicated Text Block (Guaranteed Readability on #0B1120 Background) -->
-          <div class="p-4 sm:p-5 flex flex-col justify-between flex-1 bg-[#0B1120]">
-            <div class="space-y-1">
-              <h4 class="text-white font-bold text-sm sm:text-base tracking-tight leading-snug group-hover:text-[#00D979] transition-colors line-clamp-1">
-                Jury Evaluation &amp; Write-Up Audit
-              </h4>
-              <p class="text-slate-300 text-xs leading-relaxed line-clamp-2">
-                Distinguished jury and industry experts inspecting participant exploit write-ups and verifying proof of concepts.
-              </p>
-            </div>
-
-            <!-- Card Footer Metadata & Action -->
-            <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
-                <i class="fas fa-camera text-[#00D979] text-[9px]"></i>
-                <span>awards</span>
-              </span>
-              <span class="text-[#00D979] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform text-[10.5px]">
-                <span>Enlarge</span>
-                <i class="fas fa-arrow-right text-[9px]"></i>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div 
-          class="gallery-card group" 
-          data-id="13"
-          data-category="awards"
-          data-title="Championship Trophy Presentation"
-          data-caption="XPLOITX championship trophy and honors presented to top-ranking cybersecurity squads on the main stage."
-          onclick="openLightboxById(13)"
-          onkeydown="handleCardKeydown(event, 13)"
-          tabindex="0"
-          role="button"
-          aria-label="View capture: Championship Trophy Presentation"
-        >
-          <!-- 1. Dedicated Image Viewport (Clean 16:10 Ratio, No Stretched Pixels) -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
-            <img 
-              src="gallery/0D4A1034.JPG" 
-              alt="Championship Trophy Presentation" 
-              loading="lazy" 
-              class="gallery-card-img"
-              width="600"
-              height="375"
-            />
-            
-            <!-- Subtle Top Shadow for Badge Contrast -->
-            <div class="gallery-card-gradient"></div>
-
-            <!-- Top Header Badges -->
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border bg-amber-500/20 text-amber-400 border-amber-500/30 backdrop-blur-md">
-                Trophy
-              </span>
-              <span class="w-7 h-7 rounded-full bg-slate-950/80 border border-white/10 text-white flex items-center justify-center text-xs opacity-75 group-hover:opacity-100 group-hover:bg-[#00D979] group-hover:text-slate-950 group-hover:border-[#00D979] transition-all">
-                <i class="fas fa-expand text-[10px]"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- 2. Dedicated Text Block (Guaranteed Readability on #0B1120 Background) -->
-          <div class="p-4 sm:p-5 flex flex-col justify-between flex-1 bg-[#0B1120]">
-            <div class="space-y-1">
-              <h4 class="text-white font-bold text-sm sm:text-base tracking-tight leading-snug group-hover:text-[#00D979] transition-colors line-clamp-1">
-                Championship Trophy Presentation
-              </h4>
-              <p class="text-slate-300 text-xs leading-relaxed line-clamp-2">
-                XPLOITX championship trophy and honors presented to top-ranking cybersecurity squads on the main stage.
-              </p>
-            </div>
-
-            <!-- Card Footer Metadata & Action -->
-            <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
-                <i class="fas fa-camera text-[#00D979] text-[9px]"></i>
-                <span>awards</span>
-              </span>
-              <span class="text-[#00D979] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform text-[10.5px]">
-                <span>Enlarge</span>
-                <i class="fas fa-arrow-right text-[9px]"></i>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div 
-          class="gallery-card group" 
-          data-id="14"
-          data-category="awards"
-          data-title="Cash Prize &amp; Certificate Felicitation"
-          data-caption="Awarding the cash prizes, merit citations, and championship certificates to the victorious teams."
-          onclick="openLightboxById(14)"
-          onkeydown="handleCardKeydown(event, 14)"
-          tabindex="0"
-          role="button"
-          aria-label="View capture: Cash Prize &amp; Certificate Felicitation"
-        >
-          <!-- 1. Dedicated Image Viewport (Clean 16:10 Ratio, No Stretched Pixels) -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
-            <img 
-              src="gallery/0D4A1038.JPG" 
-              alt="Cash Prize &amp; Certificate Felicitation" 
-              loading="lazy" 
-              class="gallery-card-img"
-              width="600"
-              height="375"
-            />
-            
-            <!-- Subtle Top Shadow for Badge Contrast -->
-            <div class="gallery-card-gradient"></div>
-
-            <!-- Top Header Badges -->
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border bg-amber-500/20 text-amber-400 border-amber-500/30 backdrop-blur-md">
-                Podium
-              </span>
-              <span class="w-7 h-7 rounded-full bg-slate-950/80 border border-white/10 text-white flex items-center justify-center text-xs opacity-75 group-hover:opacity-100 group-hover:bg-[#00D979] group-hover:text-slate-950 group-hover:border-[#00D979] transition-all">
-                <i class="fas fa-expand text-[10px]"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- 2. Dedicated Text Block (Guaranteed Readability on #0B1120 Background) -->
-          <div class="p-4 sm:p-5 flex flex-col justify-between flex-1 bg-[#0B1120]">
-            <div class="space-y-1">
-              <h4 class="text-white font-bold text-sm sm:text-base tracking-tight leading-snug group-hover:text-[#00D979] transition-colors line-clamp-1">
-                Cash Prize &amp; Certificate Felicitation
-              </h4>
-              <p class="text-slate-300 text-xs leading-relaxed line-clamp-2">
-                Awarding the cash prizes, merit citations, and championship certificates to the victorious teams.
-              </p>
-            </div>
-
-            <!-- Card Footer Metadata & Action -->
-            <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
-                <i class="fas fa-camera text-[#00D979] text-[9px]"></i>
-                <span>awards</span>
-              </span>
-              <span class="text-[#00D979] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform text-[10.5px]">
-                <span>Enlarge</span>
-                <i class="fas fa-arrow-right text-[9px]"></i>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div 
-          class="gallery-card group" 
-          data-id="15"
-          data-category="ceremonies"
-          data-title="Group Valedictory &amp; Closing Commemoration"
-          data-caption="Commemorative group photograph of all participants, mentors, organizers, and faculty leads."
-          onclick="openLightboxById(15)"
-          onkeydown="handleCardKeydown(event, 15)"
-          tabindex="0"
-          role="button"
-          aria-label="View capture: Group Valedictory &amp; Closing Commemoration"
-        >
-          <!-- 1. Dedicated Image Viewport (Clean 16:10 Ratio, No Stretched Pixels) -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
-            <img 
-              src="gallery/0D4A1045.JPG" 
-              alt="Group Valedictory &amp; Closing Commemoration" 
-              loading="lazy" 
-              class="gallery-card-img"
-              width="600"
-              height="375"
-            />
-            
-            <!-- Subtle Top Shadow for Badge Contrast -->
-            <div class="gallery-card-gradient"></div>
-
-            <!-- Top Header Badges -->
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border bg-emerald-500/20 text-[#00D979] border-emerald-500/30 backdrop-blur-md">
-                Valedictory
-              </span>
-              <span class="w-7 h-7 rounded-full bg-slate-950/80 border border-white/10 text-white flex items-center justify-center text-xs opacity-75 group-hover:opacity-100 group-hover:bg-[#00D979] group-hover:text-slate-950 group-hover:border-[#00D979] transition-all">
-                <i class="fas fa-expand text-[10px]"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- 2. Dedicated Text Block (Guaranteed Readability on #0B1120 Background) -->
-          <div class="p-4 sm:p-5 flex flex-col justify-between flex-1 bg-[#0B1120]">
-            <div class="space-y-1">
-              <h4 class="text-white font-bold text-sm sm:text-base tracking-tight leading-snug group-hover:text-[#00D979] transition-colors line-clamp-1">
-                Group Valedictory &amp; Closing Commemoration
-              </h4>
-              <p class="text-slate-300 text-xs leading-relaxed line-clamp-2">
-                Commemorative group photograph of all participants, mentors, organizers, and faculty leads.
-              </p>
-            </div>
-
-            <!-- Card Footer Metadata & Action -->
-            <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
-                <i class="fas fa-camera text-[#00D979] text-[9px]"></i>
-                <span>ceremonies</span>
-              </span>
-              <span class="text-[#00D979] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform text-[10.5px]">
-                <span>Enlarge</span>
-                <i class="fas fa-arrow-right text-[9px]"></i>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Empty State -->
-      <div id="emptyState" class="hidden py-20 text-center space-y-4 bg-slate-900/40 rounded-xl border border-slate-800">
-        <div class="w-14 h-14 mx-auto rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-slate-400 text-xl">
-          <i class="fas fa-camera-slash"></i>
-        </div>
-        <div class="space-y-1">
-          <h3 class="text-base font-bold text-white">No Matching Captures Found</h3>
-          <p class="text-xs text-slate-400 max-w-md mx-auto" id="gallery-empty-desc">
-            No event captures matched your filter and search criteria.
-          </p>
-        </div>
-        <button 
-          onclick="resetGalleryFilters()" 
-          type="button" 
-          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-xs transition"
-        >
-          <i class="fas fa-rotate-left text-xs"></i>
-          <span>Reset All Filters</span>
-        </button>
-      </div>
-
-    </section>
-
-  </div>
-
-  <!-- ========================================================================= -->
-  <!-- 4. ENHANCED FULL-SCREEN CINEMATIC LIGHTBOX MODAL                         -->
-  <!-- ========================================================================= -->
-  <div 
-    class="cinematic-lightbox" 
-    id="lightboxModal" 
-    role="dialog" 
-    aria-modal="true" 
-    aria-label="Image Viewer Lightbox"
-    onclick="handleLightboxBackdropClick(event)"
-  >
-    <!-- Lightbox Header Bar -->
-    <div class="flex items-center justify-between px-3 sm:px-6 py-3 border-b border-white/10 z-20">
-      <div class="flex items-center gap-3">
-        <span id="lb-counter" class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-white/10 font-mono text-xs font-bold text-white">
-          Photo 1 of 15
-        </span>
-        <span id="lb-category-badge" class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-emerald-500/20 text-[#00D979] border border-emerald-500/30 uppercase">
-          CEREMONIES
-        </span>
-      </div>
-      <div class="flex items-center gap-2">
-        <button 
-          onclick="closeLightboxModal()" 
-          type="button" 
-          class="w-9 h-9 rounded-full bg-slate-900/90 hover:bg-rose-900/60 border border-white/15 text-white hover:text-rose-400 flex items-center justify-center text-sm transition cursor-pointer"
-          title="Close Lightbox (Esc)"
-          aria-label="Close Lightbox"
-        >
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
+    </main>
+
+    <!-- LIGHTBOX MODAL -->
+    <div class="swiss-lightbox-modal" id="swiss-lightbox" onclick="closeLightbox(event)">
+        <button class="swiss-lightbox-close" onclick="closeLightbox(event)">&times;</button>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Enlarged gallery view" class="swiss-lightbox-img" id="lightbox-img">
     </div>
 
-    <!-- Center Stage: Photo & Navigation Chevrons -->
-    <div class="relative flex-1 flex items-center justify-center p-2 sm:p-6 overflow-hidden">
-      
-      <!-- Prev Button -->
-      <button 
-        id="lb-prev-btn" 
-        onclick="navigateLightbox(-1)" 
-        type="button" 
-        class="lightbox-nav-arrow left-2 sm:left-6" 
-        title="Previous Photo (Left Arrow)"
-        aria-label="Previous Photo"
-      >
-        <i class="fas fa-chevron-left text-sm"></i>
-      </button>
+    <!-- FOOTER -->
+    <footer class="swiss-footer">
+        <div class="container">
+            <div class="swiss-footer-grid">
+                <!-- Brand Column -->
+                <div class="swiss-footer-brand">
+                    <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="swiss-footer-logo">
+                    <p class="swiss-footer-tagline">
+                        A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
+                    </p>
+                    <div class="swiss-social-icons">
+                        <a href="https://instagram.com/xploitxctf" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="about.html" aria-label="About Us"><i class="fas fa-info-circle"></i></a>
+                        <a href="rules.html" aria-label="Rules"><i class="fas fa-gavel"></i></a>
+                        <a href="register.html" aria-label="Register"><i class="fas fa-user-plus"></i></a>
+                    </div>
+                </div>
 
-      <!-- Main Display Photo -->
-      <div class="relative max-w-full max-h-[72vh] flex items-center justify-center">
-        <img 
-          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" 
-          alt="Enlarged gallery capture" 
-          id="lightbox-img" 
-          class="max-h-[72vh] max-w-[92vw] sm:max-w-[85vw] object-contain rounded-xl shadow-2xl border border-white/10 transition-opacity duration-200 select-none"
-        />
-      </div>
+                <!-- Quick Links -->
+                <div class="swiss-footer-links-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="challenges.html">Challenges</a></li>
+                        <li><a href="schedule.html">Schedule</a></li>
+                        <li><a href="rules.html">Rulebook</a></li>
+                    </ul>
+                </div>
 
-      <!-- Next Button -->
-      <button 
-        id="lb-next-btn" 
-        onclick="navigateLightbox(1)" 
-        type="button" 
-        class="lightbox-nav-arrow right-2 sm:right-6" 
-        title="Next Photo (Right Arrow)"
-        aria-label="Next Photo"
-      >
-        <i class="fas fa-chevron-right text-sm"></i>
-      </button>
+                <!-- Community -->
+                <div class="swiss-footer-links-col">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="portal.html">Team Portal</a></li>
+                        <li><a href="prizes.html">Prizes</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
 
-    </div>
-
-    <!-- Lightbox Bottom Caption Bar -->
-    <div class="px-4 sm:px-8 py-3.5 border-t border-white/10 bg-slate-950/80 backdrop-blur-md z-20">
-      <div class="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div class="space-y-0.5">
-          <h3 id="lb-title" class="text-sm sm:text-base font-extrabold text-white tracking-tight">
-            Photo Title
-          </h3>
-          <p id="lb-caption" class="text-xs text-slate-300 leading-relaxed font-normal">
-            Photo Caption Description
-          </p>
-        </div>
-        <div class="flex items-center gap-3 text-[11px] font-mono text-slate-500 self-start sm:self-center">
-          <span class="hidden md:inline"><kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">←</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">→</kbd> to navigate</span>
-          <span class="hidden md:inline">•</span>
-          <span class="hidden md:inline"><kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">ESC</kbd> to close</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FOOTER -->
-  <footer class="swiss-footer">
-    <div class="container">
-      <div class="swiss-footer-grid">
-        <!-- Brand Column -->
-        <div class="swiss-footer-brand">
-          <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="swiss-footer-logo">
-          <p class="swiss-footer-tagline">
-            A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
-          </p>
-          <div class="swiss-social-icons">
-            <a href="https://instagram.com/xploitxctf" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="about.html" aria-label="About Us"><i class="fas fa-info-circle"></i></a>
-            <a href="rules.html" aria-label="Rules"><i class="fas fa-gavel"></i></a>
-            <a href="register.html" aria-label="Register"><i class="fas fa-user-plus"></i></a>
-          </div>
-        </div>
-
-        <!-- Quick Links -->
-        <div class="swiss-footer-links-col">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="challenges.html">Challenges</a></li>
-            <li><a href="schedule.html">Schedule</a></li>
-            <li><a href="rules.html">Rulebook</a></li>
-          </ul>
-        </div>
-
-        <!-- Community -->
-        <div class="swiss-footer-links-col">
-          <h4>Community</h4>
-          <ul>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="faq.html">FAQ</a></li>
-            <li><a href="portal.html">Team Portal</a></li>
-            <li><a href="prizes.html">Prizes</a></li>
-            <li><a href="register.html">Register</a></li>
-          </ul>
-        </div>
-
-        <!-- Organized By -->
-        <div class="swiss-footer-org-col">
-          <h4>Organized By</h4>
-          <div class="swiss-org-card">
-            <img src="PEC Logo.png" alt="Prathyusha Engineering College" class="swiss-org-logo">
-            <div class="swiss-org-text">
-              <strong>Department of Cyber Security</strong>
-              <span>Prathyusha Engineering College</span>
-              <span>Chennai, India</span>
+                <!-- Organized By -->
+                <div class="swiss-footer-org-col">
+                    <h4>Organized By</h4>
+                    <div class="swiss-org-card">
+                        <img src="PEC Logo.png" alt="Prathyusha Engineering College" class="swiss-org-logo">
+                        <div class="swiss-org-text">
+                            <strong>Department of Cyber Security</strong>
+                            <span>Prathyusha Engineering College</span>
+                            <span>Chennai, India</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
+
+            <div class="swiss-footer-bottom">
+                <span>&copy; 2027 XPLOITX 2.0 • Department of Cyber Security • Prathyusha Engineering College. All rights reserved.</span>
+                <div class="swiss-footer-bottom-links">
+                    <a href="rules.html">Rules of Engagement</a>
+                    <a href="rules.html">Code of Conduct</a>
+                    <a href="faq.html">FAQ</a>
+                </div>
+            </div>
         </div>
-      </div>
+    </footer>
 
-      <div class="swiss-footer-bottom">
-        <span>&copy; 2027 XPLOITX 2.0 • Department of Cyber Security • Prathyusha Engineering College. All rights reserved.</span>
-        <div class="swiss-footer-bottom-links">
-          <a href="rules.html">Rules of Engagement</a>
-          <a href="rules.html">Code of Conduct</a>
-          <a href="faq.html">FAQ</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- SCRIPT INCLUSION & ADVANCED GALLERY CONTROLLER -->
-  <script src="script.js?v=3.2"></script>
-  <script>
-    // =========================================================================
-    // XPLOITX 2027 GALLERY DATA ARCHIVE (15 VERIFIED CAPTURES)
-    // =========================================================================
-    const GALLERY_DATA = [
-  {
-    "id": 1,
-    "src": "gallery/0D4A0741.JPG",
-    "title": "Inaugural Lamp Lighting Ceremony",
-    "category": "ceremonies",
-    "categoryLabel": "Ceremony",
-    "badgeClass": "bg-emerald-500/20 text-[#00D979] border-emerald-500/30",
-    "caption": "Traditional lighting of the lamp inaugurating the 24-hour national cybersecurity hackathon.",
-    "icon": "fa-candle-holder"
-  },
-  {
-    "id": 2,
-    "src": "gallery/0D4A0770.JPG",
-    "title": "Keynote Address on Cyber Defense",
-    "category": "speakers",
-    "categoryLabel": "Keynote",
-    "badgeClass": "bg-blue-500/20 text-blue-400 border-blue-500/30",
-    "caption": "Chief guest delivering the inaugural address on national cyber defense preparedness and red teaming.",
-    "icon": "fa-microphone-lines"
-  },
-  {
-    "id": 3,
-    "src": "gallery/0D4A0788.JPG",
-    "title": "Auditorium Grand Assembly Briefing",
-    "category": "ceremonies",
-    "categoryLabel": "Assembly",
-    "badgeClass": "bg-emerald-500/20 text-[#00D979] border-emerald-500/30",
-    "caption": "Full auditorium of participating cybersecurity operatives and team leads during rules briefing.",
-    "icon": "fa-landmark"
-  },
-  {
-    "id": 4,
-    "src": "gallery/0D4A0793.JPG",
-    "title": "Cyber Security Faculty Leadership",
-    "category": "speakers",
-    "categoryLabel": "Faculty",
-    "badgeClass": "bg-blue-500/20 text-blue-400 border-blue-500/30",
-    "caption": "Department of Cyber Security faculty coordinators and organizing committee leads at PEC.",
-    "icon": "fa-chalkboard-user"
-  },
-  {
-    "id": 5,
-    "src": "gallery/0D4A0798.JPG",
-    "title": "On-Site Registration & Badging",
-    "category": "teams",
-    "categoryLabel": "Onboarding",
-    "badgeClass": "bg-purple-500/20 text-purple-400 border-purple-500/30",
-    "caption": "On-site credential issuance, squad kit distribution, and ID badging at the main reception desk.",
-    "icon": "fa-id-badge"
-  },
-  {
-    "id": 6,
-    "src": "gallery/0D4A0818.JPG",
-    "title": "Live 24-Hour CTF Arena in Action",
-    "category": "ctf",
-    "categoryLabel": "CTF Arena",
-    "badgeClass": "bg-rose-500/20 text-rose-400 border-rose-500/30",
-    "caption": "Competitors locked into the high-intensity 24-hour offensive and defensive challenge arena.",
-    "icon": "fa-terminal"
-  },
-  {
-    "id": 7,
-    "src": "gallery/0D4A0824.JPG",
-    "title": "Offensive Squad Operations & Exploitation",
-    "category": "teams",
-    "categoryLabel": "Squad Ops",
-    "badgeClass": "bg-purple-500/20 text-purple-400 border-purple-500/30",
-    "caption": "Squad collaboration tackling binary exploitation, heap manipulation, and cryptography tracks.",
-    "icon": "fa-user-secret"
-  },
-  {
-    "id": 8,
-    "src": "gallery/0D4A0839.JPG",
-    "title": "Lab Workstations & Hardware Analysis",
-    "category": "ctf",
-    "categoryLabel": "Hardware Lab",
-    "badgeClass": "bg-rose-500/20 text-rose-400 border-rose-500/30",
-    "caption": "Dedicated cybersecurity hardware workstations and network telemetry consoles in active operation.",
-    "icon": "fa-microchip"
-  },
-  {
-    "id": 9,
-    "src": "gallery/0D4A0862.JPG",
-    "title": "Flag Submissions & Scoreboard Monitoring",
-    "category": "teams",
-    "categoryLabel": "Telemetry",
-    "badgeClass": "bg-purple-500/20 text-purple-400 border-purple-500/30",
-    "caption": "Real-time dynamic scoreboard telemetry updates and automated flag capture verification.",
-    "icon": "fa-flag-checkered"
-  },
-  {
-    "id": 10,
-    "src": "gallery/0D4A0865.JPG",
-    "title": "Security Researchers Strategy Discussion",
-    "category": "teams",
-    "categoryLabel": "Strategy",
-    "badgeClass": "bg-purple-500/20 text-purple-400 border-purple-500/30",
-    "caption": "Teammates analyzing packet captures and reverse engineering malware samples during the afternoon push.",
-    "icon": "fa-brain"
-  },
-  {
-    "id": 11,
-    "src": "gallery/0D4A0981.JPG",
-    "title": "Late Night Midnight Hacking Sprint",
-    "category": "ctf",
-    "categoryLabel": "Midnight CTF",
-    "badgeClass": "bg-rose-500/20 text-rose-400 border-rose-500/30",
-    "caption": "The grueling 02:00 AM push as difficult reverse-engineering challenges unlock on the scoreboard.",
-    "icon": "fa-moon"
-  },
-  {
-    "id": 12,
-    "src": "gallery/0D4A1005.JPG",
-    "title": "Jury Evaluation & Write-Up Audit",
-    "category": "awards",
-    "categoryLabel": "Jury Review",
-    "badgeClass": "bg-amber-500/20 text-amber-400 border-amber-500/30",
-    "caption": "Distinguished jury and industry experts inspecting participant exploit write-ups and verifying proof of concepts.",
-    "icon": "fa-clipboard-check"
-  },
-  {
-    "id": 13,
-    "src": "gallery/0D4A1034.JPG",
-    "title": "Championship Trophy Presentation",
-    "category": "awards",
-    "categoryLabel": "Trophy",
-    "badgeClass": "bg-amber-500/20 text-amber-400 border-amber-500/30",
-    "caption": "XPLOITX championship trophy and honors presented to top-ranking cybersecurity squads on the main stage.",
-    "icon": "fa-trophy"
-  },
-  {
-    "id": 14,
-    "src": "gallery/0D4A1038.JPG",
-    "title": "Cash Prize & Certificate Felicitation",
-    "category": "awards",
-    "categoryLabel": "Podium",
-    "badgeClass": "bg-amber-500/20 text-amber-400 border-amber-500/30",
-    "caption": "Awarding the cash prizes, merit citations, and championship certificates to the victorious teams.",
-    "icon": "fa-medal"
-  },
-  {
-    "id": 15,
-    "src": "gallery/0D4A1045.JPG",
-    "title": "Group Valedictory & Closing Commemoration",
-    "category": "ceremonies",
-    "categoryLabel": "Valedictory",
-    "badgeClass": "bg-emerald-500/20 text-[#00D979] border-emerald-500/30",
-    "caption": "Commemorative group photograph of all participants, mentors, organizers, and faculty leads.",
-    "icon": "fa-users"
-  }
-];
-
-    // State Variables
-    let currentCategory = 'all';
-    let searchQuery = '';
-    let filteredItems = [...GALLERY_DATA];
-    let currentLightboxIndex = 0;
-    let lastActiveElement = null;
-
-    // Initialize Category Badge Counts
-    function updateCategoryCounts() {
-      const counts = {
-        all: GALLERY_DATA.length,
-        ceremonies: GALLERY_DATA.filter(i => i.category === 'ceremonies').length,
-        speakers: GALLERY_DATA.filter(i => i.category === 'speakers').length,
-        ctf: GALLERY_DATA.filter(i => i.category === 'ctf').length,
-        teams: GALLERY_DATA.filter(i => i.category === 'teams').length,
-        awards: GALLERY_DATA.filter(i => i.category === 'awards').length
-      };
-
-      for (const [key, count] of Object.entries(counts)) {
-        const el = document.getElementById('count-' + key);
-        if (el) el.textContent = count;
-      }
-
-      const heroTotal = document.getElementById('hero-total-captures');
-      if (heroTotal) heroTotal.textContent = GALLERY_DATA.length + ' Captures';
-    }
-
-    // Filter Logic
-    function setGalleryCategory(cat) {
-      currentCategory = cat;
-
-      // Update active pills
-      document.querySelectorAll('.gallery-filter-pill').forEach(btn => {
-        const btnCat = btn.getAttribute('data-category') || btn.getAttribute('data-filter');
-        if (btnCat === cat) {
-          btn.classList.add('active');
-          btn.setAttribute('aria-selected', 'true');
-        } else {
-          btn.classList.remove('active');
-          btn.setAttribute('aria-selected', 'false');
+    <script src="script.js?v=3.2"></script>
+    <script>
+        function openLightbox(src, alt) {
+            const modal = document.getElementById('swiss-lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            img.alt = alt;
+            modal.classList.add('active');
         }
-      });
 
-      applyGalleryFilters();
-    }
-
-    function handleGallerySearch() {
-      const input = document.getElementById('gallerySearch');
-      const clearBtn = document.getElementById('gallery-search-clear');
-      searchQuery = (input ? input.value : '').trim().toLowerCase();
-
-      if (clearBtn) {
-        if (searchQuery.length > 0) clearBtn.classList.remove('hidden');
-        else clearBtn.classList.add('hidden');
-      }
-
-      applyGalleryFilters();
-    }
-
-    function clearGallerySearch() {
-      const input = document.getElementById('gallerySearch');
-      const clearBtn = document.getElementById('gallery-search-clear');
-      if (input) input.value = '';
-      if (clearBtn) clearBtn.classList.add('hidden');
-      searchQuery = '';
-      applyGalleryFilters();
-    }
-
-    function resetGalleryFilters() {
-      clearGallerySearch();
-      setGalleryCategory('all');
-    }
-
-    function applyGalleryFilters() {
-      filteredItems = GALLERY_DATA.filter(item => {
-        const matchCategory = currentCategory === 'all' || item.category === currentCategory;
-        const matchSearch = !searchQuery || 
-          item.title.toLowerCase().includes(searchQuery) ||
-          item.caption.toLowerCase().includes(searchQuery) ||
-          item.categoryLabel.toLowerCase().includes(searchQuery);
-        return matchCategory && matchSearch;
-      });
-
-      syncGalleryGridVisibility();
-    }
-
-    // Toggle card visibility based on filtered items
-    function syncGalleryGridVisibility() {
-      const container = document.getElementById('gallery-grid-container');
-      const emptyState = document.getElementById('emptyState');
-      const emptyDesc = document.getElementById('gallery-empty-desc');
-      const resultsCount = document.getElementById('gallery-results-count');
-
-      if (resultsCount) {
-        resultsCount.textContent = filteredItems.length + ' / ' + GALLERY_DATA.length;
-      }
-
-      if (!container) return;
-
-      const visibleIds = new Set(filteredItems.map(i => i.id));
-      const cards = container.querySelectorAll('.gallery-card');
-      
-      cards.forEach(card => {
-        const cardId = parseInt(card.getAttribute('data-id'), 10);
-        if (visibleIds.has(cardId)) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
+        function closeLightbox(e) {
+            if (e.target.id === 'swiss-lightbox' || e.target.classList.contains('swiss-lightbox-close')) {
+                const modal = document.getElementById('swiss-lightbox');
+                modal.classList.remove('active');
+            }
         }
-      });
-
-      if (filteredItems.length === 0) {
-        container.classList.add('hidden');
-        if (emptyState) emptyState.classList.remove('hidden');
-        if (emptyDesc) {
-          emptyDesc.textContent = searchQuery 
-            ? 'No captures found matching "' + searchQuery + '" in category "' + currentCategory.toUpperCase() + '".'
-            : 'No captures available in this category.';
-        }
-      } else {
-        container.classList.remove('hidden');
-        if (emptyState) emptyState.classList.add('hidden');
-      }
-    }
-
-    function handleCardKeydown(e, id) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openLightboxById(id);
-      }
-    }
-
-    // =========================================================================
-    // FULL-SCREEN CINEMATIC LIGHTBOX CONTROLLER
-    // =========================================================================
-    function openLightboxByIndex(index) {
-      if (!filteredItems || filteredItems.length === 0) return;
-      currentLightboxIndex = (index >= 0 && index < filteredItems.length) ? index : 0;
-      lastActiveElement = document.activeElement;
-      updateLightboxDisplay();
-
-      const modal = document.getElementById('lightboxModal');
-      if (modal) {
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
-    }
-
-    function openLightboxById(id) {
-      const idx = filteredItems.findIndex(i => i.id === id);
-      if (idx !== -1) {
-        openLightboxByIndex(idx);
-      } else {
-        const globalIdx = GALLERY_DATA.findIndex(i => i.id === id);
-        if (globalIdx !== -1) {
-          filteredItems = [...GALLERY_DATA];
-          syncGalleryGridVisibility();
-          openLightboxByIndex(globalIdx);
-        }
-      }
-    }
-
-    // Compatibility adapter for existing openLightbox(src, alt)
-    function openLightbox(src, alt) {
-      const idx = filteredItems.findIndex(i => i.src === src);
-      if (idx !== -1) {
-        openLightboxByIndex(idx);
-      } else {
-        openLightboxByIndex(0);
-      }
-    }
-
-    function closeLightboxModal() {
-      const modal = document.getElementById('lightboxModal');
-      if (modal) {
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-      if (lastActiveElement && typeof lastActiveElement.focus === 'function') {
-        lastActiveElement.focus();
-      }
-    }
-
-    // Compatibility adapter for existing closeLightbox(e)
-    function closeLightbox(e) {
-      closeLightboxModal();
-    }
-
-    function handleLightboxBackdropClick(e) {
-      if (e.target.id === 'lightboxModal') {
-        closeLightboxModal();
-      }
-    }
-
-    function navigateLightbox(step) {
-      if (!filteredItems || filteredItems.length === 0) return;
-      currentLightboxIndex = (currentLightboxIndex + step + filteredItems.length) % filteredItems.length;
-      updateLightboxDisplay();
-    }
-
-    function updateLightboxDisplay() {
-      const item = filteredItems[currentLightboxIndex];
-      if (!item) return;
-
-      const img = document.getElementById('lightbox-img');
-      const counter = document.getElementById('lb-counter');
-      const catBadge = document.getElementById('lb-category-badge');
-      const title = document.getElementById('lb-title');
-      const caption = document.getElementById('lb-caption');
-
-      if (img) {
-        img.style.opacity = '0.4';
-        img.src = item.src;
-        img.alt = item.title;
-        img.onload = () => { img.style.opacity = '1'; };
-      }
-
-      if (counter) counter.textContent = 'Photo ' + (currentLightboxIndex + 1) + ' of ' + filteredItems.length;
-      if (catBadge) catBadge.textContent = item.categoryLabel.toUpperCase();
-      if (title) title.textContent = item.title;
-      if (caption) caption.textContent = item.caption;
-    }
-
-    // Keyboard Event Listener for Lightbox
-    window.addEventListener('keydown', (e) => {
-      const modal = document.getElementById('lightboxModal');
-      const isActive = modal && modal.classList.contains('active');
-      if (!isActive) return;
-
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        closeLightboxModal();
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        navigateLightbox(-1);
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        navigateLightbox(1);
-      }
-    });
-
-    // Touch Swipe Gestures for Mobile
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    const modalEl = document.getElementById('lightboxModal');
-    if (modalEl) {
-      modalEl.addEventListener('touchstart', e => {
-        touchStartX = e.changedTouches[0].screenX;
-      }, { passive: true });
-
-      modalEl.addEventListener('touchend', e => {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
-      }, { passive: true });
-    }
-
-    function handleSwipe() {
-      const swipeDistance = touchEndX - touchStartX;
-      if (Math.abs(swipeDistance) > 45) {
-        if (swipeDistance < 0) {
-          navigateLightbox(1); // Swipe left -> Next
-        } else {
-          navigateLightbox(-1); // Swipe right -> Previous
-        }
-      }
-    }
-
-    // Initialize on DOM load
-    document.addEventListener('DOMContentLoaded', () => {
-      updateCategoryCounts();
-      syncGalleryGridVisibility();
-
-      // Mobile drawer wiring
-      const mobileBtn = document.getElementById('mobile-menu-btn');
-      const drawer = document.getElementById('mobile-drawer');
-      const closeBtn = document.getElementById('close-drawer-btn');
-
-      if (mobileBtn && drawer) {
-        mobileBtn.addEventListener('click', () => {
-          drawer.classList.remove('hidden');
-        });
-      }
-
-      if (closeBtn && drawer) {
-        closeBtn.addEventListener('click', () => {
-          drawer.classList.add('hidden');
-        });
-      }
-
-      if (drawer) {
-        drawer.addEventListener('click', (e) => {
-          if (e.target === drawer) drawer.classList.add('hidden');
-        });
-      }
-    });
-  </script>
+    </script>
 </body>
 
 </html>
