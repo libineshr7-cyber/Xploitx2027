@@ -184,6 +184,12 @@ async function logActivity(action, details = '') {
 
 const inMemoryOtps = new Map();
 
+
+function hashOtp(identifier, rawOtp) {
+    const salt = (process.env.OTP_SALT || JWT_SECRET || 'xploitx_otp_secure_salt_2027').trim();
+    return crypto.createHmac('sha256', salt).update(String(identifier).trim().toLowerCase() + ':' + String(rawOtp).trim()).digest('hex');
+}
+
 function generateSecureOtp() {
     return crypto.randomInt(100000, 1000000).toString();
 }
@@ -192,13 +198,14 @@ async function saveOtp({ email, otp, durationMinutes = 10, isMongoConnected, Otp
     const cleanEmail = email.trim().toLowerCase();
     const expiresAt = new Date(Date.now() + durationMinutes * 60 * 1000);
     const createdAt = new Date();
+    const otpHashed = hashOtp(cleanEmail, otp);
 
     if (isMongoConnected && OtpModel) {
         try {
             await OtpModel.deleteMany({ email: cleanEmail });
             await new OtpModel({
                 email: cleanEmail,
-                otp: otp,
+                otp: otpHashed,
                 expires_at: expiresAt,
                 attempts: 0,
                 created_at: createdAt
@@ -214,7 +221,7 @@ async function saveOtp({ email, otp, durationMinutes = 10, isMongoConnected, Otp
             await db.run('DELETE FROM otps WHERE email = ?', [cleanEmail]);
             await db.run(
                 'INSERT INTO otps (email, otp, expires_at, attempts, created_at) VALUES (?, ?, ?, 0, ?)',
-                [cleanEmail, otp, expiresAt.toISOString(), createdAt.toISOString()]
+                [cleanEmail, otpHashed, expiresAt.toISOString(), createdAt.toISOString()]
             );
             return;
         } catch (err) {
@@ -222,7 +229,7 @@ async function saveOtp({ email, otp, durationMinutes = 10, isMongoConnected, Otp
         }
     }
 
-    inMemoryOtps.set(cleanEmail, { otp, expiresAt, attempts: 0, createdAt });
+    inMemoryOtps.set(cleanEmail, { otp: otpHashed, expiresAt, attempts: 0, createdAt });
 }
 
 async function checkSendCooldown(email, { isMongoConnected, OtpModel, db, cooldownSeconds = 60 }) {
@@ -317,7 +324,19 @@ async function verifyOtp({ email, inputOtp, isMongoConnected, OtpModel, db }) {
         return { success: false, error: 'Too many failed verification attempts. Please request a new OTP.' };
     }
 
-    if (record.otp === inputOtp.trim()) {
+    const expectedOtpVal = String(record.otp || '').trim();
+    const calculatedHash = hashOtp(cleanEmail, inputOtp.trim());
+    let isOtpMatch = false;
+
+    if (expectedOtpVal.length === 64) {
+        const aBuf = Buffer.from(calculatedHash);
+        const bBuf = Buffer.from(expectedOtpVal);
+        isOtpMatch = aBuf.length === bBuf.length && crypto.timingSafeEqual(aBuf, bBuf);
+    } else {
+        isOtpMatch = (expectedOtpVal === inputOtp.trim());
+    }
+
+    if (isOtpMatch) {
         await deleteOtp(cleanEmail, { isMongoConnected, OtpModel, db });
         return { success: true };
     } else {
@@ -362,7 +381,7 @@ async function savePhoneOtp({ phone, otp, durationMinutes = 10, isMongoConnected
             await PhoneOtpModel.deleteMany({ phone: cleanPhone });
             await new PhoneOtpModel({
                 phone: cleanPhone,
-                otp: otp,
+                otp: hashOtp(cleanPhone, otp),
                 expires_at: expiresAt,
                 attempts: 0,
                 created_at: createdAt
@@ -376,9 +395,10 @@ async function savePhoneOtp({ phone, otp, durationMinutes = 10, isMongoConnected
     if (db) {
         try {
             await db.run('DELETE FROM phone_otps WHERE phone = ?', [cleanPhone]);
+            const otpHashed = hashOtp(cleanPhone, otp);
             await db.run(
                 'INSERT INTO phone_otps (phone, otp, expires_at, attempts, created_at) VALUES (?, ?, ?, 0, ?)',
-                [cleanPhone, otp, expiresAt.toISOString(), createdAt.toISOString()]
+                [cleanPhone, otpHashed, expiresAt.toISOString(), createdAt.toISOString()]
             );
             return;
         } catch (err) {
@@ -448,7 +468,19 @@ async function verifyPhoneOtp({ phone, inputOtp, isMongoConnected, PhoneOtpModel
         return { success: false, error: 'Too many failed verification attempts. Please request a new phone OTP.' };
     }
 
-    if (record.otp === String(inputOtp || '').trim()) {
+    const expectedPhoneOtpVal = String(record.otp || '').trim();
+    const calculatedPhoneHash = hashOtp(cleanPhone, String(inputOtp || '').trim());
+    let isPhoneOtpMatch = false;
+
+    if (expectedPhoneOtpVal.length === 64) {
+        const aBuf = Buffer.from(calculatedPhoneHash);
+        const bBuf = Buffer.from(expectedPhoneOtpVal);
+        isPhoneOtpMatch = aBuf.length === bBuf.length && crypto.timingSafeEqual(aBuf, bBuf);
+    } else {
+        isPhoneOtpMatch = (expectedPhoneOtpVal === String(inputOtp || '').trim());
+    }
+
+    if (isPhoneOtpMatch) {
         await deletePhoneOtp(cleanPhone, { isMongoConnected, PhoneOtpModel, db });
         return { success: true };
     } else {
@@ -758,15 +790,15 @@ app.use((req, res, next) => {
 const allowedOrigins = [
     'https://xploitxctf.me',
     'https://www.xploitxctf.me',
+    'https://xploitx-2027.vercel.app',
     process.env.FRONTEND_URL
 ].filter(Boolean);
 
 app.use(cors({
     origin: (origin, callback) => {
+        // Disallow 'null' and 'file://' to prevent sandboxed iframe exploitation
         if (
             !origin ||
-            origin === 'null' ||
-            origin.startsWith('file://') ||
             origin.startsWith('http://localhost') ||
             origin.startsWith('http://127.0.0.1') ||
             allowedOrigins.includes(origin)
@@ -852,6 +884,30 @@ const emailCheckLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     max: process.env.NODE_ENV === 'production' ? 25 : 100,
     message: { error: 'Too many email checks from this IP. Please try again later.' },
+    standardHeaders: true,
+    legacyHeaders: false
+});
+
+const draftRateLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: process.env.NODE_ENV === 'production' ? 25 : 100,
+    message: { error: 'Too many draft requests. Please try again after 15 minutes.' },
+    standardHeaders: true,
+    legacyHeaders: false
+});
+
+const paymentUploadLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: process.env.NODE_ENV === 'production' ? 10 : 50,
+    message: { error: 'Too many payment proof upload attempts. Please try again later.' },
+    standardHeaders: true,
+    legacyHeaders: false
+});
+
+const qrRateLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: process.env.NODE_ENV === 'production' ? 60 : 300,
+    message: { error: 'Too many QR generation requests. Please slow down.' },
     standardHeaders: true,
     legacyHeaders: false
 });
@@ -2523,10 +2579,9 @@ app.post('/api/admin/login', adminLoginLimiter, async (req, res) => {
                 }
             }
         } else {
-            // Anti-user-enumeration: perform a dummy constant-time comparison so response duration is identical
-            const dummyUser = Buffer.from(cleanPassword);
-            const dummyTarget = Buffer.from('x'.repeat(cleanPassword.length));
-            crypto.timingSafeEqual(dummyUser, dummyTarget);
+            // Anti-user-enumeration: execute full bcrypt compare against dummy hash to match ~80ms bcrypt duration exactly
+            const DUMMY_BCRYPT_HASH = "$2b$10$EsQblWKBZo7/kfD8B0lkPuhxEFzO5AQFU7Qc/FZKl1YWi72zVCxWK";
+            bcrypt.compareSync(cleanPassword, DUMMY_BCRYPT_HASH);
         }
 
         const clientIp = (req.headers['x-forwarded-for'] ? req.headers['x-forwarded-for'].split(',')[0].trim() : (req.ip || req.socket.remoteAddress || '127.0.0.1')).replace(/^::ffff:/, '');
@@ -3122,16 +3177,21 @@ async function generateQrWithLogo(qrData) {
 }
 
 
-app.get('/api/qr', async (req, res) => {
+app.get('/api/qr', qrRateLimiter, async (req, res) => {
     try {
-        const text = req.query.data || req.query.text || 'XPLOITX 2027';
+        const rawText = req.query.data || req.query.text || 'XPLOITX 2027';
+        const text = String(rawText).trim();
+        if (text.length > 500) {
+            return res.status(400).json({ error: 'QR data input exceeds maximum allowed limit of 500 characters.' });
+        }
         const dataUrl = await generateQrWithLogo(text);
         const imgBuffer = Buffer.from(dataUrl.split('base64,')[1], 'base64');
         res.setHeader('Content-Type', 'image/png');
-        res.setHeader('Cache-Control', 'public, max-age=86400');
+        res.setHeader('Cache-Control', 'private, max-age=3600');
         res.send(imgBuffer);
     } catch (e) {
-        res.status(500).send(e.message);
+        console.error('QR generation error:', e);
+        res.status(500).json({ error: 'Failed to generate QR code.' });
     }
 });
 
@@ -3293,8 +3353,12 @@ app.get('/api/auth/captcha-challenge', (req, res) => {
 });
 
 // Resumable Drafts (7-day retention)
-app.post('/api/registration/draft', async (req, res) => {
+app.post('/api/registration/draft', draftRateLimiter, async (req, res) => {
     try {
+        // Enforce maximum payload size to prevent database bloat DoS
+        if (req.body && JSON.stringify(req.body).length > 60000) {
+            return res.status(413).json({ error: 'Draft payload exceeds maximum allowed size of 60KB.' });
+        }
         const { draftToken, track, step, formData } = req.body;
         const token = draftToken || crypto.randomBytes(24).toString('hex');
         const saved = await saveRegistrationDraftRecord({
@@ -3528,7 +3592,7 @@ app.get('/api/admin/data', verifyAdmin, async (req, res) => {
         }
         const fullData = await getAllTeamsData();
         res.json(fullData);
-    } catch (e) { res.status(500).json({ error: e.message }); }
+    } catch (e) { console.error('Data retrieval error:', e); res.status(500).json({ error: 'Internal administrative query error.' }); }
 });
 
 app.get('/api/team/:id', verifyAdmin, async (req, res) => {
@@ -3552,7 +3616,8 @@ app.get('/api/registration/count', verifyAdmin, async (req, res) => {
         const count = await getTeamCount();
         res.json({ count });
     } catch (e) {
-        res.status(500).json({ error: e.message });
+        console.error('Team count error:', e);
+        res.status(500).json({ error: 'Failed to retrieve registration statistics.' });
     }
 });
 
@@ -3616,7 +3681,7 @@ app.post('/api/admin/update_team', verifyAdmin, async (req, res) => {
         await logActivity('DATA MODIFIED', `Team [${teamId}] modified by Operative "${operative}": [${diffSummary}]`);
         res.json({ success: true });
     } catch (e) {
-        res.status(500).json({ error: e.message });
+        res.status(500).json({ error: 'Internal server error occurred.' });
     }
 });
 
@@ -3904,8 +3969,13 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
     }
 });
 
-app.post('/api/payment/upload', upload.single('paymentProof'), async (req, res) => {
+app.post('/api/payment/upload', paymentUploadLimiter, verifyTeamAuth, upload.single('paymentProof'), async (req, res) => {
     const { teamId, utrNumber } = req.body;
+    const authTeamId = (req.teamUser && req.teamUser.team_id) ? req.teamUser.team_id.toUpperCase().trim() : '';
+    const targetTeamId = String(teamId || '').toUpperCase().trim();
+    if (!authTeamId || authTeamId !== targetTeamId) {
+        return res.status(403).json({ error: 'Access Denied: You may only upload payment proof for your own authenticated team.' });
+    }
     const file = req.file;
     if (!file || !teamId) return res.status(400).json({ error: 'Missing Data' });
 
@@ -4100,7 +4170,7 @@ app.post('/api/admin/verify_payment', verifyAdmin, async (req, res) => {
         res.json({ success: true, message: 'Team verified and OD letter sent successfully' });
     } catch (e) {
         console.error("Verify Payment Error:", e);
-        res.status(500).json({ error: e.message });
+        res.status(500).json({ error: 'Internal server error occurred.' });
     }
 });
 
@@ -4118,7 +4188,7 @@ app.get('/api/admin/od_letter/:teamId', verifyAdmin, async (req, res) => {
         res.setHeader('Content-Disposition', `attachment; filename="${req.params.teamId}_OD_Letter.pdf"`);
         res.send(pdfBuffer);
     } catch (e) {
-        res.status(500).json({ error: e.message });
+        res.status(500).json({ error: 'Internal server error occurred.' });
     }
 });
 
@@ -4133,7 +4203,7 @@ app.post('/api/admin/reject_payment', verifyAdmin, async (req, res) => {
         await updatePaymentStatus(teamId, -1);
         logActivity('STATUS MODIFIED', `Team [${teamId}] ("${teamName}") status changed from "${prevStatus}" ➔ "WRONG DETAILS (REJECTED)" by Operative "${operative}"`);
         res.json({ success: true });
-    } catch (e) { res.status(500).json({ error: e.message }); }
+    } catch (e) { res.status(500).json({ error: 'Internal server error occurred.' }); }
 });
 
 app.post('/api/admin/resend_confirmation', verifyAdmin, async (req, res) => {
@@ -4144,7 +4214,7 @@ app.post('/api/admin/resend_confirmation', verifyAdmin, async (req, res) => {
         logActivity('RESEND CONFIRMATION', `Verification email resent to ${email} (Team ID: ${teamId}) by ${req.user ? req.user.username : 'Admin'}`);
         res.json({ success: true });
     } catch (e) {
-        res.status(500).json({ error: e.message });
+        res.status(500).json({ error: 'Internal server error occurred.' });
     }
 });
 
@@ -4159,7 +4229,7 @@ app.post('/api/admin/restore_payment', verifyAdmin, async (req, res) => {
         await updatePaymentStatus(teamId, 0);
         logActivity('STATUS MODIFIED', `Team [${teamId}] ("${teamName}") status changed from "${prevStatus}" ➔ "STANDBY (REVIEW)" by Operative "${operative}"`);
         res.json({ success: true });
-    } catch (e) { res.status(500).json({ error: e.message }); }
+    } catch (e) { res.status(500).json({ error: 'Internal server error occurred.' }); }
 });
 
 async function generateODPdfInternal(teamObj, options = {}) {
@@ -4398,7 +4468,7 @@ app.post('/api/admin/delete_team', verifyAdmin, async (req, res) => {
         await deleteTeamRecord(teamId);
         await logActivity('DATA DELETED', `Deleted record for Team ID: ${teamId} (Leader: ${leaderName}) by ${operative}`);
         res.json({ success: true });
-    } catch (e) { res.status(500).json({ error: e.message }); }
+    } catch (e) { res.status(500).json({ error: 'Internal server error occurred.' }); }
 });
 
 
@@ -4557,7 +4627,7 @@ app.get('/api/attendance/scan_info/:teamId', verifyAttendanceAuth, async (req, r
                 status: m.attendance_status || 'ABSENT'
             }))
         });
-    } catch (e) { res.status(500).json({ error: e.message }); }
+    } catch (e) { res.status(500).json({ error: 'Internal server error occurred.' }); }
 });
 
 
@@ -5371,7 +5441,7 @@ app.post('/api/admin/change-requests/:id/approve', verifyAdmin, async (req, res)
     } catch (e) {
         await db.run('ROLLBACK');
         console.error('Approve Change Request Error:', e);
-        return res.status(500).json({ error: 'Failed to approve change request: ' + e.message });
+        console.error('Change request approval error:', e); return res.status(500).json({ error: 'Failed to process change request approval.' });
     }
 });
 
