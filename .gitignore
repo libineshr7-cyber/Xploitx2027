@@ -28,3 +28,4 @@ tunnel.log
 *.db-shm
 **/*.db-wal
 **/*.db-shm
+backend/database.sqlite
