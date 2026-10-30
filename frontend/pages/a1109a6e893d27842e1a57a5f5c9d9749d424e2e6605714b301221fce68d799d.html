@@ -200,6 +200,56 @@
       }
       .no-print { display: none !important; }
     }
+  
+    /* Enhanced Audience & Chat UI Micro-Interactions */
+    .aud-card {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid #E2E8F0;
+      background: #FFFFFF;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      user-select: none;
+    }
+    .aud-card:hover {
+      border-color: #94A3B8;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .aud-card.selected#aud-card-both {
+      border-color: #2563EB;
+      background: #EFF6FF;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+    .aud-card.selected#aud-card-national {
+      border-color: #059669;
+      background: #ECFDF5;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.15);
+    }
+    .aud-card.selected#aud-card-international {
+      border-color: #7C3AED;
+      background: #F5F3FF;
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.15);
+    }
+    .aud-dot {
+      transition: all 0.2s ease;
+    }
+    #comms-chat-stream::-webkit-scrollbar {
+      width: 6px;
+    }
+    #comms-chat-stream::-webkit-scrollbar-track {
+      background: #F8FAFC;
+    }
+    #comms-chat-stream::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    #comms-teams-container::-webkit-scrollbar {
+      width: 5px;
+    }
+    #comms-teams-container::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
   </style>
 </head>
 
@@ -1235,7 +1285,7 @@
         <!-- ==================== TAB 4: MESSAGE HISTORY ==================== -->
         <section id="view-messages" class="hidden space-y-4">
           <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
               <div class="space-y-0.5">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-xs font-bold">
                   <i class="fas fa-comments text-blue-600"></i> Direct Team Communications
@@ -1244,67 +1294,121 @@
                   Organizer Private Chat Command Center
                 </h3>
               </div>
-              <button onclick="refreshCommunications()" type="button" class="filter-btn">
-                <i class="fas fa-sync-alt text-slate-400"></i> Refresh Chat
-              </button>
+              <div class="flex items-center gap-2">
+                <button onclick="refreshCommunications()" type="button" class="filter-btn text-xs font-semibold cursor-pointer">
+                  <i class="fas fa-sync-alt text-slate-400"></i> Refresh Roster
+                </button>
+              </div>
             </div>
 
             <!-- Split View: Team List (Left) & Chat Thread (Right) -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 h-[600px]">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 h-[650px] min-h-[500px]">
               
-              <!-- Left: Searchable Team List -->
-              <div class="lg:col-span-4 flex flex-col bg-slate-50 border border-slate-200/90 rounded-xl p-3 space-y-2 overflow-hidden">
+              <!-- Left: Searchable Team List with Status Filters -->
+              <div class="lg:col-span-4 flex flex-col bg-slate-50 border border-slate-200/90 rounded-xl p-3 space-y-2.5 overflow-hidden">
                 <div class="relative w-full">
                   <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                   <input 
                     type="text" 
                     id="comms-team-search" 
-                    placeholder="Search Team ID or name..." 
+                    placeholder="Search Team ID, leader, or name..." 
                     oninput="filterCommsTeamsList()"
-                    class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-900 focus:outline-none focus:border-blue-500"
+                    class="w-full pl-8 pr-3 py-2 rounded-lg border border-slate-300 text-xs bg-white text-slate-900 focus:outline-none focus:border-blue-500 shadow-2xs"
                   />
                 </div>
+                
+                <!-- Filter Pills for Quick Division/Unread Filtering -->
+                <div class="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
+                  <button type="button" onclick="setCommsTeamFilter('ALL')" id="comms-flt-all" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-900 text-white cursor-pointer transition">All</button>
+                  <button type="button" onclick="setCommsTeamFilter('UNREAD')" id="comms-flt-unread" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer transition">Unread</button>
+                  <button type="button" onclick="setCommsTeamFilter('NATIONAL')" id="comms-flt-nat" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer transition">National</button>
+                  <button type="button" onclick="setCommsTeamFilter('INTERNATIONAL')" id="comms-flt-int" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer transition">Int'l</button>
+                </div>
+
                 <div id="comms-teams-container" class="flex-1 overflow-y-auto space-y-1.5 pr-1">
                   <div class="py-8 text-center text-slate-400 text-xs">Loading teams...</div>
                 </div>
               </div>
 
-              <!-- Right: Active Chat Thread & Composer -->
-              <div class="lg:col-span-8 flex flex-col bg-white border border-slate-200/90 rounded-xl overflow-hidden">
-                <!-- Info Bar -->
-                <div id="comms-selected-team-bar" class="p-3 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
-                  <div>
-                    <span id="comms-selected-team-id" class="font-mono font-bold text-slate-900 text-sm">Select a team</span>
-                    <span id="comms-selected-team-name" class="ml-2 font-semibold text-xs text-slate-600"></span>
-                  </div>
-                  <div id="comms-selected-team-tags" class="flex gap-1.5"></div>
-                </div>
-
-                <!-- Chat Stream -->
-                <div id="comms-chat-stream" class="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50/30">
-                  <div class="py-20 text-center text-slate-400 text-xs font-mono">
-                    SELECT A REGISTERED TEAM ON THE LEFT TO VIEW PRIVATE CHAT HISTORY
-                  </div>
-                </div>
-
-                <!-- Reply Composer -->
-                <div id="comms-composer-bar" class="p-3 border-t border-slate-100 bg-white" style="display: none;">
-                  <form onsubmit="handleAdminSendMessage(event)" class="space-y-2">
-                    <div class="flex items-center gap-2 text-xs">
-                      <span class="font-bold text-slate-500">Category:</span>
-                      <select id="admin-msg-category" class="px-2 py-1 rounded border border-slate-300 text-xs bg-white text-slate-800">
-                        <option value="General">General</option>
-                        <option value="Registration">Registration</option>
-                        <option value="Schedule">Schedule</option>
-                        <option value="Technical Support">Technical Support</option>
-                        <option value="Challenge Release">Challenge Release</option>
-                        <option value="Urgent">Urgent</option>
-                      </select>
+              <!-- Right: Active Chat Thread & Enhanced Composer -->
+              <div class="lg:col-span-8 flex flex-col bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-2xs">
+                
+                <!-- Enhanced Header Bar with Live Indicator & Action Button -->
+                <div id="comms-selected-team-bar" class="p-3 border-b border-slate-200/80 bg-slate-50/90 flex flex-wrap items-center justify-between gap-2.5">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs" id="comms-selected-avatar">
+                      <i class="fas fa-users"></i>
                     </div>
-                    <div class="flex gap-2">
-                      <textarea id="admin-msg-text" rows="2" placeholder="Compose message to team..." class="flex-1 p-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-blue-500 resize-none" required></textarea>
-                      <button type="submit" id="admin-msg-send-btn" class="px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition flex items-center gap-1.5">
-                        <i class="fas fa-paper-plane"></i> Send
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span id="comms-selected-team-id" class="font-mono font-extrabold text-slate-950 text-sm">Select a squad</span>
+                        <span id="comms-selected-team-status-dot" class="inline-block w-2 h-2 rounded-full bg-slate-300"></span>
+                      </div>
+                      <span id="comms-selected-team-name" class="font-medium text-xs text-slate-600">Choose from the roster on the left</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div id="comms-selected-team-tags" class="flex gap-1.5"></div>
+                    <button type="button" id="comms-btn-refresh-single" onclick="if(window.selectedCommsTeamId) loadAdminTeamMessages(window.selectedCommsTeamId)" title="Refresh conversation" class="hidden w-7 h-7 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 flex items-center justify-center text-xs transition cursor-pointer">
+                      <i class="fas fa-sync-alt"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Chat Stream with Accessible Delivery & Timing Badges -->
+                <div id="comms-chat-stream" class="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50/40">
+                  <div class="py-24 text-center space-y-2">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+                      <i class="fas fa-comments text-lg"></i>
+                    </div>
+                    <p class="text-xs font-bold text-slate-700 font-display">Select a squad from the left roster</p>
+                    <p class="text-[11px] text-slate-400 max-w-xs mx-auto">Access 1-on-1 private organizer chat, send status clarifications, and review squad queries.</p>
+                  </div>
+                </div>
+
+                <!-- Enhanced Reply Composer with Canned Response Chips -->
+                <div id="comms-composer-bar" class="p-3.5 border-t border-slate-200/90 bg-white" style="display: none;">
+                  
+                  <!-- Quick Canned Response Chips -->
+                  <div class="pb-2 flex items-center gap-1.5 overflow-x-auto scrollbar-none text-[11px]">
+                    <span class="text-slate-400 font-bold uppercase tracking-wider text-[10px] mr-1 flex items-center gap-1">
+                      <i class="fas fa-bolt text-amber-500"></i> Quick:
+                    </span>
+                    <button type="button" onclick="insertCannedResponse('Payment verified! Your registration and OD letter are ready in your portal.')" class="px-2.5 py-0.5 rounded-full border border-slate-200 hover:border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer transition">Verified OK</button>
+                    <button type="button" onclick="insertCannedResponse('Please re-upload your payment proof with visible UTR / reference number.')" class="px-2.5 py-0.5 rounded-full border border-slate-200 hover:border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer transition">UTR Needed</button>
+                    <button type="button" onclick="insertCannedResponse('Your roster change request has been reviewed and approved by organizers.')" class="px-2.5 py-0.5 rounded-full border border-slate-200 hover:border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer transition">Roster Approved</button>
+                    <button type="button" onclick="insertCannedResponse('Report to registration desk by 08:30 AM on event morning for badging.')" class="px-2.5 py-0.5 rounded-full border border-slate-200 hover:border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer transition">Reporting Time</button>
+                  </div>
+
+                  <form onsubmit="handleAdminSendMessage(event)" class="space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                      <div class="flex items-center gap-2">
+                        <span class="font-bold text-slate-600">Category:</span>
+                        <select id="admin-msg-category" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs bg-white text-slate-800 font-semibold focus:outline-none focus:border-blue-500">
+                          <option value="General">General</option>
+                          <option value="Registration">Registration</option>
+                          <option value="Schedule">Schedule</option>
+                          <option value="Technical Support">Technical Support</option>
+                          <option value="Challenge Release">Challenge Release</option>
+                          <option value="Urgent">Urgent Alert</option>
+                        </select>
+                      </div>
+                      <span id="admin-msg-char-count" class="text-[10.5px] font-mono text-slate-400">0 / 1000</span>
+                    </div>
+
+                    <div class="flex gap-2.5 items-end">
+                      <textarea 
+                        id="admin-msg-text" 
+                        rows="2" 
+                        maxlength="1000"
+                        oninput="document.getElementById('admin-msg-char-count').textContent = this.value.length + ' / 1000'"
+                        onkeydown="if(event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); handleAdminSendMessage(event); }"
+                        placeholder="Type direct message to squad leader... (Press Enter to send, Shift+Enter for new line)" 
+                        class="flex-1 p-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 resize-none transition" 
+                        required
+                      ></textarea>
+                      <button type="submit" id="admin-msg-send-btn" class="h-10 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-98 text-white font-bold text-xs transition flex items-center gap-2 shadow-xs cursor-pointer">
+                        <i class="fas fa-paper-plane text-xs"></i> <span>Send</span>
                       </button>
                     </div>
                   </form>
@@ -3018,6 +3122,34 @@
       renderAdminCommsTeamsList(list);
     }
 
+    
+    // Comms Team List Filter & Canned Response Helper
+    window.currentCommsFilter = 'ALL';
+
+    function setCommsTeamFilter(flt) {
+      window.currentCommsFilter = flt;
+      ['all', 'unread', 'nat', 'int'].forEach(id => {
+        const btn = document.getElementById('comms-flt-' + id);
+        if (btn) {
+          btn.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer transition';
+        }
+      });
+      const activeId = flt === 'ALL' ? 'all' : flt === 'UNREAD' ? 'unread' : flt === 'NATIONAL' ? 'nat' : 'int';
+      const activeBtn = document.getElementById('comms-flt-' + activeId);
+      if (activeBtn) activeBtn.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900 text-white cursor-pointer transition';
+      filterCommsTeamsList();
+    }
+
+    function insertCannedResponse(text) {
+      const txt = document.getElementById('admin-msg-text');
+      if (txt) {
+        txt.value = text;
+        txt.focus();
+        const cnt = document.getElementById('admin-msg-char-count');
+        if (cnt) cnt.textContent = text.length + ' / 1000';
+      }
+    }
+
     function renderAdminCommsTeamsList(teams) {
       const c = document.getElementById('comms-teams-container');
       if (!c) return;
@@ -3025,28 +3157,78 @@
         c.innerHTML = '<div class="py-8 text-center text-slate-400 text-xs">No teams found.</div>';
         return;
       }
+
+      // Filter by current filter
+      let filtered = teams;
+      if (window.currentCommsFilter === 'UNREAD') {
+        filtered = teams.filter(t => (t.unread_messages || 0) > 0);
+      } else if (window.currentCommsFilter === 'NATIONAL') {
+        filtered = teams.filter(t => String(t.participation_type || t.division || '').toUpperCase().includes('OFFLINE') || String(t.participation_type || t.division || '').toUpperCase().includes('NATIONAL'));
+      } else if (window.currentCommsFilter === 'INTERNATIONAL') {
+        filtered = teams.filter(t => String(t.participation_type || t.division || '').toUpperCase().includes('ONLINE') || String(t.participation_type || t.division || '').toUpperCase().includes('INTERNATIONAL'));
+      }
+
+      const searchInput = document.getElementById('comms-team-search');
+      const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      if (q) {
+        filtered = filtered.filter(t => 
+          String(t.team_id || '').toLowerCase().includes(q) || 
+          String(t.name || '').toLowerCase().includes(q) ||
+          String(t.leader_name || '').toLowerCase().includes(q)
+        );
+      }
+
+      if (filtered.length === 0) {
+        c.innerHTML = '<div class="py-8 text-center text-slate-400 text-xs">No matching teams in this filter.</div>';
+        return;
+      }
+
       let html = '';
-      teams.forEach(t => {
+      filtered.forEach(t => {
         const isSel = window.selectedCommsTeamId === t.team_id;
         const unread = t.unread_messages || 0;
+        const isOffline = String(t.participation_type || t.division || '').toUpperCase().includes('OFFLINE');
+
         html += `
-          <button onclick="selectCommsTeam('${t.team_id}', '${escapeHtml(t.name)}')" type="button" class="w-full text-left p-2.5 rounded-xl border ${isSel ? 'border-blue-500 bg-blue-50/70 font-bold' : 'border-slate-200 bg-white'} hover:border-slate-300 transition text-xs flex items-center justify-between">
-            <div class="truncate">
-              <span class="font-mono text-slate-900">${t.team_id}</span>
-              <span class="text-slate-600 block text-[11px] truncate">${escapeHtml(t.name)}</span>
+          <button 
+            onclick="selectCommsTeam('${t.team_id}', '${escapeHtml(t.name)}', '${isOffline ? 'NATIONAL' : 'INTERNATIONAL'}')" 
+            type="button" 
+            class="w-full text-left p-2.5 rounded-xl border ${isSel ? 'border-blue-600 bg-blue-50/80 shadow-xs' : 'border-slate-200 bg-white hover:border-slate-300'} transition text-xs flex items-center justify-between cursor-pointer"
+          >
+            <div class="truncate pr-2">
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono font-bold text-slate-900">${t.team_id}</span>
+                <span class="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold ${isOffline ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-purple-50 text-purple-700 border border-purple-200'}">${isOffline ? 'NAT' : 'INT'}</span>
+              </div>
+              <span class="text-slate-600 block text-[11px] font-medium truncate mt-0.5">${escapeHtml(t.name)}</span>
             </div>
-            ${unread > 0 ? `<span class="px-2 py-0.5 rounded-full bg-blue-600 text-white font-mono text-[10px] font-bold">${unread}</span>` : ''}
+            ${unread > 0 ? `<span class="px-2 py-0.5 rounded-full bg-blue-600 text-white font-mono text-[10px] font-extrabold animate-pulse">${unread}</span>` : '<i class="fas fa-chevron-right text-[10px] text-slate-300"></i>'}
           </button>
         `;
       });
       c.innerHTML = html;
     }
 
-    async function selectCommsTeam(teamId, teamName) {
+    async function selectCommsTeam(teamId, teamName, division = '') {
       window.selectedCommsTeamId = teamId;
       document.getElementById('comms-selected-team-id').innerText = teamId;
       document.getElementById('comms-selected-team-name').innerText = teamName;
       document.getElementById('comms-composer-bar').style.display = 'block';
+
+      const refreshBtn = document.getElementById('comms-btn-refresh-single');
+      if (refreshBtn) refreshBtn.classList.remove('hidden');
+
+      const dot = document.getElementById('comms-selected-team-status-dot');
+      if (dot) dot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+
+      const tagContainer = document.getElementById('comms-selected-team-tags');
+      if (tagContainer) {
+        tagContainer.innerHTML = `
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${division === 'NATIONAL' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-purple-50 text-purple-800 border border-purple-200'}">
+            ${division || 'REGISTERED'}
+          </span>
+        `;
+      }
 
       renderAdminCommsTeamsList(window.adminCommsTeams);
       loadAdminTeamMessages(teamId);
@@ -3063,22 +3245,39 @@
           const data = await res.json();
           const msgs = data.messages || [];
           if (msgs.length === 0) {
-            stream.innerHTML = '<div class="py-16 text-center text-slate-400 text-xs">No messages yet with this team. Compose the first message below.</div>';
+            stream.innerHTML = `
+              <div class="py-20 text-center space-y-2">
+                <div class="w-10 h-10 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+                  <i class="fas fa-comments text-base"></i>
+                </div>
+                <p class="text-xs font-bold text-slate-700">No message history with ${teamId} yet</p>
+                <p class="text-[11px] text-slate-400 max-w-xs mx-auto">Use the reply composer below to initiate 1-on-1 private organizer communications.</p>
+              </div>
+            `;
             return;
           }
           let html = '';
           msgs.forEach(m => {
             const isOrg = m.sender_type === 'ORGANIZER';
+            const catBadge = m.category && m.category !== 'General' 
+              ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(m.category)}</span>` 
+              : '';
+
             html += `
-              <div class="flex flex-col ${isOrg ? 'items-end' : 'items-start'}">
-                <div class="max-w-[80%] p-3 rounded-2xl text-xs ${isOrg ? 'bg-slate-900 text-white rounded-br-none' : 'bg-white border border-slate-200 text-slate-900 rounded-bl-none shadow-xs'} space-y-1">
-                  <div class="flex items-center gap-2 text-[10px] ${isOrg ? 'text-emerald-400' : 'text-slate-500'} font-bold">
-                    <span>${isOrg ? 'Organizer Command' : escapeHtml(m.sender_name || 'Participant')}</span>
-                    <span>•</span>
-                    <span class="font-mono">${m.category || 'General'}</span>
+              <div class="flex flex-col ${isOrg ? 'items-end' : 'items-start'} animate-in fade-in duration-200">
+                <div class="max-w-[85%] sm:max-w-[75%] p-3.5 rounded-2xl text-xs ${isOrg ? 'bg-slate-900 text-white rounded-br-none shadow-xs' : 'bg-white border border-slate-200/90 text-slate-900 rounded-bl-none shadow-2xs'} space-y-1.5">
+                  <div class="flex items-center justify-between gap-3 text-[10.5px]">
+                    <span class="font-extrabold flex items-center gap-1.5 ${isOrg ? 'text-[#00D979]' : 'text-blue-600'}">
+                      <i class="fas ${isOrg ? 'fa-shield-halved text-[10px]' : 'fa-user text-[10px]'}"></i>
+                      <span>${isOrg ? 'Organizer Command' : escapeHtml(m.sender_name || 'Team Leader')}</span>
+                    </span>
+                    ${catBadge}
                   </div>
-                  <div class="leading-relaxed">${escapeHtml(m.message_text)}</div>
-                  <div class="text-[9px] ${isOrg ? 'text-slate-400' : 'text-slate-400'} text-right pt-0.5">${m.created_at || ''}</div>
+                  <div class="leading-relaxed whitespace-pre-wrap font-sans text-xs">${escapeHtml(m.message_text)}</div>
+                  <div class="flex items-center justify-end gap-1.5 text-[9.5px] ${isOrg ? 'text-slate-400' : 'text-slate-400'} pt-1 border-t ${isOrg ? 'border-white/10' : 'border-slate-100'}">
+                    <span>${m.created_at || ''}</span>
+                    ${isOrg ? '<i class="fas fa-check-double text-[#00D979] text-[9px]" title="Delivered to squad portal"></i>' : '<i class="fas fa-arrow-down text-blue-400 text-[9px]" title="Incoming message"></i>'}
+                  </div>
                 </div>
               </div>
             `;
@@ -3086,8 +3285,11 @@
           stream.innerHTML = html;
           stream.scrollTop = stream.scrollHeight;
         }
-      } catch (e) {}
+      } catch (e) {
+        console.warn('Error fetching messages:', e);
+      }
     }
+
 
     async function handleAdminSendMessage(e) {
       e.preventDefault();
