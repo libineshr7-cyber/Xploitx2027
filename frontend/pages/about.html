@@ -19,6 +19,257 @@
     <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
     <link rel="apple-touch-icon" href="Favicon.jpeg">
   <script src="tailwind.min.js"></script>
+  <style>
+    /* ========================================================================= */
+    /* ABOUT PAGE IMAGE REFINEMENT & PRECISION ALIGNMENT SYSTEM                  */
+    /* ========================================================================= */
+    
+    /* Patron Card */
+    .about-patron-card {
+      max-width: 440px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 32px 24px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-top: 4px solid #F59E0B;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .about-patron-avatar-wrap {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 16px auto;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #F59E0B;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.2);
+      flex-shrink: 0;
+      background: #F8FAFC;
+    }
+
+    .about-patron-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+
+    /* Uniform Profile Cards Grid (Faculty & Students) */
+    .about-profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 640px) {
+      .about-profiles-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 14px;
+      }
+    }
+
+    .about-profile-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 22px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100%;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .about-profile-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+      border-color: #CBD5E1;
+    }
+
+    /* Circular Portrait Viewport */
+    .about-avatar-frame {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px auto;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid #E2E8F0;
+      background: #F8FAFC;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      position: relative;
+    }
+
+    @media (max-width: 640px) {
+      .about-avatar-frame {
+        width: 96px;
+        height: 96px;
+        margin-bottom: 10px;
+      }
+    }
+
+    .about-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .about-profile-card:hover .about-avatar-img {
+      transform: scale(1.05);
+    }
+
+    /* Custom focal adjustments for accurate portrait framing */
+    .focal-top {
+      object-position: center 15%;
+    }
+    .focal-center {
+      object-position: center center;
+    }
+    .focal-leader {
+      object-position: center 18%;
+    }
+
+    /* Profile Content Alignment */
+    .about-profile-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-grow: 1;
+      width: 100%;
+    }
+
+    .about-profile-name {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #080A0D;
+      margin-bottom: 3px;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .about-profile-role {
+      font-size: 0.82rem;
+      color: #64748B;
+      margin-bottom: 8px;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .about-profile-phone {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      color: #2563EB;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s ease;
+    }
+
+    .about-profile-phone:hover {
+      color: #1D4ED8;
+      text-decoration: underline;
+    }
+
+    /* Organizing Alliances Cards */
+    .about-alliances-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .about-alliance-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .about-alliance-logo-frame {
+      width: 76px;
+      height: 76px;
+      min-width: 76px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    .about-alliance-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Sponsors & Partners Uniform Tiles */
+    .about-partners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 640px) {
+      .about-partners-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 12px;
+      }
+    }
+
+    .about-partner-tile {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 94px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+
+    .about-partner-tile:hover {
+      transform: translateY(-2px);
+      border-color: #94A3B8;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .about-partner-logo {
+      max-height: 52px;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+  </style>
 </head>
 
 <body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
@@ -292,13 +543,14 @@
                 </div>
 
                 <div style="max-width: 340px; margin: 0 auto;">
-                    <div class="swiss-card-white" style="text-align: center; padding: 30px 20px;">
-                        <div style="width: 140px; height: 140px; margin: 0 auto 16px auto; border-radius: 50%; overflow: hidden; border: 3px solid #F59E0B; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2);">
-                            <img src="Raja Rao.jpeg" alt="Shri. P. Raja Rao" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="about-patron-card">
+                        <div class="about-patron-avatar-wrap">
+                            <img src="Raja Rao.jpeg" alt="Shri. P. Raja Rao" class="about-patron-img focal-top" width="140" height="140">
                         </div>
                         <span class="cyber-badge cyber-badge-black" style="margin-bottom: 8px;">CHAIRMAN</span>
                         <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: #080A0D; margin-bottom: 4px;">Shri. P. Raja Rao</h3>
                         <div style="font-size: 0.9rem; color: #64748B;">Chairman, Prathyusha Engineering College</div>
+                    </div>
                     </div>
                 </div>
             </div>
@@ -478,23 +730,28 @@
                     </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-                    <div class="swiss-card-white" style="display: flex; align-items: center; gap: 18px;">
-                        <img src="Ethical Hacking Logo.jpeg" alt="Ethical Hacking Club" style="width: 70px; height: 70px; object-fit: contain; border-radius: 8px;">
+                <div class="about-alliances-grid">
+                    <div class="about-alliance-card">
+                        <div class="about-alliance-logo-frame">
+                            <img src="Ethical Hacking Logo.jpeg" alt="Ethical Hacking Club" class="about-alliance-logo" width="76" height="76">
+                        </div>
                         <div>
                             <strong style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; display: block;">Department of Cyber Security</strong>
                             <span class="cyber-badge cyber-badge-green" style="margin-top: 4px;">ETHICAL HACKING CLUB</span>
                         </div>
                     </div>
 
-                    <div class="swiss-card-white" style="display: flex; align-items: center; gap: 18px;">
-                        <img src="Hackshield.jpeg" alt="Hackshield Student Association" style="width: 70px; height: 70px; object-fit: contain; border-radius: 8px;">
+                    <div class="about-alliance-card">
+                        <div class="about-alliance-logo-frame">
+                            <img src="Hackshield.jpeg" alt="Hackshield Student Association" class="about-alliance-logo" width="76" height="76">
+                        </div>
                         <div>
                             <strong style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; display: block;">HACKSHIELD</strong>
                             <span class="cyber-badge cyber-badge-blue" style="margin-top: 4px;">STUDENT ASSOCIATION</span>
                         </div>
                     </div>
                 </div>
+            </div>
             </div>
 
             <!-- SPONSORS & PARTNERS -->
@@ -507,27 +764,28 @@
                     <span class="cyber-badge cyber-badge-green">OUR BACKERS</span>
                 </div>
 
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px;">
-                    <a href="https://dragotool.shop/" target="_blank" rel="noopener noreferrer" class="swiss-card-white" style="display: flex; align-items: center; justify-content: center; padding: 20px; text-decoration: none;">
-                        <img src="Dragoz.jpeg" alt="DragoZ" style="max-height: 55px; max-width: 100%; object-fit: contain;">
+                <div class="about-partners-grid">
+                    <a href="https://dragotool.shop/" target="_blank" rel="noopener noreferrer" class="about-partner-tile" title="DragoZ">
+                        <img src="Dragoz.jpeg" alt="DragoZ" class="about-partner-logo">
                     </a>
-                    <div class="swiss-card-white" style="display: flex; align-items: center; justify-content: center; padding: 20px;">
-                        <img src="learncorp.jpeg" alt="Learncorp" style="max-height: 55px; max-width: 100%; object-fit: contain;">
+                    <div class="about-partner-tile" title="Learncorp">
+                        <img src="learncorp.jpeg" alt="Learncorp" class="about-partner-logo">
                     </div>
-                    <div class="swiss-card-white" style="display: flex; align-items: center; justify-content: center; padding: 20px;">
-                        <img src="CyberDefenders.png" alt="Cyber Defenders" style="max-height: 55px; max-width: 100%; object-fit: contain;">
+                    <div class="about-partner-tile" title="Cyber Defenders">
+                        <img src="CyberDefenders.png" alt="Cyber Defenders" class="about-partner-logo">
                     </div>
-                    <div class="swiss-card-white" style="display: flex; align-items: center; justify-content: center; padding: 20px;">
-                        <img src="ThunderCipher.png" alt="ThunderCipher" style="max-height: 55px; max-width: 100%; object-fit: contain;">
+                    <div class="about-partner-tile" title="ThunderCipher">
+                        <img src="ThunderCipher.png" alt="ThunderCipher" class="about-partner-logo">
                     </div>
-                    <div class="swiss-card-white" style="display: flex; align-items: center; justify-content: center; padding: 20px;">
-                        <img src="K7.png" alt="K7 Security" style="max-height: 55px; max-width: 100%; object-fit: contain;">
+                    <div class="about-partner-tile" title="K7 Security">
+                        <img src="K7.png" alt="K7 Security" class="about-partner-logo">
                     </div>
-                    <div class="swiss-card-white" style="display: flex; align-items: center; justify-content: center; padding: 20px;">
-                        <img src="Rocheston.png" alt="Rocheston" style="max-height: 55px; max-width: 100%; object-fit: contain;">
+                    <div class="about-partner-tile" title="Rocheston">
+                        <img src="Rocheston.png" alt="Rocheston" class="about-partner-logo">
                     </div>
                 </div>
             </div>
+        </div>
 
         </div>
     </main>
