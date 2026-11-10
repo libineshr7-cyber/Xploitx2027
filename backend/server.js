@@ -821,9 +821,9 @@ app.use(helmet({
     crossOriginResourcePolicy: false,
     frameguard: { action: 'deny' },
     hsts: {
-        maxAge: 100,
-        includeSubDomains: false,
-        preload: false
+        maxAge: (process.env.NODE_ENV === 'production' || process.env.VERCEL) ? 31536000 : 100,
+        includeSubDomains: true,
+        preload: true
     },
     referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
     permittedCrossDomainPolicies: { permittedPolicies: 'none' },
@@ -831,7 +831,7 @@ app.use(helmet({
 }));
 
 app.use((req, res, next) => {
-    res.setHeader('Strict-Transport-Security', 'max-age=100');
+    res.setHeader('Strict-Transport-Security', (process.env.NODE_ENV === 'production' || process.env.VERCEL) ? 'max-age=31536000; includeSubDomains; preload' : 'max-age=100');
     res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()');
     res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
