@@ -420,3 +420,377 @@ body {
   padding: 60px 0 30px 0;
   position: relative;
 }
+
+
+/* ==========================================================================
+   ACADEMIC-ESPORTS INSTITUTIONAL HEADER & TICKER SYSTEM
+   Matching Exact User Reference (media_1794318823545_ac5455bc.jpg)
+   ========================================================================== */
+
+.cyber-institutional-header {
+    width: 100%;
+    background: #060B14;
+    position: relative;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Tier 1: College Branding Strip (Dark) */
+.cyber-college-branding {
+    width: 100%;
+    background: #060B14;
+    padding: clamp(12px, 1.6vw, 18px) 0 8px 0;
+}
+
+.cyber-branding-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(14px, 2vw, 28px);
+}
+
+.cyber-branding-container::after {
+    content: '';
+    display: block;
+    width: 95px;
+    height: 95px;
+    visibility: hidden;
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+.cyber-college-seal-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.cyber-college-seal {
+    width: clamp(75px, 6.5vw, 95px);
+    height: clamp(75px, 6.5vw, 95px);
+    object-fit: contain;
+    border-radius: 50%;
+    filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.6));
+    transition: transform 0.25s ease;
+}
+
+.cyber-college-seal-link:hover .cyber-college-seal {
+    transform: scale(1.05);
+}
+
+.cyber-college-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.cyber-college-name {
+    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+    font-size: clamp(1.3rem, 2.8vw, 2.3rem);
+    font-weight: 900;
+    color: #FFFFFF;
+    letter-spacing: clamp(1.2px, 0.35vw, 2.5px);
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 1.2;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.cyber-college-autonomous {
+    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+    font-size: clamp(0.85rem, 1.4vw, 1.15rem);
+    font-weight: 800;
+    color: #F59E0B; /* Vibrant Gold/Amber */
+    letter-spacing: clamp(1px, 0.25vw, 2px);
+    text-transform: uppercase;
+    margin: 4px 0 2px 0;
+    line-height: 1.25;
+}
+
+.cyber-college-accreditation {
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-size: clamp(0.68rem, 0.95vw, 0.82rem);
+    font-weight: 600;
+    color: #00D2FF; /* Vibrant Cyan */
+    letter-spacing: 0.2px;
+    margin-top: 3px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    line-height: 1.4;
+}
+
+.cyber-college-accreditation .accred-sep {
+    color: #F59E0B;
+}
+
+/* Tier 2: Accreditation & Partner Logo Pill (White pill with tag.png) */
+.cyber-partner-strip {
+    width: 100%;
+    background: #060B14;
+    padding: 8px 0 12px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cyber-partner-container {
+    max-width: 680px;
+    width: 90%;
+    background: #FFFFFF;
+    border-radius: 9999px;
+    padding: 3px 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cyber-partner-logos-img {
+    width: 100%;
+    height: auto;
+    max-height: 38px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Tier 3: Cyan Running Event Ticker */
+.cyber-event-ticker {
+    width: 100%;
+    background: #030810;
+    border-top: 1px solid rgba(0, 210, 255, 0.25);
+    border-bottom: 1px solid rgba(0, 210, 255, 0.25);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 6px 0;
+    position: relative;
+}
+
+.cyber-ticker-track {
+    display: inline-flex;
+    animation: cyberTickerScroll 35s linear infinite;
+}
+
+.cyber-ticker-track:hover {
+    animation-play-state: paused;
+}
+
+.cyber-ticker-group {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: #00F0FF;
+    text-transform: uppercase;
+}
+
+.cyber-ticker-group span {
+    padding: 0 10px;
+}
+
+.cyber-ticker-group .ticker-dot {
+    color: #F59E0B;
+    font-size: 14px;
+}
+
+@keyframes cyberTickerScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-33.333%); }
+}
+
+/* Tier 4: Dark Sleek Navigation Bar */
+.cyber-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(6, 11, 20, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 10px 16px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+}
+
+.cyber-navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.cyber-navbar-logo-link img {
+    height: clamp(34px, 4vw, 44px);
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+.cyber-navbar-logo-link:hover img {
+    transform: scale(1.04);
+}
+
+/* Center Pill Nav Links */
+.cyber-nav-pill-box {
+    display: flex;
+    align-items: center;
+    background: rgba(14, 23, 38, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+    padding: 4px 8px;
+    gap: 2px;
+}
+
+.cyber-nav-link {
+    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #94A3B8;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    transition: all 0.2s ease;
+}
+
+.cyber-nav-link:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.cyber-nav-link.active,
+a.cyber-nav-link.active {
+    color: #00F0FF !important;
+    background: rgba(0, 240, 255, 0.14) !important;
+    font-weight: 700 !important;
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+}
+
+/* Actions Right */
+.cyber-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cyber-btn-portal {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #0B1626;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+}
+
+.cyber-btn-portal:hover {
+    background: #11223A;
+    border-color: #00E5A0;
+    color: #00E5A0;
+}
+
+.cyber-btn-portal i {
+    color: #00E5A0;
+}
+
+.cyber-btn-register {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #00E676;
+    color: #042414;
+    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 7px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 0 15px rgba(0, 230, 118, 0.35);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cyber-btn-register:hover {
+    background: #10B981;
+    transform: translateY(-1px);
+    box-shadow: 0 0 22px rgba(0, 230, 118, 0.55);
+}
+
+@media (max-width: 1024px) {
+    .cyber-branding-container::after {
+        display: none;
+    }
+    .cyber-nav-pill-box {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .cyber-partner-container {
+        border-radius: 12px;
+        padding: 4px 8px;
+    }
+    .cyber-college-accreditation {
+        font-size: 0.65rem;
+    }
+}
+
+
+/* Enhanced Cyber Navbar Links */
+#cyber-navbar-links,
+.cyber-nav-pill-box {
+    display: flex;
+    align-items: center;
+    background: rgba(14, 23, 38, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+    padding: 4px 6px;
+    gap: 4px;
+}
+
+#cyber-navbar-links a,
+.cyber-nav-pill-box a,
+.cyber-nav-link {
+    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #94A3B8 !important;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    transition: all 0.2s ease;
+}
+
+#cyber-navbar-links a:hover,
+.cyber-nav-pill-box a:hover,
+.cyber-nav-link:hover {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+#cyber-navbar-links a.active,
+.cyber-nav-pill-box a.active,
+.cyber-nav-link.active,
+a.cyber-nav-link.active {
+    color: #00F0FF !important;
+    background: rgba(0, 240, 255, 0.14) !important;
+    font-weight: 700 !important;
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.25) !important;
+}
+

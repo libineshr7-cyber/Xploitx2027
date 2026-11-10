@@ -30,9 +30,10 @@
                   radial-gradient(circle at 25% 60%, rgba(40, 123, 255, 0.06) 0%, transparent 50%);
     }
   </style>
+  <link rel="stylesheet" href="cyber_arena_v2.css" />
 </head>
 
-<body class="bg-[#080A0C] text-[#F4F6F8] antialiased selection:bg-[#B8FF36] selection:text-[#080A0C] relative">
+<body class="cyber-arena-body cyber-arena-body bg-[#080A0C] text-[#F4F6F8] antialiased selection:bg-[#B8FF36] selection:text-[#080A0C] relative">
 
   <!-- BACKGROUND GRID MATRIX -->
   <div class="arena-grid-bg" aria-hidden="true"></div>
@@ -61,62 +62,62 @@
     </div>
   </a>
 
-  <!-- INSTITUTIONAL COLLEGE HEADER (SUBTLE GRAPHITE TIER) -->
-  <header class="bg-[#0C0F12] border-b border-white/5 py-2 px-4 sm:px-8 text-xs relative z-50">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="h-8 sm:h-9 w-auto object-contain filter brightness-110" />
-        <div class="flex flex-col">
-          <span class="font-heading font-extrabold tracking-wider text-[#F4F6F8] text-[11px] sm:text-[13px] uppercase">
-            Prathyusha Engineering College
-          </span>
-          <span class="font-mono text-[9.5px] sm:text-[10.5px] text-[#8B949E]">
-            Department of Cyber Security • Autonomous Institution • NAAC 'A+' Grade
-          </span>
+          <!-- INSTITUTIONAL COLLEGE HEADER (MATCHING USER MASTER REFERENCE) -->
+  <header class="cyber-inst-header-v2" role="banner">
+    <div class="inst-container">
+      <div class="cyber-inst-left">
+        <a href="https://prathyusha.edu.in" target="_blank" rel="noopener noreferrer" class="cyber-inst-seal-link" title="Prathyusha Engineering College - Estd. 2001">
+          <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="cyber-inst-seal" width="68" height="68" />
+        </a>
+        <div class="cyber-inst-info">
+          <h1 class="cyber-inst-college-name">PRATHYUSHA ENGINEERING COLLEGE</h1>
+          <div class="cyber-inst-autonomous">(AN AUTONOMOUS INSTITUTION)</div>
+          <div class="cyber-inst-accred">
+            <span>Approved by AICTE &amp; Affiliated to Anna University, NAAC "A" Grade Accredited Institution</span>
+            <span class="text-orange-500 font-bold mx-1">•</span>
+            <span>NBA Accredited Programmes</span>
+          </div>
         </div>
       </div>
-
-      <div class="hidden md:flex items-center gap-4 text-[11px] font-mono text-[#8B949E]">
-        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#B8FF36]"></span> LIVE ARENA TELEMETRY: ACTIVE</span>
-        <span class="text-white/20">|</span>
-        <span>CHENNAI, INDIA</span>
+      <div class="cyber-inst-pill">
+        <img src="tag.png" alt="Institutional Accreditations & Recognitions" />
       </div>
     </div>
   </header>
 
-  <!-- FLOATING MINIMAL NAVIGATION BAR -->
-  <nav class="arena-nav-floating px-4 sm:px-8 py-3.5" role="navigation" aria-label="Main Navigation">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-      
-      <!-- Brand Logo -->
-      <a href="index.html" class="flex items-center group focus:outline-none" aria-label="XPLOITX Home">
-        <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="h-8 sm:h-10 w-auto object-contain transition-transform group-hover:scale-105" />
+  <!-- CYBER ARENA RESPONSIVE NAVBAR V2 -->
+  <nav class="cyber-nav-v2" role="navigation" aria-label="Main Navigation">
+    <div class="cyber-nav-v2-container">
+      <!-- Left: XPLOITX 2027 Brand -->
+      <a href="index.html" class="cyber-brand-logo" aria-label="XPLOITX 2027 Home">
+        <span class="brand-text-xploit">XPLOITX</span>
+        <span class="brand-text-year">2027</span>
       </a>
 
-      <!-- Desktop Nav Links -->
-      <div class="hidden lg:flex items-center bg-[#171D22]/80 border border-white/10 rounded-full px-5 py-1.5 space-x-1">
-        <a href="#home" class="arena-nav-link active">Home</a>
-        <a href="#about" class="arena-nav-link">About</a>
-        <a href="#competition" class="arena-nav-link">Competition</a>
-        <a href="#tracks" class="arena-nav-link">Tracks</a>
-        <a href="#format" class="arena-nav-link">Format</a>
-        <a href="#schedule" class="arena-nav-link">Schedule</a>
-        <a href="#sponsors" class="arena-nav-link">Sponsors</a>
-        <a href="#faq" class="arena-nav-link">FAQ</a>
-        <a href="gallery.html" class="arena-nav-link">Gallery</a>
+      <!-- Center: Navigation Links -->
+      <div class="cyber-nav-links-v2" id="cyber-nav-links">
+        <a href="index.html" class="nav-link-v2 active">HOME</a>
+        <a href="about.html" class="nav-link-v2">ABOUT</a>
+        <a href="index.html#speakers" class="nav-link-v2">SPEAKERS</a>
+        <a href="schedule.html" class="nav-link-v2">SCHEDULE</a>
+        <a href="challenges.html" class="nav-link-v2">CHALLENGES</a>
+        <a href="rules.html" class="nav-link-v2">RULEBOOK</a>
+        <a href="gallery.html" class="nav-link-v2">GALLERY</a>
+        <a href="prizes.html" class="nav-link-v2">PRIZES</a>
+        <a href="faq.html" class="nav-link-v2">FAQ</a>
       </div>
 
-      <!-- Action Buttons & Mobile Hamburger -->
-      <div class="flex items-center gap-3">
-        <a href="portal.html" class="hidden sm:inline-flex items-center px-4 py-2 rounded-lg bg-[#171D22] hover:bg-[#1F262E] border border-white/10 text-[#F4F6F8] font-heading font-semibold text-xs tracking-wider transition">
-          <i class="fas fa-terminal text-[#B8FF36] mr-2 text-[10px]"></i> PORTAL
+      <!-- Right: Team Portal & Register -->
+      <div class="cyber-nav-actions-v2">
+        <a href="portal.html" class="btn-cyber-portal-v2">
+          <i class="fas fa-shield-alt"></i> <span>Team Portal</span>
         </a>
-        <a href="register.html" class="arena-btn-primary !py-2 !px-5 !text-xs">
-          REGISTER <i class="fas fa-arrow-right arrow-icon ml-1"></i>
+        <a href="register.html" class="btn-cyber-register-v2">
+          REGISTER ↗
         </a>
-        <button id="mobile-menu-toggle" class="lg:hidden p-2 text-[#8B949E] hover:text-white rounded-lg bg-[#171D22] border border-white/10 focus:outline-none" aria-label="Toggle menu">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        <button id="mobile-menu-toggle" class="lg:hidden p-2 rounded bg-[#0E1217] border border-white/10 text-white focus:outline-none" aria-label="Toggle navigation menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
       </div>
@@ -153,89 +154,210 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       HERO SECTION — NEXT-GEN CYBER ARENA STAGE
+      <!-- ========================================================================
+       MASTER HERO SECTION V2 (MATCHING USER REFERENCE DESIGN)
        ======================================================================== -->
-  <section id="home" class="relative min-h-[92vh] flex items-center pt-8 pb-16 hero-glow-container overflow-hidden">
-    
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 w-full relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+  <section id="home" class="arena-hero-v2">
+    <div class="arena-hero-v2-container">
+      
+      <!-- Left Hero Column -->
+      <div class="arena-hero-content-v2">
         
-        <!-- Left Hero Typography & Actions -->
-        <div class="lg:col-span-7 flex flex-col justify-center">
-          
-          <!-- Live Indicator Badge -->
-          <div class="mb-5">
-            <span class="arena-section-tag">
-              <span class="arena-pulse-dot"></span>
-              24H INTERNATIONAL HYBRID CTF // ARENA ACTIVE
-            </span>
-          </div>
+        <!-- Category Pill -->
+        <div class="arena-hero-tag">
+          <span class="tag-slashes">///</span> NATIONAL &amp; INTERNATIONAL HYBRID CTF
+        </div>
 
-          <!-- Massive Title -->
-          <h1 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[5.2rem] font-black tracking-tight leading-[0.98] text-[#F4F6F8] mb-4">
-            XPLOITX <span class="text-[#B8FF36]">2027</span>
-          </h1>
-
-          <!-- Supporting Heading -->
-          <h2 class="font-heading text-xl sm:text-2xl md:text-3xl font-extrabold tracking-wide text-[#F4F6F8] mb-5 flex items-center gap-3">
-            THINK. EXPLOIT. <span class="text-[#B8FF36] underline decoration-2 underline-offset-4">DOMINATE.</span>
-          </h2>
-
-          <!-- Description -->
-          <p class="font-body text-[#8B949E] text-base sm:text-lg max-w-xl leading-relaxed mb-8">
-            An international 24-hour cybersecurity warfare platform where top collegiate squads, independent security researchers, and ethical hackers clash in real-time offensive operations and defense.
-          </p>
-
-          <!-- Dual Call to Action Buttons -->
-          <div class="flex flex-wrap items-center gap-4 sm:gap-5 mb-8">
-            <a href="register.html" class="arena-btn-primary">
-              REGISTER YOUR TEAM <i class="fas fa-arrow-right arrow-icon"></i>
-            </a>
-            <a href="#about" class="arena-btn-secondary">
-              EXPLORE COMPETITION <i class="fas fa-chevron-down text-xs ml-1"></i>
-            </a>
-          </div>
-
-          <!-- Live Status Bar -->
-          <div class="flex items-center gap-3 text-xs font-mono text-[#8B949E]">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#00E5A0] animate-pulse"></span>
-            <span>REGISTRATION LIVE • STAGE 01 PASSES ACTIVE • NATIONAL & INTERNATIONAL</span>
+        <!-- Giant Typography -->
+        <div class="arena-hero-headline-group">
+          <h1 class="hero-title-xploit">XPLOITX</h1>
+          <div class="hero-title-row-2">
+            <div class="hero-title-year">2027</div>
+            <div class="hero-slogan-block">
+              <div class="slogan-item"><span class="slogan-slashes">///</span> <span class="slogan-white">THINK.</span></div>
+              <div class="slogan-item"><span class="slogan-white">EXPLOIT.</span></div>
+              <div class="slogan-item"><span class="slogan-lime">DOMINATE.</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- Right 3D Centerpiece: Three.js Kinetic Cyber Arena Core -->
-        <div class="lg:col-span-5 flex items-center justify-center relative">
-          <div id="cyber-core-canvas-container" class="relative w-full aspect-square max-w-[520px] mx-auto">
-            <!-- Three.js renders inside this container via cyber_arena_core.js -->
+        <!-- Description -->
+        <p class="arena-hero-desc">
+          An international 24-hour cybersecurity warfare platform where top collegiate squads, independent security researchers, and ethical hackers clash in real-time offensive operations and defense.
+        </p>
+
+        <!-- Event Details Row -->
+        <div class="arena-event-details-row">
+          <div class="event-detail-item">
+            <div class="detail-icon-box"><i class="far fa-calendar-alt"></i></div>
+            <div class="detail-text-col">
+              <span class="detail-primary">FEB 12 – 13, 2027</span>
+              <span class="detail-sub">24-HOUR CTF (HYBRID)</span>
+            </div>
           </div>
+          <div class="detail-sep-slashes">///</div>
+          <div class="event-detail-item">
+            <div class="detail-icon-box"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="detail-text-col">
+              <span class="detail-primary">PRATHYUSHA ENGINEERING COLLEGE</span>
+              <span class="detail-sub">CHENNAI, TAMIL NADU, INDIA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero CTA Group -->
+        <div class="arena-hero-cta-group">
+          <a href="register.html" class="btn-hero-register">
+            REGISTER YOUR TEAM →
+          </a>
+          <a href="schedule.html" class="btn-hero-schedule">
+            VIEW SCHEDULE
+          </a>
+          <button type="button" class="btn-hero-trailer" onclick="document.getElementById('about').scrollIntoView({ behavior: 'smooth' })">
+            <span class="play-circle-icon">▶</span>
+            <span>WATCH TRAILER</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Right Hero 3D Centerpiece Column -->
+      <div class="arena-hero-visual-v2">
+        <div class="arena-monolith-visual">
+          <img src="cyber_x_monolith.png" alt="XPLOITX 2027 Kinetic 3D Monolith Arena Core" />
         </div>
       </div>
 
-      <!-- Live Telemetry Numbers Strip -->
-      <div class="mt-14 pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-5 gap-6">
-        <div class="arena-telemetry-item">
-          <span class="arena-telemetry-val text-[#B8FF36]">₹1,00,000+</span>
-          <span class="arena-telemetry-label">Prize Bounty</span>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       KEY METRICS HUD BAR
+       ======================================================================== -->
+  <section class="arena-metrics-hud" aria-label="Key Event Metrics">
+    <div class="metrics-hud-container">
+      <div class="metrics-hud-item">
+        <i class="fas fa-users metrics-hud-icon"></i>
+        <div class="metrics-hud-data">
+          <span class="metrics-hud-value">300+</span>
+          <span class="metrics-hud-label">EXPECTED TEAMS</span>
         </div>
-        <div class="arena-telemetry-item">
-          <span class="arena-telemetry-val">24 HRS</span>
-          <span class="arena-telemetry-label">Non-Stop Warfare</span>
+      </div>
+      <div class="metrics-hud-item">
+        <i class="fas fa-code metrics-hud-icon"></i>
+        <div class="metrics-hud-data">
+          <span class="metrics-hud-value">8</span>
+          <span class="metrics-hud-label">CHALLENGE TRACKS</span>
         </div>
-        <div class="arena-telemetry-item">
-          <span class="arena-telemetry-val text-[#00E5A0]">8 TRACKS</span>
-          <span class="arena-telemetry-label">Attack Domains</span>
+      </div>
+      <div class="metrics-hud-item">
+        <i class="fas fa-trophy metrics-hud-icon icon-gold"></i>
+        <div class="metrics-hud-data">
+          <span class="metrics-hud-value">₹ 80,000+</span>
+          <span class="metrics-hud-label">PRIZE POOL</span>
         </div>
-        <div class="arena-telemetry-item">
-          <span class="arena-telemetry-val">5 WAVES</span>
-          <span class="arena-telemetry-label">Staggered Drops</span>
-        </div>
-        <div class="arena-telemetry-item col-span-2 md:col-span-1">
-          <span class="arena-telemetry-val text-[#287BFF]">HYBRID</span>
-          <span class="arena-telemetry-label">PEC Campus & Global</span>
+      </div>
+      <div class="metrics-hud-item">
+        <i class="fas fa-globe metrics-hud-icon"></i>
+        <div class="metrics-hud-data">
+          <span class="metrics-hud-value">NATIONAL &amp; INTL</span>
+          <span class="metrics-hud-label">GLOBAL PARTICIPATION</span>
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- ========================================================================
+       CONTENT GRID: SPEAKERS | SCHEDULE | THE COMPETITION
+       ======================================================================== -->
+  <section class="arena-content-grid-v2" id="speakers" aria-label="Featured Panels">
+    
+    <!-- 1. Speaker Lineup Panel -->
+    <div class="cyber-panel-card arena-card-speakers">
+      <div class="card-header-bar">
+        <h3 class="card-headline"><span class="card-slashes">///</span> SPEAKER LINEUP</h3>
+        <a href="#speakers" class="card-corner-link">VIEW ALL SPEAKERS ↗</a>
+      </div>
+      <p class="card-subtext">Industry leaders, security researchers &amp; offensive experts.</p>
+      
+      <div class="speakers-thumbs-grid">
+        <div class="cyber-speaker-thumb">
+          <div class="speaker-photo-box">
+            <img src="speaker_jaiganesh.png" alt="Jaiganesh Lakshmanan" />
+            <span class="speaker-arrow-tag">↗</span>
+          </div>
+          <div class="speaker-meta-box">
+            <span class="speaker-name-text">JAIGANESH LAKSHMANAN</span>
+            <span class="speaker-role-text">Founder, DragoZ</span>
+          </div>
+        </div>
+
+        <div class="cyber-speaker-thumb">
+          <div class="speaker-photo-box">
+            <img src="speaker_secureworldz.png" alt="SecureWorldz Team" />
+            <span class="speaker-arrow-tag">↗</span>
+          </div>
+          <div class="speaker-meta-box">
+            <span class="speaker-name-text">SECUREWORLDZ TEAM</span>
+            <span class="speaker-role-text">Offensive Security Researchers</span>
+          </div>
+        </div>
+
+        <div class="cyber-speaker-thumb">
+          <div class="speaker-photo-box">
+            <img src="speaker_alteredsec.png" alt="Altered Security Team" />
+            <span class="speaker-arrow-tag">↗</span>
+          </div>
+          <div class="speaker-meta-box">
+            <span class="speaker-name-text">ALTERED SECURITY</span>
+            <span class="speaker-role-text">Red Team &amp; AppSec Experts</span>
+          </div>
+        </div>
+
+        <div class="cyber-speaker-thumb">
+          <div class="speaker-photo-box">
+            <img src="speaker_vaultinfosec.png" alt="VaultInfoSec Team" />
+            <span class="speaker-arrow-tag">↗</span>
+          </div>
+          <div class="speaker-meta-box">
+            <span class="speaker-name-text">VAULTINFOSEC TEAM</span>
+            <span class="speaker-role-text">Cyber Forensics &amp; IR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Event Schedule Summary Panel -->
+    <div class="cyber-panel-card arena-card-schedule">
+      <div class="card-header-bar">
+        <h3 class="card-headline"><span class="card-slashes">///</span> EVENT SCHEDULE</h3>
+        <a href="schedule.html" class="card-corner-link">FULL SCHEDULE ↗</a>
+      </div>
+      <p class="card-subtext">A 24-hour, phase-based CTF with progressive challenges.</p>
+
+      <div class="sched-day-block">
+        <div class="sched-day-label">DAY 1 — FEB 12, 2027</div>
+        <div class="sched-phase-row"><span class="sched-time">10:00 AM</span> <span class="sched-title">Opening Ceremony</span></div>
+        <div class="sched-phase-row"><span class="sched-time">11:00 AM</span> <span class="sched-title">Phase 1 – Recon &amp; Warmup</span></div>
+        <div class="sched-phase-row"><span class="sched-time">05:00 PM</span> <span class="sched-title">Phase 2 – Exploit</span></div>
+        <div class="sched-phase-row"><span class="sched-time">11:00 PM</span> <span class="sched-title">Phase 3 – Escalate</span></div>
+      </div>
+
+      <div class="sched-day-block">
+        <div class="sched-day-label">DAY 2 — FEB 13, 2027</div>
+        <div class="sched-phase-row"><span class="sched-time">05:00 AM</span> <span class="sched-title">Phase 4 – Pivot</span></div>
+        <div class="sched-phase-row"><span class="sched-time">09:00 AM</span> <span class="sched-title">Phase 5 – Final Assault</span></div>
+        <div class="sched-phase-row"><span class="sched-time">10:00 AM</span> <span class="sched-title">Closing &amp; Winners</span></div>
+      </div>
+    </div>
+
+    <!-- 3. The Competition Highlight Panel -->
+    <div class="cyber-panel-card arena-card-competition">
+      <div class="comp-artwork-box">
+        <img src="competition_card_banner.png" alt="XPLOITX 2027 Competition — Bigger. Tougher. Stronger." />
+      </div>
+    </div>
+
   </section>
 
   <!-- ========================================================================
@@ -1062,6 +1184,9 @@
       });
     }, { passive: true });
   </script>
+  <!-- Motion Web Animation Scripts -->
+  <script src="motion.js"></script>
+  <script src="motion_cyber.js"></script>
 </body>
 
 </html>

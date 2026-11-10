@@ -15,13 +15,15 @@
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <link rel="stylesheet" href="styles.css?v=3.6">
+    <link rel="stylesheet" href="cyber_arena.css" />
+  <link rel="stylesheet" href="styles.css">
     <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
     <link rel="apple-touch-icon" href="Favicon.jpeg">
   <script src="tailwind.min.js"></script>
+  <link rel="stylesheet" href="cyber_arena_v2.css" />
 </head>
 
-<body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
+<body class="cyber-arena-body antialiased selection:bg-xGreen selection:text-slate-950 relative">
     <!-- SITE-WIDE 3D CYBER CORE AMBIENT BACKGROUND SYSTEM -->
     <div class="cyber-core-ambient-layer" aria-hidden="true">
         <div class="cyber-core-grid"></div>
@@ -78,101 +80,67 @@
         </div>
     </a>
 
-            <!-- TOP INSTITUTIONAL COLLEGE HEADER (CLEAN SWISS LIGHT 3-TIER ARCHITECTURE) -->
-  <header class="swiss-institutional-header" role="banner">
-    <!-- Tier 1: College Branding Strip -->
-    <div class="swiss-college-branding">
-      <div class="swiss-branding-container">
-        <a href="https://prathyusha.edu.in" target="_blank" rel="noopener noreferrer" class="swiss-college-seal-link" title="Prathyusha Engineering College - Estd. 2001">
-          <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="105" height="105" />
+                  <!-- INSTITUTIONAL COLLEGE HEADER (MATCHING USER MASTER REFERENCE) -->
+  <header class="cyber-inst-header-v2" role="banner">
+    <div class="inst-container">
+      <div class="cyber-inst-left">
+        <a href="https://prathyusha.edu.in" target="_blank" rel="noopener noreferrer" class="cyber-inst-seal-link" title="Prathyusha Engineering College - Estd. 2001">
+          <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="cyber-inst-seal" width="68" height="68" />
         </a>
-        <div class="swiss-college-details">
-          <h1 class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</h1>
-          <div class="swiss-college-autonomous">(AN AUTONOMOUS INSTITUTION)</div>
-          <div class="swiss-college-accreditation">
-            <span class="accred-line">Approved by AICTE &amp; Affiliated to Anna University, NAAC "A" Grade Accredited Institution</span>
-            <span class="accred-line-sep">•</span>
-            <span class="accred-line">National Board of Accreditation (NBA) Accredited Programmes</span>
+        <div class="cyber-inst-info">
+          <h1 class="cyber-inst-college-name">PRATHYUSHA ENGINEERING COLLEGE</h1>
+          <div class="cyber-inst-autonomous">(AN AUTONOMOUS INSTITUTION)</div>
+          <div class="cyber-inst-accred">
+            <span>Approved by AICTE &amp; Affiliated to Anna University, NAAC "A" Grade Accredited Institution</span>
+            <span class="text-orange-500 font-bold mx-1">•</span>
+            <span>NBA Accredited Programmes</span>
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- Tier 2: Institutional & Partner Logo Strip -->
-    <div class="swiss-partner-strip">
-      <div class="swiss-partner-container">
-        <img src="Header(2nd).jpeg" alt="Institutional Accreditations &amp; Recognitions: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" />
-      </div>
-    </div>
-
-    <!-- Tier 3: XPLOITX Event Ticker -->
-    <div class="swiss-event-ticker" role="region" aria-label="Event Announcements">
-      <div class="swiss-ticker-track">
-        <div class="swiss-ticker-group">
-          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
-          <span class="ticker-dot">•</span>
-          <span>24-HOUR CYBERSECURITY COMPETITION</span>
-          <span class="ticker-dot">•</span>
-          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
-          <span class="ticker-dot">•</span>
-        </div>
-        <div class="swiss-ticker-group" aria-hidden="true">
-          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
-          <span class="ticker-dot">•</span>
-          <span>24-HOUR CYBERSECURITY COMPETITION</span>
-          <span class="ticker-dot">•</span>
-          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
-          <span class="ticker-dot">•</span>
-        </div>
-        <div class="swiss-ticker-group" aria-hidden="true">
-          <span>XPLOITX 2.0 INTERNATIONAL HYBRID CTF</span>
-          <span class="ticker-dot">•</span>
-          <span>24-HOUR CYBERSECURITY COMPETITION</span>
-          <span class="ticker-dot">•</span>
-          <span>PRATHYUSHA ENGINEERING COLLEGE</span>
-          <span class="ticker-dot">•</span>
-        </div>
+      <div class="cyber-inst-pill">
+        <img src="tag.png" alt="Institutional Accreditations & Recognitions" />
       </div>
     </div>
   </header>
 
-  <!-- SWISS LIGHT TOP NAVIGATION (RESPONSIVE WHITE NAVBAR) -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.05)] py-2 sm:py-3 px-3 sm:px-8">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-      <!-- Left: XPLOITX Logo -->
-      <a href="index.html" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
-        <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
+  <!-- CYBER ARENA RESPONSIVE NAVBAR V2 -->
+  <nav class="cyber-nav-v2" role="navigation" aria-label="Main Navigation">
+    <div class="cyber-nav-v2-container">
+      <!-- Left: XPLOITX 2027 Brand -->
+      <a href="index.html" class="cyber-brand-logo" aria-label="XPLOITX 2027 Home">
+        <span class="brand-text-xploit">XPLOITX</span>
+        <span class="brand-text-year">2027</span>
       </a>
 
-            <!-- Center: Navigation Links to Separate Pages (Desktop) -->
-      <nav class="hidden lg:flex items-center bg-slate-50 border border-slate-200/90 rounded-full px-6 py-2 space-x-5 text-[13.5px] font-semibold text-slate-700" id="desktop-navbar-links" aria-label="Main Navigation">
-        <a href="index.html" class="swiss-nav-pill">Home<span class="nav-active-indicator"></span></a>
-        <a href="about.html" class="swiss-nav-pill">About<span class="nav-active-indicator"></span></a>
-        <a href="challenges.html" class="swiss-nav-pill active" aria-current="page">Challenges<span class="nav-active-indicator"></span></a>
-        <a href="schedule.html" class="swiss-nav-pill">Schedule<span class="nav-active-indicator"></span></a>
-        <a href="rules.html" class="swiss-nav-pill">Rulebook<span class="nav-active-indicator"></span></a>
-        <a href="gallery.html" class="swiss-nav-pill">Gallery<span class="nav-active-indicator"></span></a>
-        <a href="prizes.html" class="swiss-nav-pill">Prizes<span class="nav-active-indicator"></span></a>
-        <a href="faq.html" class="swiss-nav-pill">FAQ<span class="nav-active-indicator"></span></a>
-      </nav>
+      <!-- Center: Navigation Links -->
+      <div class="cyber-nav-links-v2" id="cyber-nav-links">
+        <a href="index.html" class="nav-link-v2">HOME</a>
+        <a href="about.html" class="nav-link-v2">ABOUT</a>
+        <a href="index.html#speakers" class="nav-link-v2">SPEAKERS</a>
+        <a href="schedule.html" class="nav-link-v2">SCHEDULE</a>
+        <a href="challenges.html" class="nav-link-v2 active">CHALLENGES</a>
+        <a href="rules.html" class="nav-link-v2">RULEBOOK</a>
+        <a href="gallery.html" class="nav-link-v2">GALLERY</a>
+        <a href="prizes.html" class="nav-link-v2">PRIZES</a>
+        <a href="faq.html" class="nav-link-v2">FAQ</a>
+      </div>
 
-      <!-- Right: Team Portal, Register & Mobile Hamburger -->
-      <div class="flex items-center space-x-1.5 sm:space-x-3">
-        <a href="portal.html" class="inline-flex items-center px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 text-slate-800 hover:text-slate-950 font-bold text-xs sm:text-sm transition shadow-sm flex-shrink-0">
-          Team Portal
+      <!-- Right: Team Portal & Register -->
+      <div class="cyber-nav-actions-v2">
+        <a href="portal.html" class="btn-cyber-portal-v2">
+          <i class="fas fa-shield-alt"></i> <span>Team Portal</span>
         </a>
-        <a href="register.html" class="inline-flex px-3 sm:px-6 py-1.5 sm:py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)] flex-shrink-0">
-          Register
+        <a href="register.html" class="btn-cyber-register-v2">
+          REGISTER ↗
         </a>
-        <!-- Mobile Hamburger Button -->
-        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none" aria-label="Toggle navigation menu">
-          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <button id="mobile-menu-toggle" class="lg:hidden p-2 rounded bg-[#0E1217] border border-white/10 text-white focus:outline-none" aria-label="Toggle navigation menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
       </div>
     </div>
-  </header>
+  </nav>
 
   <!-- MOBILE SLIDE-OUT NAVIGATION DRAWER -->
   <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
@@ -554,6 +522,9 @@
     </footer>
 
     <script src="script.js?v=3.2"></script>
+  <!-- Motion Web Animation Scripts -->
+  <script src="motion.js"></script>
+  <script src="motion_cyber.js"></script>
 </body>
 
 </html>
