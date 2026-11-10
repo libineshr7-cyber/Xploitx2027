@@ -20,10 +20,11 @@
     <link rel="apple-touch-icon" href="Favicon.jpeg">
   <script src="tailwind.min.js"></script>
 
+  
   <style>
     /* ==========================================================================
-       SWISS LIGHT PROFESSIONAL GALLERY DESIGN SYSTEM
-       Strictly Preserves Swiss Light Color Identity & Layout Standards
+       SWISS LIGHT PURE PHOTO EXHIBITION GALLERY
+       Clean Photo Cards Without Card Clutter / Labels
        ========================================================================== */
 
     .gallery-metrics-strip {
@@ -114,42 +115,40 @@
         color: #FFFFFF;
     }
 
-    /* Swiss Gallery Grid */
+    /* Pure Photo Gallery Grid */
     .swiss-gallery-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-        gap: 24px;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+        gap: 22px;
     }
 
     @media (max-width: 640px) {
         .swiss-gallery-grid {
             grid-template-columns: 1fr;
-            gap: 18px;
+            gap: 16px;
         }
     }
 
     .swiss-gallery-item {
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
-        border-radius: 14px;
+        border-radius: 12px;
         overflow: hidden;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 4px 12px rgba(15, 23, 42, 0.02);
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.02);
         transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
         cursor: pointer;
-        display: flex;
-        flex-direction: column;
         position: relative;
     }
 
     .swiss-gallery-item:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.04);
         border-color: #94A3B8;
     }
 
     .swiss-gallery-thumb {
         width: 100%;
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 16 / 11;
         position: relative;
         overflow: hidden;
         background: #F1F5F9;
@@ -172,7 +171,7 @@
     .gallery-thumb-overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.6) 100%);
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.05) 0%, rgba(15, 23, 42, 0.5) 100%);
         opacity: 0;
         transition: opacity 0.25s ease;
         display: flex;
@@ -202,83 +201,6 @@
 
     .swiss-gallery-item:hover .gallery-zoom-badge {
         transform: scale(1);
-    }
-
-    /* Corner Category Tag */
-    .gallery-corner-tag {
-        position: absolute;
-        top: 12px;
-        right: 12px;
-        z-index: 3;
-        font-family: var(--font-mono, 'Share Tech Mono', monospace);
-        font-size: 10.5px;
-        font-weight: 700;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        padding: 4px 9px;
-        border-radius: 6px;
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    }
-
-    .tag-blue {
-        background: rgba(37, 99, 235, 0.92);
-        color: #FFFFFF;
-    }
-    .tag-green {
-        background: rgba(5, 150, 105, 0.92);
-        color: #FFFFFF;
-    }
-    .tag-red {
-        background: rgba(220, 38, 38, 0.92);
-        color: #FFFFFF;
-    }
-    .tag-black {
-        background: rgba(15, 23, 42, 0.92);
-        color: #FFFFFF;
-    }
-
-    /* Gallery Card Body */
-    .swiss-gallery-body {
-        padding: 16px 18px;
-        background: #FFFFFF;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        flex-grow: 1;
-    }
-
-    .swiss-gallery-title {
-        font-family: var(--font-heading, 'Chakra Petch', sans-serif);
-        font-size: 15.5px;
-        font-weight: 700;
-        color: #0F172A;
-        margin: 0;
-        line-height: 1.35;
-        transition: color 0.2s ease;
-    }
-
-    .swiss-gallery-item:hover .swiss-gallery-title {
-        color: #2563EB;
-    }
-
-    .swiss-gallery-meta {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-size: 12px;
-        color: #64748B;
-        margin-top: auto;
-        padding-top: 4px;
-    }
-
-    .swiss-gallery-loc {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        color: #64748B;
-        font-weight: 500;
     }
 
     /* Lightbox Modal */
@@ -442,9 +364,8 @@
     }
   </style>
 </head>
-
 <body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
-    <!-- SITE-WIDE 3D CYBER CORE AMBIENT BACKGROUND SYSTEM -->
+<!-- SITE-WIDE 3D CYBER CORE AMBIENT BACKGROUND SYSTEM -->
     <div class="cyber-core-ambient-layer" aria-hidden="true">
         <div class="cyber-core-grid"></div>
         <div class="cyber-core-glow-topright"></div>
@@ -627,7 +548,6 @@
   </div>
 
     <!-- PAGE HERO HEADER -->
-    <!-- PAGE HERO HEADER -->
     <header class="swiss-page-header">
         <div class="container">
             <div class="swiss-page-tag text-blue">
@@ -669,7 +589,7 @@
             <div class="swiss-section-header-split">
                 <div>
                     <h2 class="swiss-section-title">PHOTO <span class="cyber-text-blue">ARCHIVE</span></h2>
-                    <p class="swiss-section-subtitle">Click any image to explore in high-resolution lightbox with full event context.</p>
+                    <p class="swiss-section-subtitle">Click any image to view in high-resolution lightbox.</p>
                 </div>
                 <span class="cyber-badge cyber-badge-black" id="gallery-count-badge">15 CAPTURES</span>
             </div>
@@ -698,7 +618,7 @@
                 </button>
             </div>
 
-            <!-- GALLERY GRID -->
+            <!-- GALLERY GRID (CLEAN PURE PHOTO CARDS) -->
             <div class="swiss-gallery-grid" id="gallery-container">
                 <div class="swiss-gallery-item" data-category="ceremony" data-index="0" onclick="openLightbox(0)">
                     <div class="swiss-gallery-thumb">
@@ -707,17 +627,6 @@
                             <div class="gallery-zoom-badge" title="View Fullscreen">
                                 <i class="fas fa-expand"></i>
                             </div>
-                        </div>
-                        <span class="gallery-corner-tag tag-blue">CEREMONY</span>
-                    </div>
-                    <div class="swiss-gallery-body">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-mono font-bold text-slate-400">// CAPTURE #01</span>
-                            <span class="cyber-badge cyber-badge-blue text-[10px] py-0.5 px-2">CEREMONY</span>
-                        </div>
-                        <h4 class="swiss-gallery-title">Inaugural Lamp Lighting</h4>
-                        <div class="swiss-gallery-meta">
-                            <span class="swiss-gallery-loc"><i class="fas fa-map-marker-alt text-blue-500 text-[10px]"></i> Main Auditorium • PEC Campus</span>
                         </div>
                     </div>
                 </div>
@@ -729,17 +638,6 @@
                                 <i class="fas fa-expand"></i>
                             </div>
                         </div>
-                        <span class="gallery-corner-tag tag-black">KEYNOTE</span>
-                    </div>
-                    <div class="swiss-gallery-body">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-mono font-bold text-slate-400">// CAPTURE #02</span>
-                            <span class="cyber-badge cyber-badge-black text-[10px] py-0.5 px-2">KEYNOTE</span>
-                        </div>
-                        <h4 class="swiss-gallery-title">Distinguished Keynote Address</h4>
-                        <div class="swiss-gallery-meta">
-                            <span class="swiss-gallery-loc"><i class="fas fa-map-marker-alt text-blue-500 text-[10px]"></i> Executive Panel • Keynote Hall</span>
-                        </div>
                     </div>
                 </div>
                 <div class="swiss-gallery-item" data-category="ceremony" data-index="2" onclick="openLightbox(2)">
@@ -749,17 +647,6 @@
                             <div class="gallery-zoom-badge" title="View Fullscreen">
                                 <i class="fas fa-expand"></i>
                             </div>
-                        </div>
-                        <span class="gallery-corner-tag tag-green">ASSEMBLY</span>
-                    </div>
-                    <div class="swiss-gallery-body">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-mono font-bold text-slate-400">// CAPTURE #03</span>
-                            <span class="cyber-badge cyber-badge-green text-[10px] py-0.5 px-2">ASSEMBLY</span>
-                        </div>
-                        <h4 class="swiss-gallery-title">Grand Auditorium Assembly</h4>
-                        <div class="swiss-gallery-meta">
-                            <span class="swiss-gallery-loc"><i class="fas fa-map-marker-alt text-blue-500 text-[10px]"></i> Participant Briefing & Orientation</span>
                         </div>
                     </div>
                 </div>
@@ -771,17 +658,6 @@
                                 <i class="fas fa-expand"></i>
                             </div>
                         </div>
-                        <span class="gallery-corner-tag tag-blue">FACULTY</span>
-                    </div>
-                    <div class="swiss-gallery-body">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-mono font-bold text-slate-400">// CAPTURE #04</span>
-                            <span class="cyber-badge cyber-badge-blue text-[10px] py-0.5 px-2">FACULTY</span>
-                        </div>
-                        <h4 class="swiss-gallery-title">Cyber Security Faculty & Chairs</h4>
-                        <div class="swiss-gallery-meta">
-                            <span class="swiss-gallery-loc"><i class="fas fa-map-marker-alt text-blue-500 text-[10px]"></i> Department of Cyber Security</span>
-                        </div>
                     </div>
                 </div>
                 <div class="swiss-gallery-item" data-category="arena" data-index="4" onclick="openLightbox(4)">
@@ -791,17 +667,6 @@
                             <div class="gallery-zoom-badge" title="View Fullscreen">
                                 <i class="fas fa-expand"></i>
                             </div>
-                        </div>
-                        <span class="gallery-corner-tag tag-green">ONBOARDING</span>
-                    </div>
-                    <div class="swiss-gallery-body">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-mono font-bold text-slate-400">// CAPTURE #05</span>
-                            <span class="cyber-badge cyber-badge-green text-[10px] py-0.5 px-2">ONBOARDING</span>
-                        </div>
-                        <h4 class="swiss-gallery-title">Participant Registration & Badging</h4>
-                        <div class="swiss-gallery-meta">
-                            <span class="swiss-gallery-loc"><i class="fas fa-map-marker-alt text-blue-500 text-[10px]"></i> Welcome Desk • Credential Check</span>
                         </div>
                     </div>
                 </div>
@@ -813,17 +678,6 @@
                                 <i class="fas fa-expand"></i>
                             </div>
                         </div>
-                        <span class="gallery-corner-tag tag-red">ARENA</span>
-                    </div>
-                    <div class="swiss-gallery-body">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-mono font-bold text-slate-400">// CAPTURE #06</span>
-                            <span class="cyber-badge cyber-badge-red text-[10px] py-0.5 px-2">ARENA</span>
-                        </div>
-                        <h4 class="swiss-gallery-title">Technical Incursion Arena</h4>
-                        <div class="swiss-gallery-meta">
-                            <span class="swiss-gallery-loc"><i class="fas fa-map-marker-alt text-blue-500 text-[10px]"></i> Live CTF Arena • 24h Grid</span>
-                        </div>
                     </div>
                 </div>
                 <div class="swiss-gallery-item" data-category="arena" data-index="6" onclick="openLightbox(6)">
@@ -833,17 +687,6 @@
                             <div class="gallery-zoom-badge" title="View Fullscreen">
                                 <i class="fas fa-expand"></i>
                             </div>
-                        </div>
-                        <span class="gallery-corner-tag tag-red">TEAMS</span>
-                    </div>
-                    <div class="swiss-gallery-body">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-mono font-bold text-slate-400">// CAPTURE #07</span>
-                            <span class="cyber-badge cyber-badge-red text-[10px] py-0.5 px-2">TEAMS</span>
-                        </div>
-                        <h4 class="swiss-gallery-title">Squad Offensive Operations</h4>
-                        <div class="swiss-gallery-meta">
-                            <span class="swiss-gallery-loc"><i class="fas fa-map-marker-alt text-blue-500 text-[10px]"></i> Multi-Vector Target Infiltration</span>
                         </div>
                     </div>
                 </div>
@@ -855,17 +698,6 @@
                                 <i class="fas fa-expand"></i>
                             </div>
                         </div>
-                        <span class="gallery-corner-tag tag-blue">LABS</span>
-                    </div>
-                    <div class="swiss-gallery-body">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-mono font-bold text-slate-400">// CAPTURE #08</span>
-                            <span class="cyber-badge cyber-badge-blue text-[10px] py-0.5 px-2">LABS</span>
-                        </div>
-                        <h4 class="swiss-gallery-title">Advanced Workstation Clusters</h4>
-                        <div class="swiss-gallery-meta">
-                            <span class="swiss-gallery-loc"><i class="fas fa-map-marker-alt text-blue-500 text-[10px]"></i> Dedicated Cyber Lab Testing Pods</span>
-                        </div>
                     </div>
                 </div>
                 <div class="swiss-gallery-item" data-category="mentorship" data-index="8" onclick="openLightbox(8)">
@@ -875,17 +707,6 @@
                             <div class="gallery-zoom-badge" title="View Fullscreen">
                                 <i class="fas fa-expand"></i>
                             </div>
-                        </div>
-                        <span class="gallery-corner-tag tag-green">FLAGS</span>
-                    </div>
-                    <div class="swiss-gallery-body">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-mono font-bold text-slate-400">// CAPTURE #09</span>
-                            <span class="cyber-badge cyber-badge-green text-[10px] py-0.5 px-2">FLAGS</span>
-                        </div>
-                        <h4 class="swiss-gallery-title">Flag Submission Telemetry</h4>
-                        <div class="swiss-gallery-meta">
-                            <span class="swiss-gallery-loc"><i class="fas fa-map-marker-alt text-blue-500 text-[10px]"></i> Dynamic Scoreboard Telemetry</span>
                         </div>
                     </div>
                 </div>
@@ -897,17 +718,6 @@
                                 <i class="fas fa-expand"></i>
                             </div>
                         </div>
-                        <span class="gallery-corner-tag tag-black">STRATEGY</span>
-                    </div>
-                    <div class="swiss-gallery-body">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-mono font-bold text-slate-400">// CAPTURE #10</span>
-                            <span class="cyber-badge cyber-badge-black text-[10px] py-0.5 px-2">STRATEGY</span>
-                        </div>
-                        <h4 class="swiss-gallery-title">Security Researchers Strategy</h4>
-                        <div class="swiss-gallery-meta">
-                            <span class="swiss-gallery-loc"><i class="fas fa-map-marker-alt text-blue-500 text-[10px]"></i> Reverse Engineering Analysis</span>
-                        </div>
                     </div>
                 </div>
                 <div class="swiss-gallery-item" data-category="arena" data-index="10" onclick="openLightbox(10)">
@@ -917,17 +727,6 @@
                             <div class="gallery-zoom-badge" title="View Fullscreen">
                                 <i class="fas fa-expand"></i>
                             </div>
-                        </div>
-                        <span class="gallery-corner-tag tag-red">MIDNIGHT</span>
-                    </div>
-                    <div class="swiss-gallery-body">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-mono font-bold text-slate-400">// CAPTURE #11</span>
-                            <span class="cyber-badge cyber-badge-red text-[10px] py-0.5 px-2">MIDNIGHT</span>
-                        </div>
-                        <h4 class="swiss-gallery-title">Midnight Hacking Sprint</h4>
-                        <div class="swiss-gallery-meta">
-                            <span class="swiss-gallery-loc"><i class="fas fa-map-marker-alt text-blue-500 text-[10px]"></i> Overnight Cyber Incursion Hours</span>
                         </div>
                     </div>
                 </div>
@@ -939,17 +738,6 @@
                                 <i class="fas fa-expand"></i>
                             </div>
                         </div>
-                        <span class="gallery-corner-tag tag-blue">AUDIT</span>
-                    </div>
-                    <div class="swiss-gallery-body">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-mono font-bold text-slate-400">// CAPTURE #12</span>
-                            <span class="cyber-badge cyber-badge-blue text-[10px] py-0.5 px-2">AUDIT</span>
-                        </div>
-                        <h4 class="swiss-gallery-title">Jury Write-Up Verification</h4>
-                        <div class="swiss-gallery-meta">
-                            <span class="swiss-gallery-loc"><i class="fas fa-map-marker-alt text-blue-500 text-[10px]"></i> Vulnerability Write-Up Jury Audit</span>
-                        </div>
                     </div>
                 </div>
                 <div class="swiss-gallery-item" data-category="awards" data-index="12" onclick="openLightbox(12)">
@@ -959,17 +747,6 @@
                             <div class="gallery-zoom-badge" title="View Fullscreen">
                                 <i class="fas fa-expand"></i>
                             </div>
-                        </div>
-                        <span class="gallery-corner-tag tag-green">AWARDS</span>
-                    </div>
-                    <div class="swiss-gallery-body">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-mono font-bold text-slate-400">// CAPTURE #13</span>
-                            <span class="cyber-badge cyber-badge-green text-[10px] py-0.5 px-2">AWARDS</span>
-                        </div>
-                        <h4 class="swiss-gallery-title">Champion Trophy Honors</h4>
-                        <div class="swiss-gallery-meta">
-                            <span class="swiss-gallery-loc"><i class="fas fa-map-marker-alt text-blue-500 text-[10px]"></i> Podium Felicitations & Trophy</span>
                         </div>
                     </div>
                 </div>
@@ -981,17 +758,6 @@
                                 <i class="fas fa-expand"></i>
                             </div>
                         </div>
-                        <span class="gallery-corner-tag tag-green">WINNERS</span>
-                    </div>
-                    <div class="swiss-gallery-body">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-mono font-bold text-slate-400">// CAPTURE #14</span>
-                            <span class="cyber-badge cyber-badge-green text-[10px] py-0.5 px-2">WINNERS</span>
-                        </div>
-                        <h4 class="swiss-gallery-title">Cash Prize & Award Distribution</h4>
-                        <div class="swiss-gallery-meta">
-                            <span class="swiss-gallery-loc"><i class="fas fa-map-marker-alt text-blue-500 text-[10px]"></i> ₹1,50,000+ Prize Pool Handover</span>
-                        </div>
                     </div>
                 </div>
                 <div class="swiss-gallery-item" data-category="awards" data-index="14" onclick="openLightbox(14)">
@@ -1001,17 +767,6 @@
                             <div class="gallery-zoom-badge" title="View Fullscreen">
                                 <i class="fas fa-expand"></i>
                             </div>
-                        </div>
-                        <span class="gallery-corner-tag tag-black">VALEDICTORY</span>
-                    </div>
-                    <div class="swiss-gallery-body">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-mono font-bold text-slate-400">// CAPTURE #15</span>
-                            <span class="cyber-badge cyber-badge-black text-[10px] py-0.5 px-2">VALEDICTORY</span>
-                        </div>
-                        <h4 class="swiss-gallery-title">Group Valedictory Commemoration</h4>
-                        <div class="swiss-gallery-meta">
-                            <span class="swiss-gallery-loc"><i class="fas fa-map-marker-alt text-blue-500 text-[10px]"></i> Organizers, Mentors & Finalists</span>
                         </div>
                     </div>
                 </div>
@@ -1025,10 +780,7 @@
         <div class="swiss-lightbox-container">
             <!-- Top Bar: Counter & Close -->
             <div class="swiss-lightbox-topbar">
-                <div class="flex items-center gap-2">
-                    <span class="swiss-lightbox-counter" id="lightbox-counter">Photo 1 of 15</span>
-                    <span class="cyber-badge cyber-badge-blue text-[11px]" id="lightbox-badge">CEREMONY</span>
-                </div>
+                <span class="swiss-lightbox-counter" id="lightbox-counter">Photo 1 of 15</span>
                 <button class="swiss-lightbox-close" onclick="closeLightbox()" title="Close (Esc)" aria-label="Close Lightbox">
                     <i class="fas fa-times"></i>
                 </button>
@@ -1120,6 +872,7 @@
     </footer>
 
     
+    
     <script src="script.js?v=3.2"></script>
     <script>
         const galleryItems = [
@@ -1128,165 +881,105 @@
     "title": "Inaugural Lamp Lighting",
     "alt": "Inauguration Ceremony & Keynote",
     "cat": "ceremony",
-    "badgeText": "CEREMONY",
-    "badgeColor": "blue",
-    "loc": "Main Auditorium • PEC Campus",
-    "sub": "Inauguration Ceremony & Keynote • Main Auditorium",
-    "code": "01"
+    "sub": "Inauguration Ceremony & Keynote • Main Auditorium"
   },
   {
     "file": "0D4A0770.JPG",
     "title": "Distinguished Keynote Address",
     "alt": "Dignitaries & Chief Guests",
     "cat": "ceremony",
-    "badgeText": "KEYNOTE",
-    "badgeColor": "black",
-    "loc": "Executive Panel • Keynote Hall",
-    "sub": "Distinguished Keynote Address • Industry Leaders & Dignitaries",
-    "code": "02"
+    "sub": "Distinguished Keynote Address • Industry Leaders & Dignitaries"
   },
   {
     "file": "0D4A0788.JPG",
     "title": "Grand Auditorium Assembly",
     "alt": "Auditorium Gathering",
     "cat": "ceremony",
-    "badgeText": "ASSEMBLY",
-    "badgeColor": "green",
-    "loc": "Participant Briefing & Orientation",
-    "sub": "Grand Assembly • Participant Briefing & Orientation",
-    "code": "03"
+    "sub": "Grand Assembly • Participant Briefing & Orientation"
   },
   {
     "file": "0D4A0793.JPG",
     "title": "Cyber Security Faculty & Chairs",
     "alt": "Faculty Leadership & Organizers",
     "cat": "ceremony",
-    "badgeText": "FACULTY",
-    "badgeColor": "blue",
-    "loc": "Department of Cyber Security",
-    "sub": "Cyber Security Faculty Leadership & Academic Convenors",
-    "code": "04"
+    "sub": "Cyber Security Faculty Leadership & Academic Convenors"
   },
   {
     "file": "0D4A0798.JPG",
     "title": "Participant Registration & Badging",
     "alt": "Participant Registration Desk",
     "cat": "arena",
-    "badgeText": "ONBOARDING",
-    "badgeColor": "green",
-    "loc": "Welcome Desk • Credential Check",
-    "sub": "Registration Desk & Welcome Kit Distribution",
-    "code": "05"
+    "sub": "Registration Desk & Welcome Kit Distribution"
   },
   {
     "file": "0D4A0818.JPG",
     "title": "Technical Incursion Arena",
     "alt": "Technical Arena In Action",
     "cat": "arena",
-    "badgeText": "ARENA",
-    "badgeColor": "red",
-    "loc": "Live CTF Arena • 24h Grid",
-    "sub": "Live CTF Arena • 24-Hour Active Operations",
-    "code": "06"
+    "sub": "Live CTF Arena • 24-Hour Active Operations"
   },
   {
     "file": "0D4A0824.JPG",
     "title": "Squad Offensive Operations",
     "alt": "Squad Collaboration & Exploitation",
     "cat": "arena",
-    "badgeText": "TEAMS",
-    "badgeColor": "red",
-    "loc": "Multi-Vector Target Infiltration",
-    "sub": "Squad Collaboration & Offensive Target Infiltration",
-    "code": "07"
+    "sub": "Squad Collaboration & Offensive Target Infiltration"
   },
   {
     "file": "0D4A0839.JPG",
     "title": "Advanced Workstation Clusters",
     "alt": "Lab Workstations & Mentorship",
     "cat": "arena",
-    "badgeText": "LABS",
-    "badgeColor": "blue",
-    "loc": "Dedicated Cyber Lab Testing Pods",
-    "sub": "Lab Workstations & Mentorship Cluster Pods",
-    "code": "08"
+    "sub": "Lab Workstations & Mentorship Cluster Pods"
   },
   {
     "file": "0D4A0862.JPG",
     "title": "Flag Submission Telemetry",
     "alt": "Flag Submission & Telemetry Review",
     "cat": "mentorship",
-    "badgeText": "FLAGS",
-    "badgeColor": "green",
-    "loc": "Dynamic Scoreboard Telemetry",
-    "sub": "Flag Submission Telemetry & Scoreboard Audit",
-    "code": "09"
+    "sub": "Flag Submission Telemetry & Scoreboard Audit"
   },
   {
     "file": "0D4A0865.JPG",
     "title": "Security Researchers Strategy",
     "alt": "Security Researchers In Discussion",
     "cat": "mentorship",
-    "badgeText": "STRATEGY",
-    "badgeColor": "black",
-    "loc": "Reverse Engineering Analysis",
-    "sub": "Security Researchers in Strategy & Threat Modeling",
-    "code": "10"
+    "sub": "Security Researchers in Strategy & Threat Modeling"
   },
   {
     "file": "0D4A0981.JPG",
     "title": "Midnight Hacking Sprint",
     "alt": "Late Night Hacking Sprint",
     "cat": "arena",
-    "badgeText": "MIDNIGHT",
-    "badgeColor": "red",
-    "loc": "Overnight Cyber Incursion Hours",
-    "sub": "Late Night Endurance Security Testing Sprint",
-    "code": "11"
+    "sub": "Late Night Endurance Security Testing Sprint"
   },
   {
     "file": "0D4A1005.JPG",
     "title": "Jury Write-Up Verification",
     "alt": "Jury Evaluation & Write-Up Audit",
     "cat": "mentorship",
-    "badgeText": "AUDIT",
-    "badgeColor": "blue",
-    "loc": "Vulnerability Write-Up Jury Audit",
-    "sub": "Jury Write-Up Verification & Proof-of-Concept Review",
-    "code": "12"
+    "sub": "Jury Write-Up Verification & Proof-of-Concept Review"
   },
   {
     "file": "0D4A1034.JPG",
     "title": "Champion Trophy Honors",
     "alt": "Trophy Presentation & Honors",
     "cat": "awards",
-    "badgeText": "AWARDS",
-    "badgeColor": "green",
-    "loc": "Podium Felicitations & Trophy",
-    "sub": "Champion Trophy Presentation & Podium Honors",
-    "code": "13"
+    "sub": "Champion Trophy Presentation & Podium Honors"
   },
   {
     "file": "0D4A1038.JPG",
     "title": "Cash Prize & Award Distribution",
     "alt": "Prize Felicitation Ceremony",
     "cat": "awards",
-    "badgeText": "WINNERS",
-    "badgeColor": "green",
-    "loc": "₹1,50,000+ Prize Pool Handover",
-    "sub": "Cash Prize & Certificate Felicitation Ceremony",
-    "code": "14"
+    "sub": "Cash Prize & Certificate Felicitation Ceremony"
   },
   {
     "file": "0D4A1045.JPG",
     "title": "Group Valedictory Commemoration",
     "alt": "Group Valedictory & Closing",
     "cat": "awards",
-    "badgeText": "VALEDICTORY",
-    "badgeColor": "black",
-    "loc": "Organizers, Mentors & Finalists",
-    "sub": "Group Valedictory Commemoration & Event Closing",
-    "code": "15"
+    "sub": "Group Valedictory Commemoration & Event Closing"
   }
 ];
 
@@ -1308,7 +1001,7 @@
             cards.forEach((card, idx) => {
                 const cardCat = card.getAttribute('data-category');
                 if (category === 'all' || cardCat === category) {
-                    card.style.display = 'flex';
+                    card.style.display = 'block';
                     currentFilteredIndices.push(idx);
                 } else {
                     card.style.display = 'none';
@@ -1368,7 +1061,6 @@
             const title = document.getElementById('lightbox-title');
             const sub = document.getElementById('lightbox-sub');
             const counter = document.getElementById('lightbox-counter');
-            const badge = document.getElementById('lightbox-badge');
 
             img.src = 'gallery/' + item.file;
             img.alt = item.alt;
@@ -1378,8 +1070,6 @@
             const currentPos = currentFilteredIndices.indexOf(currentActiveIndex) + 1;
             const total = currentFilteredIndices.length;
             counter.textContent = 'Photo ' + currentPos + ' of ' + total;
-            badge.textContent = item.badgeText;
-            badge.className = 'cyber-badge cyber-badge-' + item.badgeColor + ' text-[11px]';
         }
 
         // Keyboard navigation
