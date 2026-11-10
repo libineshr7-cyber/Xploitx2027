@@ -2,29 +2,31 @@
 
 :root {
     /* ==========================================================================
-       CLEAN SWISS LIGHT DESIGN SYSTEM (VARIATION 1) - CYBER SECURITY EDITION
+       NEXT-GEN CYBER ARENA DESIGN SYSTEM — XPLOITX 2027
+       Palette: Deep Obsidian (#080A0C) | Graphite (#111519) | Surface (#171D22)
+       Accents: Electric Lime (#B8FF36) | Signal Green (#00E5A0) | Ice White (#F4F6F8)
        ========================================================================== */
-    --bg-page: #FFFFFF;
-    --bg-surface: #FFFFFF;
-    --bg-muted: #F6F8FB;
-    --bg-subtle: #F1F5F9;
-    --bg-card: #FFFFFF;
-    --bg-card-hover: #FAFCFF;
+    --bg-page: #080A0C;
+    --bg-surface: #111519;
+    --bg-muted: #171D22;
+    --bg-subtle: #1F262E;
+    --bg-card: #111519;
+    --bg-card-hover: #171D22;
 
-    /* Legacy compatibility mappings redirected to Swiss Light theme */
-    --bg-deep: #FFFFFF;
-    --bg-dark: #F6F8FB;
-    --bg-glass: #FFFFFF;
+    /* Legacy compatibility mappings redirected to Cyber Arena */
+    --bg-deep: #080A0C;
+    --bg-dark: #111519;
+    --bg-glass: rgba(17, 21, 25, 0.85);
 
-    /* Primary Brand Accents (Exact Prompt Specification) */
-    --doom-green: #36F58B;
-    --doom-green-dark: #10B981;
-    --doom-green-glow: rgba(54, 245, 139, 0.25);
-    --neon-green: #36F58B;
+    /* Primary Brand Accents */
+    --doom-green: #B8FF36;
+    --doom-green-dark: #00E5A0;
+    --doom-green-glow: rgba(184, 255, 54, 0.35);
+    --neon-green: #B8FF36;
     
-    --electric-blue: #3985FF;
-    --electric-blue-glow: rgba(57, 133, 255, 0.2);
-    --cyber-cyan: #3985FF;
+    --electric-blue: #287BFF;
+    --electric-blue-glow: rgba(40, 123, 255, 0.35);
+    --cyber-cyan: #287BFF;
     
     --deep-magenta: #FF4057;
     --magenta-glow: rgba(255, 64, 87, 0.2);
@@ -32,41 +34,41 @@
     --laser-red: #FF4057;
 
     /* Secondary Mappings */
-    --doom-gold: #36F58B;
-    --doom-gold-glow: rgba(54, 245, 139, 0.2);
-    --incursion-purple: #3985FF;
-    --incursion-purple-glow: rgba(57, 133, 255, 0.2);
-    --cosmic-orange: #3985FF;
-    --cosmic-orange-glow: rgba(57, 133, 255, 0.2);
+    --doom-gold: #B8FF36;
+    --doom-gold-glow: rgba(184, 255, 54, 0.3);
+    --incursion-purple: #287BFF;
+    --incursion-purple-glow: rgba(40, 123, 255, 0.25);
+    --cosmic-orange: #B8FF36;
+    --cosmic-orange-glow: rgba(184, 255, 54, 0.25);
 
     /* Text & Neutral Hierarchy */
-    --text-main: #080A0D;
-    --text-primary: #080A0D;
-    --text-secondary: #334155;
-    --text-muted: #64748B;
-    --text-dim: #94A3B8;
+    --text-main: #F4F6F8;
+    --text-primary: #F4F6F8;
+    --text-secondary: #CBD5E1;
+    --text-muted: #8B949E;
+    --text-dim: #64748B;
 
-    /* Subtle Cool Grey Borders */
-    --border-light: #E2E8F0;
-    --border-subtle: #E2E8F0;
-    --border-card: #E2E8F0;
-    --border-hud: #CBD5E1;
-    --border-purple: #CBD5E1;
-    --border-gold: #00D26A;
+    /* Subtle Cyber Arena Borders */
+    --border-light: rgba(255, 255, 255, 0.08);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-card: rgba(255, 255, 255, 0.08);
+    --border-hud: rgba(255, 255, 255, 0.12);
+    --border-purple: rgba(40, 123, 255, 0.3);
+    --border-gold: rgba(184, 255, 54, 0.4);
 
     /* Shadows */
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.05);
-    --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.06);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.8);
 
-    /* Cybersecurity Themed Typography */
-    --font-heading: 'Chakra Petch', 'Space Grotesk', system-ui, -apple-system, sans-serif;
-    --font-brand: 'Chakra Petch', 'Space Grotesk', system-ui, -apple-system, sans-serif;
-    --font-cyber: 'Chakra Petch', 'Orbitron', monospace;
-    --font-marvel: 'Chakra Petch', 'Space Grotesk', system-ui, -apple-system, sans-serif;
-    --font-tech: 'Share Tech Mono', 'Rajdhani', monospace;
-    --font-body: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
-    --font-mono: 'Share Tech Mono', monospace;
+    /* Typography */
+    --font-heading: 'Space Grotesk', 'Sora', sans-serif;
+    --font-brand: 'Orbitron', 'Space Grotesk', sans-serif;
+    --font-cyber: 'Orbitron', monospace;
+    --font-marvel: 'Orbitron', sans-serif;
+    --font-tech: 'JetBrains Mono', 'Share Tech Mono', monospace;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
 }
 
 *,
@@ -83,7 +85,7 @@ html {
     width: 100%;
     max-width: 100vw;
     overflow-x: hidden;
-    background-color: #FFFFFF;
+    background-color: #080A0C;
 }
 
 img {
