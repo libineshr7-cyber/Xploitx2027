@@ -44,7 +44,7 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            swissBg: '#F6F8FB',
+            swissBg: '#030712',
             xGreen: '#00E676',
             xGreenDark: '#00C864',
             xRed: '#EF4444',
@@ -59,12 +59,14 @@
   <style>
     /* Swiss Technical Grid & Crosshair Aesthetics */
     body {
-      background-color: #FFFFFF !important;
+      background-color: #030712 !important;
       background-image: 
-        linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px) !important;
-      background-size: 64px 64px !important;
-      color: #0F172A;
+        radial-gradient(circle at 18% 12%, rgba(0, 240, 255, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(0, 230, 118, 0.08) 0%, transparent 50%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px) !important;
+      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px !important;
+      color: #F8FAFC !important;
       overflow-x: hidden;
     }
 
