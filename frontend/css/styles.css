@@ -2,31 +2,29 @@
 
 :root {
     /* ==========================================================================
-       NEXT-GEN CYBER ARENA DESIGN SYSTEM — XPLOITX 2027
-       Palette: Deep Obsidian (#080A0C) | Graphite (#111519) | Surface (#171D22)
-       Accents: Electric Lime (#B8FF36) | Signal Green (#00E5A0) | Ice White (#F4F6F8)
+       CLEAN SWISS LIGHT DESIGN SYSTEM (VARIATION 1) - CYBER SECURITY EDITION
        ========================================================================== */
-    --bg-page: #080A0C;
-    --bg-surface: #111519;
-    --bg-muted: #171D22;
-    --bg-subtle: #1F262E;
-    --bg-card: #111519;
-    --bg-card-hover: #171D22;
+    --bg-page: #FFFFFF;
+    --bg-surface: #FFFFFF;
+    --bg-muted: #F6F8FB;
+    --bg-subtle: #F1F5F9;
+    --bg-card: #FFFFFF;
+    --bg-card-hover: #FAFCFF;
 
-    /* Legacy compatibility mappings redirected to Cyber Arena */
-    --bg-deep: #080A0C;
-    --bg-dark: #111519;
-    --bg-glass: rgba(17, 21, 25, 0.85);
+    /* Legacy compatibility mappings redirected to Swiss Light theme */
+    --bg-deep: #FFFFFF;
+    --bg-dark: #F6F8FB;
+    --bg-glass: #FFFFFF;
 
-    /* Primary Brand Accents */
-    --doom-green: #B8FF36;
-    --doom-green-dark: #00E5A0;
-    --doom-green-glow: rgba(184, 255, 54, 0.35);
-    --neon-green: #B8FF36;
+    /* Primary Brand Accents (Exact Prompt Specification) */
+    --doom-green: #36F58B;
+    --doom-green-dark: #10B981;
+    --doom-green-glow: rgba(54, 245, 139, 0.25);
+    --neon-green: #36F58B;
     
-    --electric-blue: #287BFF;
-    --electric-blue-glow: rgba(40, 123, 255, 0.35);
-    --cyber-cyan: #287BFF;
+    --electric-blue: #3985FF;
+    --electric-blue-glow: rgba(57, 133, 255, 0.2);
+    --cyber-cyan: #3985FF;
     
     --deep-magenta: #FF4057;
     --magenta-glow: rgba(255, 64, 87, 0.2);
@@ -34,41 +32,41 @@
     --laser-red: #FF4057;
 
     /* Secondary Mappings */
-    --doom-gold: #B8FF36;
-    --doom-gold-glow: rgba(184, 255, 54, 0.3);
-    --incursion-purple: #287BFF;
-    --incursion-purple-glow: rgba(40, 123, 255, 0.25);
-    --cosmic-orange: #B8FF36;
-    --cosmic-orange-glow: rgba(184, 255, 54, 0.25);
+    --doom-gold: #36F58B;
+    --doom-gold-glow: rgba(54, 245, 139, 0.2);
+    --incursion-purple: #3985FF;
+    --incursion-purple-glow: rgba(57, 133, 255, 0.2);
+    --cosmic-orange: #3985FF;
+    --cosmic-orange-glow: rgba(57, 133, 255, 0.2);
 
     /* Text & Neutral Hierarchy */
-    --text-main: #F4F6F8;
-    --text-primary: #F4F6F8;
-    --text-secondary: #CBD5E1;
-    --text-muted: #8B949E;
-    --text-dim: #64748B;
+    --text-main: #080A0D;
+    --text-primary: #080A0D;
+    --text-secondary: #334155;
+    --text-muted: #64748B;
+    --text-dim: #94A3B8;
 
-    /* Subtle Cyber Arena Borders */
-    --border-light: rgba(255, 255, 255, 0.08);
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-card: rgba(255, 255, 255, 0.08);
-    --border-hud: rgba(255, 255, 255, 0.12);
-    --border-purple: rgba(40, 123, 255, 0.3);
-    --border-gold: rgba(184, 255, 54, 0.4);
+    /* Subtle Cool Grey Borders */
+    --border-light: #E2E8F0;
+    --border-subtle: #E2E8F0;
+    --border-card: #E2E8F0;
+    --border-hud: #CBD5E1;
+    --border-purple: #CBD5E1;
+    --border-gold: #00D26A;
 
     /* Shadows */
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.6);
-    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.8);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.06);
 
-    /* Typography */
-    --font-heading: 'Space Grotesk', 'Sora', sans-serif;
-    --font-brand: 'Orbitron', 'Space Grotesk', sans-serif;
-    --font-cyber: 'Orbitron', monospace;
-    --font-marvel: 'Orbitron', sans-serif;
-    --font-tech: 'JetBrains Mono', 'Share Tech Mono', monospace;
-    --font-body: 'Inter', -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    /* Cybersecurity Themed Typography */
+    --font-heading: 'Chakra Petch', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-brand: 'Chakra Petch', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-cyber: 'Chakra Petch', 'Orbitron', monospace;
+    --font-marvel: 'Chakra Petch', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-tech: 'Share Tech Mono', 'Rajdhani', monospace;
+    --font-body: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
 }
 
 *,
@@ -85,7 +83,7 @@ html {
     width: 100%;
     max-width: 100vw;
     overflow-x: hidden;
-    background-color: #080A0C;
+    background-color: #FFFFFF;
 }
 
 img {
@@ -5063,19 +5061,40 @@ body.intro-locked {
    XPLOITX NAVBAR — CRIMSON RED ACTIVE PAGE STATE & HOVER
    ========================================================================== */
 .swiss-nav-pill,
-/* neutralized old swiss nav links */
+#desktop-navbar-links a {
+    position: relative;
+    padding: 5px 2px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #334155 !important; /* Dark-grey for inactive items */
+    text-decoration: none;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    line-height: 1.2;
+}
 
-/* neutralized old swiss nav hover */
+.swiss-nav-pill:hover,
+#desktop-navbar-links a:hover {
+    color: #A10000 !important; /* Subtle red hover */
+}
 
 .swiss-nav-pill:focus-visible,
 #desktop-navbar-links a:focus-visible {
-    color: #00F0FF !important;
+    color: #A10000 !important;
     outline: 2px solid #A10000;
     outline-offset: 4px;
     border-radius: 4px;
 }
 
-/* neutralized old swiss nav active */
+.swiss-nav-pill.active,
+.swiss-nav-pill[aria-current="page"],
+#desktop-navbar-links a.active,
+#desktop-navbar-links a[aria-current="page"] {
+    color: #A10000 !important; /* Active page text: Crimson Red #A10000 */
+    font-weight: 700 !important;
+}
 
 .swiss-nav-pill .nav-active-indicator,
 #desktop-navbar-links a .nav-active-indicator {
@@ -7265,871 +7284,4 @@ body.intro-locked {
   .animate-float-globe {
     animation: none !important;
   }
-}
-
-
-/* ==========================================================================
-   DARK CYBER WARFARE & OBSIDIAN GLASS THEME ENGINE (OFFICIAL REDESIGN)
-   Elite Global Cybersecurity CTF Architecture - Matches 03 Esports FAB
-   ========================================================================== */
-
-:root {
-    --bg-page: #030712;
-    --bg-surface: #080E1E;
-    --bg-muted: #0D1629;
-    --bg-subtle: #111C35;
-    --bg-card: rgba(13, 22, 41, 0.78);
-    --bg-card-hover: rgba(18, 30, 56, 0.90);
-
-    --bg-deep: #02050D;
-    --bg-dark: #060C1B;
-    --bg-glass: rgba(11, 20, 38, 0.75);
-
-    /* Cyber Warfare Neon Palette */
-    --doom-green: #00E676;
-    --doom-green-dark: #10B981;
-    --doom-green-glow: rgba(0, 230, 118, 0.4);
-    --neon-green: #00E676;
-    
-    --electric-blue: #00F0FF;
-    --electric-blue-glow: rgba(0, 240, 255, 0.35);
-    --cyber-cyan: #00F0FF;
-    
-    --deep-magenta: #FF2E74;
-    --magenta-glow: rgba(255, 46, 116, 0.35);
-    --alert-red: #EF4444;
-    --laser-red: #FF2E74;
-
-    --doom-gold: #F59E0B;
-    --doom-gold-glow: rgba(245, 158, 11, 0.35);
-    --incursion-purple: #8B5CF6;
-    --incursion-purple-glow: rgba(139, 92, 246, 0.35);
-    --cosmic-orange: #F97316;
-    --cosmic-orange-glow: rgba(249, 115, 22, 0.35);
-
-    /* Text & Neutral Hierarchy */
-    --text-main: #F8FAFC;
-    --text-primary: #FFFFFF;
-    --text-secondary: #94A3B8;
-    --text-muted: #64748B;
-    --text-dim: #475569;
-
-    /* Cyber Glass Borders */
-    --border-light: rgba(255, 255, 255, 0.08);
-    --border-subtle: rgba(255, 255, 255, 0.06);
-    --border-card: rgba(255, 255, 255, 0.10);
-    --border-hud: rgba(0, 240, 255, 0.3);
-    --border-purple: rgba(139, 92, 246, 0.3);
-    --border-gold: rgba(0, 230, 118, 0.4);
-
-    /* Shadows */
-    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
-    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.7);
-}
-
-/* Global Canvas Reset to Deep Midnight */
-html {
-    background-color: #030712 !important;
-}
-
-body {
-    background-color: #030712 !important;
-    background-image: 
-        radial-gradient(circle at 18% 12%, rgba(0, 240, 255, 0.09) 0%, transparent 45%),
-        radial-gradient(circle at 82% 85%, rgba(0, 230, 118, 0.08) 0%, transparent 50%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px) !important;
-    background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px !important;
-    color: #F8FAFC !important;
-}
-
-/* Custom Cyber Scrollbar */
-::-webkit-scrollbar {
-    width: 8px;
-}
-::-webkit-scrollbar-track {
-    background: #02050D;
-}
-::-webkit-scrollbar-thumb {
-    background: rgba(0, 240, 255, 0.25);
-    border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 240, 255, 0.5);
-    box-shadow: 0 0 10px #00F0FF;
-}
-
-/* Institutional College Header - Obsidian Glass Edition */
-.swiss-institutional-header {
-    background: rgba(4, 9, 20, 0.96) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.6) !important;
-}
-
-.swiss-college-branding {
-    background: transparent !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
-}
-
-.swiss-college-seal {
-    filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.4)) drop-shadow(0 0 8px rgba(0, 240, 255, 0.3)) !important;
-}
-
-.swiss-college-name {
-    color: #FFFFFF !important;
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.25) !important;
-}
-
-.swiss-college-autonomous {
-    color: #F59E0B !important;
-    text-shadow: 0 0 14px rgba(245, 158, 11, 0.4) !important;
-}
-
-.swiss-college-accreditation {
-    color: #00F0FF !important;
-    text-shadow: 0 0 10px rgba(0, 240, 255, 0.3) !important;
-}
-
-.accred-line-sep {
-    color: rgba(255, 255, 255, 0.25) !important;
-}
-
-.swiss-partner-strip {
-    background: rgba(2, 6, 16, 0.92) !important;
-    border-bottom: 1px solid rgba(0, 240, 255, 0.15) !important;
-}
-
-.swiss-partner-logos-img {
-    background: rgba(255, 255, 255, 0.94) !important;
-    padding: 3px 14px !important;
-    border-radius: 8px !important;
-    box-shadow: 0 0 15px rgba(0, 240, 255, 0.15) !important;
-}
-
-.swiss-event-ticker {
-    background: #02040A !important;
-    border-top: 1px solid rgba(0, 240, 255, 0.2) !important;
-    border-bottom: 1px solid rgba(0, 240, 255, 0.2) !important;
-}
-
-.swiss-ticker-group span {
-    color: #00F0FF !important;
-    letter-spacing: 2px !important;
-}
-
-.ticker-dot {
-    color: #00E676 !important;
-    text-shadow: 0 0 8px #00E676 !important;
-}
-
-/* Sticky Navbar - Dark Obsidian Glass */
-header.sticky {
-    background: rgba(4, 9, 20, 0.88) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.7) !important;
-    backdrop-filter: blur(20px) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
-}
-
-#desktop-navbar-links {
-    background: rgba(11, 20, 38, 0.85) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-}
-
-.swiss-nav-pill {
-    color: #94A3B8 !important;
-    transition: all 0.2s ease !important;
-}
-
-.swiss-nav-pill:hover {
-    color: #FFFFFF !important;
-}
-
-.swiss-nav-pill.active {
-    color: #00F0FF !important;
-    background: rgba(0, 240, 255, 0.12) !important;
-    border-color: rgba(0, 240, 255, 0.35) !important;
-    text-shadow: 0 0 10px rgba(0, 240, 255, 0.6) !important;
-}
-
-.swiss-nav-pill.active .nav-active-indicator {
-    background: #00F0FF !important;
-    box-shadow: 0 0 8px #00F0FF !important;
-}
-
-/* Team Portal & Register Buttons in Nav */
-header.sticky a[href="portal.html"] {
-    background: rgba(15, 23, 42, 0.85) !important;
-    border: 1px solid rgba(255, 255, 255, 0.15) !important;
-    color: #F8FAFC !important;
-}
-
-header.sticky a[href="portal.html"]:hover {
-    background: rgba(255, 255, 255, 0.1) !important;
-    border-color: rgba(0, 240, 255, 0.4) !important;
-    color: #00F0FF !important;
-}
-
-header.sticky a[href="register.html"] {
-    background: linear-gradient(135deg, #00E676 0%, #10B981 100%) !important;
-    color: #021E12 !important;
-    box-shadow: 0 0 20px rgba(0, 230, 118, 0.35) !important;
-}
-
-/* Mobile Nav Drawer */
-#mobile-nav-drawer > div:last-child {
-    background: #060D1E !important;
-    border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
-    color: #F8FAFC !important;
-}
-
-#mobile-nav-drawer nav a {
-    color: #94A3B8 !important;
-}
-
-#mobile-nav-drawer nav a:hover {
-    background: rgba(255, 255, 255, 0.05) !important;
-    color: #00F0FF !important;
-}
-
-#mobile-nav-close {
-    background: rgba(255, 255, 255, 0.1) !important;
-    color: #FFFFFF !important;
-}
-
-/* Hero Section Typography & Cyber Accents */
-.swiss-page-title,
-h1.text-4xl, h1.text-5xl, h1.text-6xl {
-    color: #FFFFFF !important;
-    text-shadow: 0 0 30px rgba(0, 240, 255, 0.2) !important;
-}
-
-.cyber-text-black {
-    color: #FFFFFF !important;
-    text-shadow: 0 0 25px rgba(255, 255, 255, 0.3) !important;
-}
-
-.cyber-text-green {
-    color: #00E676 !important;
-    text-shadow: 0 0 20px rgba(0, 230, 118, 0.5) !important;
-}
-
-.cyber-text-blue {
-    color: #00F0FF !important;
-    text-shadow: 0 0 20px rgba(0, 240, 255, 0.5) !important;
-}
-
-.text-slate-900, .text-slate-950, .text-slate-800 {
-    color: #F8FAFC !important;
-}
-
-.text-slate-700, .text-slate-600 {
-    color: #94A3B8 !important;
-}
-
-.text-slate-500, .text-slate-400 {
-    color: #64748B !important;
-}
-
-/* Hero CTA Buttons */
-a[href="register.html"].bg-xGreen,
-button.bg-xGreen,
-a[href="register.html"].bg-\[\#36F58B\] {
-    background: linear-gradient(135deg, #00E676 0%, #10B981 100%) !important;
-    color: #021E12 !important;
-    font-weight: 800 !important;
-    box-shadow: 0 0 25px rgba(0, 230, 118, 0.4) !important;
-}
-
-a[href="challenges.html"].border-blue-600,
-a[href="challenges.html"].border-slate-300,
-a[href="challenges.html"].border-\[\#3985FF\],
-a[href="#tracks"].border-blue-600,
-.hero-cta-secondary {
-    background: rgba(0, 240, 255, 0.08) !important;
-    border: 1.5px solid rgba(0, 240, 255, 0.5) !important;
-    color: #00F0FF !important;
-    box-shadow: 0 0 20px rgba(0, 240, 255, 0.18) !important;
-}
-
-/* Glassmorphic Cards Throughout */
-.bg-white,
-.bg-white\/95,
-.bg-white\/90,
-.bg-slate-50,
-.swiss-gallery-item,
-.tilt-card,
-.iso-card {
-    background: rgba(11, 20, 38, 0.72) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    backdrop-filter: blur(16px) !important;
-    -webkit-backdrop-filter: blur(16px) !important;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
-}
-
-.bg-white:hover,
-.bg-white\/95:hover,
-.swiss-gallery-item:hover,
-.tilt-card:hover,
-.iso-card:hover {
-    border-color: rgba(0, 240, 255, 0.35) !important;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 240, 255, 0.15) !important;
-}
-
-/* Border overrides */
-.border-slate-200,
-.border-slate-200\/90,
-.border-slate-200\/60,
-.border-slate-100,
-.border-slate-300 {
-    border-color: rgba(255, 255, 255, 0.08) !important;
-}
-
-.divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
-    border-color: rgba(255, 255, 255, 0.08) !important;
-}
-
-/* 5-Column Info Strip Icon Badges */
-.bg-emerald-50 {
-    background: rgba(0, 230, 118, 0.12) !important;
-    border-color: rgba(0, 230, 118, 0.3) !important;
-    color: #00E676 !important;
-    box-shadow: 0 0 15px rgba(0, 230, 118, 0.2) !important;
-}
-
-.bg-teal-50, .bg-blue-50 {
-    background: rgba(0, 240, 255, 0.12) !important;
-    border-color: rgba(0, 240, 255, 0.3) !important;
-    color: #00F0FF !important;
-    box-shadow: 0 0 15px rgba(0, 240, 255, 0.2) !important;
-}
-
-.bg-rose-50, .bg-red-50 {
-    background: rgba(239, 68, 68, 0.12) !important;
-    border-color: rgba(239, 68, 68, 0.3) !important;
-    color: #EF4444 !important;
-    box-shadow: 0 0 15px rgba(239, 68, 68, 0.2) !important;
-}
-
-.bg-indigo-50, .bg-purple-50 {
-    background: rgba(139, 92, 246, 0.12) !important;
-    border-color: rgba(139, 92, 246, 0.3) !important;
-    color: #8B5CF6 !important;
-    box-shadow: 0 0 15px rgba(139, 92, 246, 0.2) !important;
-}
-
-/* Metric / Quick Highlights Strip */
-.gallery-metric-pill,
-.swiss-page-tag {
-    background: rgba(11, 20, 38, 0.85) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    color: #F8FAFC !important;
-}
-
-.gallery-edition-tabs {
-    background: rgba(4, 9, 20, 0.8) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-}
-
-.gallery-edition-tab {
-    color: #94A3B8 !important;
-}
-
-.gallery-edition-tab.active {
-    background: rgba(0, 240, 255, 0.12) !important;
-    border-color: rgba(0, 240, 255, 0.35) !important;
-    color: #FFFFFF !important;
-    box-shadow: 0 0 15px rgba(0, 240, 255, 0.2) !important;
-}
-
-/* Cyber Globe Outer Glow in Dark Mode */
-.animate-float-globe {
-    filter: drop-shadow(0 0 45px rgba(0, 230, 118, 0.35)) drop-shadow(0 0 25px rgba(0, 240, 255, 0.25)) !important;
-}
-
-/* Intro Screen - Dark Cyber Warfare Edition */
-#xploitx-intro-overlay {
-    background-color: #02050D !important;
-    background-image: 
-        radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.12) 0%, rgba(0, 230, 118, 0.08) 45%, transparent 75%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px) !important;
-}
-
-.intro-skip-btn {
-    background: rgba(15, 23, 42, 0.85) !important;
-    border: 1px solid rgba(0, 240, 255, 0.4) !important;
-    color: #00F0FF !important;
-    box-shadow: 0 0 15px rgba(0, 240, 255, 0.2) !important;
-}
-
-.intro-event-hybrid {
-    color: #94A3B8 !important;
-    text-shadow: 0 0 12px rgba(255, 255, 255, 0.2) !important;
-}
-
-.intro-event-ctf {
-    color: #00E676 !important;
-    text-shadow: 0 0 20px rgba(0, 230, 118, 0.5) !important;
-}
-
-/* Footer - Deep Cyber Dark */
-.swiss-footer {
-    background: #02050D !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-    color: #94A3B8 !important;
-}
-
-.swiss-footer-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
-    color: #64748B !important;
-}
-
-.swiss-social-icons a {
-    background: rgba(255, 255, 255, 0.06) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    color: #00F0FF !important;
-}
-
-.swiss-social-icons a:hover {
-    background: rgba(0, 240, 255, 0.2) !important;
-    border-color: #00F0FF !important;
-    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4) !important;
-}
-/* ==========================================================================
-   SUBPAGE & COMPONENT POLISH FOR DARK CYBER WARFARE THEME
-   ========================================================================== */
-
-/* Gallery Edition Headings & Counts */
-.gallery-edition-title {
-    color: #FFFFFF !important;
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2) !important;
-}
-
-.gallery-edition-desc {
-    color: #94A3B8 !important;
-}
-
-.gallery-edition-tagline {
-    color: #00F0FF !important;
-    text-shadow: 0 0 10px rgba(0, 240, 255, 0.4) !important;
-}
-
-.gallery-edition-header {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-}
-
-.edition-tab-count {
-    color: #94A3B8 !important;
-}
-
-.gallery-edition-tab.active .edition-tab-count {
-    color: #00F0FF !important;
-}
-
-.swiss-page-subtitle {
-    color: #94A3B8 !important;
-}
-
-/* Badges */
-.cyber-badge-green {
-    background: rgba(0, 230, 118, 0.15) !important;
-    border: 1px solid rgba(0, 230, 118, 0.45) !important;
-    color: #00E676 !important;
-    box-shadow: 0 0 12px rgba(0, 230, 118, 0.25) !important;
-}
-
-.cyber-badge-blue {
-    background: rgba(0, 240, 255, 0.15) !important;
-    border: 1px solid rgba(0, 240, 255, 0.45) !important;
-    color: #00F0FF !important;
-    box-shadow: 0 0 12px rgba(0, 240, 255, 0.25) !important;
-}
-
-/* General Card & Content Surfaces Across All Subpages */
-.swiss-card,
-.cyber-card,
-.rules-card,
-.faq-item,
-.faq-card,
-.schedule-day-card,
-.schedule-timeline-item,
-.prize-podium-card,
-.leaderboard-table-wrap,
-.bento-card,
-.info-card {
-    background: rgba(11, 20, 38, 0.75) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    backdrop-filter: blur(16px) !important;
-    -webkit-backdrop-filter: blur(16px) !important;
-    color: #F8FAFC !important;
-}
-
-.swiss-card:hover,
-.cyber-card:hover,
-.rules-card:hover,
-.faq-card:hover,
-.prize-podium-card:hover {
-    border-color: rgba(0, 240, 255, 0.4) !important;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 240, 255, 0.18) !important;
-}
-
-/* Accordion Headings & Text */
-.faq-question,
-.accordion-header {
-    color: #FFFFFF !important;
-}
-
-.faq-answer,
-.accordion-body {
-    color: #94A3B8 !important;
-}
-
-/* Table Elements (Leaderboard, Rules, Matrix) */
-table, tr, td, th {
-    border-color: rgba(255, 255, 255, 0.08) !important;
-}
-
-th {
-    background: rgba(4, 9, 20, 0.8) !important;
-    color: #00F0FF !important;
-}
-
-td {
-    color: #CBD5E1 !important;
-}
-
-tr:hover td {
-    background: rgba(0, 240, 255, 0.04) !important;
-    color: #FFFFFF !important;
-}
-
-/* ==========================================================================
-   ACADEMIC-ESPORTS INSTITUTIONAL HEADER & TICKER SYSTEM
-   Matching Exact User Reference (media_1794318823545_ac5455bc.jpg)
-   ========================================================================== */
-
-.cyber-institutional-header {
-    width: 100%;
-    background: #060B14;
-    position: relative;
-    z-index: 1000;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* Tier 1: College Branding Strip (Dark) */
-.cyber-college-branding {
-    width: 100%;
-    background: #060B14;
-    padding: clamp(12px, 1.6vw, 18px) 0 8px 0;
-}
-
-.cyber-branding-container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: clamp(14px, 2vw, 28px);
-}
-
-.cyber-branding-container::after {
-    content: '';
-    display: block;
-    width: 95px;
-    height: 95px;
-    visibility: hidden;
-    pointer-events: none;
-    flex-shrink: 0;
-}
-
-.cyber-college-seal-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    text-decoration: none;
-}
-
-.cyber-college-seal {
-    width: clamp(75px, 6.5vw, 95px);
-    height: clamp(75px, 6.5vw, 95px);
-    object-fit: contain;
-    border-radius: 50%;
-    filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.6));
-    transition: transform 0.25s ease;
-}
-
-.cyber-college-seal-link:hover .cyber-college-seal {
-    transform: scale(1.05);
-}
-
-.cyber-college-details {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.cyber-college-name {
-    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
-    font-size: clamp(1.3rem, 2.8vw, 2.3rem);
-    font-weight: 900;
-    color: #FFFFFF;
-    letter-spacing: clamp(1.2px, 0.35vw, 2.5px);
-    text-transform: uppercase;
-    margin: 0;
-    line-height: 1.2;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-}
-
-.cyber-college-autonomous {
-    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
-    font-size: clamp(0.85rem, 1.4vw, 1.15rem);
-    font-weight: 800;
-    color: #F59E0B; /* Vibrant Gold/Amber */
-    letter-spacing: clamp(1px, 0.25vw, 2px);
-    text-transform: uppercase;
-    margin: 4px 0 2px 0;
-    line-height: 1.25;
-}
-
-.cyber-college-accreditation {
-    font-family: var(--font-body, 'Inter', sans-serif);
-    font-size: clamp(0.68rem, 0.95vw, 0.82rem);
-    font-weight: 600;
-    color: #00D2FF; /* Vibrant Cyan */
-    letter-spacing: 0.2px;
-    margin-top: 3px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    line-height: 1.4;
-}
-
-.cyber-college-accreditation .accred-sep {
-    color: #F59E0B;
-}
-
-/* Tier 2: Accreditation & Partner Logo Pill (White pill with tag.png) */
-.cyber-partner-strip {
-    width: 100%;
-    background: #060B14;
-    padding: 8px 0 12px 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.cyber-partner-container {
-    max-width: 680px;
-    width: 90%;
-    background: #FFFFFF;
-    border-radius: 9999px;
-    padding: 3px 18px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.cyber-partner-logos-img {
-    width: 100%;
-    height: auto;
-    max-height: 38px;
-    object-fit: contain;
-    display: block;
-}
-
-/* Tier 3: Cyan Running Event Ticker */
-.cyber-event-ticker {
-    width: 100%;
-    background: #030810;
-    border-top: 1px solid rgba(0, 210, 255, 0.25);
-    border-bottom: 1px solid rgba(0, 210, 255, 0.25);
-    overflow: hidden;
-    white-space: nowrap;
-    padding: 6px 0;
-    position: relative;
-}
-
-.cyber-ticker-track {
-    display: inline-flex;
-    animation: cyberTickerScroll 35s linear infinite;
-}
-
-.cyber-ticker-track:hover {
-    animation-play-state: paused;
-}
-
-.cyber-ticker-group {
-    display: inline-flex;
-    align-items: center;
-    font-family: var(--font-mono, 'JetBrains Mono', monospace);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.8px;
-    color: #00F0FF;
-    text-transform: uppercase;
-}
-
-.cyber-ticker-group span {
-    padding: 0 10px;
-}
-
-.cyber-ticker-group .ticker-dot {
-    color: #F59E0B;
-    font-size: 14px;
-}
-
-@keyframes cyberTickerScroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-33.333%); }
-}
-
-/* Tier 4: Dark Sleek Navigation Bar */
-.cyber-navbar {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: rgba(6, 11, 20, 0.94);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 10px 16px;
-    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
-}
-
-.cyber-navbar-container {
-    max-width: 1400px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.cyber-navbar-logo-link img {
-    height: clamp(34px, 4vw, 44px);
-    width: auto;
-    object-fit: contain;
-    transition: transform 0.2s ease;
-}
-
-.cyber-navbar-logo-link:hover img {
-    transform: scale(1.04);
-}
-
-/* Center Pill Nav Links */
-.cyber-nav-pill-box {
-    display: flex;
-    align-items: center;
-    background: rgba(14, 23, 38, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 9999px;
-    padding: 4px 8px;
-    gap: 2px;
-}
-
-.cyber-nav-link {
-    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #94A3B8;
-    text-decoration: none;
-    padding: 6px 14px;
-    border-radius: 9999px;
-    transition: all 0.2s ease;
-}
-
-.cyber-nav-link:hover {
-    color: #FFFFFF;
-    background: rgba(255, 255, 255, 0.06);
-}
-
-.cyber-nav-link.active,
-a.cyber-nav-link.active {
-    color: #00F0FF !important;
-    background: rgba(0, 240, 255, 0.14) !important;
-    font-weight: 700 !important;
-    box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
-}
-
-/* Actions Right */
-.cyber-nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.cyber-btn-portal {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #0B1626;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #FFFFFF;
-    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
-    font-size: 13px;
-    font-weight: 700;
-    padding: 7px 16px;
-    border-radius: 8px;
-    text-decoration: none;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-    transition: all 0.2s ease;
-}
-
-.cyber-btn-portal:hover {
-    background: #11223A;
-    border-color: #00E5A0;
-    color: #00E5A0;
-}
-
-.cyber-btn-portal i {
-    color: #00E5A0;
-}
-
-.cyber-btn-register {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: #00E676;
-    color: #042414;
-    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
-    font-size: 13.5px;
-    font-weight: 800;
-    padding: 7px 20px;
-    border-radius: 8px;
-    text-decoration: none;
-    box-shadow: 0 0 15px rgba(0, 230, 118, 0.35);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.cyber-btn-register:hover {
-    background: #10B981;
-    transform: translateY(-1px);
-    box-shadow: 0 0 22px rgba(0, 230, 118, 0.55);
-}
-
-@media (max-width: 1024px) {
-    .cyber-branding-container::after {
-        display: none;
-    }
-    .cyber-nav-pill-box {
-        display: none;
-    }
-}
-
-@media (max-width: 640px) {
-    .cyber-partner-container {
-        border-radius: 12px;
-        padding: 4px 8px;
-    }
-    .cyber-college-accreditation {
-        font-size: 0.65rem;
-    }
 }
