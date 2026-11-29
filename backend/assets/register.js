@@ -26,7 +26,8 @@
     let termsVersion = 'v2027.1';
     let uploadedPaymentBase64 = '';
     let draftToken = null;
-    let squadMembersData = []; // Array of { name, age, college, year, state, city, email, phone }
+    let leaderTechAck = { laptopAck: false, internetAck: false };
+    let squadMembersData = []; // Array of { name, age, college, year, state, city, email, phone, laptopAck, internetAck }
 
     const API_BASE_URL = window.location.origin;
 
@@ -86,9 +87,9 @@
     function initDefaultSquadData() {
         // Initialize slots for up to 3 squad members (excluding leader)
         squadMembersData = [
-            { name: '', age: '', college: '', year: '3rd Year', state: '', city: '', email: '', phone: '' },
-            { name: '', age: '', college: '', year: '3rd Year', state: '', city: '', email: '', phone: '' },
-            { name: '', age: '', college: '', year: '3rd Year', state: '', city: '', email: '', phone: '' }
+            { name: '', age: '', college: '', year: '3rd Year', state: '', city: '', email: '', phone: '', laptopAck: false, internetAck: false },
+            { name: '', age: '', college: '', year: '3rd Year', state: '', city: '', email: '', phone: '', laptopAck: false, internetAck: false },
+            { name: '', age: '', college: '', year: '3rd Year', state: '', city: '', email: '', phone: '', laptopAck: false, internetAck: false }
         ];
         renderSquadMemberForms(selectedTeamSize);
     }
@@ -181,6 +182,10 @@
             maxStepReached = targetStep;
         }
 
+        if (targetStep === 3) {
+            renderTechReadinessDeclarations(selectedTeamSize);
+        }
+
         if (targetStep === 4) {
             populateReviewSummary();
         }
@@ -192,8 +197,24 @@
         window.scrollTo({ top: 120, behavior: 'smooth' });
     };
 
+    const STEP_TITLES = {
+        1: 'Leader Info',
+        2: 'Terms & Rules',
+        3: 'Squad Members',
+        4: 'Review & Pay',
+        5: 'Confirmation'
+    };
+
     function updateUIForStep(step) {
         currentStep = step;
+
+        // Update Mobile Step Summary Banner
+        const mobStepNum = document.getElementById('mobile-step-num');
+        const mobStepTitle = document.getElementById('mobile-step-title');
+        const mobProgressBar = document.getElementById('mobile-step-progress-bar');
+        if (mobStepNum) mobStepNum.textContent = step;
+        if (mobStepTitle) mobStepTitle.textContent = (STEP_TITLES[step] || 'IN PROGRESS').toUpperCase();
+        if (mobProgressBar) mobProgressBar.style.width = `${Math.min(100, Math.round((step / 5) * 100))}%`;
 
         // Update Stepper Nodes
         stepNodes.forEach((node, idx) => {
@@ -290,9 +311,18 @@
             });
             const data = await res.json();
             if (res.ok && data.success) {
-                showAlertBanner('success', `Verification code sent to ${email}. Check your inbox.`);
+                let msg = data.message || `Verification code sent to ${email}. Check your inbox.`;
+                if (data.devCode) {
+                    const otpInput = document.getElementById('emailOtpCode');
+                    if (otpInput && !otpInput.value) otpInput.value = data.devCode;
+                    msg += ` (Dev/Test code: ${data.devCode})`;
+                }
+                showAlertBanner('success', msg);
                 const inputRow = document.getElementById('email-otp-input-row');
-                if (inputRow) inputRow.style.display = 'block';
+                if (inputRow) {
+                    inputRow.style.display = 'block';
+                    setTimeout(() => document.getElementById('emailOtpCode')?.focus(), 150);
+                }
                 startOtpCountdown('btn-send-email-otp', 'Email');
             } else {
                 showAlertBanner('error', data.error || 'Failed to dispatch email verification code.');
@@ -384,9 +414,18 @@
             });
             const data = await res.json();
             if (res.ok && data.success) {
-                showAlertBanner('success', `Verification code sent to +91 ${phone}.`);
+                let msg = data.message || `Verification code sent to +91 ${phone}.`;
+                if (data.devCode) {
+                    const otpInput = document.getElementById('phoneOtpCode');
+                    if (otpInput && !otpInput.value) otpInput.value = data.devCode;
+                    msg += ` (Dev/Test code: ${data.devCode})`;
+                }
+                showAlertBanner('success', msg);
                 const inputRow = document.getElementById('phone-otp-input-row');
-                if (inputRow) inputRow.style.display = 'block';
+                if (inputRow) {
+                    inputRow.style.display = 'block';
+                    setTimeout(() => document.getElementById('phoneOtpCode')?.focus(), 150);
+                }
                 startOtpCountdown('btn-send-phone-otp', 'Phone');
             } else {
                 showAlertBanner('error', data.error || 'Failed to dispatch phone verification code.');
@@ -556,10 +595,18 @@
     };
 
     function syncCurrentSquadInputs() {
+        const leaderLaptopEl = document.getElementById('leader_tech_laptop');
+        const leaderInternetEl = document.getElementById('leader_tech_internet');
+        if (leaderLaptopEl) leaderTechAck.laptopAck = Boolean(leaderLaptopEl.checked);
+        if (leaderInternetEl) leaderTechAck.internetAck = Boolean(leaderInternetEl.checked);
+
         for (let i = 2; i <= 4; i++) {
             const nameEl = document.getElementById(`member_${i}_name`);
+            const idx = i - 2;
+            const prev = squadMembersData[idx] || {};
+            const memLaptopEl = document.getElementById(`member_${i}_tech_laptop`);
+            const memInternetEl = document.getElementById(`member_${i}_tech_internet`);
             if (nameEl) {
-                const idx = i - 2;
                 squadMembersData[idx] = {
                     name: document.getElementById(`member_${i}_name`)?.value.trim() || '',
                     age: document.getElementById(`member_${i}_age`)?.value.trim() || '',
@@ -568,7 +615,15 @@
                     state: document.getElementById(`member_${i}_state`)?.value || '',
                     city: document.getElementById(`member_${i}_city`)?.value.trim() || '',
                     email: document.getElementById(`member_${i}_email`)?.value.trim().toLowerCase() || '',
-                    phone: document.getElementById(`member_${i}_phone`)?.value.trim() || ''
+                    phone: document.getElementById(`member_${i}_phone`)?.value.trim() || '',
+                    laptopAck: memLaptopEl ? Boolean(memLaptopEl.checked) : Boolean(prev.laptopAck),
+                    internetAck: memInternetEl ? Boolean(memInternetEl.checked) : Boolean(prev.internetAck)
+                };
+            } else {
+                squadMembersData[idx] = {
+                    ...prev,
+                    laptopAck: memLaptopEl ? Boolean(memLaptopEl.checked) : Boolean(prev.laptopAck),
+                    internetAck: memInternetEl ? Boolean(memInternetEl.checked) : Boolean(prev.internetAck)
                 };
             }
         }
@@ -582,6 +637,7 @@
         if (totalSize === 1) {
             container.innerHTML = '';
             if (soloMsg) soloMsg.style.display = 'block';
+            renderTechReadinessDeclarations(totalSize);
             return;
         }
 
@@ -731,7 +787,98 @@
         }
 
         container.innerHTML = html;
+
+        for (let i = 2; i <= totalSize; i++) {
+            const nameEl = document.getElementById(`member_${i}_name`);
+            if (nameEl) {
+                nameEl.addEventListener('input', function () {
+                    const labelEl = document.getElementById(`tech-member-label-${i}`);
+                    if (labelEl) {
+                        const val = this.value.trim();
+                        labelEl.textContent = val ? `Participant #${i}: ${val} (Squad Member)` : `Participant #${i} (Squad Member)`;
+                    }
+                });
+            }
+        }
+
+        renderTechReadinessDeclarations(totalSize);
     }
+
+    function renderTechReadinessDeclarations(totalSize) {
+        const techContainer = document.getElementById('tech-readiness-participants-container');
+        if (!techContainer) return;
+
+        const leaderName = document.getElementById('leaderName')?.value.trim();
+        const leaderTitle = leaderName ? `Participant #1: ${leaderName} (Team Leader)` : 'Participant #1 (Team Leader)';
+
+        let cardsHtml = buildTechParticipantCardHtml({
+            prefix: 'leader',
+            title: leaderTitle,
+            badge: 'TEAM LEADER',
+            laptopChecked: Boolean(leaderTechAck.laptopAck),
+            internetChecked: Boolean(leaderTechAck.internetAck)
+        });
+
+        for (let i = 2; i <= totalSize; i++) {
+            const idx = i - 2;
+            const m = squadMembersData[idx] || {};
+            const mName = (document.getElementById(`member_${i}_name`)?.value.trim() || m.name || '').trim();
+            const mTitle = mName ? `Participant #${i}: ${mName} (Squad Member)` : `Participant #${i} (Squad Member)`;
+
+            cardsHtml += buildTechParticipantCardHtml({
+                prefix: `member_${i}`,
+                title: mTitle,
+                badge: `MEMBER #${i}`,
+                labelId: `tech-member-label-${i}`,
+                laptopChecked: Boolean(m.laptopAck),
+                internetChecked: Boolean(m.internetAck)
+            });
+        }
+
+        techContainer.innerHTML = cardsHtml;
+    }
+
+    function buildTechParticipantCardHtml({ prefix, title, badge, labelId, laptopChecked, internetChecked }) {
+        return `
+        <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-2xs" id="tech_card_${prefix}">
+          <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-100">
+            <span class="text-xs font-bold text-slate-900" ${labelId ? `id="${labelId}"` : ''}>${escapeHtml(title)}</span>
+            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(badge)}</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <label for="${prefix}_tech_laptop" class="flex items-start gap-2.5 cursor-pointer select-none group">
+              <input type="checkbox" id="${prefix}_tech_laptop" class="reg-consent-checkbox mt-0.5 flex-shrink-0" ${laptopChecked ? 'checked' : ''} onchange="handleTechAckChange('${prefix}', 'laptop', this.checked)" />
+              <span class="text-xs text-slate-700 leading-relaxed">
+                <strong class="text-slate-900">Declaration 1 — Personal Laptop:</strong> I confirm that I will bring my own functional laptop and charger for the XPLOITX 2027 National Offline CTF. <span class="req">*</span>
+              </span>
+            </label>
+            <span class="reg-error-msg" id="err-${prefix}_tech_laptop" style="margin-left: 26px;">Personal Laptop confirmation is required for this participant</span>
+
+            <label for="${prefix}_tech_internet" class="flex items-start gap-2.5 cursor-pointer select-none group">
+              <input type="checkbox" id="${prefix}_tech_internet" class="reg-consent-checkbox mt-0.5 flex-shrink-0" ${internetChecked ? 'checked' : ''} onchange="handleTechAckChange('${prefix}', 'internet', this.checked)" />
+              <span class="text-xs text-slate-700 leading-relaxed">
+                <strong class="text-slate-900">Declaration 2 — Internet Connectivity:</strong> I understand that the college network is not suitable or guaranteed for CTF activities. I will arrange my own reliable internet connection, preferably through a personal mobile hotspot with sufficient data. <span class="req">*</span>
+              </span>
+            </label>
+            <span class="reg-error-msg" id="err-${prefix}_tech_internet" style="margin-left: 26px;">Internet Connectivity confirmation is required for this participant</span>
+          </div>
+        </div>`;
+    }
+
+    window.handleTechAckChange = function (prefix, kind, isChecked) {
+        if (prefix === 'leader') {
+            if (kind === 'laptop') leaderTechAck.laptopAck = Boolean(isChecked);
+            if (kind === 'internet') leaderTechAck.internetAck = Boolean(isChecked);
+        } else if (prefix.startsWith('member_')) {
+            const num = parseInt(prefix.replace('member_', ''), 10);
+            const idx = num - 2;
+            if (!squadMembersData[idx]) squadMembersData[idx] = {};
+            if (kind === 'laptop') squadMembersData[idx].laptopAck = Boolean(isChecked);
+            if (kind === 'internet') squadMembersData[idx].internetAck = Boolean(isChecked);
+        }
+        clearFieldError(`${prefix}_tech_${kind}`);
+    };
 
     // ==========================================
     // STAGE 4: REVIEW & PAYMENT POPULATION
@@ -762,27 +909,42 @@
         // Squad Roster summary
         const squadRosterEl = document.getElementById('rev-squad-roster');
         if (squadRosterEl) {
-            if (selectedTeamSize === 1) {
-                squadRosterEl.innerHTML = '<div class="p-3 bg-slate-50 rounded-lg text-slate-500 italic">Solo Operative — No additional squad members.</div>';
-            } else {
-                let rosterHtml = '';
-                for (let i = 2; i <= selectedTeamSize; i++) {
-                    const idx = i - 2;
-                    const m = squadMembersData[idx] || {};
-                    rosterHtml += `
-                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <div>
-                        <div class="font-bold text-slate-900">#${i}: ${escapeHtml(m.name || 'Operative')} (${escapeHtml(m.age || '-')} yrs • ${escapeHtml(m.year || '')})</div>
-                        <div class="text-[11px] text-slate-500">${escapeHtml(m.college || '')} • ${escapeHtml(m.city || '')}, ${escapeHtml(m.state || '')}</div>
-                      </div>
-                      <div class="text-[11px] font-mono text-slate-600 sm:text-right">
-                        <div>${escapeHtml(m.email || '')}</div>
-                        <div>+91 ${escapeHtml(m.phone || '')}</div>
-                      </div>
-                    </div>`;
-                }
-                squadRosterEl.innerHTML = rosterHtml;
+            const leaderTechBadge = (leaderTechAck.laptopAck && leaderTechAck.internetAck)
+                ? '<span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded"><i class="fas fa-laptop-code"></i> Laptop &amp; Internet Confirmed</span>'
+                : '<span class="inline-flex items-center gap-1 text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded">Pending Readiness Ack</span>';
+
+            let rosterHtml = `
+            <div class="p-3 bg-emerald-50/40 rounded-xl border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-slate-900">#1 (Leader): ${escapeHtml(leaderName)}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">${leaderTechBadge}</div>
+              </div>
+              <div class="text-[11px] font-mono text-slate-600 sm:text-right">
+                <div>${escapeHtml(leaderEmail)}</div>
+                <div>+91 ${escapeHtml(leaderPhone)}</div>
+              </div>
+            </div>`;
+
+            for (let i = 2; i <= selectedTeamSize; i++) {
+                const idx = i - 2;
+                const m = squadMembersData[idx] || {};
+                const memTechBadge = (m.laptopAck && m.internetAck)
+                    ? '<span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded"><i class="fas fa-laptop-code"></i> Laptop &amp; Internet Confirmed</span>'
+                    : '<span class="inline-flex items-center gap-1 text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded">Pending Readiness Ack</span>';
+                rosterHtml += `
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-slate-900">#${i}: ${escapeHtml(m.name || 'Operative')} (${escapeHtml(m.age || '-')} yrs • ${escapeHtml(m.year || '')})</div>
+                    <div class="text-[11px] text-slate-500">${escapeHtml(m.college || '')} • ${escapeHtml(m.city || '')}, ${escapeHtml(m.state || '')}</div>
+                    <div class="mt-1">${memTechBadge}</div>
+                  </div>
+                  <div class="text-[11px] font-mono text-slate-600 sm:text-right">
+                    <div>${escapeHtml(m.email || '')}</div>
+                    <div>+91 ${escapeHtml(m.phone || '')}</div>
+                  </div>
+                </div>`;
             }
+            squadRosterEl.innerHTML = rosterHtml;
         }
 
         // Pricing Calculation (Authoritative)
@@ -790,18 +952,88 @@
         document.getElementById('rev-fee-breakdown').textContent = `₹150 × ${selectedTeamSize} Member${selectedTeamSize > 1 ? 's' : ''} = ₹${totalFee} Total`;
         document.getElementById('rev-total-fee').textContent = `₹${totalFee}`;
 
-        // Update Dynamic QR Code & Links
-        const upiUri = `upi://pay?pa=8122079494@pthdfc&pn=XploitX%202027%20CTF%20Registration&am=${totalFee}&cu=INR`;
-        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&ecc=H&data=${encodeURIComponent(upiUri)}`;
+        // Skyra Creations Style Dynamic Reference & NPCI Intent URI
+        const teamNameVal = (document.getElementById('teamName')?.value || 'TEAM').replace(/[^A-Za-z0-9]/g, '').slice(-4).toUpperCase();
+        const randRef = Date.now().toString(36).toUpperCase() + Math.floor(1000 + Math.random() * 9000);
+        const dynamicRef = `XP-${teamNameVal || '2027'}-${randRef}`;
+        const dynamicRefEl = document.getElementById('dynamic-tx-ref');
+        if (dynamicRefEl) dynamicRefEl.textContent = dynamicRef;
+
+        const upiParams = new URLSearchParams({
+            pa: '8122079494@pthdfc',
+            pn: 'XploitX 2027 CTF',
+            am: Number(totalFee).toFixed(2),
+            cu: 'INR',
+            tn: `XPLOITX 2027 Registration - ${teamNameVal || 'National'}`,
+            tr: dynamicRef
+        });
+        const upiUri = `upi://pay?${upiParams.toString()}`;
+        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&ecc=H&data=${encodeURIComponent(upiUri)}`;
 
         const qrImg = document.getElementById('qr-code-img');
         const qrLink = document.getElementById('qr-code-link');
-        const payBtn = document.getElementById('btn-pay-upi');
+        const qrTitle = document.getElementById('dynamic-qr-title');
 
         if (qrImg) qrImg.src = qrUrl;
         if (qrLink) qrLink.href = upiUri;
-        if (payBtn) payBtn.href = upiUri;
+        if (qrTitle) qrTitle.textContent = `DYNAMIC NPCI QR (₹${totalFee})`;
+
+        // Store active intent parameters for 1-tap checkout
+        window.activeUpiUri = upiUri;
+        window.activeUpiTotal = totalFee;
     }
+
+    // Skyra Creations Style 1-Tap UPI Intent Launch Handler
+    window.triggerUpiApp = function (appType) {
+        const baseUri = window.activeUpiUri || `upi://pay?pa=8122079494@pthdfc&pn=XploitX%202027%20CTF&am=300.00&cu=INR`;
+        const total = window.activeUpiTotal || 300;
+        let targetUri = baseUri;
+        let appName = 'UPI App';
+
+        if (appType === 'gpay') {
+            appName = 'Google Pay';
+            targetUri = baseUri.replace('upi://pay', 'tez://upi/pay');
+        } else if (appType === 'phonepe') {
+            appName = 'PhonePe';
+            targetUri = baseUri.replace('upi://pay', 'phonepe://pay');
+        } else if (appType === 'paytm') {
+            appName = 'Paytm';
+            targetUri = baseUri.replace('upi://pay', 'paytmmp://pay');
+        } else if (appType === 'bhim') {
+            appName = 'BHIM';
+            targetUri = baseUri.replace('upi://pay', 'bhim://pay');
+        } else {
+            appName = 'Default UPI App';
+            targetUri = baseUri;
+        }
+
+        const feedbackBox = document.getElementById('upi-intent-feedback');
+        const feedbackText = document.getElementById('upi-intent-feedback-text');
+        if (feedbackBox && feedbackText) {
+            feedbackText.textContent = `Initiating ${appName} with exact amount ₹${total}. If the app does not launch automatically, please scan the dynamic QR code above.`;
+            feedbackBox.classList.remove('hidden');
+            setTimeout(() => feedbackBox.classList.add('hidden'), 8000);
+        }
+
+        window.location.href = targetUri;
+    };
+
+    // Skyra Creations Style Beneficiary Copy
+    window.copyUpiId = function () {
+        const upiId = '8122079494@pthdfc';
+        navigator.clipboard.writeText(upiId).then(() => {
+            const btnText = document.getElementById('copy-upi-text');
+            const btnIcon = document.getElementById('copy-upi-icon');
+            if (btnText) btnText.textContent = 'COPIED!';
+            if (btnIcon) btnIcon.className = 'fas fa-check text-xs text-emerald-400';
+            setTimeout(() => {
+                if (btnText) btnText.textContent = 'COPY';
+                if (btnIcon) btnIcon.className = 'fas fa-copy text-xs text-slate-300';
+            }, 2500);
+        }).catch(() => {
+            showAlertBanner('error', 'Failed to copy UPI ID. Please copy manually: 8122079494@pthdfc');
+        });
+    };
 
     window.handlePaymentFileSelect = function (input) {
         if (!input.files || input.files.length === 0) return;
@@ -851,6 +1083,21 @@
         }
         clearFieldError('utrNumber');
 
+        syncCurrentSquadInputs();
+
+        // Double-check every participant completed both technical readiness declarations before submission
+        if (!leaderTechAck.laptopAck || !leaderTechAck.internetAck) {
+            showAlertBanner('error', 'Team Leader must accept both Personal Laptop and Internet Connectivity declarations in Stage 3.');
+            return;
+        }
+        for (let i = 2; i <= selectedTeamSize; i++) {
+            const m = squadMembersData[i - 2] || {};
+            if (!m.laptopAck || !m.internetAck) {
+                showAlertBanner('error', `Participant #${i} (${m.name || 'Squad Member'}) must individually accept both Personal Laptop and Internet Connectivity declarations in Stage 3.`);
+                return;
+            }
+        }
+
         const submitBtn = document.getElementById('submit-btn');
         if (submitBtn) {
             submitBtn.disabled = true;
@@ -873,11 +1120,12 @@
                 year: document.getElementById('leaderYear')?.value || '3rd Year',
                 age: document.getElementById('leaderAge')?.value.trim(),
                 state: document.getElementById('leaderState')?.value || '',
-                city: document.getElementById('leaderCity')?.value.trim() || ''
+                city: document.getElementById('leaderCity')?.value.trim() || '',
+                laptopAck: Boolean(leaderTechAck.laptopAck),
+                internetAck: Boolean(leaderTechAck.internetAck)
             }
         ];
 
-        syncCurrentSquadInputs();
         for (let i = 2; i <= selectedTeamSize; i++) {
             const m = squadMembersData[i - 2];
             membersPayload.push({
@@ -891,7 +1139,9 @@
                 year: m.year,
                 age: m.age,
                 state: m.state,
-                city: m.city
+                city: m.city,
+                laptopAck: Boolean(m.laptopAck),
+                internetAck: Boolean(m.internetAck)
             });
         }
 
@@ -1099,91 +1349,119 @@
             syncCurrentSquadInputs();
             let isValid = true;
 
-            if (selectedTeamSize === 1) {
-                return true;
+            if (selectedTeamSize > 1) {
+                const squadEmails = new Set();
+                const squadPhones = new Set();
+                const leaderEmail = document.getElementById('leaderEmail')?.value.trim().toLowerCase();
+                const leaderPhone = document.getElementById('leaderPhone')?.value.replace(/\D/g, '').slice(-10);
+
+                squadEmails.add(leaderEmail);
+                squadPhones.add(leaderPhone);
+
+                for (let i = 2; i <= selectedTeamSize; i++) {
+                    const idx = i - 2;
+                    const m = squadMembersData[idx];
+
+                    // Name
+                    if (!m.name || m.name.length < 2) {
+                        setFieldError(`member_${i}_name`, 'Full name is required (min 2 characters)');
+                        isValid = false;
+                    } else {
+                        clearFieldError(`member_${i}_name`);
+                    }
+
+                    // Age
+                    const ageNum = parseInt(m.age, 10);
+                    if (isNaN(ageNum) || ageNum < 15 || ageNum > 90) {
+                        setFieldError(`member_${i}_age`, 'Valid age between 15 and 90 is required');
+                        isValid = false;
+                    } else {
+                        clearFieldError(`member_${i}_age`);
+                    }
+
+                    // College
+                    if (!m.college || m.college.length < 3) {
+                        setFieldError(`member_${i}_college`, 'College name is required');
+                        isValid = false;
+                    } else {
+                        clearFieldError(`member_${i}_college`);
+                    }
+
+                    // State
+                    if (!m.state) {
+                        setFieldError(`member_${i}_state`, 'Please select state');
+                        isValid = false;
+                    } else {
+                        clearFieldError(`member_${i}_state`);
+                    }
+
+                    // City
+                    if (!m.city || m.city.length < 2) {
+                        setFieldError(`member_${i}_city`, 'City is required');
+                        isValid = false;
+                    } else {
+                        clearFieldError(`member_${i}_city`);
+                    }
+
+                    // Email
+                    if (!validateEmailFormat(m.email)) {
+                        setFieldError(`member_${i}_email`, 'Valid email address is required');
+                        isValid = false;
+                    } else if (squadEmails.has(m.email)) {
+                        setFieldError(`member_${i}_email`, 'Duplicate email detected within squad. Each member must have a unique email.');
+                        isValid = false;
+                    } else {
+                        squadEmails.add(m.email);
+                        clearFieldError(`member_${i}_email`);
+                    }
+
+                    // Phone
+                    const cleanP = m.phone.replace(/\D/g, '').slice(-10);
+                    if (cleanP.length !== 10 || !/^[6-9]\d{9}$/.test(cleanP)) {
+                        setFieldError(`member_${i}_phone`, 'Valid 10-digit Indian mobile number is required');
+                        isValid = false;
+                    } else if (squadPhones.has(cleanP)) {
+                        setFieldError(`member_${i}_phone`, 'Duplicate phone number detected within squad.');
+                        isValid = false;
+                    } else {
+                        squadPhones.add(cleanP);
+                        clearFieldError(`member_${i}_phone`);
+                    }
+                }
             }
 
-            const squadEmails = new Set();
-            const squadPhones = new Set();
-            const leaderEmail = document.getElementById('leaderEmail')?.value.trim().toLowerCase();
-            const leaderPhone = document.getElementById('leaderPhone')?.value.replace(/\D/g, '').slice(-10);
-
-            squadEmails.add(leaderEmail);
-            squadPhones.add(leaderPhone);
+            // Mandatory Technical Readiness Declarations (Every participant 1..selectedTeamSize)
+            if (!leaderTechAck.laptopAck) {
+                setFieldError('leader_tech_laptop', 'Team Leader must confirm bringing their own personal laptop and charger');
+                isValid = false;
+            } else {
+                clearFieldError('leader_tech_laptop');
+            }
+            if (!leaderTechAck.internetAck) {
+                setFieldError('leader_tech_internet', 'Team Leader must confirm arranging independent internet connectivity');
+                isValid = false;
+            } else {
+                clearFieldError('leader_tech_internet');
+            }
 
             for (let i = 2; i <= selectedTeamSize; i++) {
-                const idx = i - 2;
-                const m = squadMembersData[idx];
-
-                // Name
-                if (!m.name || m.name.length < 2) {
-                    setFieldError(`member_${i}_name`, 'Full name is required (min 2 characters)');
+                const m = squadMembersData[i - 2] || {};
+                if (!m.laptopAck) {
+                    setFieldError(`member_${i}_tech_laptop`, `Participant #${i} must confirm bringing their own personal laptop and charger`);
                     isValid = false;
                 } else {
-                    clearFieldError(`member_${i}_name`);
+                    clearFieldError(`member_${i}_tech_laptop`);
                 }
-
-                // Age
-                const ageNum = parseInt(m.age, 10);
-                if (isNaN(ageNum) || ageNum < 15 || ageNum > 90) {
-                    setFieldError(`member_${i}_age`, 'Valid age between 15 and 90 is required');
+                if (!m.internetAck) {
+                    setFieldError(`member_${i}_tech_internet`, `Participant #${i} must confirm arranging independent internet connectivity`);
                     isValid = false;
                 } else {
-                    clearFieldError(`member_${i}_age`);
-                }
-
-                // College
-                if (!m.college || m.college.length < 3) {
-                    setFieldError(`member_${i}_college`, 'College name is required');
-                    isValid = false;
-                } else {
-                    clearFieldError(`member_${i}_college`);
-                }
-
-                // State
-                if (!m.state) {
-                    setFieldError(`member_${i}_state`, 'Please select state');
-                    isValid = false;
-                } else {
-                    clearFieldError(`member_${i}_state`);
-                }
-
-                // City
-                if (!m.city || m.city.length < 2) {
-                    setFieldError(`member_${i}_city`, 'City is required');
-                    isValid = false;
-                } else {
-                    clearFieldError(`member_${i}_city`);
-                }
-
-                // Email
-                if (!validateEmailFormat(m.email)) {
-                    setFieldError(`member_${i}_email`, 'Valid email address is required');
-                    isValid = false;
-                } else if (squadEmails.has(m.email)) {
-                    setFieldError(`member_${i}_email`, 'Duplicate email detected within squad. Each member must have a unique email.');
-                    isValid = false;
-                } else {
-                    squadEmails.add(m.email);
-                    clearFieldError(`member_${i}_email`);
-                }
-
-                // Phone
-                const cleanP = m.phone.replace(/\D/g, '').slice(-10);
-                if (cleanP.length !== 10 || !/^[6-9]\d{9}$/.test(cleanP)) {
-                    setFieldError(`member_${i}_phone`, 'Valid 10-digit Indian mobile number is required');
-                    isValid = false;
-                } else if (squadPhones.has(cleanP)) {
-                    setFieldError(`member_${i}_phone`, 'Duplicate phone number detected within squad.');
-                    isValid = false;
-                } else {
-                    squadPhones.add(cleanP);
-                    clearFieldError(`member_${i}_phone`);
+                    clearFieldError(`member_${i}_tech_internet`);
                 }
             }
 
             if (!isValid) {
-                showAlertBanner('error', 'Please resolve all required squad member information.');
+                showAlertBanner('error', 'Please resolve all squad member details and ensure every participant accepts both Personal Laptop & Internet Connectivity declarations.');
             }
             return isValid;
         }
@@ -1273,6 +1551,13 @@
                 }
             }
 
+            if (fd.leaderTechAck) {
+                leaderTechAck = {
+                    laptopAck: Boolean(fd.leaderTechAck.laptopAck),
+                    internetAck: Boolean(fd.leaderTechAck.internetAck)
+                };
+            }
+
             if (fd.teamSize) {
                 selectTeamSize(parseInt(fd.teamSize, 10));
             }
@@ -1280,6 +1565,8 @@
             if (Array.isArray(fd.squadMembers)) {
                 squadMembersData = fd.squadMembers;
                 renderSquadMemberForms(selectedTeamSize);
+            } else {
+                renderTechReadinessDeclarations(selectedTeamSize);
             }
 
             document.getElementById('reg-draft-banner').style.display = 'none';
@@ -1313,6 +1600,7 @@
             phoneVerified: isPhoneVerified,
             termsAccepted: termsAccepted,
             termsAcceptedAt: termsAcceptedAt,
+            leaderTechAck: leaderTechAck,
             teamSize: selectedTeamSize,
             squadMembers: squadMembersData
         };

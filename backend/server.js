@@ -324,6 +324,44 @@ async function checkSendCooldown(email, { isMongoConnected, OtpModel, db, cooldo
     return { allowed: true, cooldownRemaining: 0 };
 }
 
+async function checkPhoneSendCooldown(phone, { isMongoConnected, PhoneOtpModel, db, cooldownSeconds = 60 }) {
+    const cleanPhone = String(phone || '').replace(/\D/g, '').slice(-10);
+    let lastCreated = null;
+
+    if (isMongoConnected && PhoneOtpModel) {
+        try {
+            const doc = await PhoneOtpModel.findOne({ phone: cleanPhone }).lean();
+            if (doc && doc.created_at) {
+                lastCreated = new Date(doc.created_at).getTime();
+            }
+        } catch (err) {
+            console.error('[Phone OTP Cooldown] MongoDB lookup error:', err.message);
+        }
+    } else if (db) {
+        try {
+            const row = await db.get('SELECT created_at FROM phone_otps WHERE phone = ?', [cleanPhone]);
+            if (row && row.created_at) {
+                lastCreated = new Date(row.created_at).getTime();
+            }
+        } catch (err) {
+            console.error('[Phone OTP Cooldown] SQLite lookup error:', err.message);
+        }
+    }
+
+    if (!lastCreated && inMemoryPhoneOtps.has(cleanPhone)) {
+        lastCreated = inMemoryPhoneOtps.get(cleanPhone).createdAt.getTime();
+    }
+
+    if (lastCreated) {
+        const elapsedSeconds = Math.floor((Date.now() - lastCreated) / 1000);
+        if (elapsedSeconds < cooldownSeconds) {
+            return { allowed: false, cooldownRemaining: cooldownSeconds - elapsedSeconds };
+        }
+    }
+
+    return { allowed: true, cooldownRemaining: 0 };
+}
+
 async function verifyOtp({ email, inputOtp, isMongoConnected, OtpModel, db }) {
     const cleanEmail = email.trim().toLowerCase();
     let record = null;
@@ -461,7 +499,7 @@ async function savePhoneOtp({ phone, otp, durationMinutes = 10, isMongoConnected
     }
 
     inMemoryPhoneOtps.set(cleanPhone, {
-        otp,
+        otp: otpHashed,
         expiresAt,
         attempts: 0,
         createdAt
@@ -776,6 +814,128 @@ async function sendEmail({ to, subject, text, html = null, attachments = [] }) {
         console.error("[EmailService] ❌ SMTP Error:", error.message);
         return { success: false, error: error.message, provider: 'SMTP' };
     }
+}
+
+async function sendSMS({ to, message, otp }) {
+    const cleanPhone = String(to || '').replace(/\D/g, '').slice(-10);
+    const fullPhone = '+91' + cleanPhone;
+    const brevoApiKey = (process.env.BREVO_API_KEY || '').trim();
+    const twilioSid = (process.env.TWILIO_ACCOUNT_SID || '').trim();
+    const twilioAuth = (process.env.TWILIO_AUTH_TOKEN || '').trim();
+    const twilioFrom = (process.env.TWILIO_PHONE_NUMBER || process.env.TWILIO_FROM || '').trim();
+    const fast2smsKey = (process.env.FAST2SMS_API_KEY || '').trim();
+    const msg91Key = (process.env.MSG91_AUTH_KEY || '').trim();
+    const smsContent = message || `Your XPLOITX 2027 verification code is: ${otp}. Valid for 10 minutes.`;
+
+    // 1. Brevo Transactional SMS
+    if (brevoApiKey) {
+        try {
+            console.log(`[SMS Service] Dispatching Brevo Transactional SMS to 91${cleanPhone}`);
+            const brevoRes = await fetch('https://api.brevo.com/v3/transactionalSMS/send', {
+                method: 'POST',
+                headers: {
+                    'accept': 'application/json',
+                    'content-type': 'application/json',
+                    'api-key': brevoApiKey
+                },
+                body: JSON.stringify({
+                    type: 'transactional',
+                    sender: 'XPLOITX',
+                    recipient: '91' + cleanPhone,
+                    content: smsContent
+                })
+            });
+            const smsData = await brevoRes.json().catch(() => ({}));
+            if (brevoRes.ok && (smsData.reference || smsData.messageId)) {
+                console.log(`[SMS Service] ✅ Brevo SMS sent to 91${cleanPhone}`);
+                return { success: true, provider: 'Brevo', reference: smsData.reference || smsData.messageId };
+            }
+            console.warn(`[SMS Service] Brevo SMS response (${brevoRes.status}):`, smsData);
+        } catch (e) {
+            console.warn('[SMS Service] Brevo SMS exception:', e.message);
+        }
+    }
+
+    // 2. Twilio SMS
+    if (twilioSid && twilioAuth && twilioFrom) {
+        try {
+            console.log(`[SMS Service] Dispatching Twilio SMS to ${fullPhone}`);
+            const authHeader = 'Basic ' + Buffer.from(`${twilioSid}:${twilioAuth}`).toString('base64');
+            const twilioRes = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${twilioSid}/Messages.json`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': authHeader,
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: new URLSearchParams({
+                    To: fullPhone,
+                    From: twilioFrom,
+                    Body: smsContent
+                }).toString()
+            });
+            const twilioData = await twilioRes.json().catch(() => ({}));
+            if (twilioRes.ok && twilioData.sid) {
+                console.log(`[SMS Service] ✅ Twilio SMS sent: ${twilioData.sid}`);
+                return { success: true, provider: 'Twilio', sid: twilioData.sid };
+            }
+            console.warn(`[SMS Service] Twilio SMS failed (${twilioRes.status}):`, twilioData);
+        } catch (e) {
+            console.warn('[SMS Service] Twilio SMS exception:', e.message);
+        }
+    }
+
+    // 3. Fast2SMS
+    if (fast2smsKey) {
+        try {
+            console.log(`[SMS Service] Dispatching Fast2SMS to ${cleanPhone}`);
+            const fastRes = await fetch('https://www.fast2sms.com/dev/bulkV2', {
+                method: 'POST',
+                headers: {
+                    'authorization': fast2smsKey,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    route: 'v3',
+                    sender_id: 'TXTIND',
+                    message: smsContent,
+                    language: 'english',
+                    flash: 0,
+                    numbers: cleanPhone
+                })
+            });
+            const fastData = await fastRes.json().catch(() => ({}));
+            if (fastRes.ok && (fastData.return === true || fastData.status_code === 200)) {
+                console.log(`[SMS Service] ✅ Fast2SMS sent to ${cleanPhone}`);
+                return { success: true, provider: 'Fast2SMS' };
+            }
+            console.warn(`[SMS Service] Fast2SMS error:`, fastData);
+        } catch (e) {
+            console.warn('[SMS Service] Fast2SMS exception:', e.message);
+        }
+    }
+
+    // 4. MSG91
+    if (msg91Key) {
+        try {
+            console.log(`[SMS Service] Dispatching MSG91 OTP to 91${cleanPhone}`);
+            const msg91Res = await fetch(`https://control.msg91.com/api/v5/otp?template_id=${process.env.MSG91_TEMPLATE_ID || ''}&mobile=91${cleanPhone}&authkey=${msg91Key}&otp=${otp}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            });
+            const msg91Data = await msg91Res.json().catch(() => ({}));
+            if (msg91Res.ok && msg91Data.type === 'success') {
+                console.log(`[SMS Service] ✅ MSG91 OTP sent to 91${cleanPhone}`);
+                return { success: true, provider: 'MSG91' };
+            }
+            console.warn(`[SMS Service] MSG91 error:`, msg91Data);
+        } catch (e) {
+            console.warn('[SMS Service] MSG91 exception:', e.message);
+        }
+    }
+
+    // 5. Fallback Mock / Console dispatch (development or missing keys)
+    console.log(`[SMS Service (Mock/Console)] 📱 Code for +91${cleanPhone}: ${otp} | Content: "${smsContent}"`);
+    return { success: true, provider: 'Mock', message: 'SMS logged to console (no active SMS provider keys configured).' };
 }
 
 const app = express();
@@ -1496,7 +1656,23 @@ const memberSchema = new mongoose.Schema({
     country: String,
     role: { type: String, enum: ['LEADER', 'MEMBER'], default: 'MEMBER' },
     attendance_status: { type: String, default: 'ABSENT' },
-    entry_time: Date
+    entry_time: Date,
+    laptop_ack: { type: Boolean, default: false },
+    internet_ack: { type: Boolean, default: false },
+    tech_ack_timestamp: { type: Date },
+    tech_ack_policy_version: { type: String }
+});
+
+const technicalAcknowledgementSchema = new mongoose.Schema({
+    participant_id: { type: String, required: true, index: true },
+    team_id: { type: String, required: true, index: true },
+    member_email: String,
+    member_role: String,
+    laptop_acknowledged: { type: Boolean, required: true, default: false },
+    internet_acknowledged: { type: Boolean, required: true, default: false },
+    accepted_at: { type: Date, required: true, default: Date.now },
+    policy_version: { type: String, required: true },
+    created_at: { type: Date, default: Date.now }
 });
 
 const attendanceSchema = new mongoose.Schema({
@@ -1529,6 +1705,7 @@ const Member = mongoose.model('Member', memberSchema);
 const Attendance = mongoose.model('Attendance', attendanceSchema);
 const Otp = mongoose.model('Otp', otpSchema);
 const ActivityLog = mongoose.model('ActivityLog', activityLogSchema);
+const TechnicalAcknowledgement = mongoose.model('TechnicalAcknowledgement', technicalAcknowledgementSchema);
 
 const phoneOtpSchema = new mongoose.Schema({
     phone: { type: String, required: true, index: true },
@@ -1674,6 +1851,26 @@ async function initDb() {
     try { await db.run(`ALTER TABLE members ADD COLUMN department TEXT`); } catch (e) { }
     try { await db.run(`ALTER TABLE members ADD COLUMN year TEXT`); } catch (e) { }
     try { await db.run(`ALTER TABLE members ADD COLUMN country TEXT`); } catch (e) { }
+    try { await db.run(`ALTER TABLE members ADD COLUMN laptop_ack INTEGER DEFAULT 0`); } catch (e) { }
+    try { await db.run(`ALTER TABLE members ADD COLUMN internet_ack INTEGER DEFAULT 0`); } catch (e) { }
+    try { await db.run(`ALTER TABLE members ADD COLUMN tech_ack_timestamp TEXT`); } catch (e) { }
+    try { await db.run(`ALTER TABLE members ADD COLUMN tech_ack_policy_version TEXT`); } catch (e) { }
+
+    await db.run(`CREATE TABLE IF NOT EXISTS technical_acknowledgements (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        participant_id INTEGER,
+        team_id TEXT NOT NULL,
+        member_email TEXT,
+        member_role TEXT,
+        laptop_acknowledged INTEGER NOT NULL DEFAULT 0,
+        internet_acknowledged INTEGER NOT NULL DEFAULT 0,
+        accepted_at DATETIME NOT NULL,
+        policy_version TEXT NOT NULL,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY(participant_id) REFERENCES members(id)
+    )`);
+    try { await db.run(`CREATE INDEX IF NOT EXISTS idx_tech_ack_team ON technical_acknowledgements(team_id)`); } catch (e) { }
+    try { await db.run(`CREATE INDEX IF NOT EXISTS idx_tech_ack_participant ON technical_acknowledgements(participant_id)`); } catch (e) { }
 
     await db.run(`CREATE TABLE IF NOT EXISTS attendance (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -2288,27 +2485,48 @@ async function getTeamDataWithMembers(teamId) {
     return null;
 }
 
-async function createTeamRecord({ teamName, email, event, day, transactionId, paymentProof, paymentProofData, members, termsVersion, termsAcceptedAt }) {
-    const partType = (event && String(event).toLowerCase().includes('offline')) ? 'offline' : 'online';
+const TECH_READINESS_POLICY_VERSION = 'v2027.1-TECH';
+
+function isNationalOfflineRegistration(event, participationType) {
+    const pt = typeof participationType === 'string' ? participationType.trim().toLowerCase() : '';
+    const ev = typeof event === 'string' ? event.trim().toLowerCase() : '';
+    if (pt === 'online' || pt === 'international') return false;
+    if (pt === 'offline' || pt === 'national') return true;
+    if (ev.includes('international') || ev.includes('online')) return false;
+    return ev.includes('offline') || /\bnational\b/.test(ev);
+}
+
+async function createTeamRecord({ teamName, email, event, participationType, day, transactionId, paymentProof, paymentProofData, members, termsVersion, termsAcceptedAt }) {
+    const partType = isNationalOfflineRegistration(event, participationType) ? 'offline' : 'online';
     const safeTeamName = sanitizeCleanText(teamName, 50);
     const safeEmail = (email || '').trim().toLowerCase().substring(0, 100);
     const safeEvent = sanitizeCleanText(event, 100);
     const safeDay = sanitizeCleanText(day || "15 - 16 FEBRUARY 2027", 60);
     const safeTxId = sanitizeCleanText(transactionId || "NOT_PROVIDED", 50);
+    const serverTechAckDate = new Date();
+    const serverTechAckIso = serverTechAckDate.toISOString();
 
-    const sanitizedMembers = (members || []).map((m, idx) => ({
-        name: sanitizeCleanText(m.name, 60),
-        age: m.age !== undefined && m.age !== '' && !isNaN(parseInt(m.age, 10)) ? parseInt(m.age, 10) : 20,
-        email: (m.email || '').trim().toLowerCase().substring(0, 100),
-        phone: String(m.phone || '').replace(/[^0-9]/g, '').slice(-10),
-        whatsapp: String(m.whatsapp || m.phone || '').replace(/[^0-9]/g, '').slice(-10),
-        college: sanitizeCleanText(m.college, 120),
-        district: sanitizeCleanText(m.district || m.department || '', 100),
-        department: sanitizeCleanText(m.department || m.district || '', 100),
-        year: sanitizeCleanText(m.year || '3rd Year', 40),
-        country: sanitizeCleanText(m.country || 'India', 60),
-        role: idx === 0 ? 'LEADER' : 'MEMBER'
-    }));
+    const sanitizedMembers = (members || []).map((m, idx) => {
+        const laptopAck = partType === 'offline' && m.laptopAck === true;
+        const internetAck = partType === 'offline' && m.internetAck === true;
+        return {
+            name: sanitizeCleanText(m.name, 60),
+            age: m.age !== undefined && m.age !== '' && !isNaN(parseInt(m.age, 10)) ? parseInt(m.age, 10) : 20,
+            email: (m.email || '').trim().toLowerCase().substring(0, 100),
+            phone: String(m.phone || '').replace(/[^0-9]/g, '').slice(-10),
+            whatsapp: String(m.whatsapp || m.phone || '').replace(/[^0-9]/g, '').slice(-10),
+            college: sanitizeCleanText(m.college, 120),
+            district: sanitizeCleanText(m.district || m.department || '', 100),
+            department: sanitizeCleanText(m.department || m.district || '', 100),
+            year: sanitizeCleanText(m.year || '3rd Year', 40),
+            country: sanitizeCleanText(m.country || 'India', 60),
+            role: idx === 0 ? 'LEADER' : 'MEMBER',
+            laptop_ack: laptopAck,
+            internet_ack: internetAck,
+            tech_ack_timestamp: (laptopAck && internetAck) ? serverTechAckIso : null,
+            tech_ack_policy_version: (laptopAck && internetAck) ? TECH_READINESS_POLICY_VERSION : null
+        };
+    });
 
     if (isDbMongo()) {
         const teamIdStr = await getNextTeamId();
@@ -2341,9 +2559,26 @@ async function createTeamRecord({ teamName, email, event, day, transactionId, pa
                 department: m.department,
                 year: m.year,
                 country: m.country,
-                role: m.role
+                role: m.role,
+                laptop_ack: m.laptop_ack,
+                internet_ack: m.internet_ack,
+                tech_ack_timestamp: m.tech_ack_timestamp ? serverTechAckDate : undefined,
+                tech_ack_policy_version: m.tech_ack_policy_version || undefined
             });
             await newMember.save();
+
+            if (partType === 'offline' && m.laptop_ack && m.internet_ack) {
+                await new TechnicalAcknowledgement({
+                    participant_id: newMember._id.toString(),
+                    team_id: teamIdStr,
+                    member_email: m.email,
+                    member_role: m.role,
+                    laptop_acknowledged: true,
+                    internet_acknowledged: true,
+                    accepted_at: serverTechAckDate,
+                    policy_version: TECH_READINESS_POLICY_VERSION
+                }).save();
+            }
         }
         return { teamId: teamIdStr, teamDbId: newTeam._id.toString() };
     }
@@ -2357,10 +2592,19 @@ async function createTeamRecord({ teamName, email, event, day, transactionId, pa
         const teamDbId = result.lastID;
 
         for (const m of sanitizedMembers) {
-            await db.run(
-                `INSERT INTO members (team_db_id, name, age, email, phone, whatsapp, college, district, department, year, country, role) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-                [teamDbId, m.name, m.age, m.email, m.phone, m.whatsapp, m.college, m.district, m.department, m.year, m.country, m.role]
+            const mRes = await db.run(
+                `INSERT INTO members (team_db_id, name, age, email, phone, whatsapp, college, district, department, year, country, role, laptop_ack, internet_ack, tech_ack_timestamp, tech_ack_policy_version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                [
+                    teamDbId, m.name, m.age, m.email, m.phone, m.whatsapp, m.college, m.district, m.department, m.year, m.country, m.role,
+                    m.laptop_ack ? 1 : 0, m.internet_ack ? 1 : 0, m.tech_ack_timestamp, m.tech_ack_policy_version
+                ]
             );
+            if (partType === 'offline' && m.laptop_ack && m.internet_ack) {
+                await db.run(
+                    `INSERT INTO technical_acknowledgements (participant_id, team_id, member_email, member_role, laptop_acknowledged, internet_acknowledged, accepted_at, policy_version) VALUES (?, ?, ?, ?, 1, 1, ?, ?)`,
+                    [mRes.lastID, teamIdStr, m.email, m.role, serverTechAckIso, TECH_READINESS_POLICY_VERSION]
+                );
+            }
         }
         return { teamId: teamIdStr, teamDbId };
     }
@@ -3367,19 +3611,26 @@ app.post('/api/auth/send-phone-otp', otpRequestLimiter, async (req, res) => {
             return res.status(400).json({ error: 'This phone number is already registered.' });
         }
 
+        const cooldown = await checkPhoneSendCooldown(cleanPhone, { isMongoConnected: isDbMongo(), PhoneOtpModel: PhoneOtp, db });
+        if (!cooldown.allowed) {
+            return res.status(429).json({
+                error: `Please wait ${cooldown.cooldownRemaining} seconds before requesting a new phone verification code.`
+            });
+        }
+
         const otp = generateSecureOtp();
         verificationPhoneOtps[cleanPhone] = otp;
         await savePhoneOtp({ phone: cleanPhone, otp, durationMinutes: 10, isMongoConnected: isDbMongo(), PhoneOtpModel: PhoneOtp, db });
 
-        const hasSmsProvider = !!(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN) || !!process.env.MSG91_AUTH_KEY;
-        if (hasSmsProvider) {
-            // Dispatched via configured production SMS provider
-        } else {
-            console.log(`[MOCK SMS] Phone OTP for ${cleanPhone} is ${otp}`);
-        }
+        const smsResult = await sendSMS({ to: cleanPhone, otp });
+        await logActivity('PHONE OTP DISPATCHED', `Verification phone OTP dispatched to ${cleanPhone} (Leader: "${name || 'Operative'}", Provider: ${smsResult.provider})`);
 
-        await logActivity('PHONE OTP DISPATCHED', `Verification phone OTP dispatched to ${cleanPhone} (Leader: "${name || 'Operative'}")`);
-        res.json({ success: true, message: 'OTP sent to mobile number.' });
+        const responsePayload = { success: true, message: 'OTP sent to mobile number.' };
+        if (process.env.NODE_ENV !== 'production' || smsResult.provider === 'Mock') {
+            responsePayload.devCode = otp;
+            responsePayload.message += ` (Code: ${otp})`;
+        }
+        res.json(responsePayload);
     } catch (err) {
         console.error('Error in /api/auth/send-phone-otp:', err);
         res.status(500).json({ error: 'Internal server error while sending phone OTP.' });
@@ -3391,22 +3642,23 @@ app.post('/api/auth/verify-phone-otp', otpVerifyLimiter, async (req, res) => {
     try {
         const { phone, otp } = req.body;
         const cleanPhone = String(phone || '').replace(/\D/g, '').slice(-10);
-        if (!cleanPhone || !otp) {
+        const cleanOtp = String(otp || '').trim();
+        if (!cleanPhone || !cleanOtp) {
             return res.status(400).json({ error: 'Phone number and OTP code are required.' });
         }
 
-        if (verificationPhoneOtps[cleanPhone] && verificationPhoneOtps[cleanPhone] === String(otp).trim()) {
+        if (verificationPhoneOtps[cleanPhone] && verificationPhoneOtps[cleanPhone] === cleanOtp) {
             delete verificationPhoneOtps[cleanPhone];
             await deletePhoneOtp(cleanPhone, { isMongoConnected: isDbMongo(), PhoneOtpModel: PhoneOtp, db });
             await logActivity('PHONE OTP VERIFIED', `Phone number "${cleanPhone}" successfully verified via OTP`);
-            return res.json({ success: true });
+            return res.json({ success: true, message: 'Mobile number verified successfully!' });
         }
 
-        const result = await verifyPhoneOtp({ phone: cleanPhone, inputOtp: String(otp).trim(), isMongoConnected: isDbMongo(), PhoneOtpModel: PhoneOtp, db });
+        const result = await verifyPhoneOtp({ phone: cleanPhone, inputOtp: cleanOtp, isMongoConnected: isDbMongo(), PhoneOtpModel: PhoneOtp, db });
         if (result.success) {
             delete verificationPhoneOtps[cleanPhone];
             await logActivity('PHONE OTP VERIFIED', `Phone number "${cleanPhone}" successfully verified via OTP`);
-            return res.json({ success: true });
+            return res.json({ success: true, message: 'Mobile number verified successfully!' });
         } else {
             await logActivity('PHONE OTP FAILED', `Failed phone OTP verification attempt for "${cleanPhone}": ${result.error || 'Invalid OTP code'}`);
             return res.status(400).json({ error: result.error || 'Invalid OTP code' });
@@ -3491,7 +3743,7 @@ app.get('/api/auth/check-email', emailCheckLimiter, async (req, res) => {
 });
 
 
-app.post('/api/auth/send-verification-otp', otpRequestLimiter, async (req, res) => {
+app.post(['/api/auth/send-verification-otp', '/api/auth/send-otp'], otpRequestLimiter, async (req, res) => {
     try {
         const validation = otpRequestSchema.safeParse(req.body);
         if (!validation.success) {
@@ -3508,6 +3760,13 @@ app.post('/api/auth/send-verification-otp', otpRequestLimiter, async (req, res) 
         if (existingReg) {
             return res.status(400).json({
                 error: `The email "${email}" already exists. Please use another email ID for registration.`
+            });
+        }
+
+        const cooldown = await checkSendCooldown(email, { isMongoConnected: isDbMongo(), OtpModel: Otp, db });
+        if (!cooldown.allowed) {
+            return res.status(429).json({
+                error: `Please wait ${cooldown.cooldownRemaining} seconds before requesting a new email verification code.`
             });
         }
 
@@ -3543,7 +3802,6 @@ app.post('/api/auth/send-verification-otp', otpRequestLimiter, async (req, res) 
 
         const text = `XPLOITX 2027 - Email Verification\n\nDear ${recipientName},\n\nUse the code below to verify your email address:\n\n${otp}\n\nThis OTP is valid for 10 minutes.\n\nPrathyusha Engineering College - Department of Cyber Security`;
 
-
         const hasEmailProvider = !!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY || process.env.SENDGRID_API_KEY || (process.env.EMAIL_USER && !process.env.EMAIL_USER.includes('your-email')));
         if (hasEmailProvider) {
             const result = await sendEmail({ to: email, subject, text, html });
@@ -3560,14 +3818,19 @@ app.post('/api/auth/send-verification-otp', otpRequestLimiter, async (req, res) 
         }
 
         await logActivity('OTP DISPATCHED', `Verification OTP dispatched and sent successfully to ${email} (Recipient: "${recipientName}")`);
-        res.json({ success: true, message: 'OTP sent' });
+        const responsePayload = { success: true, message: 'OTP sent to email address.' };
+        if (process.env.NODE_ENV !== 'production' || !hasEmailProvider) {
+            responsePayload.devCode = otp;
+            responsePayload.message += ` (Code: ${otp})`;
+        }
+        res.json(responsePayload);
     } catch (err) {
         console.error('Error in /api/auth/send-verification-otp:', err);
         res.status(500).json({ error: 'Internal server error while sending OTP.' });
     }
 });
 
-app.post('/api/auth/verify-email-otp', otpVerifyLimiter, async (req, res) => {
+app.post(['/api/auth/verify-email-otp', '/api/auth/verify-otp'], otpVerifyLimiter, async (req, res) => {
     try {
         const validation = otpVerifySchema.safeParse(req.body);
         if (!validation.success) {
@@ -3575,20 +3838,18 @@ app.post('/api/auth/verify-email-otp', otpVerifyLimiter, async (req, res) => {
         }
         const { email, otp } = validation.data;
 
-
         if (verificationOtps[email] && verificationOtps[email] === otp) {
             delete verificationOtps[email];
             await deleteOtp(email, { isMongoConnected: isDbMongo(), OtpModel: Otp, db });
             await logActivity('OTP VERIFIED', `Email address "${email}" successfully verified via OTP`);
-            return res.json({ success: true });
+            return res.json({ success: true, message: 'Email address verified successfully!' });
         }
-
 
         const result = await verifyOtp({ email, inputOtp: otp, isMongoConnected: isDbMongo(), OtpModel: Otp, db });
         if (result.success) {
             delete verificationOtps[email];
             await logActivity('OTP VERIFIED', `Email address "${email}" successfully verified via OTP`);
-            return res.json({ success: true });
+            return res.json({ success: true, message: 'Email address verified successfully!' });
         } else {
             await logActivity('OTP FAILED', `Failed OTP verification attempt for email "${email}": ${result.error || 'Invalid OTP code'}`);
             return res.status(400).json({ error: result.error || 'Invalid OTP code' });
@@ -3820,15 +4081,20 @@ const memberValidationSchema = z.object({
     district: z.string().max(100).optional(),
     department: z.string().max(100).optional(),
     year: z.string().max(50).optional(),
+    state: z.string().max(60).optional(),
+    city: z.string().max(60).optional(),
     country: z.string().max(60).optional(),
-    age: z.any().optional(),
-    role: z.string().max(20).optional().default('Member')
-}).passthrough();
+    age: z.union([z.number(), z.string()]).optional(),
+    role: z.string().max(20).optional().default('MEMBER'),
+    laptopAck: z.boolean({ invalid_type_error: 'Personal Laptop acknowledgement must be a boolean value.' }).optional(),
+    internetAck: z.boolean({ invalid_type_error: 'Internet Connectivity acknowledgement must be a boolean value.' }).optional()
+});
 
 const registrationPayloadSchema = z.object({
     teamName: z.string().min(2, 'Team name must be at least 2 characters').max(50, 'Team name cannot exceed 50 characters').trim(),
     email: z.string().email('Invalid primary email format').max(100).trim().toLowerCase(),
     event: z.string().max(120).optional().default('XPLOITX 2027 (International Online)'),
+    participationType: z.string().max(30).optional(),
     day: z.string().max(60).optional().default('15 - 16 FEBRUARY 2027'),
     utrNumber: z.string().min(6, 'UTR / Transaction ID must be at least 6 characters').max(40, 'UTR / Transaction ID too long').regex(/^[a-zA-Z0-9_\-\s]+$/, 'UTR contains invalid characters').trim(),
     members: z.array(memberValidationSchema).min(1, 'Team size must be between 1 and 4 members (1 Leader and up to 3 Squad Members).').max(4, 'Team cannot exceed 4 members.')
@@ -3849,6 +4115,7 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             teamName,
             email,
             event: req.body.event,
+            participationType: req.body.participationType,
             day: req.body.day,
             utrNumber,
             members: parsedMembers
@@ -3864,6 +4131,55 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
         const validEmail = validData.email;
         const validUtr = validData.utrNumber;
         const members = validData.members;
+
+        const isNationalOffline = isNationalOfflineRegistration(validData.event, validData.participationType);
+
+        // Mandatory National Offline Technical Readiness Validation (Server-Side Enforced)
+        // Every registered participant must individually confirm both Personal Laptop & Internet declarations.
+        // Client-supplied timestamps or policy versions are never trusted.
+        if (isNationalOffline) {
+            if (req.body.leaderAcceptedForAll !== undefined) {
+                return res.status(400).json({
+                    error: 'Forged acknowledgement rejected: Team leader cannot accept technical declarations on behalf of other participants.'
+                });
+            }
+            for (let idx = 0; idx < members.length; idx++) {
+                const m = members[idx];
+                const rawMember = Array.isArray(parsedMembers) ? parsedMembers[idx] : null;
+                if (rawMember && (
+                    rawMember.techAckTimestamp !== undefined ||
+                    rawMember.tech_ack_timestamp !== undefined ||
+                    rawMember.acceptedAt !== undefined ||
+                    rawMember.policyVersion !== undefined ||
+                    rawMember.techPolicyVersion !== undefined ||
+                    rawMember.laptop_ack !== undefined ||
+                    rawMember.internet_ack !== undefined
+                )) {
+                    return res.status(400).json({
+                        error: 'Forged acknowledgement metadata rejected: Acceptance timestamps and policy versions are strictly server-generated.'
+                    });
+                }
+                if (rawMember && (rawMember.laptopAck !== true || rawMember.internetAck !== true)) {
+                    const label = idx === 0 ? 'Team Leader' : `Squad Member ${idx + 1} (${m.name})`;
+                    if (rawMember.laptopAck !== true) {
+                        return res.status(400).json({
+                            error: `Mandatory Personal Laptop declaration must be individually accepted by ${label}.`
+                        });
+                    }
+                    if (rawMember.internetAck !== true) {
+                        return res.status(400).json({
+                            error: `Mandatory Internet Connectivity declaration must be individually accepted by ${label}.`
+                        });
+                    }
+                }
+                if (m.laptopAck !== true || m.internetAck !== true) {
+                    const label = idx === 0 ? 'Team Leader' : `Squad Member ${idx + 1} (${m.name})`;
+                    return res.status(400).json({
+                        error: `Both Personal Laptop and Internet Connectivity declarations are mandatory for ${label}.`
+                    });
+                }
+            }
+        }
 
         const leader = members[0];
         if (!leader || !leader.whatsapp || !/^[0-9]{10}$/.test(String(leader.whatsapp).trim())) {
@@ -3972,6 +4288,15 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             } catch (e) {
                 console.error("Base64 conversion error in register:", e.message);
             }
+        } else if (req.body.paymentProof && typeof req.body.paymentProof === 'string' && req.body.paymentProof.startsWith('data:image/')) {
+            try {
+                const b64Data = req.body.paymentProof.split(';base64,').pop();
+                const fileBuf = Buffer.from(b64Data, 'base64');
+                const magicCheck = verifyImageMagicBytes(fileBuf);
+                if (magicCheck.valid) {
+                    proofBase64 = req.body.paymentProof;
+                }
+            } catch (e) { }
         }
 
         const initialFilePath = file ? ('/uploads/' + file.filename) : 'NOT_PROVIDED';
@@ -3979,6 +4304,7 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             teamName: validTeamName,
             email: validEmail,
             event: validData.event,
+            participationType: validData.participationType,
             day: validData.day,
             transactionId: validUtr,
             amount: serverCalculatedFee,
@@ -4992,7 +5318,8 @@ app.get('/api/portal/team', verifyTeamAuth, async (req, res) => {
         }
 
         const members = await db.all(`
-            SELECT id, name, age, email, phone, whatsapp, college, department, year, country, role, attendance_status 
+            SELECT id, name, age, email, phone, whatsapp, college, department, year, country, role, attendance_status,
+                   laptop_ack, internet_ack, tech_ack_timestamp, tech_ack_policy_version
             FROM members 
             WHERE team_db_id = ? 
             ORDER BY CASE WHEN role = 'LEADER' THEN 0 ELSE 1 END, id ASC
@@ -5137,6 +5464,21 @@ app.post('/api/portal/change-requests', verifyTeamAuth, portalRequestLimiter, as
                 return res.status(400).json({ error: 'This payment UTR / Transaction Reference has already been submitted for a change request.' });
             }
 
+            // Mandatory Technical Readiness Verification for National Offline Teams
+            const isTeamNationalOffline = isNationalOfflineRegistration(team.event, team.participation_type);
+            let newMemberLaptopAck = false;
+            let newMemberInternetAck = false;
+            if (isTeamNationalOffline) {
+                if (data.laptopAck !== true) {
+                    return res.status(400).json({ error: 'New participant must individually accept the Mandatory Personal Laptop declaration.' });
+                }
+                if (data.internetAck !== true) {
+                    return res.status(400).json({ error: 'New participant must individually accept the Mandatory Internet Connectivity declaration.' });
+                }
+                newMemberLaptopAck = true;
+                newMemberInternetAck = true;
+            }
+
             sanitizedRequestedData = {
                 name,
                 email,
@@ -5149,7 +5491,11 @@ app.post('/api/portal/change-requests', verifyTeamAuth, portalRequestLimiter, as
                 fee: FEE_PER_MEMBER,
                 currency: 'INR',
                 utr: utr,
-                payment_status: 'PENDING_VERIFICATION'
+                payment_status: 'PENDING_VERIFICATION',
+                laptopAck: newMemberLaptopAck,
+                internetAck: newMemberInternetAck,
+                techAckTimestamp: isTeamNationalOffline ? new Date().toISOString() : null,
+                techPolicyVersion: isTeamNationalOffline ? TECH_READINESS_POLICY_VERSION : null
             };
         } else if (requestType === 'REMOVE_MEMBER') {
             if (!isLeader) {
@@ -5391,9 +5737,14 @@ app.post('/api/admin/change-requests/:id/approve', verifyAdmin, async (req, res)
             }
 
             const newMember = JSON.parse(requestItem.requested_data);
-            await db.run(`
-                INSERT INTO members (team_db_id, name, age, email, phone, whatsapp, college, district, department, year, country, role, attendance_status)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'MEMBER', 'ABSENT')
+            const isTeamOffline = isNationalOfflineRegistration(team.event, team.participation_type);
+            const hasTechAck = isTeamOffline && newMember.laptopAck === true && newMember.internetAck === true;
+            const ackTimestamp = hasTechAck ? (newMember.techAckTimestamp || new Date().toISOString()) : null;
+            const ackPolicyVer = hasTechAck ? TECH_READINESS_POLICY_VERSION : null;
+
+            const mInsert = await db.run(`
+                INSERT INTO members (team_db_id, name, age, email, phone, whatsapp, college, district, department, year, country, role, attendance_status, laptop_ack, internet_ack, tech_ack_timestamp, tech_ack_policy_version)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'MEMBER', 'ABSENT', ?, ?, ?, ?)
             `, [
                 team.id,
                 sanitizeCleanText(newMember.name, 60),
@@ -5405,8 +5756,18 @@ app.post('/api/admin/change-requests/:id/approve', verifyAdmin, async (req, res)
                 sanitizeCleanText(newMember.district || newMember.department || '', 100),
                 sanitizeCleanText(newMember.department || '', 100),
                 sanitizeCleanText(newMember.year || '', 30),
-                sanitizeCleanText(newMember.country || 'India', 60)
+                sanitizeCleanText(newMember.country || 'India', 60),
+                hasTechAck ? 1 : 0,
+                hasTechAck ? 1 : 0,
+                ackTimestamp,
+                ackPolicyVer
             ]);
+            if (hasTechAck) {
+                await db.run(
+                    `INSERT INTO technical_acknowledgements (participant_id, team_id, member_email, member_role, laptop_acknowledged, internet_acknowledged, accepted_at, policy_version) VALUES (?, ?, ?, 'MEMBER', 1, 1, ?, ?)`,
+                    [mInsert.lastID, team.team_id, (newMember.email || '').trim().toLowerCase(), ackTimestamp, ackPolicyVer]
+                );
+            }
             changeSummary = `Added new member: "${newMember.name}" (${newMember.email})`;
         } else if (requestItem.request_type === 'REMOVE_MEMBER') {
             const targetMember = currentMembers.find(m => m.id === requestItem.target_member_id);
@@ -6697,3 +7058,4 @@ module.exports.getEmailFooterHtml = getEmailFooterHtml;
 module.exports.wrapEmailHtml = wrapEmailHtml;
 module.exports.generateQrWithLogo = generateQrWithLogo;
 module.exports.generateODPdfInternal = generateODPdfInternal;
+module.exports.sendSMS = sendSMS;

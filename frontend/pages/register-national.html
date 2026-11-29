@@ -215,42 +215,56 @@
       <span id="reg-alert-text"></span>
     </div>
 
-    <!-- 5-STAGE PROGRESS INDICATOR -->
+    <!-- 5-STAGE PROGRESS INDICATOR (INTERACTIVE & RESPONSIVE ACROSS ALL DEVICES) -->
     <div class="reg-stepper-wrap" aria-label="National Registration 5-Stage Wizard">
+      <!-- Mobile Adaptive Step Summary (Visible on screens < 640px) -->
+      <div class="reg-stepper-mobile-summary">
+        <div class="flex items-center justify-between text-xs font-mono mb-2">
+          <span class="flex items-center gap-1.5 font-bold text-blue-700">
+            <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+            <span>STAGE <span id="mobile-step-num">1</span> OF 5</span>
+          </span>
+          <span id="mobile-step-title" class="font-sans font-bold text-slate-900 uppercase text-[11px] tracking-wider">LEADER INFO</span>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+          <div id="mobile-step-progress-bar" class="bg-gradient-to-r from-blue-600 to-emerald-500 h-1.5 rounded-full transition-all duration-300" style="width: 20%;"></div>
+        </div>
+      </div>
+
       <div class="reg-stepper-track">
         <!-- Stage 1 -->
-        <div class="reg-step-node active" id="step-node-1" onclick="navigateToStep(1)">
+        <button type="button" class="reg-step-node active" id="step-node-1" onclick="navigateToStep(1)" title="Go to Stage 1: Leader Info" aria-label="Stage 1: Leader Info">
           <div class="reg-step-circle" id="step-circle-1">1</div>
           <span class="reg-step-label">Leader Info</span>
-        </div>
+        </button>
         <div class="reg-step-line" id="step-line-1"></div>
 
         <!-- Stage 2 -->
-        <div class="reg-step-node" id="step-node-2" onclick="navigateToStep(2)">
+        <button type="button" class="reg-step-node" id="step-node-2" onclick="navigateToStep(2)" title="Go to Stage 2: Terms & Rules" aria-label="Stage 2: Terms & Rules">
           <div class="reg-step-circle" id="step-circle-2">2</div>
           <span class="reg-step-label">Terms &amp; Rules</span>
-        </div>
+        </button>
         <div class="reg-step-line" id="step-line-2"></div>
 
         <!-- Stage 3 -->
-        <div class="reg-step-node" id="step-node-3" onclick="navigateToStep(3)">
+        <button type="button" class="reg-step-node" id="step-node-3" onclick="navigateToStep(3)" title="Go to Stage 3: Squad Members" aria-label="Stage 3: Squad Members">
           <div class="reg-step-circle" id="step-circle-3">3</div>
           <span class="reg-step-label">Squad Members</span>
-        </div>
+        </button>
         <div class="reg-step-line" id="step-line-3"></div>
 
         <!-- Stage 4 -->
-        <div class="reg-step-node" id="step-node-4" onclick="navigateToStep(4)">
+        <button type="button" class="reg-step-node" id="step-node-4" onclick="navigateToStep(4)" title="Go to Stage 4: Review & Pay" aria-label="Stage 4: Review & Pay">
           <div class="reg-step-circle" id="step-circle-4">4</div>
           <span class="reg-step-label">Review &amp; Pay</span>
-        </div>
+        </button>
         <div class="reg-step-line" id="step-line-4"></div>
 
         <!-- Stage 5 -->
-        <div class="reg-step-node" id="step-node-5">
+        <button type="button" class="reg-step-node" id="step-node-5" title="Stage 5: Confirmation" aria-label="Stage 5: Confirmation" disabled>
           <div class="reg-step-circle" id="step-circle-5">5</div>
           <span class="reg-step-label">Confirmation</span>
-        </div>
+        </button>
       </div>
     </div>
 
@@ -694,6 +708,81 @@
                 <!-- Dynamically rendered by register.js -->
               </div>
 
+              <!-- ==================== MANDATORY TECHNICAL READINESS CONFIRMATION ==================== -->
+              <section id="tech-readiness-section" class="mt-6 p-5 sm:p-6 bg-slate-50 border border-slate-200 rounded-2xl shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+                  <div>
+                    <div class="text-[11px] font-mono font-bold tracking-wider text-rose-700 uppercase mb-0.5">Mandatory Offline Requirement • All Participants</div>
+                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+                      <i class="fas fa-laptop-code text-emerald-600"></i>
+                      <span>MANDATORY TECHNICAL READINESS CONFIRMATION</span>
+                    </h3>
+                  </div>
+                  <span class="px-2.5 py-1 rounded bg-slate-200/70 text-slate-700 font-mono text-[11px] font-bold self-start sm:self-auto">
+                    v2027.1-TECH
+                  </span>
+                </div>
+
+                <!-- Primary Official Notice -->
+                <div class="p-3.5 mb-4 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                  XPLOITX 2027 National Offline CTF participants must bring their own laptops and arrange their own reliable internet connectivity. The college network is not suitable or guaranteed for the technical requirements of the CTF. Participants are strongly advised to bring a personal mobile hotspot with sufficient data.
+                </div>
+
+                <!-- Visual Separation Grid: 4 Key Pillars -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                  <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <i class="fas fa-laptop text-xs"></i>
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-emerald-950">Mandatory Personal Laptop</div>
+                      <p class="text-[11px] text-emerald-800 mt-0.5 leading-snug">Bring your own functional laptop and power charger. Systems are not provided on-site.</p>
+                    </div>
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200 flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <i class="fas fa-globe text-xs"></i>
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-blue-950">Mandatory Own Internet</div>
+                      <p class="text-[11px] text-blue-800 mt-0.5 leading-snug">Every participant must arrange independent, reliable internet connectivity for the 24-hour CTF.</p>
+                    </div>
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-rose-50/80 border border-rose-200 flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <i class="fas fa-triangle-exclamation text-xs"></i>
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-rose-950">College Network Warning</div>
+                      <p class="text-[11px] text-rose-800 mt-0.5 leading-snug">The college network is NOT suitable or guaranteed for CTF tooling, VPNs, or external targets.</p>
+                    </div>
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <i class="fas fa-wifi text-xs"></i>
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-amber-950">Recommended Mobile Hotspot</div>
+                      <p class="text-[11px] text-amber-800 mt-0.5 leading-snug">Strongly advised: Bring a personal 4G/5G mobile hotspot or dongle with sufficient data balance.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Individual Participant Acknowledgements Rule Banner -->
+                <div class="p-2.5 mb-4 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 flex items-center gap-2">
+                  <i class="fas fa-user-check text-emerald-600"></i>
+                  <span>Every participant (1–4 members) must individually confirm both declarations below. The team leader cannot accept on behalf of other participants.</span>
+                </div>
+
+                <!-- Dynamic Per-Participant Declaration Checkboxes -->
+                <div id="tech-readiness-participants-container" class="space-y-3">
+                  <!-- Dynamically rendered by register.js for Participant 1 (Leader) through teamSize -->
+                </div>
+              </section>
+
               <!-- Stage 3 Actions -->
               <div class="reg-actions-row">
                 <button type="button" id="btn-stage3-back" class="btn-reg-back" onclick="goToStep(2)">
@@ -773,13 +862,22 @@
                   </div>
                 </div>
 
-                <!-- Summary 3: Payment Verification & UPI Transfer -->
-                <div class="payment-review-card">
-                  <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
-                    <span class="font-bold text-slate-900 flex items-center gap-2 text-sm">
-                      <i class="fas fa-credit-card text-emerald-600"></i> Official Package Fee Verification
-                    </span>
-                    <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <!-- Summary 3: Payment Verification & Dynamic NPCI Gateway (Skyra Method) -->
+                <div class="payment-review-card bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm text-slate-800">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3.5 mb-4 border-b border-slate-200 gap-2">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                          <i class="fas fa-shield-halved text-emerald-600"></i>
+                          <span>NPCI UPI INTENT GATEWAY</span>
+                        </span>
+                        <span class="text-slate-300 text-xs">•</span>
+                        <span class="text-slate-500 text-xs font-mono">XPLOITX 2027</span>
+                      </div>
+                      <h4 class="text-slate-900 text-lg font-extrabold mt-1 tracking-tight">Dynamic UPI Payment Gateway</h4>
+                      <p class="text-[11px] text-slate-500 font-normal mt-0.5">Encrypted, server-controlled NPCI payment with pre-filled exact token package fee.</p>
+                    </div>
+                    <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 self-start sm:self-auto">
                       ₹0 HIDDEN FEES • ₹0 TAXES
                     </span>
                   </div>
@@ -787,55 +885,145 @@
                   <!-- Fee summary strip -->
                   <div class="p-3.5 mb-5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
                     <div>
-                      <span class="text-xs font-semibold text-slate-600 block">Calculated Package Fee:</span>
-                      <span class="text-[11px] text-slate-400" id="rev-fee-breakdown">₹150 × 2 Members = ₹300 Total</span>
+                      <span class="text-xs font-semibold text-slate-600 block font-mono">Calculated Package Fee:</span>
+                      <span class="text-[11px] text-slate-500 font-mono" id="rev-fee-breakdown">₹150 × 2 Members = ₹300 Total</span>
                     </div>
                     <div class="text-right">
-                      <span class="text-2xl font-extrabold text-emerald-600 font-mono" id="rev-total-fee">₹300</span>
-                      <span class="text-[10px] text-emerald-700 block uppercase font-bold">Includes 24-Hr Meals &amp; OD</span>
+                      <span class="text-2xl sm:text-3xl font-black text-emerald-600 font-mono tracking-tight" id="rev-total-fee">₹300</span>
+                      <span class="text-[10px] text-emerald-700 block uppercase font-bold tracking-wider">Includes 24-Hr Meals &amp; OD</span>
                     </div>
                   </div>
 
-                  <div class="payment-qr-container">
-                    <!-- UPI QR Display -->
-                    <div class="flex flex-col items-center">
-                      <a id="qr-code-link" href="upi://pay?pa=8122079494@pthdfc&pn=XploitX%202027%20CTF%20Registration&am=300&cu=INR" title="Scan or Click to Pay via UPI" target="_blank">
-                        <div class="payment-qr-img-box">
-                          <img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&ecc=H&data=upi%3A%2F%2Fpay%3Fpa%3D8122079494%40pthdfc%26pn%3DXploitX%25202027%2520CTF%2520Registration%26am%3D300%26cu%3DINR" id="qr-code-img" alt="Scan to pay" />
+                  <!-- Beneficiary & QR Showcase Grid -->
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch mb-5">
+                    <!-- Left: Beneficiary & VPA Specs -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+                      <div>
+                        <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest block font-medium">OFFICIAL BENEFICIARY NAME</span>
+                        <div class="flex items-center gap-2 mt-1">
+                          <strong class="text-slate-900 text-base sm:text-lg tracking-wide font-sans">PEC Cyber Security / XploitX</strong>
+                          <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-200 font-mono uppercase">Verified</span>
                         </div>
-                      </a>
-                      <a id="btn-pay-upi" href="upi://pay?pa=8122079494@pthdfc&pn=XploitX%202027%20CTF%20Registration&am=300&cu=INR" class="mt-2 text-xs font-bold text-emerald-700 hover:underline inline-flex items-center gap-1">
-                        <i class="fas fa-mobile-screen-button"></i> Pay with UPI App (GPay / PhonePe / Paytm)
-                      </a>
-                      <span class="text-[11px] font-mono text-slate-500 mt-1">UPI ID: <strong>8122079494@pthdfc</strong></span>
+                        <span class="text-xs text-slate-500 block mt-0.5">Dept. of Cyber Security, Prathyusha Engineering College</span>
+                      </div>
+
+                      <div class="pt-3 border-t border-slate-200">
+                        <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest block font-medium mb-1.5">OFFICIAL UPI ID / VPA</span>
+                        <div class="flex items-center gap-2">
+                          <code id="display-upi-id" class="bg-white border border-slate-300 rounded-lg px-3 py-2 text-emerald-700 font-mono text-xs sm:text-sm font-bold flex-1 select-all tracking-wide truncate">8122079494@pthdfc</code>
+                          <button type="button" onclick="copyUpiId()" id="btn-copy-upi" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-800 font-mono text-xs font-semibold inline-flex items-center gap-1.5 transition-colors border border-slate-300 shadow-xs" title="Copy UPI ID">
+                            <i class="fas fa-copy text-xs text-slate-500" id="copy-upi-icon"></i>
+                            <span id="copy-upi-text">COPY</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono">
+                        <span class="text-slate-500">Transaction Reference:</span>
+                        <span class="text-blue-600 font-bold tracking-wider" id="dynamic-tx-ref">XP-2027-INIT</span>
+                      </div>
                     </div>
 
-                    <!-- UTR & Screenshot Inputs -->
-                    <div class="flex-1 space-y-4 w-full">
+                    <!-- Right: Dynamic QR Code Box -->
+                    <div class="flex flex-col items-center justify-center bg-slate-50 border border-slate-200 rounded-xl p-5 text-center shadow-xs">
+                      <div class="font-mono text-[11px] font-bold text-emerald-700 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
+                        <i class="fas fa-qrcode text-emerald-600"></i>
+                        <span id="dynamic-qr-title">DYNAMIC NPCI QR (₹300)</span>
+                      </div>
+                      <p class="text-[11px] text-slate-500 mb-3 font-normal">Pre-configured with official payee and exact package amount.</p>
+                      
+                      <div class="bg-white p-3 rounded-xl shadow-md border border-slate-200 inline-block">
+                        <a id="qr-code-link" href="upi://pay?pa=8122079494@pthdfc&pn=XploitX%202027%20CTF%20Registration&am=300&cu=INR" title="Scan or Click to Pay via UPI" target="_blank">
+                          <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&ecc=H&data=upi%3A%2F%2Fpay%3Fpa%3D8122079494%40pthdfc%26pn%3DXploitX%25202027%2520CTF%2520Registration%26am%3D300%26cu%3DINR" id="qr-code-img" alt="Scan to pay" class="w-40 h-40 object-contain mx-auto" />
+                        </a>
+                      </div>
+
+                      <div class="mt-3 text-[11px] text-slate-600 space-y-1">
+                        <span class="block text-slate-900 font-mono text-xs font-semibold">SCAN WITH ANY UPI APP</span>
+                        <span class="text-slate-500 font-mono text-[10px] block">Google Pay • PhonePe • Paytm • BHIM • Cred • Banking Apps</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 1-TAP INSTANT CHECKOUT INTENT BUTTONS (Skyra Method) -->
+                  <div class="pt-4 border-t border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between font-mono text-[10px] tracking-widest text-slate-500">
+                      <span>INSTANT 1-TAP MOBILE CHECKOUT</span>
+                      <span class="text-emerald-700 font-bold">NPCI UPI INTENT</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                      <button type="button" onclick="triggerUpiApp('gpay')" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold transition-all active:scale-95 shadow-xs hover:border-slate-300">
+                        <i class="fab fa-google text-emerald-600"></i>
+                        <span class="font-mono text-xs">Google Pay</span>
+                      </button>
+                      <button type="button" onclick="triggerUpiApp('phonepe')" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold transition-all active:scale-95 shadow-xs hover:border-purple-300">
+                        <i class="fas fa-wallet text-purple-600"></i>
+                        <span class="font-mono text-xs">PhonePe</span>
+                      </button>
+                      <button type="button" onclick="triggerUpiApp('paytm')" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold transition-all active:scale-95 shadow-xs hover:border-cyan-300">
+                        <i class="fas fa-mobile-screen text-cyan-600"></i>
+                        <span class="font-mono text-xs">Paytm</span>
+                      </button>
+                      <button type="button" onclick="triggerUpiApp('bhim')" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold transition-all active:scale-95 shadow-xs hover:border-emerald-300">
+                        <i class="fas fa-building-columns text-emerald-600"></i>
+                        <span class="font-mono text-xs">BHIM UPI</span>
+                      </button>
+                    </div>
+
+                    <!-- Cred / Any Bank UPI Full-width button -->
+                    <button type="button" onclick="triggerUpiApp('other')" class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold transition-all active:scale-95 font-mono tracking-wide shadow-xs">
+                      <i class="fas fa-bolt text-emerald-600"></i>
+                      <span>Cred / Pay via Any Installed UPI App</span>
+                    </button>
+
+                    <!-- Alert / Status Notice for Intent launch -->
+                    <div id="upi-intent-feedback" class="hidden p-3 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-900 flex items-start gap-2.5">
+                      <i class="fas fa-info-circle text-blue-600 mt-0.5 flex-shrink-0"></i>
+                      <span id="upi-intent-feedback-text">Initiating UPI app...</span>
+                    </div>
+                  </div>
+
+                  <!-- UTR & Screenshot Verification Form -->
+                  <div class="pt-5 border-t border-slate-200 space-y-4">
+                    <div class="flex items-center gap-2 text-xs font-mono font-bold text-slate-700 uppercase tracking-wider">
+                      <i class="fas fa-receipt text-emerald-600"></i>
+                      <span>STEP 2: Enter Transaction ID / UTR &amp; Screenshot</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div class="reg-field-group">
-                        <label for="utrNumber" class="reg-label">
-                          <span>12-Digit UPI Transaction ID / UTR Number</span> <span class="req">*</span>
+                        <label for="utrNumber" class="reg-label text-slate-700">
+                          <span>12-Digit UPI UTR / Transaction ID</span> <span class="req">*</span>
                         </label>
                         <div class="reg-input-wrap">
-                          <i class="fas fa-receipt reg-input-icon"></i>
-                          <input type="text" id="utrNumber" name="utrNumber" class="reg-input" placeholder="e.g. 408192039481 (Min 6 digits)" maxlength="40" required autocomplete="off" />
+                          <i class="fas fa-receipt reg-input-icon text-slate-400"></i>
+                          <input type="text" id="utrNumber" name="utrNumber" class="reg-input bg-white border-slate-300 text-slate-900" placeholder="e.g. 408192039481 (Min 6 digits)" maxlength="40" required autocomplete="off" />
                         </div>
                         <span class="reg-error-msg" id="err-utrNumber">Please enter a valid Transaction / UTR ID</span>
                       </div>
 
                       <div class="reg-field-group">
-                        <label class="reg-label">
+                        <label class="reg-label text-slate-700">
                           <span>Payment Screenshot</span>
                           <span class="text-xs text-slate-400 font-normal ml-auto">(Optional - Recommended)</span>
                         </label>
                         <input type="file" id="paymentProof" name="paymentProof" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="display: none;" onchange="handlePaymentFileSelect(this)" />
-                        <label for="paymentProof" class="swiss-dropzone" id="swiss-dropzone">
+                        <label for="paymentProof" class="swiss-dropzone bg-slate-50 border-slate-300 hover:border-emerald-400" id="swiss-dropzone">
                           <i class="fas fa-cloud-arrow-up text-2xl text-slate-400" id="dropzone-icon"></i>
                           <div class="text-xs font-semibold text-slate-700" id="dropzone-text">Click or Drag &amp; Drop Screenshot</div>
                           <span class="text-[11px] text-slate-400">Supported: JPG, JPEG, PNG, WebP (Max 5MB)</span>
                         </label>
                       </div>
                     </div>
+                  </div>
+
+                  <!-- Security Notice Footer -->
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600 flex items-start gap-2.5">
+                    <i class="fas fa-circle-check text-emerald-600 mt-0.5 flex-shrink-0"></i>
+                    <p class="text-[11px] leading-relaxed">
+                      <strong>Official Security Notice:</strong> Never share your UPI PIN. Payments are direct and verifiable by UTR against bank records.
+                    </p>
                   </div>
                 </div>
               </div>

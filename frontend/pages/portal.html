@@ -1496,6 +1496,25 @@
           <p class="text-[11px] text-slate-500">Payment must be completed prior to submitting. The reference is checked against official banking records.</p>
         </div>
 
+        <!-- National Offline Technical Readiness Confirmation for Newly Added Participant -->
+        <div id="add-mem-tech-readiness-box" class="p-3.5 rounded-xl bg-slate-50 border border-slate-300 space-y-2.5 hidden">
+          <div class="text-[11px] font-bold uppercase text-slate-900 flex items-center gap-1.5">
+            <i class="fas fa-laptop-code text-emerald-600"></i>
+            <span>Mandatory Technical Readiness Confirmation</span>
+          </div>
+          <p class="text-[11px] text-slate-600 leading-relaxed">
+            XPLOITX 2027 National Offline CTF participants must bring their own laptops and arrange their own reliable internet connectivity. The college network is not suitable or guaranteed for the technical requirements of the CTF. Participants are strongly advised to bring a personal mobile hotspot with sufficient data.
+          </p>
+          <label class="flex items-start gap-2 cursor-pointer text-[11px] text-slate-700">
+            <input type="checkbox" id="add-mem-laptop-ack" class="mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+            <span><strong>Declaration 1 — Personal Laptop:</strong> I confirm that I will bring my own functional laptop and charger for the XPLOITX 2027 National Offline CTF. <span class="text-rose-500">*</span></span>
+          </label>
+          <label class="flex items-start gap-2 cursor-pointer text-[11px] text-slate-700">
+            <input type="checkbox" id="add-mem-internet-ack" class="mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+            <span><strong>Declaration 2 — Internet Connectivity:</strong> I understand that the college network is not suitable or guaranteed for CTF activities. I will arrange my own reliable internet connection, preferably through a personal mobile hotspot with sufficient data. <span class="text-rose-500">*</span></span>
+          </label>
+        </div>
+
         <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs">
           <i class="fas fa-exclamation-triangle mr-1"></i>
           This request will be placed in PENDING state until an Administrator verifies payment and approves the addition. The official team capacity is strictly 4 members.
@@ -2421,6 +2440,22 @@
       if (feeEl) feeEl.textContent = `₹${fee}`;
       if (totEl) totEl.textContent = `₹${totalPayable}`;
 
+      // Show Technical Readiness declarations for National Offline teams
+      const isTeamOffline = state.team && (
+        (state.team.participation_type || '').toLowerCase() === 'offline' ||
+        (state.team.participation_type || '').toLowerCase() === 'national' ||
+        ((state.team.event || '').toLowerCase().includes('offline')) ||
+        (/\bnational\b/i.test(state.team.event || '') && !(state.team.event || '').toLowerCase().includes('international'))
+      );
+      const techBox = document.getElementById('add-mem-tech-readiness-box');
+      if (techBox) {
+        if (isTeamOffline) {
+          techBox.classList.remove('hidden');
+        } else {
+          techBox.classList.add('hidden');
+        }
+      }
+
       openModal('modal-add-member');
     }
 
@@ -2438,6 +2473,22 @@
         return;
       }
 
+      const isTeamOffline = state.team && (
+        (state.team.participation_type || '').toLowerCase() === 'offline' ||
+        (state.team.participation_type || '').toLowerCase() === 'national' ||
+        ((state.team.event || '').toLowerCase().includes('offline')) ||
+        (/\bnational\b/i.test(state.team.event || '') && !(state.team.event || '').toLowerCase().includes('international'))
+      );
+      const laptopAck = Boolean(document.getElementById('add-mem-laptop-ack')?.checked);
+      const internetAck = Boolean(document.getElementById('add-mem-internet-ack')?.checked);
+
+      if (isTeamOffline && (!laptopAck || !internetAck)) {
+        showToast('New participant must confirm both Personal Laptop and Internet Connectivity declarations.', 'error');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Confirm Payment & Submit Request';
+        return;
+      }
+
       const proposedData = {
         name: document.getElementById('add-mem-name').value.trim(),
         email: document.getElementById('add-mem-email').value.trim(),
@@ -2448,7 +2499,9 @@
         country: document.getElementById('add-mem-country').value.trim(),
         age: parseInt(document.getElementById('add-mem-age').value, 10) || 20,
         utr: utr,
-        fee: state.feePerMember || 150
+        fee: state.feePerMember || 150,
+        laptopAck: isTeamOffline ? laptopAck : false,
+        internetAck: isTeamOffline ? internetAck : false
       };
 
       try {
