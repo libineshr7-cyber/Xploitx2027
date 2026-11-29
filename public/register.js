@@ -267,6 +267,9 @@
         const email = (emailInput ? emailInput.value : '').trim().toLowerCase();
         const name = (nameInput ? nameInput.value : '').trim();
 
+        clearFieldError('leaderEmail');
+        clearFieldError('emailOtpCode');
+
         if (!validateEmailFormat(email)) {
             setFieldError('leaderEmail', 'Please enter a valid email address first');
             emailInput?.focus();
@@ -290,9 +293,18 @@
             });
             const data = await res.json();
             if (res.ok && data.success) {
-                showAlertBanner('success', `Verification code sent to ${email}. Check your inbox.`);
+                let msg = data.message || `Verification code sent to ${email}. Check your inbox.`;
+                if (data.devCode) {
+                    const otpInput = document.getElementById('emailOtpCode');
+                    if (otpInput && !otpInput.value) otpInput.value = data.devCode;
+                    msg += ` (Dev/Test code: ${data.devCode})`;
+                }
+                showAlertBanner('success', msg);
                 const inputRow = document.getElementById('email-otp-input-row');
-                if (inputRow) inputRow.style.display = 'block';
+                if (inputRow) {
+                    inputRow.style.display = 'block';
+                    setTimeout(() => document.getElementById('emailOtpCode')?.focus(), 150);
+                }
                 startOtpCountdown('btn-send-email-otp', 'Email');
             } else {
                 showAlertBanner('error', data.error || 'Failed to dispatch email verification code.');
@@ -302,7 +314,8 @@
                 }
             }
         } catch (err) {
-            showAlertBanner('error', 'Network error while requesting verification code.');
+            console.error('Email OTP request error:', err);
+            showAlertBanner('error', 'Network error while requesting verification code. Please check your connection.');
             if (btn) {
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fas fa-paper-plane text-xs"></i> Send Verification Code';
@@ -315,8 +328,11 @@
         const otpInput = document.getElementById('emailOtpCode');
         const otp = otpInput ? otpInput.value.trim() : '';
 
+        clearFieldError('emailOtpCode');
+
         if (!otp || otp.length < 6) {
             setFieldError('emailOtpCode', 'Please enter the complete 6-digit code');
+            otpInput?.focus();
             return;
         }
 
@@ -337,15 +353,20 @@
                 isEmailVerified = true;
                 clearFieldError('leaderEmail');
                 clearFieldError('emailOtpCode');
-                document.getElementById('email-otp-input-row').style.display = 'none';
-                document.getElementById('btn-send-email-otp').style.display = 'none';
-                document.getElementById('email-otp-verified-badge').style.display = 'flex';
-                document.getElementById('leaderEmail').readOnly = true;
-                showAlertBanner('success', 'Email successfully verified!');
+                const inputRow = document.getElementById('email-otp-input-row');
+                if (inputRow) inputRow.style.display = 'none';
+                const sendBtn = document.getElementById('btn-send-email-otp');
+                if (sendBtn) sendBtn.style.display = 'none';
+                const badge = document.getElementById('email-otp-verified-badge');
+                if (badge) badge.style.display = 'flex';
+                const emailEl = document.getElementById('leaderEmail');
+                if (emailEl) emailEl.readOnly = true;
+                showAlertBanner('success', 'Email address verified successfully!');
             } else {
                 setFieldError('emailOtpCode', data.error || 'Invalid verification code. Please check and re-enter.');
             }
         } catch (err) {
+            console.error('Email verify error:', err);
             setFieldError('emailOtpCode', 'Failed to communicate with verification server.');
         } finally {
             if (btn) {
@@ -358,8 +379,13 @@
     window.handleSendPhoneOTP = async function () {
         const phoneInput = document.getElementById('leaderPhone');
         const nameInput = document.getElementById('leaderName');
+        const emailInput = document.getElementById('leaderEmail');
         const phone = (phoneInput ? phoneInput.value : '').replace(/\D/g, '').slice(-10);
         const name = (nameInput ? nameInput.value : '').trim();
+        const email = (emailInput ? emailInput.value : '').trim().toLowerCase();
+
+        clearFieldError('leaderPhone');
+        clearFieldError('phoneOtpCode');
 
         if (!phone || phone.length !== 10 || !/^[6-9]\d{9}$/.test(phone)) {
             setFieldError('leaderPhone', 'Please enter a valid 10-digit Indian mobile number');
@@ -380,13 +406,22 @@
             const res = await fetch(`${API_BASE_URL}/api/auth/send-phone-otp`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ phone, name: name || 'Team Leader' })
+                body: JSON.stringify({ phone, name: name || 'Team Leader', email })
             });
             const data = await res.json();
             if (res.ok && data.success) {
-                showAlertBanner('success', `Verification code sent to +91 ${phone}.`);
+                let msg = data.message || `Verification code sent to +91 ${phone}.`;
+                if (data.devCode) {
+                    const otpInput = document.getElementById('phoneOtpCode');
+                    if (otpInput && !otpInput.value) otpInput.value = data.devCode;
+                    msg += ` (Dev/Test code: ${data.devCode})`;
+                }
+                showAlertBanner('success', msg);
                 const inputRow = document.getElementById('phone-otp-input-row');
-                if (inputRow) inputRow.style.display = 'block';
+                if (inputRow) {
+                    inputRow.style.display = 'block';
+                    setTimeout(() => document.getElementById('phoneOtpCode')?.focus(), 150);
+                }
                 startOtpCountdown('btn-send-phone-otp', 'Phone');
             } else {
                 showAlertBanner('error', data.error || 'Failed to dispatch phone verification code.');
@@ -396,6 +431,7 @@
                 }
             }
         } catch (err) {
+            console.error('Phone OTP request error:', err);
             showAlertBanner('error', 'Network error while requesting phone verification.');
             if (btn) {
                 btn.disabled = false;
@@ -409,8 +445,11 @@
         const otpInput = document.getElementById('phoneOtpCode');
         const otp = otpInput ? otpInput.value.trim() : '';
 
+        clearFieldError('phoneOtpCode');
+
         if (!otp || otp.length < 6) {
             setFieldError('phoneOtpCode', 'Please enter the 6-digit phone verification code');
+            otpInput?.focus();
             return;
         }
 
@@ -431,15 +470,20 @@
                 isPhoneVerified = true;
                 clearFieldError('leaderPhone');
                 clearFieldError('phoneOtpCode');
-                document.getElementById('phone-otp-input-row').style.display = 'none';
-                document.getElementById('btn-send-phone-otp').style.display = 'none';
-                document.getElementById('phone-otp-verified-badge').style.display = 'flex';
-                document.getElementById('leaderPhone').readOnly = true;
-                showAlertBanner('success', 'Phone number successfully verified!');
+                const inputRow = document.getElementById('phone-otp-input-row');
+                if (inputRow) inputRow.style.display = 'none';
+                const sendBtn = document.getElementById('btn-send-phone-otp');
+                if (sendBtn) sendBtn.style.display = 'none';
+                const badge = document.getElementById('phone-otp-verified-badge');
+                if (badge) badge.style.display = 'flex';
+                const phoneEl = document.getElementById('leaderPhone');
+                if (phoneEl) phoneEl.readOnly = true;
+                showAlertBanner('success', 'Mobile number verified successfully!');
             } else {
                 setFieldError('phoneOtpCode', data.error || 'Invalid phone verification code.');
             }
         } catch (err) {
+            console.error('Phone verify error:', err);
             setFieldError('phoneOtpCode', 'Failed to communicate with phone verification service.');
         } finally {
             if (btn) {
