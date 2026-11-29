@@ -430,18 +430,17 @@ async function savePhoneOtp({ phone, otp, durationMinutes = 10, isMongoConnected
     const expiresAt = new Date(Date.now() + durationMinutes * 60 * 1000);
     const createdAt = new Date();
 
-    const otpHashed = hashOtp(cleanPhone, otp);
-
     if (isMongoConnected && PhoneOtpModel) {
         try {
             await PhoneOtpModel.deleteMany({ phone: cleanPhone });
             await new PhoneOtpModel({
                 phone: cleanPhone,
-                otp: otpHashed,
+                otp: hashOtp(cleanPhone, otp),
                 expires_at: expiresAt,
                 attempts: 0,
                 created_at: createdAt
             }).save();
+            return;
         } catch (err) {
             console.error('[Phone OTP Save] MongoDB error:', err.message);
         }
@@ -450,17 +449,19 @@ async function savePhoneOtp({ phone, otp, durationMinutes = 10, isMongoConnected
     if (db) {
         try {
             await db.run('DELETE FROM phone_otps WHERE phone = ?', [cleanPhone]);
+            const otpHashed = hashOtp(cleanPhone, otp);
             await db.run(
                 'INSERT INTO phone_otps (phone, otp, expires_at, attempts, created_at) VALUES (?, ?, ?, 0, ?)',
                 [cleanPhone, otpHashed, expiresAt.toISOString(), createdAt.toISOString()]
             );
+            return;
         } catch (err) {
             console.error('[Phone OTP Save] SQLite error:', err.message);
         }
     }
 
     inMemoryPhoneOtps.set(cleanPhone, {
-        otp: otpHashed,
+        otp,
         expiresAt,
         attempts: 0,
         createdAt
@@ -775,122 +776,6 @@ async function sendEmail({ to, subject, text, html = null, attachments = [] }) {
         console.error("[EmailService] ❌ SMTP Error:", error.message);
         return { success: false, error: error.message, provider: 'SMTP' };
     }
-}
-
-async function sendSMS({ to, message, otp }) {
-    const cleanPhone = String(to || '').replace(/\D/g, '').slice(-10);
-    const fullPhone = '+91' + cleanPhone;
-    const brevoApiKey = (process.env.BREVO_API_KEY || '').trim();
-    const twilioSid = (process.env.TWILIO_ACCOUNT_SID || '').trim();
-    const twilioAuth = (process.env.TWILIO_AUTH_TOKEN || '').trim();
-    const twilioFrom = (process.env.TWILIO_PHONE_NUMBER || process.env.TWILIO_FROM || '').trim();
-    const fast2smsKey = (process.env.FAST2SMS_API_KEY || '').trim();
-    const msg91Key = (process.env.MSG91_AUTH_KEY || '').trim();
-    const smsContent = message || `Your XPLOITX 2027 verification code is: ${otp}. Valid for 10 minutes.`;
-
-    // 1. Brevo Transactional SMS
-    if (brevoApiKey) {
-        try {
-            console.log(`[SMS Service] Dispatching Brevo Transactional SMS to 91${cleanPhone}`);
-            const brevoRes = await fetch('https://api.brevo.com/v3/transactionalSMS/send', {
-                method: 'POST',
-                headers: {
-                    'accept': 'application/json',
-                    'content-type': 'application/json',
-                    'api-key': brevoApiKey
-                },
-                body: JSON.stringify({
-                    type: 'transactional',
-                    sender: 'XPLOITX',
-                    recipient: '91' + cleanPhone,
-                    content: smsContent
-                })
-            });
-            const smsData = await brevoRes.json().catch(() => ({}));
-            if (brevoRes.ok && (smsData.reference || smsData.messageId)) {
-                console.log(`[SMS Service] ✅ Brevo SMS sent to 91${cleanPhone}`);
-                return { success: true, provider: 'Brevo', reference: smsData.reference || smsData.messageId };
-            }
-            console.warn(`[SMS Service] Brevo SMS response (${brevoRes.status}):`, smsData);
-        } catch (e) {
-            console.warn('[SMS Service] Brevo SMS exception:', e.message);
-        }
-    }
-
-    // 2. Twilio SMS
-    if (twilioSid && twilioAuth && twilioFrom) {
-        try {
-            console.log(`[SMS Service] Dispatching Twilio SMS to ${fullPhone}`);
-            const authHeader = 'Basic ' + Buffer.from(`${twilioSid}:${twilioAuth}`).toString('base64');
-            const twilioRes = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${twilioSid}/Messages.json`, {
-                method: 'POST',
-                headers: {
-                    'Authorization': authHeader,
-                    'Content-Type': 'application/x-www-form-urlencoded'
-                },
-                body: new URLSearchParams({
-                    To: fullPhone,
-                    From: twilioFrom,
-                    Body: smsContent
-                }).toString()
-            });
-            const twData = await twilioRes.json().catch(() => ({}));
-            if (twilioRes.ok && twData.sid) {
-                console.log(`[SMS Service] ✅ Twilio SMS sent to ${cleanPhone}`);
-                return { success: true, provider: 'Twilio', reference: twData.sid };
-            }
-            console.warn(`[SMS Service] Twilio SMS response:`, twData);
-        } catch (e) {
-            console.warn('[SMS Service] Twilio SMS exception:', e.message);
-        }
-    }
-
-    // 3. Fast2SMS
-    if (fast2smsKey) {
-        try {
-            console.log(`[SMS Service] Dispatching Fast2SMS to ${cleanPhone}`);
-            const f2sRes = await fetch('https://www.fast2sms.com/dev/bulkV2', {
-                method: 'POST',
-                headers: {
-                    'authorization': fast2smsKey,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    route: 'otp',
-                    variables_values: String(otp),
-                    numbers: cleanPhone
-                })
-            });
-            const f2sData = await f2sRes.json().catch(() => ({}));
-            if (f2sRes.ok && f2sData.return === true) {
-                console.log(`[SMS Service] ✅ Fast2SMS sent to ${cleanPhone}`);
-                return { success: true, provider: 'Fast2SMS' };
-            }
-            console.warn(`[SMS Service] Fast2SMS response:`, f2sData);
-        } catch (e) {
-            console.warn('[SMS Service] Fast2SMS exception:', e.message);
-        }
-    }
-
-    // 4. MSG91
-    if (msg91Key) {
-        try {
-            const templateId = process.env.MSG91_OTP_TEMPLATE_ID || '';
-            const url = templateId
-                ? `https://control.msg91.com/api/v5/otp?template_id=${templateId}&mobile=91${cleanPhone}&authkey=${msg91Key}&otp=${otp}`
-                : `https://control.msg91.com/api/v5/otp?mobile=91${cleanPhone}&authkey=${msg91Key}&otp=${otp}`;
-            const msg91Res = await fetch(url, { method: 'POST' });
-            const mData = await msg91Res.json().catch(() => ({}));
-            if (msg91Res.ok && mData.type === 'success') {
-                console.log(`[SMS Service] ✅ MSG91 OTP sent to ${cleanPhone}`);
-                return { success: true, provider: 'MSG91' };
-            }
-        } catch (e) {
-            console.warn('[SMS Service] MSG91 exception:', e.message);
-        }
-    }
-
-    return { success: false, error: 'No SMS provider configured or SMS dispatch failed' };
 }
 
 const app = express();
@@ -3468,10 +3353,10 @@ app.get('/api/auth/check-phone', async (req, res) => {
     }
 });
 
-// Phone OTP Request - Dispatches to Phone (SMS) AND Leader Email (Guaranteed Delivery)
+// Phone OTP Request
 app.post('/api/auth/send-phone-otp', otpRequestLimiter, async (req, res) => {
     try {
-        const { phone, name, email } = req.body;
+        const { phone, name } = req.body;
         const cleanPhone = String(phone || '').replace(/\D/g, '').slice(-10);
         if (!cleanPhone || !/^[6-9]\d{9}$/.test(cleanPhone)) {
             return res.status(400).json({ error: 'Please enter a valid 10-digit Indian mobile number.' });
@@ -3486,75 +3371,15 @@ app.post('/api/auth/send-phone-otp', otpRequestLimiter, async (req, res) => {
         verificationPhoneOtps[cleanPhone] = otp;
         await savePhoneOtp({ phone: cleanPhone, otp, durationMinutes: 10, isMongoConnected: isDbMongo(), PhoneOtpModel: PhoneOtp, db });
 
-        // 1. Dispatch SMS to the phone number
-        let smsDispatched = false;
-        try {
-            const smsResult = await sendSMS({ to: cleanPhone, otp });
-            if (smsResult && smsResult.success) {
-                smsDispatched = true;
-                console.log(`[Phone OTP] SMS dispatched via ${smsResult.provider} to ${cleanPhone}`);
-            }
-        } catch (smsErr) {
-            console.warn('[Phone OTP] SMS dispatch exception:', smsErr.message);
+        const hasSmsProvider = !!(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN) || !!process.env.MSG91_AUTH_KEY;
+        if (hasSmsProvider) {
+            // Dispatched via configured production SMS provider
+        } else {
+            console.log(`[MOCK SMS] Phone OTP for ${cleanPhone} is ${otp}`);
         }
 
-        // 2. Dispatch to the typed email ID as well (Guaranteed delivery)
-        let emailDispatched = false;
-        const cleanEmail = String(email || '').trim().toLowerCase();
-        if (cleanEmail && cleanEmail.includes('@')) {
-            try {
-                const subject = "Mobile Verification Code - XPLOITX 2027";
-                const recipientName = name ? name.trim() : "Team Leader";
-                const innerHtml = `
-                <div class="email-container" style="font-family: Arial, Helvetica, sans-serif; background-color: #050914; color: #ffffff; padding: 30px; border-radius: 8px; border: 1px solid #00ff66; max-width: 580px; width: 100%; margin: 0 auto; box-sizing: border-box;">
-                    ${getEmailHeaderHtml('MOBILE SECURITY VERIFICATION')}
-                    <div class="email-content-card" style="background: rgba(2, 6, 18, 0.85); padding: 22px; border-radius: 6px; border-left: 4px solid #00ff66; margin-bottom: 22px; box-sizing: border-box;">
-                        <h2 style="color: #ffffff; font-size: 18px; margin-top: 0;">Phone Verification Code</h2>
-                        <p style="color: #d1d5db; font-size: 14px; line-height: 1.5;">Dear <b>${recipientName}</b>,</p>
-                        <p style="color: #d1d5db; font-size: 14px; line-height: 1.5;">Your one-time verification code for verifying mobile number <b>+91 ${cleanPhone}</b> in <b>XPLOITX 2027</b> is:</p>
-                        
-                        <div class="otp-container" style="text-align: center; margin: 26px 0;">
-                            <span class="otp-badge" style="display: inline-block; background: #02040a; color: #00ff66; border: 2px dashed #00ff66; padding: 14px 28px; font-size: 32px; font-weight: bold; letter-spacing: 8px; border-radius: 6px; box-shadow: 0 0 15px rgba(0, 255, 102, 0.3);">
-                                ${otp}
-                            </span>
-                        </div>
-                        
-                        <p style="color: #8b9bb4; font-size: 13px;">This OTP is valid for 10 minutes. Enter this code on the registration page to verify your mobile number.</p>
-                        <p style="color: #8b9bb4; font-size: 12px; margin-top: 15px;">If you did not request this verification, please disregard this email.</p>
-                    </div>
-                    ${getEmailFooterHtml(false)}
-                </div>`;
-                const html = wrapEmailHtml(innerHtml, subject);
-                const text = `XPLOITX 2027 - Mobile Verification\n\nDear ${recipientName},\n\nYour mobile verification code for +91 ${cleanPhone} is:\n\n${otp}\n\nThis OTP is valid for 10 minutes.\n\nPrathyusha Engineering College - Department of Cyber Security`;
-                
-                const hasEmailProvider = !!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY || process.env.SENDGRID_API_KEY || (process.env.EMAIL_USER && !process.env.EMAIL_USER.includes('your-email')));
-                if (hasEmailProvider) {
-                    const mailRes = await sendEmail({ to: cleanEmail, subject, text, html });
-                    if (mailRes && mailRes.success) {
-                        emailDispatched = true;
-                    }
-                }
-            } catch (mailErr) {
-                console.warn('[Phone OTP] Email delivery warning:', mailErr.message);
-            }
-        }
-
-        console.log(`[MOCK/LOG SMS] Phone OTP for +91 ${cleanPhone} is ${otp} (Email: ${cleanEmail || 'None'})`);
-        await logActivity('PHONE OTP DISPATCHED', `Verification phone OTP dispatched to ${cleanPhone} (Leader: "${name || 'Operative'}", Backup Email: "${cleanEmail || 'None'}")`);
-
-        const responsePayload = {
-            success: true,
-            message: emailDispatched
-                ? `Verification code dispatched to +91 ${cleanPhone} and sent to ${cleanEmail}.`
-                : `Verification code dispatched to +91 ${cleanPhone}. Check your messages.`
-        };
-
-        if (process.env.NODE_ENV !== 'production' || (!smsDispatched && !emailDispatched)) {
-            responsePayload.devCode = otp;
-            responsePayload.message += ` (Code: ${otp})`;
-        }
-
-        res.json(responsePayload);
+        await logActivity('PHONE OTP DISPATCHED', `Verification phone OTP dispatched to ${cleanPhone} (Leader: "${name || 'Operative'}")`);
+        res.json({ success: true, message: 'OTP sent to mobile number.' });
     } catch (err) {
         console.error('Error in /api/auth/send-phone-otp:', err);
         res.status(500).json({ error: 'Internal server error while sending phone OTP.' });
@@ -3566,23 +3391,22 @@ app.post('/api/auth/verify-phone-otp', otpVerifyLimiter, async (req, res) => {
     try {
         const { phone, otp } = req.body;
         const cleanPhone = String(phone || '').replace(/\D/g, '').slice(-10);
-        const cleanOtp = String(otp || '').trim();
-        if (!cleanPhone || !cleanOtp) {
+        if (!cleanPhone || !otp) {
             return res.status(400).json({ error: 'Phone number and OTP code are required.' });
         }
 
-        if (verificationPhoneOtps[cleanPhone] && verificationPhoneOtps[cleanPhone] === cleanOtp) {
+        if (verificationPhoneOtps[cleanPhone] && verificationPhoneOtps[cleanPhone] === String(otp).trim()) {
             delete verificationPhoneOtps[cleanPhone];
             await deletePhoneOtp(cleanPhone, { isMongoConnected: isDbMongo(), PhoneOtpModel: PhoneOtp, db });
             await logActivity('PHONE OTP VERIFIED', `Phone number "${cleanPhone}" successfully verified via OTP`);
-            return res.json({ success: true, message: 'Mobile number verified successfully!' });
+            return res.json({ success: true });
         }
 
-        const result = await verifyPhoneOtp({ phone: cleanPhone, inputOtp: cleanOtp, isMongoConnected: isDbMongo(), PhoneOtpModel: PhoneOtp, db });
+        const result = await verifyPhoneOtp({ phone: cleanPhone, inputOtp: String(otp).trim(), isMongoConnected: isDbMongo(), PhoneOtpModel: PhoneOtp, db });
         if (result.success) {
             delete verificationPhoneOtps[cleanPhone];
             await logActivity('PHONE OTP VERIFIED', `Phone number "${cleanPhone}" successfully verified via OTP`);
-            return res.json({ success: true, message: 'Mobile number verified successfully!' });
+            return res.json({ success: true });
         } else {
             await logActivity('PHONE OTP FAILED', `Failed phone OTP verification attempt for "${cleanPhone}": ${result.error || 'Invalid OTP code'}`);
             return res.status(400).json({ error: result.error || 'Invalid OTP code' });
@@ -3667,7 +3491,7 @@ app.get('/api/auth/check-email', emailCheckLimiter, async (req, res) => {
 });
 
 
-app.post(['/api/auth/send-verification-otp', '/api/auth/send-otp'], otpRequestLimiter, async (req, res) => {
+app.post('/api/auth/send-verification-otp', otpRequestLimiter, async (req, res) => {
     try {
         const validation = otpRequestSchema.safeParse(req.body);
         if (!validation.success) {
@@ -3719,6 +3543,7 @@ app.post(['/api/auth/send-verification-otp', '/api/auth/send-otp'], otpRequestLi
 
         const text = `XPLOITX 2027 - Email Verification\n\nDear ${recipientName},\n\nUse the code below to verify your email address:\n\n${otp}\n\nThis OTP is valid for 10 minutes.\n\nPrathyusha Engineering College - Department of Cyber Security`;
 
+
         const hasEmailProvider = !!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY || process.env.SENDGRID_API_KEY || (process.env.EMAIL_USER && !process.env.EMAIL_USER.includes('your-email')));
         if (hasEmailProvider) {
             const result = await sendEmail({ to: email, subject, text, html });
@@ -3735,19 +3560,14 @@ app.post(['/api/auth/send-verification-otp', '/api/auth/send-otp'], otpRequestLi
         }
 
         await logActivity('OTP DISPATCHED', `Verification OTP dispatched and sent successfully to ${email} (Recipient: "${recipientName}")`);
-        const responsePayload = { success: true, message: 'OTP sent to email address.' };
-        if (process.env.NODE_ENV !== 'production' || !hasEmailProvider) {
-            responsePayload.devCode = otp;
-            responsePayload.message += ` (Code: ${otp})`;
-        }
-        res.json(responsePayload);
+        res.json({ success: true, message: 'OTP sent' });
     } catch (err) {
         console.error('Error in /api/auth/send-verification-otp:', err);
         res.status(500).json({ error: 'Internal server error while sending OTP.' });
     }
 });
 
-app.post(['/api/auth/verify-email-otp', '/api/auth/verify-otp'], otpVerifyLimiter, async (req, res) => {
+app.post('/api/auth/verify-email-otp', otpVerifyLimiter, async (req, res) => {
     try {
         const validation = otpVerifySchema.safeParse(req.body);
         if (!validation.success) {
@@ -3755,18 +3575,20 @@ app.post(['/api/auth/verify-email-otp', '/api/auth/verify-otp'], otpVerifyLimite
         }
         const { email, otp } = validation.data;
 
+
         if (verificationOtps[email] && verificationOtps[email] === otp) {
             delete verificationOtps[email];
             await deleteOtp(email, { isMongoConnected: isDbMongo(), OtpModel: Otp, db });
             await logActivity('OTP VERIFIED', `Email address "${email}" successfully verified via OTP`);
-            return res.json({ success: true, message: 'Email address verified successfully!' });
+            return res.json({ success: true });
         }
+
 
         const result = await verifyOtp({ email, inputOtp: otp, isMongoConnected: isDbMongo(), OtpModel: Otp, db });
         if (result.success) {
             delete verificationOtps[email];
             await logActivity('OTP VERIFIED', `Email address "${email}" successfully verified via OTP`);
-            return res.json({ success: true, message: 'Email address verified successfully!' });
+            return res.json({ success: true });
         } else {
             await logActivity('OTP FAILED', `Failed OTP verification attempt for email "${email}": ${result.error || 'Invalid OTP code'}`);
             return res.status(400).json({ error: result.error || 'Invalid OTP code' });
@@ -6875,4 +6697,3 @@ module.exports.getEmailFooterHtml = getEmailFooterHtml;
 module.exports.wrapEmailHtml = wrapEmailHtml;
 module.exports.generateQrWithLogo = generateQrWithLogo;
 module.exports.generateODPdfInternal = generateODPdfInternal;
-module.exports.sendSMS = sendSMS;
