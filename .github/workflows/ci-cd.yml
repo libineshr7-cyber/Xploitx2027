@@ -57,6 +57,7 @@ jobs:
           test -f public/register-national.html && echo "✅ register-national.html verified"
           test -f public/register-international.html && echo "✅ register-international.html verified"
           test -f public/attendance.html && echo "✅ attendance.html verified"
+          test -f public/portal.html && echo "✅ portal.html verified"
           test -f public/styles.css && echo "✅ styles.css verified"
           test -f public/register.css && echo "✅ register.css verified"
           test -f "public/PEC Logo.png" && echo "✅ PEC Logo.png verified"
