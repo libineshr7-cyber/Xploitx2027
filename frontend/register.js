@@ -188,7 +188,11 @@
         }
 
         if (targetStep === 4) {
-            populateReviewSummary();
+            try {
+                populateReviewSummary();
+            } catch (err) {
+                console.warn('populateReviewSummary warning:', err);
+            }
         }
 
         // Save progress to draft
@@ -1320,21 +1324,44 @@
         if (step === 3) {
             syncCurrentSquadInputs();
             let isValid = true;
+            let firstErrorField = null;
+            let firstErrorMsg = '';
+
+            const leaderCollegeVal = document.getElementById('leaderCollege')?.value.trim() || '';
+            const leaderStateVal = document.getElementById('leaderState')?.value || '';
+            const leaderCityVal = document.getElementById('leaderCity')?.value.trim() || '';
 
             if (selectedTeamSize > 1) {
                 const squadEmails = new Set();
                 const leaderEmail = document.getElementById('leaderEmail')?.value.trim().toLowerCase();
-
-                squadEmails.add(leaderEmail);
+                if (leaderEmail) squadEmails.add(leaderEmail);
 
                 for (let i = 2; i <= selectedTeamSize; i++) {
                     const idx = i - 2;
-                    const m = squadMembersData[idx];
+                    const m = squadMembersData[idx] || {};
+
+                    // Auto-fill college/state/city from Leader if left empty
+                    if (!m.college && leaderCollegeVal) {
+                        m.college = leaderCollegeVal;
+                        const el = document.getElementById(`member_${i}_college`);
+                        if (el) el.value = leaderCollegeVal;
+                    }
+                    if (!m.state && leaderStateVal) {
+                        m.state = leaderStateVal;
+                        const el = document.getElementById(`member_${i}_state`);
+                        if (el) el.value = leaderStateVal;
+                    }
+                    if (!m.city && leaderCityVal) {
+                        m.city = leaderCityVal;
+                        const el = document.getElementById(`member_${i}_city`);
+                        if (el) el.value = leaderCityVal;
+                    }
 
                     // Name
                     if (!m.name || m.name.length < 2) {
-                        setFieldError(`member_${i}_name`, 'Full name is required (min 2 characters)');
+                        setFieldError(`member_${i}_name`, `Squad Member #${i}: Full name is required (min 2 characters)`);
                         isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_name`); firstErrorMsg = `Squad Member #${i}: Full name is required`; }
                     } else {
                         clearFieldError(`member_${i}_name`);
                     }
@@ -1342,43 +1369,49 @@
                     // Age
                     const ageNum = parseInt(m.age, 10);
                     if (isNaN(ageNum) || ageNum < 15 || ageNum > 90) {
-                        setFieldError(`member_${i}_age`, 'Valid age between 15 and 90 is required');
+                        setFieldError(`member_${i}_age`, `Squad Member #${i}: Valid age between 15 and 90 is required`);
                         isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_age`); firstErrorMsg = `Squad Member #${i}: Valid age is required`; }
                     } else {
                         clearFieldError(`member_${i}_age`);
                     }
 
                     // College
-                    if (!m.college || m.college.length < 3) {
-                        setFieldError(`member_${i}_college`, 'College name is required');
+                    if (!m.college || m.college.length < 2) {
+                        setFieldError(`member_${i}_college`, `Squad Member #${i}: College name is required`);
                         isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_college`); firstErrorMsg = `Squad Member #${i}: College name is required`; }
                     } else {
                         clearFieldError(`member_${i}_college`);
                     }
 
                     // State
                     if (!m.state) {
-                        setFieldError(`member_${i}_state`, 'Please select state');
+                        setFieldError(`member_${i}_state`, `Squad Member #${i}: Please select state`);
                         isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_state`); firstErrorMsg = `Squad Member #${i}: State is required`; }
                     } else {
                         clearFieldError(`member_${i}_state`);
                     }
 
                     // City
                     if (!m.city || m.city.length < 2) {
-                        setFieldError(`member_${i}_city`, 'City is required');
+                        setFieldError(`member_${i}_city`, `Squad Member #${i}: City is required`);
                         isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_city`); firstErrorMsg = `Squad Member #${i}: City is required`; }
                     } else {
                         clearFieldError(`member_${i}_city`);
                     }
 
                     // Email
                     if (!validateEmailFormat(m.email)) {
-                        setFieldError(`member_${i}_email`, 'Valid email address is required');
+                        setFieldError(`member_${i}_email`, `Squad Member #${i}: Valid email address is required`);
                         isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_email`); firstErrorMsg = `Squad Member #${i}: Valid email address is required`; }
                     } else if (squadEmails.has(m.email)) {
-                        setFieldError(`member_${i}_email`, 'Duplicate email detected within squad. Each member must have a unique email.');
+                        setFieldError(`member_${i}_email`, `Squad Member #${i}: Duplicate email detected (${m.email}). Each member must have a unique email.`);
                         isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_email`); firstErrorMsg = `Squad Member #${i}: Duplicate email with another squad member (${m.email})`; }
                     } else {
                         squadEmails.add(m.email);
                         clearFieldError(`member_${i}_email`);
@@ -1386,38 +1419,57 @@
                 }
             }
 
-            // Mandatory Technical Readiness Declarations (Every participant 1..selectedTeamSize)
-            if (!leaderTechAck.laptopAck) {
+            // Mandatory Technical Readiness Declarations (Direct DOM Check + State Check)
+            const isLeaderLaptopChecked = Boolean(document.getElementById('leader_tech_laptop')?.checked || leaderTechAck.laptopAck);
+            const isLeaderInternetChecked = Boolean(document.getElementById('leader_tech_internet')?.checked || leaderTechAck.internetAck);
+
+            if (!isLeaderLaptopChecked) {
                 setFieldError('leader_tech_laptop', 'Team Leader must confirm bringing their own personal laptop and charger');
                 isValid = false;
+                if (!firstErrorField) { firstErrorField = document.getElementById('leader_tech_laptop'); firstErrorMsg = 'Team Leader: Personal laptop confirmation required'; }
             } else {
                 clearFieldError('leader_tech_laptop');
+                leaderTechAck.laptopAck = true;
             }
-            if (!leaderTechAck.internetAck) {
+            if (!isLeaderInternetChecked) {
                 setFieldError('leader_tech_internet', 'Team Leader must confirm arranging independent internet connectivity');
                 isValid = false;
+                if (!firstErrorField) { firstErrorField = document.getElementById('leader_tech_internet'); firstErrorMsg = 'Team Leader: Internet connectivity confirmation required'; }
             } else {
                 clearFieldError('leader_tech_internet');
+                leaderTechAck.internetAck = true;
             }
 
             for (let i = 2; i <= selectedTeamSize; i++) {
-                const m = squadMembersData[i - 2] || {};
-                if (!m.laptopAck) {
+                const idx = i - 2;
+                const m = squadMembersData[idx] || {};
+                const isMemLaptop = Boolean(document.getElementById(`member_${i}_tech_laptop`)?.checked || m.laptopAck);
+                const isMemInternet = Boolean(document.getElementById(`member_${i}_tech_internet`)?.checked || m.internetAck);
+
+                if (!isMemLaptop) {
                     setFieldError(`member_${i}_tech_laptop`, `Participant #${i} must confirm bringing their own personal laptop and charger`);
                     isValid = false;
+                    if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_tech_laptop`); firstErrorMsg = `Participant #${i}: Laptop confirmation required`; }
                 } else {
                     clearFieldError(`member_${i}_tech_laptop`);
+                    m.laptopAck = true;
                 }
-                if (!m.internetAck) {
+                if (!isMemInternet) {
                     setFieldError(`member_${i}_tech_internet`, `Participant #${i} must confirm arranging independent internet connectivity`);
                     isValid = false;
+                    if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_tech_internet`); firstErrorMsg = `Participant #${i}: Internet confirmation required`; }
                 } else {
                     clearFieldError(`member_${i}_tech_internet`);
+                    m.internetAck = true;
                 }
             }
 
             if (!isValid) {
-                showAlertBanner('error', 'Please resolve all squad member details and ensure every participant accepts both Personal Laptop & Internet Connectivity declarations.');
+                showAlertBanner('error', firstErrorMsg || 'Please complete all required squad details and technical readiness declarations.');
+                if (firstErrorField) {
+                    firstErrorField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstErrorField.focus?.();
+                }
             }
             return isValid;
         }
