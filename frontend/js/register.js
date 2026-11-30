@@ -757,16 +757,29 @@
                 </div>
               </div>
 
-              <!-- Email Address -->
-              <div class="reg-field-group">
-                <label for="member_${i}_email" class="reg-label">
-                  <span>Email Address</span> <span class="req">*</span>
-                </label>
-                <div class="reg-input-wrap">
-                  <i class="fas fa-envelope reg-input-icon"></i>
-                  <input type="email" id="member_${i}_email" class="reg-input" placeholder="member@domain.com" value="${escapeHtml(data.email || '')}" required autocomplete="off" />
+              <!-- Email & Phone -->
+              <div class="reg-form-row two-col">
+                <div class="reg-field-group">
+                  <label for="member_${i}_email" class="reg-label">
+                    <span>Email Address</span> <span class="req">*</span>
+                  </label>
+                  <div class="reg-input-wrap">
+                    <i class="fas fa-envelope reg-input-icon"></i>
+                    <input type="email" id="member_${i}_email" class="reg-input" placeholder="member@domain.com" value="${escapeHtml(data.email || '')}" required autocomplete="off" />
+                  </div>
+                  <span class="reg-error-msg" id="err-member_${i}_email">Valid email is required</span>
                 </div>
-                <span class="reg-error-msg" id="err-member_${i}_email">Valid email is required</span>
+
+                <div class="reg-field-group">
+                  <label for="member_${i}_phone" class="reg-label">
+                    <span>Phone / WhatsApp Number</span> <span class="req">*</span>
+                  </label>
+                  <div class="reg-input-wrap">
+                    <i class="fas fa-phone reg-input-icon"></i>
+                    <input type="tel" id="member_${i}_phone" class="reg-input" placeholder="10-digit mobile" maxlength="10" value="${escapeHtml(data.phone || '')}" required autocomplete="off" />
+                  </div>
+                  <span class="reg-error-msg" id="err-member_${i}_phone">Valid 10-digit phone number is required</span>
+                </div>
               </div>
 
             </div>`;
@@ -909,6 +922,7 @@
               </div>
               <div class="text-[11px] font-mono text-slate-600 sm:text-right">
                 <div>${escapeHtml(leaderEmail)}</div>
+                ${leaderPhone && leaderPhone !== '-' ? `<div class="text-slate-500 font-sans"><i class="fas fa-phone text-[10px] text-emerald-600"></i> ${escapeHtml(leaderPhone)}</div>` : ''}
               </div>
             </div>`;
 
@@ -927,6 +941,7 @@
                   </div>
                   <div class="text-[11px] font-mono text-slate-600 sm:text-right">
                     <div>${escapeHtml(m.email || '')}</div>
+                    ${m.phone ? `<div class="text-slate-500 font-sans"><i class="fas fa-phone text-[10px] text-slate-400"></i> ${escapeHtml(m.phone)}</div>` : ''}
                   </div>
                 </div>`;
             }
@@ -1295,6 +1310,16 @@
                 clearFieldError('leaderEmail');
             }
 
+            // 6.5. Leader Phone Number
+            const leaderPhoneInput = document.getElementById('leaderPhone');
+            const leaderPhoneClean = leaderPhoneInput ? leaderPhoneInput.value.replace(/\D/g, '').slice(-10) : '';
+            if (!/^[6-9]\d{9}$/.test(leaderPhoneClean)) {
+                setFieldError('leaderPhone', 'Please enter a valid 10-digit Indian mobile number');
+                isValid = false;
+            } else {
+                clearFieldError('leaderPhone');
+            }
+
             // 7. CAPTCHA Security Challenge
             const captchaAnsInput = document.getElementById('captchaAnswer');
             const captchaAnsVal = captchaAnsInput ? captchaAnsInput.value.trim() : '';
@@ -1333,8 +1358,11 @@
 
             if (selectedTeamSize > 1) {
                 const squadEmails = new Set();
+                const squadPhones = new Set();
                 const leaderEmail = document.getElementById('leaderEmail')?.value.trim().toLowerCase();
+                const leaderPhoneClean = (document.getElementById('leaderPhone')?.value || '').replace(/\D/g, '').slice(-10);
                 if (leaderEmail) squadEmails.add(leaderEmail);
+                if (leaderPhoneClean) squadPhones.add(leaderPhoneClean);
 
                 for (let i = 2; i <= selectedTeamSize; i++) {
                     const idx = i - 2;
@@ -1415,6 +1443,21 @@
                     } else {
                         squadEmails.add(m.email);
                         clearFieldError(`member_${i}_email`);
+                    }
+
+                    // Phone Number
+                    const cleanPhone = (m.phone || '').replace(/\D/g, '').slice(-10);
+                    if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+                        setFieldError(`member_${i}_phone`, `Squad Member #${i}: Valid 10-digit mobile number is required`);
+                        isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_phone`); firstErrorMsg = `Squad Member #${i}: Valid 10-digit mobile number is required`; }
+                    } else if (squadPhones.has(cleanPhone)) {
+                        setFieldError(`member_${i}_phone`, `Squad Member #${i}: Duplicate phone number detected (${cleanPhone}). Each member must have a unique phone number.`);
+                        isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_phone`); firstErrorMsg = `Squad Member #${i}: Duplicate phone number with another member (${cleanPhone})`; }
+                    } else {
+                        squadPhones.add(cleanPhone);
+                        clearFieldError(`member_${i}_phone`);
                     }
                 }
             }

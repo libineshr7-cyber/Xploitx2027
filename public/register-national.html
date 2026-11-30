@@ -469,6 +469,18 @@
                 </div>
               </div>
 
+              <!-- Leader Phone / WhatsApp Number Field -->
+              <div class="reg-field-group mt-3">
+                <label for="leaderPhone" class="reg-label">
+                  <span>Leader Phone / WhatsApp Number</span> <span class="req">*</span>
+                </label>
+                <div class="reg-input-wrap">
+                  <i class="fas fa-phone reg-input-icon"></i>
+                  <input type="tel" id="leaderPhone" name="leaderPhone" class="reg-input" placeholder="10-digit Indian Mobile (e.g. 9876543210)" maxlength="10" required autocomplete="off" />
+                </div>
+                <span class="reg-error-msg" id="err-leaderPhone">Valid 10-digit mobile number is required</span>
+              </div>
+
               <!-- Anti-Bot CAPTCHA Challenge Container -->
               <div class="captcha-container-box">
                 <div class="captcha-header">
@@ -786,6 +798,10 @@
                     <div class="review-data-point">
                       <span class="review-data-label">Leader Email (Verified)</span>
                       <span class="review-data-val" id="rev-leader-email">-</span>
+                    </div>
+                    <div class="review-data-point">
+                      <span class="review-data-label">Phone / WhatsApp</span>
+                      <span class="review-data-val" id="rev-leader-phone">-</span>
                     </div>
                     <div class="review-data-point">
                       <span class="review-data-label">College / University</span>
@@ -1141,6 +1157,6 @@
 
   <!-- Scripts -->
   <script src="script.js"></script>
-  <script src="register.js?v=4.0"></script>
+  <script src="register.js?v=4.2"></script>
 </body>
 </html>
