@@ -2294,7 +2294,7 @@
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + inMemoryAdminToken
           },
-          body: JSON.stringify({ team_id: teamId })
+          body: JSON.stringify({ teamId: teamId, team_id: teamId })
         });
         const data = await res.json();
         if (data.success) {
@@ -2319,7 +2319,7 @@
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + inMemoryAdminToken
           },
-          body: JSON.stringify({ team_id: teamId, reason })
+          body: JSON.stringify({ teamId: teamId, team_id: teamId, reason })
         });
         const data = await res.json();
         if (data.success) {
@@ -2341,7 +2341,7 @@
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + inMemoryAdminToken
           },
-          body: JSON.stringify({ team_id: teamId })
+          body: JSON.stringify({ teamId: teamId, team_id: teamId })
         });
         const data = await res.json();
         if (data.success) {
@@ -2364,7 +2364,7 @@
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + inMemoryAdminToken
           },
-          body: JSON.stringify({ team_id: teamId })
+          body: JSON.stringify({ teamId: teamId, team_id: teamId })
         });
         const data = await res.json();
         if (data.success) showCustomAlert('Confirmation email dispatched successfully.');
@@ -2383,7 +2383,7 @@
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + inMemoryAdminToken
           },
-          body: JSON.stringify({ team_id: teamId })
+          body: JSON.stringify({ teamId: teamId, team_id: teamId })
         });
         const data = await res.json();
         if (data.success) {
@@ -2467,7 +2467,7 @@
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + inMemoryAdminToken
           },
-          body: JSON.stringify({ team_id: teamId, name, event: eventVal, members })
+          body: JSON.stringify({ teamId: teamId, team_id: teamId, name, event: eventVal, members })
         });
         const data = await res.json();
         if (data.success) {

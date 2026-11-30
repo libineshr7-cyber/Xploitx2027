@@ -34,6 +34,8 @@ window.XPLOITX_CONFIG = {
     // Pings /api/health asynchronously on initial page load so Render is awake
     // before the user completes registration or admin login.
     function warmBackend() {
+        if (sessionStorage.getItem('xploitx_warmed')) return;
+        sessionStorage.setItem('xploitx_warmed', '1');
         const pingEndpoint = (window.API_BASE_URL || '') + '/api/health';
         try {
             fetch(pingEndpoint, { method: 'GET', cache: 'no-cache' })

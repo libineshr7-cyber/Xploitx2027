@@ -1,63 +1,68 @@
 # ⚡ XPLOITX 2027 — 24-Hour International Cybersecurity CTF & Hackathon
 
 > **Official Cyberpunk HUD Platform for XPLOITX 2027**  
-> Organized by the **Department of Computer Science & Engineering**, **Prathyusha Engineering College (Autonomous)**, Chennai, Tamil Nadu.
+> Organized by the **Department of Cyber Security & CSE**, **Prathyusha Engineering College (Autonomous)**, Chennai, Tamil Nadu.
 
 ---
 
 ## 📑 Overview
 
-**XPLOITX 2027** is a full-stack, cyberpunk-themed web application designed for managing a premier, high-stakes 24-hour international cybersecurity Capture The Flag (CTF) competition and international hackathon in February 2027. 
+**XPLOITX 2027** is a full-stack, cyberpunk-themed web platform built to power a premier, high-stakes 24-hour international cybersecurity Capture The Flag (CTF) competition and national hackathon in February 2027.
 
-The platform provides a complete end-to-end event management experience—from cinematic user onboarding and secure squad registration with OTP email verification, to real-time payment screenshot verification, dynamic CAPTCHA validation, and live attendance tracking for staff and student coordinators.
+The platform provides a complete end-to-end event management experience—from cinematic user onboarding and squad registration with OTP verification, to automated **On-Duty (OD) permission letter issuance**, real-time payment verification, dynamic CAPTCHA validation, and live attendance tracking for coordinators.
 
 ---
 
 ## ⭐ Key Features
 
 ### 1. 🛡️ Hardened & State-Aware Registration Flow
-- **Leader & Squad Management**: Dynamic team leader and multi-member registration supporting custom team sizing.
-- **"Same as Leader" Synchronizer**: Instant one-click syncing of institution name and district from team leader to squad members with input locking (`readOnly`).
-- **OTP Email Verification**: Serverless-compatible 6-digit OTP delivery powered by the **Brevo HTTPS REST API** with anti-spam cooldown timers.
+- **Squad & Leader Management**: Dynamic team leader and multi-member registration supporting custom squad sizing.
+- **"Same as Leader" Synchronizer**: Instant one-click syncing of institution name and district from team leader to squad members.
+- **Dual OTP Verification**: Secure verification delivery for emails and phone numbers with anti-spam cooldown protection.
 - **Payment Dropzone**: Custom HUD drag-and-drop proof uploader with client-side mime-type filtering, file size constraints, and ellipsis truncation for long filenames on mobile viewports.
-- **Dynamic Security Gate & CAPTCHA**: Section-level dynamic gating that automatically triggers automated robot checks and reveals CAPTCHA challenge inputs only after form completeness and proof upload.
+- **Dynamic Security Gate & CAPTCHA**: Section-level dynamic gating that automatically triggers automated challenge checks only after form completeness and proof upload.
 
-### 2. 📊 Live Admin & Attendance Dashboard (`attendance.html`)
-- Real-time team arrival marking with timestamp recording.
+### 2. 📄 Official On-Duty (OD) Letter Engine
+- **Automated OD Generation**: Generates institutional On-Duty Permission Letters in PDF format with official PEC letterhead and styling.
+- **Cryptographic QR Pass & Reference**: Each OD document embeds a tamper-evident reference identifier and verification QR code.
+- **Administrative Lifecycle**: Team leaders can request OD letters directly from the portal; organizers can review, approve, reject, or revoke letters in real time.
+- **Auto-Revocation Safeguard**: Automatically revokes previously issued OD letters if a verified team's official squad roster is altered, requiring updated review.
+
+### 3. 📊 Live Administrative & Attendance Verification
+- Real-time team arrival marking with precise timestamp recording.
 - Instant search and filtering by Team ID, Leader Name, or Institution.
 - Payment proof inspection modal with verification state toggles (`VERIFIED` / `PENDING`).
 - Real-time audit log monitor capturing administrative actions with Kolkata (IST) timestamps.
 
-### 3. 🔒 100% Production Data Persistence & Safety Gate
-- **Dual-Engine Persistence**: Primary cloud persistence via **MongoDB Atlas**, backed up locally by **SQLite3** (`hackathon.db`).
-- **Non-Destructive Initialization**: Zero database drops or table truncations on boot or redeployment.
+### 4. 🔒 Enterprise Data Persistence & Safety Gate
+- **Cloud Database Engine**: Primary cloud persistence via **MongoDB Atlas** for registrations, squad rosters, OD letters, OTP codes, and attendance records.
+- **Zero-Divergence Persistence**: Non-destructive database initialization with zero data loss on deployment or restart.
 - **Production Guard (`checkProductionSafety`)**: High-risk operations (e.g., clearing audit logs) are blocked in `NODE_ENV=production` unless explicit approval flags are passed.
 
-### 4. 🎨 High-Fidelity Cyberpunk Design System
+### 5. 🎨 High-Fidelity Cyberpunk Design System
 - Custom CSS design system with glassmorphism, glowing HUD borders, neon accents (`#00ff66`, `#ffd700`, `#00f0ff`), and smooth micro-animations.
-- Full viewport mobile drawer with 100vw backdrop-blur blur effects, safe touch targets (min 44px–48px), and 16px input font scaling to eliminate mobile keyboard auto-zoom.
+- Full viewport mobile drawer with 100vw backdrop-blur effects and safe touch targets.
 - Responsive across all device breakpoints from **320px to 4K displays**.
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Layer | Technology Used |
-| :--- | :--- |
-| **Frontend** (`frontend/`) | HTML5, Vanilla CSS3 (Clean Swiss Light tokens), JavaScript (ES6+), Three.js 3D WebGL, Tailwind |
-| **Backend** (`backend/`) | Node.js, Express.js, Body-Parser, Cors, Multer (Protected Uploads) |
-| **Data & Storage** (`backend/data/`) | **MongoDB Atlas** (Primary Cloud), **SQLite3** (Local / Offline Fallback Engine) |
-| **Serverless Gateway** (`api/`) | Vercel Serverless Function adapter (`api/index.js`) |
-| **Documentation** (`docs/`) | Architecture reference, Vercel deployment guide, API catalog |
-| **Security & Auth** | JSONWebTokens (JWT), Bcrypt, Helmet, Rate-Limiting, CORS Guards |
-| **Deployment / CI/CD** | Vercel Platform (`vercel.json`), GitHub Actions (`ci-cd.yml`) |
+| Layer | Technology | Description |
+| :--- | :--- | :--- |
+| **Frontend** | HTML5, Modern CSS3, JavaScript (ES6+), Three.js 3D WebGL | High-performance Cyberpunk interface with 3D interactive core |
+| **Backend** | Node.js, Express.js | Hardened REST APIs, authentication guards, and file handlers |
+| **Database** | **MongoDB Atlas** | Primary high-availability cloud database for all event records |
+| **Document Generation** | PDFKit & QRCode Engine | Dynamic high-resolution On-Duty (OD) letters and event entry passes |
+| **Security & Auth** | JWT (HS256), Bcrypt, Helmet, Rate-Limiting | Role-based token security, session revocation, and security headers |
+| **Deployment** | Vercel Platform & Serverless Functions | Automated edge CDN delivery and serverless API integration |
 
 ---
 
 ## ⚡ Quick Start Guide (Local Development)
 
 ### 1. Prerequisites
-- **Node.js**: v18.x or v20.x installed
+- **Node.js**: v18.x or v20+ installed
 - **Git**: Installed on your system
 
 ### 2. Installation & Running
@@ -65,8 +70,8 @@ Clone the repository and install dependencies:
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/xploitx-2027.git
-cd xploitx-2027
+git clone https://github.com/ashish1207kh/Xploitx-2027.git
+cd Xploitx-2027
 
 # Install dependencies
 npm install
@@ -76,32 +81,31 @@ npm start
 ```
 
 ### 3. Environment Configuration
-Create a `.env` file inside the `backend/` directory (or use `.env.example` as a template):
+Create a `.env` file in the root directory (or inside `backend/`):
 
 ```env
 PORT=3000
 NODE_ENV=development
 
-# Database Connection (MongoDB Atlas Cloud Storage)
-MONGODB_URI=mongodb+srv://<db_user>:<db_password>@your-cluster-url.mongodb.net/?appName=Cluster0
+# Database Connection (MongoDB Atlas Cloud Cluster)
+MONGODB_URI=mongodb+srv://healthcare:Xploitx%402027@cluster0.fmufvxr.mongodb.net/xploitx_2027?retryWrites=true&w=majority&compressors=zlib
 
-# Authentication
+# Security & Authentication
 JWT_SECRET=your_super_secret_jwt_key_2027
-
-# Private API Access Key (Required for querying protected team endpoints like /api/team/:id)
 API_KEY=your_private_secret_api_key_here
+OTP_SALT=your_otp_salt_key_here
+MESSAGE_ENCRYPTION_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 
-# Email Infrastructure (Brevo REST API)
+# Email Delivery (Optional)
 BREVO_API_KEY=your_brevo_api_key_here
 BREVO_SENDER_EMAIL=your_verified_sender@domain.com
 BREVO_SENDER_NAME=XPLOITX 2027
 ```
 
 ### 4. Running the Application
-Start the Node.js development server:
+Start the Node.js server:
 
 ```bash
-# Start backend server
 npm start
 ```
 
@@ -110,15 +114,13 @@ Access the application in your browser at:
 
 ---
 
-## 🚀 Production Deployment
+## 🚀 Deployment
 
 The project is pre-configured for automated deployment to **Vercel**:
 
 1. Push your code to the `main` branch on GitHub.
-2. Vercel automatically detects `vercel.json` and builds both static frontend assets from `public/` and serverless API endpoints from `backend/server.js`.
-3. Ensure environment variables (`MONGODB_URI`, `JWT_SECRET`, `BREVO_API_KEY`, `API_KEY`) are set in your Vercel Dashboard under **Project Settings → Environment Variables**.
-
-For detailed disaster recovery policies and production safety rules, refer to [DEPLOYMENT.md](DEPLOYMENT.md).
+2. Ensure environment variables (`MONGODB_URI`, `JWT_SECRET`, `API_KEY`) are set in your deployment dashboard under **Environment Variables**.
+3. All static frontend assets and serverless API endpoints will deploy automatically.
 
 ---
 
