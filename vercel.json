@@ -225,6 +225,14 @@
       "destination": "/frontend/pages/$1"
     },
     {
+      "source": "/robots.txt",
+      "destination": "/frontend/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/frontend/sitemap.xml"
+    },
+    {
       "source": "/styles.css",
       "destination": "/frontend/css/styles.css"
     },
