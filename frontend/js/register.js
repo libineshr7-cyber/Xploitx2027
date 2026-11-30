@@ -19,7 +19,8 @@
     let maxStepReached = 1;
     let selectedTeamSize = 2; // Default: 2 members (Leader + 1)
     let isEmailVerified = false;
-    let isPhoneVerified = false;
+    let emailVerificationToken = sessionStorage.getItem('xploitx_email_token') || '';
+    let isPhoneVerified = true; // Phone OTP removed; verified by 10-digit format
     let termsScrolledToBottom = false;
     let termsAccepted = false;
     let termsAcceptedAt = null;
@@ -312,11 +313,6 @@
             const data = await res.json();
             if (res.ok && data.success) {
                 let msg = data.message || `Verification code sent to ${email}. Check your inbox.`;
-                if (data.devCode) {
-                    const otpInput = document.getElementById('emailOtpCode');
-                    if (otpInput && !otpInput.value) otpInput.value = data.devCode;
-                    msg += ` (Dev/Test code: ${data.devCode})`;
-                }
                 showAlertBanner('success', msg);
                 const inputRow = document.getElementById('email-otp-input-row');
                 if (inputRow) {
@@ -365,13 +361,17 @@
             const data = await res.json();
             if (res.ok && data.success) {
                 isEmailVerified = true;
+                emailVerificationToken = data.verificationToken || '';
+                if (emailVerificationToken) {
+                    sessionStorage.setItem('xploitx_email_token', emailVerificationToken);
+                }
                 clearFieldError('leaderEmail');
                 clearFieldError('emailOtpCode');
                 document.getElementById('email-otp-input-row').style.display = 'none';
                 document.getElementById('btn-send-email-otp').style.display = 'none';
                 document.getElementById('email-otp-verified-badge').style.display = 'flex';
                 document.getElementById('leaderEmail').readOnly = true;
-                showAlertBanner('success', 'Email successfully verified!');
+                showAlertBanner('success', 'Email successfully verified via secure OTP!');
             } else {
                 setFieldError('emailOtpCode', data.error || 'Invalid verification code. Please check and re-enter.');
             }
@@ -415,11 +415,6 @@
             const data = await res.json();
             if (res.ok && data.success) {
                 let msg = data.message || `Verification code sent to +91 ${phone}.`;
-                if (data.devCode) {
-                    const otpInput = document.getElementById('phoneOtpCode');
-                    if (otpInput && !otpInput.value) otpInput.value = data.devCode;
-                    msg += ` (Dev/Test code: ${data.devCode})`;
-                }
                 showAlertBanner('success', msg);
                 const inputRow = document.getElementById('phone-otp-input-row');
                 if (inputRow) {
@@ -758,29 +753,16 @@
                 </div>
               </div>
 
-              <!-- Email & Phone -->
-              <div class="reg-form-row two-col">
-                <div class="reg-field-group">
-                  <label for="member_${i}_email" class="reg-label">
-                    <span>Email Address</span> <span class="req">*</span>
-                  </label>
-                  <div class="reg-input-wrap">
-                    <i class="fas fa-envelope reg-input-icon"></i>
-                    <input type="email" id="member_${i}_email" class="reg-input" placeholder="member@domain.com" value="${escapeHtml(data.email || '')}" required autocomplete="off" />
-                  </div>
-                  <span class="reg-error-msg" id="err-member_${i}_email">Valid email is required</span>
+              <!-- Email Address -->
+              <div class="reg-field-group">
+                <label for="member_${i}_email" class="reg-label">
+                  <span>Email Address</span> <span class="req">*</span>
+                </label>
+                <div class="reg-input-wrap">
+                  <i class="fas fa-envelope reg-input-icon"></i>
+                  <input type="email" id="member_${i}_email" class="reg-input" placeholder="member@domain.com" value="${escapeHtml(data.email || '')}" required autocomplete="off" />
                 </div>
-
-                <div class="reg-field-group">
-                  <label for="member_${i}_phone" class="reg-label">
-                    <span>Phone / WhatsApp</span> <span class="req">*</span>
-                  </label>
-                  <div class="reg-input-wrap">
-                    <i class="fas fa-phone reg-input-icon"></i>
-                    <input type="tel" id="member_${i}_phone" class="reg-input" placeholder="10-digit mobile" maxlength="10" value="${escapeHtml(data.phone || '')}" required autocomplete="off" />
-                  </div>
-                  <span class="reg-error-msg" id="err-member_${i}_phone">Valid 10-digit mobile is required</span>
-                </div>
+                <span class="reg-error-msg" id="err-member_${i}_email">Valid email is required</span>
               </div>
 
             </div>`;
@@ -902,7 +884,9 @@
         document.getElementById('rev-leader-name').textContent = leaderName;
         document.getElementById('rev-leader-age-year').textContent = `${leaderAge} yrs • ${leaderYear}`;
         document.getElementById('rev-leader-email').textContent = `${leaderEmail} (Verified)`;
-        document.getElementById('rev-leader-phone').textContent = `+91 ${leaderPhone} (Verified)`;
+        if (document.getElementById('rev-leader-phone')) {
+            document.getElementById('rev-leader-phone').textContent = leaderPhone;
+        }
         document.getElementById('rev-leader-college').textContent = leaderCollege;
         document.getElementById('rev-leader-location').textContent = `${leaderCity}, ${leaderState}`;
 
@@ -921,7 +905,6 @@
               </div>
               <div class="text-[11px] font-mono text-slate-600 sm:text-right">
                 <div>${escapeHtml(leaderEmail)}</div>
-                <div>+91 ${escapeHtml(leaderPhone)}</div>
               </div>
             </div>`;
 
@@ -940,17 +923,19 @@
                   </div>
                   <div class="text-[11px] font-mono text-slate-600 sm:text-right">
                     <div>${escapeHtml(m.email || '')}</div>
-                    <div>+91 ${escapeHtml(m.phone || '')}</div>
                   </div>
                 </div>`;
             }
             squadRosterEl.innerHTML = rosterHtml;
         }
 
-        // Pricing Calculation (Authoritative)
-        const totalFee = NATIONAL_PACKAGE_PRICING[selectedTeamSize] || (selectedTeamSize * 150);
-        document.getElementById('rev-fee-breakdown').textContent = `₹150 × ${selectedTeamSize} Member${selectedTeamSize > 1 ? 's' : ''} = ₹${totalFee} Total`;
-        document.getElementById('rev-total-fee').textContent = `₹${totalFee}`;
+        // Pricing Calculation (Free Entry)
+        if (document.getElementById('rev-fee-breakdown')) {
+            document.getElementById('rev-fee-breakdown').textContent = `All Access Pass • Free Entry for ${selectedTeamSize} Member${selectedTeamSize > 1 ? 's' : ''}`;
+        }
+        if (document.getElementById('rev-total-fee')) {
+            document.getElementById('rev-total-fee').textContent = `₹0`;
+        }
 
         // Skyra Creations Style Dynamic Reference & NPCI Intent URI
         const teamNameVal = (document.getElementById('teamName')?.value || 'TEAM').replace(/[^A-Za-z0-9]/g, '').slice(-4).toUpperCase();
@@ -1073,15 +1058,7 @@
     window.handleFinalSubmit = async function () {
         hideAlertBanner();
 
-        // Validate UTR Number
-        const utrInput = document.getElementById('utrNumber');
-        const utrVal = utrInput ? utrInput.value.trim() : '';
-        if (!utrVal || utrVal.length < 6) {
-            setFieldError('utrNumber', 'Please enter a valid UPI Transaction ID or 12-digit UTR number');
-            utrInput?.focus();
-            return;
-        }
-        clearFieldError('utrNumber');
+        const utrVal = 'FREE_ENTRY';
 
         syncCurrentSquadInputs();
 
@@ -1106,7 +1083,7 @@
 
         // Construct complete squad payload
         const leaderEmail = document.getElementById('leaderEmail')?.value.trim().toLowerCase();
-        const leaderPhone = document.getElementById('leaderPhone')?.value.replace(/\D/g, '').slice(-10);
+        const leaderPhone = document.getElementById('leaderPhone')?.value.replace(/\D/g, '').slice(-10) || '0000000000';
 
         const membersPayload = [
             {
@@ -1128,12 +1105,13 @@
 
         for (let i = 2; i <= selectedTeamSize; i++) {
             const m = squadMembersData[i - 2];
+            const mPhone = (m.phone || '').replace(/\D/g, '').slice(-10) || '0000000000';
             membersPayload.push({
                 name: m.name,
                 role: 'MEMBER',
                 email: m.email,
-                phone: m.phone.replace(/\D/g, '').slice(-10),
-                whatsapp: m.phone.replace(/\D/g, '').slice(-10),
+                phone: mPhone,
+                whatsapp: mPhone,
                 college: m.college,
                 department: m.year,
                 year: m.year,
@@ -1151,20 +1129,26 @@
             event: 'XPLOITX 2027',
             participationType: 'offline',
             day: 'Day 1',
-            transactionId: utrVal,
-            paymentProof: uploadedPaymentBase64,
+            transactionId: 'FREE_ENTRY',
+            utrNumber: 'FREE_ENTRY',
+            amount: 0,
+            paymentProof: 'FREE_ENTRY',
             members: membersPayload,
             termsVersion: termsVersion,
             termsAcceptedAt: termsAcceptedAt || new Date().toISOString(),
             captchaToken: document.getElementById('captchaToken')?.value || '',
             captchaAnswer: document.getElementById('captchaAnswer')?.value.trim() || '',
-            draftToken: draftToken || undefined
+            draftToken: draftToken || undefined,
+            emailVerificationToken: emailVerificationToken || sessionStorage.getItem('xploitx_email_token') || ''
         };
 
         try {
             const res = await fetch(`${API_BASE_URL}/api/auth/register-with-payment`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'x-email-verification-token': emailVerificationToken || sessionStorage.getItem('xploitx_email_token') || ''
+                },
                 body: JSON.stringify(registrationPayload)
             });
 
@@ -1174,12 +1158,12 @@
                 localStorage.removeItem('xploitx_reg_draft');
 
                 // Populate Confirmation Screen (Stage 5)
-                document.getElementById('conf-team-id').textContent = data.teamId;
-                document.getElementById('conf-team-id-text').textContent = data.teamId;
-                document.getElementById('conf-team-name').textContent = data.teamName || registrationPayload.teamName;
-                document.getElementById('conf-team-members').textContent = `${data.confirmedSize || membersPayload.length} Operative${membersPayload.length > 1 ? 's' : ''}`;
-                document.getElementById('conf-amount-paid').textContent = `₹${data.amountPaid || (NATIONAL_PACKAGE_PRICING[selectedTeamSize])}`;
-                document.getElementById('conf-portal-link').href = `portal.html?teamId=${encodeURIComponent(data.teamId)}`;
+                if (document.getElementById('conf-team-id')) document.getElementById('conf-team-id').textContent = data.teamId;
+                if (document.getElementById('conf-team-id-text')) document.getElementById('conf-team-id-text').textContent = data.teamId;
+                if (document.getElementById('conf-team-name')) document.getElementById('conf-team-name').textContent = data.teamName || registrationPayload.teamName;
+                if (document.getElementById('conf-team-members')) document.getElementById('conf-team-members').textContent = `${data.confirmedSize || membersPayload.length} Operative${membersPayload.length > 1 ? 's' : ''}`;
+                if (document.getElementById('conf-amount-paid')) document.getElementById('conf-amount-paid').textContent = '₹0 (Free Pass)';
+                if (document.getElementById('conf-portal-link')) document.getElementById('conf-portal-link').href = `portal.html?teamId=${encodeURIComponent(data.teamId)}`;
 
                 // Advance to Stage 5
                 updateUIForStep(5);
@@ -1188,14 +1172,14 @@
                 showAlertBanner('error', data.error || 'Registration submission failed. Please verify your details.');
                 if (submitBtn) {
                     submitBtn.disabled = false;
-                    submitBtn.innerHTML = '<i class="fas fa-shield-halved"></i> SUBMIT NATIONAL REGISTRATION';
+                    submitBtn.innerHTML = '<i class="fas fa-shield-halved"></i> CONFIRM &amp; COMPLETE REGISTRATION';
                 }
             }
         } catch (err) {
             showAlertBanner('error', 'Network error while submitting registration. Please check your connection.');
             if (submitBtn) {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fas fa-shield-halved"></i> SUBMIT NATIONAL REGISTRATION';
+                submitBtn.innerHTML = '<i class="fas fa-shield-halved"></i> CONFIRM &amp; COMPLETE REGISTRATION';
             }
         }
     };
@@ -1306,20 +1290,7 @@
                 clearFieldError('leaderEmail');
             }
 
-            // 7. Phone Verification
-            const leaderPhoneInput = document.getElementById('leaderPhone');
-            const leaderPhoneVal = (leaderPhoneInput ? leaderPhoneInput.value : '').replace(/\D/g, '').slice(-10);
-            if (leaderPhoneVal.length !== 10 || !/^[6-9]\d{9}$/.test(leaderPhoneVal)) {
-                setFieldError('leaderPhone', 'Please enter a valid 10-digit Indian mobile number');
-                isValid = false;
-            } else if (!isPhoneVerified) {
-                setFieldError('leaderPhone', 'Please verify your mobile number via the OTP code sent');
-                isValid = false;
-            } else {
-                clearFieldError('leaderPhone');
-            }
-
-            // 8. CAPTCHA Security Challenge
+            // 7. CAPTCHA Security Challenge
             const captchaAnsInput = document.getElementById('captchaAnswer');
             const captchaAnsVal = captchaAnsInput ? captchaAnsInput.value.trim() : '';
             if (!captchaAnsVal) {
@@ -1351,12 +1322,9 @@
 
             if (selectedTeamSize > 1) {
                 const squadEmails = new Set();
-                const squadPhones = new Set();
                 const leaderEmail = document.getElementById('leaderEmail')?.value.trim().toLowerCase();
-                const leaderPhone = document.getElementById('leaderPhone')?.value.replace(/\D/g, '').slice(-10);
 
                 squadEmails.add(leaderEmail);
-                squadPhones.add(leaderPhone);
 
                 for (let i = 2; i <= selectedTeamSize; i++) {
                     const idx = i - 2;
@@ -1413,19 +1381,6 @@
                     } else {
                         squadEmails.add(m.email);
                         clearFieldError(`member_${i}_email`);
-                    }
-
-                    // Phone
-                    const cleanP = m.phone.replace(/\D/g, '').slice(-10);
-                    if (cleanP.length !== 10 || !/^[6-9]\d{9}$/.test(cleanP)) {
-                        setFieldError(`member_${i}_phone`, 'Valid 10-digit Indian mobile number is required');
-                        isValid = false;
-                    } else if (squadPhones.has(cleanP)) {
-                        setFieldError(`member_${i}_phone`, 'Duplicate phone number detected within squad.');
-                        isValid = false;
-                    } else {
-                        squadPhones.add(cleanP);
-                        clearFieldError(`member_${i}_phone`);
                     }
                 }
             }
@@ -1526,14 +1481,8 @@
                     document.getElementById('leaderEmail').readOnly = true;
                 }
             }
-            if (fd.leaderPhone) {
+            if (fd.leaderPhone && document.getElementById('leaderPhone')) {
                 document.getElementById('leaderPhone').value = fd.leaderPhone;
-                if (fd.phoneVerified) {
-                    isPhoneVerified = true;
-                    document.getElementById('phone-otp-verified-badge').style.display = 'flex';
-                    document.getElementById('btn-send-phone-otp').style.display = 'none';
-                    document.getElementById('leaderPhone').readOnly = true;
-                }
             }
 
             if (fd.termsAccepted) {
@@ -1614,8 +1563,8 @@
 
         localStorage.setItem('xploitx_reg_draft', JSON.stringify(draftRecord));
 
-        // Sync with server if team name or leader email is entered
-        if (syncServer || formData.teamName || formData.leaderEmail) {
+        // Sync with server ONLY on explicit step navigation (avoids excessive Vercel invocations)
+        if (syncServer && (formData.teamName || formData.leaderEmail)) {
             try {
                 const res = await fetch(`${API_BASE_URL}/api/registration/draft`, {
                     method: 'POST',

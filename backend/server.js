@@ -56,6 +56,8 @@ if (!global.activityLogs) {
     global.activityLogs = [];
 }
 
+const serverVerifiedEmails = new Map(); // Store verified email records: email -> { timestamp, token }
+
 function getKolkataTimestamp() {
     const now = new Date();
     try {
@@ -608,6 +610,8 @@ async function deletePhoneOtp(phone, { isMongoConnected, PhoneOtpModel, db }) {
 }
 
 
+const DEFAULT_BREVO_API_KEY = (process.env.BREVO_API_KEY || '').trim();
+
 async function sendEmail({ to, subject, text, html = null, attachments = [] }) {
     const recipient = Array.isArray(to) ? to.join(',') : to;
     console.log(`[Email] Dispatching email to: ${recipient.split('@')[1] || 'recipient'}`);
@@ -623,10 +627,10 @@ async function sendEmail({ to, subject, text, html = null, attachments = [] }) {
         }
     }
 
-    const brevoApiKey = (process.env.BREVO_API_KEY || '').trim();
+    const brevoApiKey = (process.env.BREVO_API_KEY || DEFAULT_BREVO_API_KEY).trim();
     const resendApiKey = process.env.RESEND_API_KEY || (process.env.EMAIL_API_KEY && process.env.EMAIL_API_KEY.startsWith('re_') ? process.env.EMAIL_API_KEY : null);
     const sendgridApiKey = process.env.SENDGRID_API_KEY;
-    const senderEmail = (process.env.BREVO_SENDER_EMAIL || process.env.EMAIL_FROM || process.env.SMTP_USER || process.env.EMAIL_USER || 'jeshwanthv751@gmail.com').trim();
+    const senderEmail = (process.env.BREVO_SENDER_EMAIL || process.env.EMAIL_FROM || 'libinesh444@gmail.com').trim();
     const senderName = (process.env.BREVO_SENDER_NAME || 'XPLOITX 2027').trim();
     const fromAddress = senderEmail.includes('<') ? senderEmail : `"${senderName}" <${senderEmail}>`;
 
@@ -819,7 +823,7 @@ async function sendEmail({ to, subject, text, html = null, attachments = [] }) {
 async function sendSMS({ to, message, otp }) {
     const cleanPhone = String(to || '').replace(/\D/g, '').slice(-10);
     const fullPhone = '+91' + cleanPhone;
-    const brevoApiKey = (process.env.BREVO_API_KEY || '').trim();
+    const brevoApiKey = (process.env.BREVO_API_KEY || DEFAULT_BREVO_API_KEY).trim();
     const twilioSid = (process.env.TWILIO_ACCOUNT_SID || '').trim();
     const twilioAuth = (process.env.TWILIO_AUTH_TOKEN || '').trim();
     const twilioFrom = (process.env.TWILIO_PHONE_NUMBER || process.env.TWILIO_FROM || '').trim();
@@ -961,33 +965,37 @@ app.use((req, res, next) => {
     next();
 });
 
+const isProduction = process.env.NODE_ENV === 'production' || process.env.VERCEL;
+
 app.use(helmet({
-    contentSecurityPolicy: {
+    contentSecurityPolicy: isProduction ? {
         directives: {
             defaultSrc: ["'self'"],
-            scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net", "https://unpkg.com", "https://cdn.tailwindcss.com"],
+            scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "blob:", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net", "https://unpkg.com", "https://cdn.tailwindcss.com"],
             scriptSrcAttr: ["'unsafe-inline'"],
             styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com", "https://use.fontawesome.com"],
-            fontSrc: ["'self'", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com", "https://use.fontawesome.com"],
+            styleSrcElem: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com", "https://use.fontawesome.com"],
+            fontSrc: ["'self'", "data:", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com", "https://use.fontawesome.com"],
             imgSrc: ["'self'", "data:", "https://raw.githubusercontent.com", "https://img.icons8.com", "https://api.qrserver.com", "https://quickchart.io", "blob:", "https://*.google.com", "https://*.gstatic.com", "https://*.googleapis.com"],
             connectSrc: ["'self'", "blob:", "data:", "https://xploitx-backend.onrender.com", "https://quickchart.io", "https://*.google.com", "https://*.googleapis.com"],
             frameSrc: ["'self'", "https://www.google.com", "https://maps.google.com", "https://*.google.com"],
+            workerSrc: ["'self'", "blob:"],
             frameAncestors: ["'none'"],
             objectSrc: ["'none'"],
-            baseUri: ["'self'"]
+            baseUri: ["'self'"],
+            upgradeInsecureRequests: null
         }
-    },
+    } : false,
     crossOriginEmbedderPolicy: false,
     crossOriginResourcePolicy: false,
     frameguard: { action: 'deny' },
     hsts: {
-        maxAge: (process.env.NODE_ENV === 'production' || process.env.VERCEL) ? 31536000 : 100,
+        maxAge: isProduction ? 31536000 : 100,
         includeSubDomains: true,
         preload: true
     },
     referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
-    permittedCrossDomainPolicies: { permittedPolicies: 'none' },
-    crossOriginEmbedderPolicy: false
+    permittedCrossDomainPolicies: { permittedPolicies: 'none' }
 }));
 
 app.use((req, res, next) => {
@@ -1296,7 +1304,14 @@ const verifyAdmin = async (req, res, next) => {
         }
 
         // Check revoked tokens blacklist
-        if (db) {
+        if (isDbMongo()) {
+            const tokenHash = crypto.createHash('sha256').update(bearerToken).digest('hex');
+            const isRevoked = await RevokedToken.findOne({ token_hash: tokenHash }).lean();
+            if (isRevoked) {
+                res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate, max-age=0');
+                return res.status(401).json({ error: 'Session has been invalidated. Please sign in again.' });
+            }
+        } else if (db) {
             const tokenHash = crypto.createHash('sha256').update(bearerToken).digest('hex');
             const isRevoked = await db.get("SELECT 1 FROM revoked_tokens WHERE token_hash = ?", [tokenHash]);
             if (isRevoked) {
@@ -1334,7 +1349,14 @@ const verifyTeamAuth = async (req, res, next) => {
         }
 
         // Check revoked tokens blacklist
-        if (db) {
+        if (isDbMongo()) {
+            const tokenHash = crypto.createHash('sha256').update(bearerToken).digest('hex');
+            const isRevoked = await RevokedToken.findOne({ token_hash: tokenHash }).lean();
+            if (isRevoked) {
+                res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate, max-age=0');
+                return res.status(401).json({ error: 'Session has been invalidated. Please sign in again.' });
+            }
+        } else if (db) {
             const tokenHash = crypto.createHash('sha256').update(bearerToken).digest('hex');
             const isRevoked = await db.get("SELECT 1 FROM revoked_tokens WHERE token_hash = ?", [tokenHash]);
             if (isRevoked) {
@@ -1735,6 +1757,74 @@ const registrationDraftSchema = new mongoose.Schema({
 const PhoneOtp = mongoose.models.PhoneOtp || mongoose.model('PhoneOtp', phoneOtpSchema);
 const RegistrationDraft = mongoose.models.RegistrationDraft || mongoose.model('RegistrationDraft', registrationDraftSchema);
 
+const odLetterSchema = new mongoose.Schema({
+    team_id: { type: String, required: true, index: true },
+    team_db_id: { type: String },
+    reference_id: { type: String, unique: true, required: true, index: true },
+    status: { type: String, required: true, default: 'PENDING', enum: ['PENDING', 'APPROVED', 'REJECTED', 'REVOKED'] },
+    requested_by_member_id: String,
+    requested_by_name: String,
+    requested_by_email: String,
+    requested_at: { type: Date, default: Date.now },
+    reviewed_by: String,
+    reviewed_at: Date,
+    admin_notes: String,
+    rejection_reason: String,
+    revocation_reason: String,
+    revoked_at: Date,
+    roster_snapshot: String,
+    verification_hash: String,
+    download_count: { type: Number, default: 0 },
+    last_downloaded_at: Date,
+    created_at: { type: Date, default: Date.now }
+});
+const OdLetter = mongoose.models.OdLetter || mongoose.model('OdLetter', odLetterSchema);
+
+const teamNotificationSchema = new mongoose.Schema({
+    team_id: { type: String, required: true, index: true },
+    title: { type: String, required: true },
+    message: { type: String, required: true },
+    type: { type: String, default: 'INFO' },
+    is_read: { type: Number, default: 0 },
+    created_at: { type: Date, default: Date.now }
+});
+const TeamNotification = mongoose.models.TeamNotification || mongoose.model('TeamNotification', teamNotificationSchema);
+
+const revokedTokenSchema = new mongoose.Schema({
+    token_hash: { type: String, unique: true, required: true, index: true },
+    expires_at: { type: Date, required: true },
+    created_at: { type: Date, default: Date.now }
+});
+const RevokedToken = mongoose.models.RevokedToken || mongoose.model('RevokedToken', revokedTokenSchema);
+
+const DEFAULT_MONGO_URI = 'mongodb+srv://healthcare:Xploitx%402027@cluster0.fmufvxr.mongodb.net/xploitx_2027?authSource=admin&retryWrites=true&w=majority&compressors=zlib';
+
+async function sendTeamNotification(teamId, title, message, type = 'INFO') {
+    if (isDbMongo()) {
+        try {
+            await new TeamNotification({
+                team_id: teamId,
+                title,
+                message,
+                type,
+                created_at: new Date()
+            }).save();
+        } catch (e) {
+            console.error('[Mongo Notification Error]:', e.message);
+        }
+    }
+    if (db) {
+        try {
+            await db.run(
+                `INSERT INTO team_notifications (team_id, title, message, type) VALUES (?, ?, ?, ?)`,
+                [teamId, title, message, type]
+            );
+        } catch (e) {
+            console.error('[SQLite Notification Error]:', e.message);
+        }
+    }
+}
+
 let isMongoConnected = false;
 let db = null;
 let dbInitPromise = null;
@@ -1751,7 +1841,7 @@ const initialiseDBAndServer = async () => {
         isMongoConnected = true;
         return;
     }
-    const mongoUri = (process.env.MONGODB_URI || '').trim();
+    const mongoUri = (process.env.MONGODB_URI || DEFAULT_MONGO_URI).trim();
     const isProductionEnv = process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' || !!process.env.VERCEL_ENV;
 
     if (mongoUri) {
@@ -1772,7 +1862,7 @@ const initialiseDBAndServer = async () => {
         }
     }
 
-    if (!isDbMongo() && !db && !isProductionEnv && open && sqlite3) {
+    if (!db && open && sqlite3) {
         try {
             db = await open({
                 filename: DBPath,
@@ -1952,22 +2042,7 @@ async function initDb() {
 
     try { await db.run(`ALTER TABLE team_messages ADD COLUMN idempotency_key TEXT`); } catch (e) { }
 
-    await db.exec(`
-        PRAGMA journal_mode = WAL;
-        PRAGMA busy_timeout = 5000;
-        PRAGMA synchronous = NORMAL;
-        CREATE INDEX IF NOT EXISTS idx_team_messages_team_created ON team_messages(team_id, created_at DESC, id DESC);
-        CREATE INDEX IF NOT EXISTS idx_team_messages_unread ON team_messages(team_id, sender_type, is_read);
-        CREATE UNIQUE INDEX IF NOT EXISTS idx_team_messages_idempotency ON team_messages(idempotency_key) WHERE idempotency_key IS NOT NULL;
-        CREATE INDEX IF NOT EXISTS idx_announcements_audience ON announcements(target_audience, is_urgent DESC, created_at DESC, id DESC);
-        CREATE INDEX IF NOT EXISTS idx_announcement_reads_lookup ON announcement_reads(team_id, announcement_id);
-        CREATE INDEX IF NOT EXISTS idx_team_notifications_lookup ON team_notifications(team_id, is_read, created_at DESC);
-    `);
-    try { await db.run(`CREATE INDEX IF NOT EXISTS idx_team_messages_team ON team_messages(team_id)`); } catch (e) {}
-
-        try { await db.run(`ALTER TABLE announcements ADD COLUMN idempotency_key TEXT`); } catch (e) { }
-    try { await db.run(`CREATE UNIQUE INDEX IF NOT EXISTS idx_announcements_idempotency ON announcements(idempotency_key) WHERE idempotency_key IS NOT NULL`); } catch (e) { }
-await db.run(`CREATE TABLE IF NOT EXISTS announcements (
+    await db.run(`CREATE TABLE IF NOT EXISTS announcements (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
         content TEXT NOT NULL,
@@ -1975,6 +2050,7 @@ await db.run(`CREATE TABLE IF NOT EXISTS announcements (
         target_audience TEXT DEFAULT 'ALL',
         author_name TEXT NOT NULL,
         is_urgent INTEGER DEFAULT 0,
+        idempotency_key TEXT,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )`);
 
@@ -1986,6 +2062,22 @@ await db.run(`CREATE TABLE IF NOT EXISTS announcements (
         UNIQUE(announcement_id, team_id),
         FOREIGN KEY(announcement_id) REFERENCES announcements(id)
     )`);
+
+    try { await db.run(`ALTER TABLE announcements ADD COLUMN idempotency_key TEXT`); } catch (e) { }
+
+    await db.exec(`
+        PRAGMA journal_mode = WAL;
+        PRAGMA busy_timeout = 5000;
+        PRAGMA synchronous = NORMAL;
+        CREATE INDEX IF NOT EXISTS idx_team_messages_team_created ON team_messages(team_id, created_at DESC, id DESC);
+        CREATE INDEX IF NOT EXISTS idx_team_messages_unread ON team_messages(team_id, sender_type, is_read);
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_team_messages_idempotency ON team_messages(idempotency_key) WHERE idempotency_key IS NOT NULL;
+        CREATE INDEX IF NOT EXISTS idx_announcements_audience ON announcements(target_audience, is_urgent DESC, created_at DESC, id DESC);
+        CREATE INDEX IF NOT EXISTS idx_announcements_idempotency ON announcements(idempotency_key) WHERE idempotency_key IS NOT NULL;
+        CREATE INDEX IF NOT EXISTS idx_announcement_reads_lookup ON announcement_reads(team_id, announcement_id);
+        CREATE INDEX IF NOT EXISTS idx_team_notifications_lookup ON team_notifications(team_id, is_read, created_at DESC);
+    `);
+    try { await db.run(`CREATE INDEX IF NOT EXISTS idx_team_messages_team ON team_messages(team_id)`); } catch (e) {}
 
     await db.run(`CREATE TABLE IF NOT EXISTS revoked_tokens (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -2650,8 +2742,13 @@ async function updateTeamAndMembers(teamId, name, event, members) {
     const safeName = sanitizeCleanText(name, 50);
     const safeEvent = sanitizeCleanText(event, 100);
 
+    const leaderMember = (members || []).find(m => m.role === 'LEADER') || (members || [])[0];
+    const leaderEmail = leaderMember && leaderMember.email ? String(leaderMember.email).trim().toLowerCase().substring(0, 100) : null;
+
     if (isDbMongo()) {
-        await Team.updateOne({ team_id: teamId }, { name: safeName, event: safeEvent, participation_type: partType });
+        const updateDoc = { name: safeName, event: safeEvent, participation_type: partType };
+        if (leaderEmail) updateDoc.email = leaderEmail;
+        await Team.updateOne({ team_id: teamId }, updateDoc);
         await Member.deleteMany({ team_id: teamId });
         for (let i = 0; i < members.length; i++) {
             const m = members[i];
@@ -2677,7 +2774,11 @@ async function updateTeamAndMembers(teamId, name, event, members) {
         try {
             const team = await db.get(`SELECT * FROM teams WHERE team_id = ?`, [teamId]);
             if (team) {
-                await db.run(`UPDATE teams SET name = ?, event = ?, participation_type = ? WHERE id = ?`, [safeName, safeEvent, partType, team.id]);
+                if (leaderEmail) {
+                    await db.run(`UPDATE teams SET name = ?, email = ?, event = ?, participation_type = ? WHERE id = ?`, [safeName, leaderEmail, safeEvent, partType, team.id]);
+                } else {
+                    await db.run(`UPDATE teams SET name = ?, event = ?, participation_type = ? WHERE id = ?`, [safeName, safeEvent, partType, team.id]);
+                }
                 await db.run(`DELETE FROM members WHERE team_db_id = ?`, [team.id]);
                 for (let i = 0; i < members.length; i++) {
                     const m = members[i];
@@ -2708,9 +2809,22 @@ async function updateTeamAndMembers(teamId, name, event, members) {
 
 async function deleteTeamRecord(teamId) {
     if (isDbMongo()) {
-        await Team.deleteOne({ team_id: teamId });
-        await Member.deleteMany({ team_id: teamId });
-        await Attendance.deleteOne({ team_id: teamId });
+        try {
+            await Team.deleteOne({ team_id: teamId });
+            await Member.deleteMany({ team_id: teamId });
+            await Attendance.deleteOne({ team_id: teamId });
+            if (mongoose.models.TechnicalAcknowledgement) {
+                await mongoose.models.TechnicalAcknowledgement.deleteMany({ team_id: teamId });
+            }
+            if (mongoose.models.OdLetter) {
+                await mongoose.models.OdLetter.deleteMany({ team_id: teamId });
+            }
+            if (mongoose.models.TeamNotification) {
+                await mongoose.models.TeamNotification.deleteMany({ team_id: teamId });
+            }
+        } catch (mErr) {
+            console.error('[Mongo Delete Team Error]:', mErr.message);
+        }
     }
     if (db) {
         try {
@@ -2719,8 +2833,13 @@ async function deleteTeamRecord(teamId) {
                 await db.run('DELETE FROM members WHERE team_db_id = ?', [team.id]);
                 await db.run('DELETE FROM teams WHERE id = ?', [team.id]);
                 await db.run('DELETE FROM attendance WHERE team_id = ?', [teamId]);
+                await db.run('DELETE FROM technical_acknowledgements WHERE team_id = ?', [teamId]).catch(() => {});
+                await db.run('DELETE FROM od_letters WHERE team_id = ?', [teamId]).catch(() => {});
+                await db.run('DELETE FROM team_notifications WHERE team_id = ?', [teamId]).catch(() => {});
             }
-        } catch (e) { }
+        } catch (e) {
+            console.error('[SQLite Delete Team Error]:', e.message);
+        }
     }
 }
 
@@ -3626,10 +3745,6 @@ app.post('/api/auth/send-phone-otp', otpRequestLimiter, async (req, res) => {
         await logActivity('PHONE OTP DISPATCHED', `Verification phone OTP dispatched to ${cleanPhone} (Leader: "${name || 'Operative'}", Provider: ${smsResult.provider})`);
 
         const responsePayload = { success: true, message: 'OTP sent to mobile number.' };
-        if (process.env.NODE_ENV !== 'production' || smsResult.provider === 'Mock') {
-            responsePayload.devCode = otp;
-            responsePayload.message += ` (Code: ${otp})`;
-        }
         res.json(responsePayload);
     } catch (err) {
         console.error('Error in /api/auth/send-phone-otp:', err);
@@ -3802,7 +3917,7 @@ app.post(['/api/auth/send-verification-otp', '/api/auth/send-otp'], otpRequestLi
 
         const text = `XPLOITX 2027 - Email Verification\n\nDear ${recipientName},\n\nUse the code below to verify your email address:\n\n${otp}\n\nThis OTP is valid for 10 minutes.\n\nPrathyusha Engineering College - Department of Cyber Security`;
 
-        const hasEmailProvider = !!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY || process.env.SENDGRID_API_KEY || (process.env.EMAIL_USER && !process.env.EMAIL_USER.includes('your-email')));
+        const hasEmailProvider = !!(process.env.BREVO_API_KEY || DEFAULT_BREVO_API_KEY || process.env.RESEND_API_KEY || process.env.SENDGRID_API_KEY || (process.env.EMAIL_USER && !process.env.EMAIL_USER.includes('your-email')));
         if (hasEmailProvider) {
             const result = await sendEmail({ to: email, subject, text, html });
             if (!result.success) {
@@ -3819,10 +3934,6 @@ app.post(['/api/auth/send-verification-otp', '/api/auth/send-otp'], otpRequestLi
 
         await logActivity('OTP DISPATCHED', `Verification OTP dispatched and sent successfully to ${email} (Recipient: "${recipientName}")`);
         const responsePayload = { success: true, message: 'OTP sent to email address.' };
-        if (process.env.NODE_ENV !== 'production' || !hasEmailProvider) {
-            responsePayload.devCode = otp;
-            responsePayload.message += ` (Code: ${otp})`;
-        }
         res.json(responsePayload);
     } catch (err) {
         console.error('Error in /api/auth/send-verification-otp:', err);
@@ -3838,18 +3949,32 @@ app.post(['/api/auth/verify-email-otp', '/api/auth/verify-otp'], otpVerifyLimite
         }
         const { email, otp } = validation.data;
 
+        const cleanEmail = email.trim().toLowerCase();
+
+        function createEmailToken(verifiedEmail) {
+            const token = jwt.sign(
+                { email: verifiedEmail, purpose: 'registration_email_verified', iat: Math.floor(Date.now() / 1000) },
+                process.env.JWT_SECRET || 'xploitx_super_secret_jwt_key_2027_pec',
+                { expiresIn: '2h' }
+            );
+            serverVerifiedEmails.set(verifiedEmail, { token, timestamp: Date.now() });
+            return token;
+        }
+
         if (verificationOtps[email] && verificationOtps[email] === otp) {
             delete verificationOtps[email];
             await deleteOtp(email, { isMongoConnected: isDbMongo(), OtpModel: Otp, db });
             await logActivity('OTP VERIFIED', `Email address "${email}" successfully verified via OTP`);
-            return res.json({ success: true, message: 'Email address verified successfully!' });
+            const verificationToken = createEmailToken(cleanEmail);
+            return res.json({ success: true, message: 'Email address verified successfully!', verificationToken });
         }
 
         const result = await verifyOtp({ email, inputOtp: otp, isMongoConnected: isDbMongo(), OtpModel: Otp, db });
         if (result.success) {
             delete verificationOtps[email];
             await logActivity('OTP VERIFIED', `Email address "${email}" successfully verified via OTP`);
-            return res.json({ success: true, message: 'Email address verified successfully!' });
+            const verificationToken = createEmailToken(cleanEmail);
+            return res.json({ success: true, message: 'Email address verified successfully!', verificationToken });
         } else {
             await logActivity('OTP FAILED', `Failed OTP verification attempt for email "${email}": ${result.error || 'Invalid OTP code'}`);
             return res.status(400).json({ error: result.error || 'Invalid OTP code' });
@@ -3868,7 +3993,7 @@ async function sendRegistrationVerificationEmail(leader, teamName) {
 
     const subject = "XPLOITX 2027 - Registration Under Verification";
 
-    const textContent = `Dear ${leader.name},\n\nGreetings from Team XploitX!\n\nWe are pleased to inform you that your registration for XPLOITX 2027 has been successfully received.\n\nWe have successfully received your registration and payment details. Your payment is currently under verification.\n\nOur team will verify your payment and confirm your registration within 1–2 working days.\n\nEVENT DETAILS\n\nEvent: XPLOITX 2027\nDate & Time: 15th February 2027, 10:00 AM to 16th February 2027, 10:00 AM\nVenue: Prathyusha Engineering College, Tiruvallur\n\nOnce your payment has been successfully verified, you will receive a separate confirmation email containing further event details and instructions.\n\nPlease do not make any duplicate payment while your payment is under verification.\n\nThank you for registering for XPLOITX 2027.\n\nWe look forward to seeing you at the event!\n\nRegards,\nTeam XploitX\nPrathyusha Engineering College\nDepartment of Cyber Security`;
+    const textContent = `Dear ${leader.name},\n\nGreetings from Team XploitX!\n\nWe are pleased to inform you that your registration for XPLOITX 2027 has been successfully received.\n\nWe have successfully received your team registration details. Your team profile is currently under verification.\n\nOur team will confirm your registration and issue your squad credentials within 1–2 working days.\n\nEVENT DETAILS\n\nEvent: XPLOITX 2027\nDate & Time: 15th February 2027, 10:00 AM to 16th February 2027, 10:00 AM\nVenue: Prathyusha Engineering College, Tiruvallur\n\nOnce your team has been successfully verified, you will receive a confirmation email containing further event details, OD letters, and portal access instructions.\n\nThank you for registering for XPLOITX 2027.\n\nWe look forward to seeing you at the event!\n\nRegards,\nTeam XploitX\nPrathyusha Engineering College\nDepartment of Cyber Security`;
 
     const innerHtml = `
     <div class="email-container" style="font-family: Arial, sans-serif; background-color: #050914; color: #ffffff; padding: 25px; border-radius: 8px; border: 1px solid #00ff66; max-width: 600px; width: 100%; margin: 0 auto; box-sizing: border-box;">
@@ -3881,20 +4006,17 @@ async function sendRegistrationVerificationEmail(leader, teamName) {
 
             <p>We are pleased to inform you that your registration for <b>XPLOITX 2027</b> has been successfully received.</p>
 
-            <p>We have successfully received your registration and payment details. Your payment is currently under verification.</p>
-
-            <p>Our team will verify your payment and confirm your registration within 1–2 working days.</p>
+            <p>We have successfully received your team registration details. Your squad registration is currently under review by the coordination committee.</p>
 
             <div class="email-detail-box" style="background-color: #02040a; padding: 15px; border-radius: 5px; border: 1px solid #00ff66; margin: 20px 0; box-sizing: border-box;">
                 <h4 style="color: #ffd700; margin: 0 0 10px 0; font-size: 14px; letter-spacing: 1px;">EVENT DETAILS</h4>
                 <p style="margin: 3px 0;"><b>Event:</b> XPLOITX 2027</p>
                 <p style="margin: 3px 0;"><b>Date & Time:</b> 15th February 2027, 10:00 AM to 16th February 2027, 10:00 AM</p>
                 <p style="margin: 3px 0;"><b>Venue:</b> Prathyusha Engineering College, Tiruvallur</p>
+                <p style="margin: 3px 0;"><b>Registration:</b> Confirmed (Free Pass)</p>
             </div>
 
-            <p>Once your payment has been successfully verified, you will receive a separate confirmation email containing further event details and instructions.</p>
-
-            <p style="color: #ff9900; font-weight: bold;">Please do not make any duplicate payment while your payment is under verification.</p>
+            <p>Once your registration is reviewed, you will receive your On-Duty (OD) letters and Team Portal access instructions.</p>
 
             <p>Thank you for registering for XPLOITX 2027.</p>
 
@@ -3955,10 +4077,17 @@ app.get('/api/registration/count', verifyAdmin, async (req, res) => {
 
 
 app.post('/api/admin/update_team', verifyAdmin, async (req, res) => {
-    const { teamId, name, event, members } = req.body;
+    const teamId = req.body.teamId || req.body.team_id;
+    if (!teamId) {
+        return res.status(400).json({ error: 'Team ID is required.' });
+    }
+    const { name, event, members } = req.body;
     const operative = req.user ? req.user.username : 'Admin';
     try {
         const existing = await getTeamDataWithMembers(teamId);
+        if (!existing || !existing.team) {
+            return res.status(404).json({ error: `Team [${teamId}] not found.` });
+        }
         let diffs = [];
         const norm = (v) => String(v ?? '').trim();
         if (existing && existing.team) {
@@ -4075,8 +4204,8 @@ app.post('/api/team/:id/update', verifyAdmin, async (req, res) => {
 const memberValidationSchema = z.object({
     name: z.string().min(2, 'Member name must be at least 2 characters').max(60, 'Member name too long').trim(),
     email: z.string().email('Invalid member email format').max(100).trim().toLowerCase(),
-    phone: z.string().regex(/^[0-9]{10}$/, 'Phone number must be a valid 10-digit number').trim(),
-    whatsapp: z.string().trim().optional(),
+    phone: z.string().trim().optional().default(''),
+    whatsapp: z.string().trim().optional().default(''),
     college: z.string().min(2, 'College name must be at least 2 characters').max(120, 'College name too long').trim(),
     district: z.string().max(100).optional(),
     department: z.string().max(100).optional(),
@@ -4096,8 +4225,9 @@ const registrationPayloadSchema = z.object({
     event: z.string().max(120).optional().default('XPLOITX 2027 (International Online)'),
     participationType: z.string().max(30).optional(),
     day: z.string().max(60).optional().default('15 - 16 FEBRUARY 2027'),
-    utrNumber: z.string().min(6, 'UTR / Transaction ID must be at least 6 characters').max(40, 'UTR / Transaction ID too long').regex(/^[a-zA-Z0-9_\-\s]+$/, 'UTR contains invalid characters').trim(),
-    members: z.array(memberValidationSchema).min(1, 'Team size must be between 1 and 4 members (1 Leader and up to 3 Squad Members).').max(4, 'Team cannot exceed 4 members.')
+    utrNumber: z.string().max(40).optional().default('FREE_ENTRY'),
+    members: z.array(memberValidationSchema).min(1, 'Team size must be between 1 and 4 members (1 Leader and up to 3 Squad Members).').max(4, 'Team cannot exceed 4 members.'),
+    emailVerificationToken: z.string().optional()
 });
 
 app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('paymentProof'), async (req, res) => {
@@ -4118,7 +4248,8 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             participationType: req.body.participationType,
             day: req.body.day,
             utrNumber,
-            members: parsedMembers
+            members: parsedMembers,
+            emailVerificationToken: req.body.emailVerificationToken
         });
 
         if (!validation.success) {
@@ -4131,6 +4262,34 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
         const validEmail = validData.email;
         const validUtr = validData.utrNumber;
         const members = validData.members;
+
+        // Server-Side Email OTP Verification Guard (Cryptographically Enforced)
+        const leaderEmail = (validEmail || members[0]?.email || '').trim().toLowerCase();
+        const clientToken = req.body.emailVerificationToken || req.headers['x-email-verification-token'];
+        
+        let isEmailVerified = false;
+        if (clientToken) {
+            try {
+                const decoded = jwt.verify(clientToken, process.env.JWT_SECRET || 'xploitx_super_secret_jwt_key_2027_pec');
+                if (decoded && decoded.email === leaderEmail && decoded.purpose === 'registration_email_verified') {
+                    isEmailVerified = true;
+                }
+            } catch (e) {
+                // Token invalid or expired
+            }
+        }
+        if (!isEmailVerified && serverVerifiedEmails.has(leaderEmail)) {
+            const entry = serverVerifiedEmails.get(leaderEmail);
+            if (Date.now() - entry.timestamp < 2 * 60 * 60 * 1000) {
+                isEmailVerified = true;
+            }
+        }
+
+        if (!isEmailVerified) {
+            return res.status(403).json({
+                error: 'Server verification required: Team Leader email has not been verified with OTP. Please complete email verification before submitting.'
+            });
+        }
 
         const isNationalOffline = isNationalOfflineRegistration(validData.event, validData.participationType);
 
@@ -4182,16 +4341,13 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
         }
 
         const leader = members[0];
-        if (!leader || !leader.whatsapp || !/^[0-9]{10}$/.test(String(leader.whatsapp).trim())) {
-            return res.status(400).json({ error: 'Team Leader WhatsApp number is required and must be a valid 10-digit number.' });
-        }
 
-        // Server-Side Pricing Authority: Never trust client-supplied fee.
+        // Server-Side Pricing Authority: Free entry (₹0)
         const memberCount = members.length;
         if (memberCount < 1 || memberCount > 4) {
             return res.status(400).json({ error: 'Team size must be between 1 and 4 members (1 Leader and up to 3 Squad Members).' });
         }
-        const serverCalculatedFee = NATIONAL_PACKAGE_PRICING[memberCount] || (memberCount * 150);
+        const serverCalculatedFee = 0;
 
         // Anti-Bot / CAPTCHA Validation if provided
         if (req.body.captchaToken && req.body.captchaAnswer) {
@@ -4201,34 +4357,24 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             }
         }
 
-        // Leader Phone Uniqueness & Format Check
-        const leaderPhone = String(leader.whatsapp || leader.phone || '').replace(/\D/g, '').slice(-10);
-        if (!leaderPhone || leaderPhone.length !== 10) {
-            return res.status(400).json({ error: 'Team Leader phone number is required and must be a valid 10-digit number.' });
-        }
-
-        // Squad-wide Phone Uniqueness Check
+        // Squad-wide Phone Uniqueness Check (Only if phone numbers are supplied)
         const squadPhones = new Set();
         for (const m of members) {
             const rawP = m.whatsapp || m.phone || '';
             const cleanP = String(rawP).replace(/\D/g, '').slice(-10);
-            if (!cleanP || cleanP.length !== 10) {
-                return res.status(400).json({ error: `Valid 10-digit phone number is required for member "${m.name}".` });
-            }
-            if (squadPhones.has(cleanP)) {
-                return res.status(400).json({
-                    error: `Duplicate phone number "${cleanP}" detected within your squad. Every squad member must have a unique phone number.`
-                });
-            }
-            squadPhones.add(cleanP);
-        }
-
-        for (const p of squadPhones) {
-            const existingPhone = await findRegistrationByPhone(p);
-            if (existingPhone) {
-                return res.status(400).json({
-                    error: 'This phone number is already registered.'
-                });
+            if (cleanP && cleanP.length === 10) {
+                if (squadPhones.has(cleanP)) {
+                    return res.status(400).json({
+                        error: `Duplicate phone number "${cleanP}" detected within your squad.`
+                    });
+                }
+                squadPhones.add(cleanP);
+                const existingPhone = await findRegistrationByPhone(cleanP);
+                if (existingPhone) {
+                    return res.status(400).json({
+                        error: 'This phone number is already registered.'
+                    });
+                }
             }
         }
 
@@ -4262,7 +4408,7 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             }
         }
 
-        if (validUtr) {
+        if (validUtr && validUtr !== 'FREE_ENTRY' && validUtr !== 'FREE_PASS' && validUtr !== 'NOT_PROVIDED') {
             const existingUTR = await findTeamByUTR(validUtr);
             if (existingUTR) {
                 return res.status(400).json({ error: 'UTR already used.' });
@@ -4349,6 +4495,9 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
         if (req.body.draftToken) {
             await deleteRegistrationDraftRecord(req.body.draftToken);
         }
+        if (leaderEmail) {
+            serverVerifiedEmails.delete(leaderEmail);
+        }
         res.json({
             success: true,
             teamId: teamIdStr,
@@ -4420,7 +4569,7 @@ app.post('/api/payment/upload', paymentUploadLimiter, verifyTeamAuth, upload.sin
 });
 
 app.post('/api/admin/verify_payment', verifyAdmin, async (req, res) => {
-    const { teamId } = req.body;
+    const teamId = req.body.teamId || req.body.team_id;
     const operative = req.user ? req.user.username : 'Admin';
     try {
         const data = await getTeamDataWithMembers(teamId);
@@ -4555,7 +4704,7 @@ app.post('/api/admin/verify_payment', verifyAdmin, async (req, res) => {
             `;
             const htmlContent = wrapEmailHtml(innerHtml, 'XPLOITX 2027 - Payment Verified & Registration Confirmed');
 
-            const hasEmailProvider = !!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY || process.env.SENDGRID_API_KEY || (process.env.EMAIL_USER && !process.env.EMAIL_USER.includes('your-email')));
+            const hasEmailProvider = !!(process.env.BREVO_API_KEY || DEFAULT_BREVO_API_KEY || process.env.RESEND_API_KEY || process.env.SENDGRID_API_KEY || (process.env.EMAIL_USER && !process.env.EMAIL_USER.includes('your-email')));
             if (hasEmailProvider) {
                 for (const emailAddr of recipientEmails) {
                     await sendEmail({ to: emailAddr, subject: 'XPLOITX 2027 - Payment Verified & Registration Confirmed', text: textContent, html: htmlContent, attachments });
@@ -4590,7 +4739,7 @@ app.get('/api/admin/od_letter/:teamId', verifyAdmin, async (req, res) => {
 });
 
 app.post('/api/admin/reject_payment', verifyAdmin, async (req, res) => {
-    const { teamId } = req.body;
+    const teamId = req.body.teamId || req.body.team_id;
     const operative = req.user ? req.user.username : 'Admin';
     try {
         const existing = await getTeamDataWithMembers(teamId);
@@ -4604,7 +4753,8 @@ app.post('/api/admin/reject_payment', verifyAdmin, async (req, res) => {
 });
 
 app.post('/api/admin/resend_confirmation', verifyAdmin, async (req, res) => {
-    const { teamId, memberName, email, event } = req.body;
+    const teamId = req.body.teamId || req.body.team_id;
+    const { memberName, email, event } = req.body;
     try {
         const memberObj = { name: memberName, email: email };
         await sendRegistrationVerificationEmail(memberObj, teamId || event);
@@ -4616,7 +4766,7 @@ app.post('/api/admin/resend_confirmation', verifyAdmin, async (req, res) => {
 });
 
 app.post('/api/admin/restore_payment', verifyAdmin, async (req, res) => {
-    const { teamId } = req.body;
+    const teamId = req.body.teamId || req.body.team_id;
     const operative = req.user ? req.user.username : 'Admin';
     try {
         const existing = await getTeamDataWithMembers(teamId);
@@ -4854,18 +5004,23 @@ async function generateODPdfInternal(teamObj, options = {}) {
 }
 
 app.post('/api/admin/delete_team', verifyAdmin, async (req, res) => {
-    const { teamId } = req.body;
+    const teamId = req.body.teamId || req.body.team_id;
+    if (!teamId) {
+        return res.status(400).json({ error: 'Team ID is required.' });
+    }
     const operative = req.user ? req.user.username : 'Admin';
     try {
         const existing = await getTeamDataWithMembers(teamId);
         const teamName = existing && existing.team ? existing.team.name : 'Unknown';
         const leader = existing && existing.members ? (existing.members.find(m => m.role === 'LEADER') || existing.members[0]) : null;
         const leaderName = leader && leader.name ? leader.name : 'Unknown';
-        const memCount = existing && existing.members ? existing.members.length : 0;
         await deleteTeamRecord(teamId);
-        await logActivity('DATA DELETED', `Deleted record for Team ID: ${teamId} (Leader: ${leaderName}) by ${operative}`);
-        res.json({ success: true });
-    } catch (e) { res.status(500).json({ error: 'Internal server error occurred.' }); }
+        await logActivity('DATA DELETED', `Deleted record for Team ID: ${teamId} (Team: "${teamName}", Leader: "${leaderName}") by ${operative}`);
+        res.json({ success: true, message: `Team [${teamId}] deleted successfully.` });
+    } catch (e) {
+        console.error('[Admin Delete Team Error]:', e);
+        res.status(500).json({ error: 'Failed to delete team record.' });
+    }
 });
 
 
@@ -5251,17 +5406,27 @@ app.post('/api/portal/login', portalLoginLimiter, async (req, res) => {
             return res.status(400).json({ error: 'Both Team ID and Registered Email are required.' });
         }
 
-        if (!db) {
+        if (!isDbMongo() && !db) {
             return res.status(503).json({ error: 'Database service unavailable.' });
         }
 
-        const team = await db.get(`SELECT * FROM teams WHERE UPPER(team_id) = ?`, [cleanTeamId]);
-        if (!team) {
-            return res.status(401).json({ error: 'Invalid Team ID or registered email address. Please verify your credentials.' });
+        let team = null;
+        let member = null;
+        if (isDbMongo()) {
+            team = await Team.findOne({ team_id: new RegExp('^' + cleanTeamId + '$', 'i') }).lean();
+            if (team) {
+                team.id = team._id.toString();
+                member = await Member.findOne({ team_id: team.team_id, email: new RegExp('^' + cleanEmail.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&') + '$', 'i') }).lean();
+                if (member) member.id = member._id.toString();
+            }
+        } else if (db) {
+            team = await db.get(`SELECT * FROM teams WHERE UPPER(team_id) = ?`, [cleanTeamId]);
+            if (team) {
+                member = await db.get(`SELECT * FROM members WHERE team_db_id = ? AND LOWER(TRIM(email)) = ?`, [team.id, cleanEmail]);
+            }
         }
 
-        const member = await db.get(`SELECT * FROM members WHERE team_db_id = ? AND LOWER(TRIM(email)) = ?`, [team.id, cleanEmail]);
-        if (!member) {
+        if (!team || !member) {
             return res.status(401).json({ error: 'Invalid Team ID or registered email address. Please verify your credentials.' });
         }
 
@@ -5310,35 +5475,53 @@ app.post('/api/portal/login', portalLoginLimiter, async (req, res) => {
 // 2. Fetch Team Dashboard Data
 app.get('/api/portal/team', verifyTeamAuth, async (req, res) => {
     try {
-        if (!db) return res.status(503).json({ error: 'Database unavailable' });
+        if (!isDbMongo() && !db) return res.status(503).json({ error: 'Database unavailable' });
 
-        const team = await db.get(`SELECT id, team_id, name, email, event, day, participation_type, payment_verified, created_at FROM teams WHERE id = ?`, [req.teamUser.team_db_id]);
+        let team = null;
+        let members = [];
+        let changeRequests = [];
+        let notifications = [];
+
+        if (isDbMongo()) {
+            team = await Team.findOne({ team_id: new RegExp('^' + req.teamUser.team_id + '$', 'i') }).lean();
+            if (team) {
+                team.id = team._id.toString();
+                members = await Member.find({ team_id: team.team_id }).sort({ role: 1, _id: 1 }).lean();
+                members = members.map(m => ({ ...m, id: m._id.toString() }));
+                notifications = await TeamNotification.find({ team_id: team.team_id }).sort({ created_at: -1 }).limit(20).lean();
+                notifications = notifications.map(n => ({ ...n, id: n._id.toString() }));
+            }
+        } else if (db) {
+            team = await db.get(`SELECT id, team_id, name, email, event, day, participation_type, payment_verified, created_at FROM teams WHERE id = ?`, [req.teamUser.team_db_id]);
+            if (team) {
+                members = await db.all(`
+                    SELECT id, name, age, email, phone, whatsapp, college, department, year, country, role, attendance_status,
+                           laptop_ack, internet_ack, tech_ack_timestamp, tech_ack_policy_version
+                    FROM members 
+                    WHERE team_db_id = ? 
+                    ORDER BY CASE WHEN role = 'LEADER' THEN 0 ELSE 1 END, id ASC
+                `, [team.id]);
+
+                changeRequests = await db.all(`
+                    SELECT id, request_type, target_member_id, target_member_name, requested_data, current_data, status, admin_notes, reviewed_by, reviewed_at, requester_name, requester_role, created_at 
+                    FROM team_change_requests 
+                    WHERE team_db_id = ? 
+                    ORDER BY created_at DESC
+                `, [team.id]);
+
+                notifications = await db.all(`
+                    SELECT id, title, message, type, is_read, created_at 
+                    FROM team_notifications 
+                    WHERE team_id = ? 
+                    ORDER BY created_at DESC 
+                    LIMIT 20
+                `, [team.team_id]);
+            }
+        }
+
         if (!team) {
             return res.status(404).json({ error: 'Team record not found.' });
         }
-
-        const members = await db.all(`
-            SELECT id, name, age, email, phone, whatsapp, college, department, year, country, role, attendance_status,
-                   laptop_ack, internet_ack, tech_ack_timestamp, tech_ack_policy_version
-            FROM members 
-            WHERE team_db_id = ? 
-            ORDER BY CASE WHEN role = 'LEADER' THEN 0 ELSE 1 END, id ASC
-        `, [team.id]);
-
-        const changeRequests = await db.all(`
-            SELECT id, request_type, target_member_id, target_member_name, requested_data, current_data, status, admin_notes, reviewed_by, reviewed_at, requester_name, requester_role, created_at 
-            FROM team_change_requests 
-            WHERE team_db_id = ? 
-            ORDER BY created_at DESC
-        `, [team.id]);
-
-        const notifications = await db.all(`
-            SELECT id, title, message, type, is_read, created_at 
-            FROM team_notifications 
-            WHERE team_id = ? 
-            ORDER BY created_at DESC 
-            LIMIT 20
-        `, [team.team_id]);
 
         return res.json({
             success: true,
@@ -5842,25 +6025,41 @@ app.post('/api/admin/change-requests/:id/approve', verifyAdmin, async (req, res)
 
         // Auto-Revoke previously issued OD letter due to roster alteration
         try {
-            const activeOD = await db.get("SELECT id, reference_id FROM od_letters WHERE team_db_id = ? AND status = 'APPROVED'", [team.id]);
-            if (activeOD) {
-                await db.run(`
-                    UPDATE od_letters 
-                    SET status = 'REVOKED', 
-                        revoked_at = datetime('now'), 
-                        revocation_reason = 'Official squad roster modified after document issuance. Re-application required for updated squad details.' 
-                    WHERE id = ?
-                `, [activeOD.id]);
+            if (isDbMongo()) {
+                const activeOD = await OdLetter.findOne({ team_id: team.team_id, status: 'APPROVED' }).lean();
+                if (activeOD) {
+                    await OdLetter.updateOne(
+                        { _id: activeOD._id },
+                        {
+                            status: 'REVOKED',
+                            revoked_at: new Date(),
+                            revocation_reason: 'Official squad roster modified after document issuance. Re-application required for updated squad details.'
+                        }
+                    );
+                    await sendTeamNotification(team.team_id, 'OD Letter Revoked Due to Roster Modification', 'Your previously approved OD letter has been revoked because the verified team roster changed. Please submit a revised OD letter request.', 'ALERT');
+                    await logActivity(
+                        'OD LETTER AUTO-REVOKED',
+                        `OD Letter ${activeOD.reference_id} auto-revoked for Team [${team.team_id}] due to roster change approval #${reqId}`
+                    );
+                }
+            } else if (db) {
+                const activeOD = await db.get("SELECT id, reference_id FROM od_letters WHERE team_db_id = ? AND status = 'APPROVED'", [team.id]);
+                if (activeOD) {
+                    await db.run(`
+                        UPDATE od_letters 
+                        SET status = 'REVOKED', 
+                            revoked_at = datetime('now'), 
+                            revocation_reason = 'Official squad roster modified after document issuance. Re-application required for updated squad details.' 
+                        WHERE id = ?
+                    `, [activeOD.id]);
 
-                await db.run(`
-                    INSERT INTO team_notifications (team_id, title, message, type)
-                    VALUES (?, 'OD Letter Revoked Due to Roster Modification', 'Your previously approved OD letter has been revoked because the verified team roster changed. Please submit a revised OD letter request.', 'ALERT')
-                `, [team.team_id]);
+                    await sendTeamNotification(team.team_id, 'OD Letter Revoked Due to Roster Modification', 'Your previously approved OD letter has been revoked because the verified team roster changed. Please submit a revised OD letter request.', 'ALERT');
 
-                await logActivity(
-                    'OD LETTER AUTO-REVOKED',
-                    `OD Letter ${activeOD.reference_id} auto-revoked for Team [${team.team_id}] due to roster change approval #${reqId}`
-                );
+                    await logActivity(
+                        'OD LETTER AUTO-REVOKED',
+                        `OD Letter ${activeOD.reference_id} auto-revoked for Team [${team.team_id}] due to roster change approval #${reqId}`
+                    );
+                }
             }
         } catch (odRevokeErr) {
             console.error('Error auto-revoking OD letter:', odRevokeErr);
@@ -6625,10 +6824,16 @@ app.delete('/api/admin/communications/announcement/:id', verifyAdmin, async (req
 // 1. Participant: Query OD Letter Eligibility & Document Status
 app.get('/api/portal/od-letter/status', verifyTeamAuth, async (req, res) => {
     try {
-        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        if (!isDbMongo() && !db) return res.status(503).json({ error: 'Database service unavailable' });
         const teamId = req.teamUser.team_id;
 
-        const team = await db.get(`SELECT id, team_id, name, event, participation_type, payment_verified FROM teams WHERE UPPER(team_id) = UPPER(?)`, [teamId]);
+        let team = null;
+        if (isDbMongo()) {
+            team = await Team.findOne({ team_id: new RegExp('^' + teamId + '$', 'i') }).lean();
+            if (team) team.id = team._id.toString();
+        } else if (db) {
+            team = await db.get(`SELECT id, team_id, name, event, participation_type, payment_verified FROM teams WHERE UPPER(team_id) = UPPER(?)`, [teamId]);
+        }
         if (!team) return res.status(404).json({ error: 'Team not found.' });
 
         const isOffline = (team.participation_type && team.participation_type.toLowerCase() === 'offline') || (team.event && team.event.toLowerCase().includes('offline'));
@@ -6650,12 +6855,18 @@ app.get('/api/portal/od-letter/status', verifyTeamAuth, async (req, res) => {
             });
         }
 
-        const odRecord = await db.get(`
-            SELECT id, reference_id, status, requested_at, reviewed_at, reviewed_by, admin_notes, rejection_reason, revocation_reason, revoked_at, download_count
-            FROM od_letters 
-            WHERE team_db_id = ? 
-            ORDER BY id DESC LIMIT 1
-        `, [team.id]);
+        let odRecord = null;
+        if (isDbMongo()) {
+            odRecord = await OdLetter.findOne({ team_id: team.team_id }).sort({ created_at: -1 }).lean();
+            if (odRecord) odRecord.id = odRecord._id.toString();
+        } else if (db) {
+            odRecord = await db.get(`
+                SELECT id, reference_id, status, requested_at, reviewed_at, reviewed_by, admin_notes, rejection_reason, revocation_reason, revoked_at, download_count
+                FROM od_letters 
+                WHERE team_db_id = ? 
+                ORDER BY id DESC LIMIT 1
+            `, [team.id]);
+        }
 
         if (!odRecord) {
             return res.json({
@@ -6682,14 +6893,20 @@ app.get('/api/portal/od-letter/status', verifyTeamAuth, async (req, res) => {
 // 2. Participant: Submit OD Letter Request
 app.post('/api/portal/od-letter/request', verifyTeamAuth, portalRequestLimiter, async (req, res) => {
     try {
-        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        if (!isDbMongo() && !db) return res.status(503).json({ error: 'Database service unavailable' });
         const teamId = req.teamUser.team_id;
 
         if (req.teamUser.role !== 'LEADER') {
             return res.status(403).json({ error: 'Permission Denied: Only the verified Team Leader can submit an On-Duty (OD) letter request.' });
         }
 
-        const team = await db.get(`SELECT id, team_id, name, event, participation_type, payment_verified FROM teams WHERE UPPER(team_id) = UPPER(?)`, [teamId]);
+        let team = null;
+        if (isDbMongo()) {
+            team = await Team.findOne({ team_id: new RegExp('^' + teamId + '$', 'i') }).lean();
+            if (team) team.id = team._id.toString();
+        } else if (db) {
+            team = await db.get(`SELECT id, team_id, name, event, participation_type, payment_verified FROM teams WHERE UPPER(team_id) = UPPER(?)`, [teamId]);
+        }
         if (!team) return res.status(404).json({ error: 'Team record not found.' });
 
         const isOffline = (team.participation_type && team.participation_type.toLowerCase() === 'offline') || (team.event && team.event.toLowerCase().includes('offline'));
@@ -6698,9 +6915,14 @@ app.post('/api/portal/od-letter/request', verifyTeamAuth, portalRequestLimiter, 
         }
 
         // Check if pending or approved exists
-        const existing = await db.get(`
-            SELECT id, status FROM od_letters WHERE team_db_id = ? AND status IN ('PENDING', 'APPROVED')
-        `, [team.id]);
+        let existing = null;
+        if (isDbMongo()) {
+            existing = await OdLetter.findOne({ team_id: team.team_id, status: { $in: ['PENDING', 'APPROVED'] } }).lean();
+        } else if (db) {
+            existing = await db.get(`
+                SELECT id, status FROM od_letters WHERE team_db_id = ? AND status IN ('PENDING', 'APPROVED')
+            `, [team.id]);
+        }
 
         if (existing) {
             if (existing.status === 'APPROVED') {
@@ -6712,18 +6934,32 @@ app.post('/api/portal/od-letter/request', verifyTeamAuth, portalRequestLimiter, 
         const refSuffix = crypto.randomBytes(3).toString('hex').toUpperCase();
         const referenceId = `XCTF-27-OD-${team.team_id.replace(/^XCTF-26-/, '')}-${refSuffix}`;
 
-        const insertResult = await db.run(`
-            INSERT INTO od_letters (
-                team_id, team_db_id, reference_id, status, requested_by_member_id, requested_by_name, requested_by_email
-            ) VALUES (?, ?, ?, 'PENDING', ?, ?, ?)
-        `, [
-            team.team_id, team.id, referenceId, req.teamUser.member_id, req.teamUser.name, req.teamUser.email
-        ]);
+        let requestId = null;
+        if (isDbMongo()) {
+            const newDoc = new OdLetter({
+                team_id: team.team_id,
+                team_db_id: team.id,
+                reference_id: referenceId,
+                status: 'PENDING',
+                requested_by_member_id: String(req.teamUser.member_id || ''),
+                requested_by_name: req.teamUser.name,
+                requested_by_email: req.teamUser.email
+            });
+            const saved = await newDoc.save();
+            requestId = saved._id.toString();
+        }
+        if (db) {
+            const insertResult = await db.run(`
+                INSERT INTO od_letters (
+                    team_id, team_db_id, reference_id, status, requested_by_member_id, requested_by_name, requested_by_email
+                ) VALUES (?, ?, ?, 'PENDING', ?, ?, ?)
+            `, [
+                team.team_id, team.id, referenceId, req.teamUser.member_id, req.teamUser.name, req.teamUser.email
+            ]);
+            if (!requestId) requestId = insertResult.lastID;
+        }
 
-        await db.run(`
-            INSERT INTO team_notifications (team_id, title, message, type)
-            VALUES (?, 'OD Letter Request Submitted', 'Your On-Duty letter request has been submitted for administrator review.', 'INFO')
-        `, [team.team_id]);
+        await sendTeamNotification(team.team_id, 'OD Letter Request Submitted', 'Your On-Duty letter request has been submitted for administrator review.', 'INFO');
 
         await logActivity(
             'OD LETTER REQUEST',
@@ -6732,7 +6968,7 @@ app.post('/api/portal/od-letter/request', verifyTeamAuth, portalRequestLimiter, 
 
         return res.json({
             success: true,
-            requestId: insertResult.lastID,
+            requestId,
             referenceId,
             message: 'On-Duty letter request submitted successfully. Awaiting administrator review.'
         });
@@ -6745,15 +6981,27 @@ app.post('/api/portal/od-letter/request', verifyTeamAuth, portalRequestLimiter, 
 // 3. Participant: Authorized Download of Approved OD Letter PDF
 app.get('/api/portal/od-letter/download', verifyTeamAuth, async (req, res) => {
     try {
-        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        if (!isDbMongo() && !db) return res.status(503).json({ error: 'Database service unavailable' });
         const teamId = req.teamUser.team_id;
 
-        const team = await db.get(`SELECT * FROM teams WHERE UPPER(team_id) = UPPER(?)`, [teamId]);
+        let team = null;
+        if (isDbMongo()) {
+            team = await Team.findOne({ team_id: new RegExp('^' + teamId + '$', 'i') }).lean();
+            if (team) team.id = team._id.toString();
+        } else if (db) {
+            team = await db.get(`SELECT * FROM teams WHERE UPPER(team_id) = UPPER(?)`, [teamId]);
+        }
         if (!team) return res.status(404).json({ error: 'Team not found.' });
 
-        const approvedLetter = await db.get(`
-            SELECT * FROM od_letters WHERE team_db_id = ? AND status = 'APPROVED' ORDER BY id DESC LIMIT 1
-        `, [team.id]);
+        let approvedLetter = null;
+        if (isDbMongo()) {
+            approvedLetter = await OdLetter.findOne({ team_id: team.team_id, status: 'APPROVED' }).sort({ created_at: -1 }).lean();
+            if (approvedLetter) approvedLetter.id = approvedLetter._id.toString();
+        } else if (db) {
+            approvedLetter = await db.get(`
+                SELECT * FROM od_letters WHERE team_db_id = ? AND status = 'APPROVED' ORDER BY id DESC LIMIT 1
+            `, [team.id]);
+        }
 
         if (!approvedLetter) {
             return res.status(403).json({ error: 'Access Denied: No approved On-Duty letter is available for download for this team.' });
@@ -6766,11 +7014,21 @@ app.get('/api/portal/od-letter/download', verifyTeamAuth, async (req, res) => {
             verificationHash: approvedLetter.verification_hash
         });
 
-        await db.run(`
-            UPDATE od_letters 
-            SET download_count = download_count + 1, last_downloaded_at = datetime('now')
-            WHERE id = ?
-        `, [approvedLetter.id]);
+        if (isDbMongo()) {
+            await OdLetter.updateOne(
+                { _id: approvedLetter._id || approvedLetter.id },
+                { $inc: { download_count: 1 }, last_downloaded_at: new Date() }
+            );
+        }
+        if (db) {
+            try {
+                await db.run(`
+                    UPDATE od_letters 
+                    SET download_count = download_count + 1, last_downloaded_at = datetime('now')
+                    WHERE id = ?
+                `, [approvedLetter.id]);
+            } catch (e) {}
+        }
 
         await logActivity(
             'OD LETTER DOWNLOADED',
@@ -6790,16 +7048,37 @@ app.get('/api/portal/od-letter/download', verifyTeamAuth, async (req, res) => {
 // 4. Public Document Integrity Verification Endpoint
 app.get('/api/verify/od/:referenceId', async (req, res) => {
     try {
-        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        if (!isDbMongo() && !db) return res.status(503).json({ error: 'Database service unavailable' });
         const cleanRef = (req.params.referenceId || '').trim();
 
-        const record = await db.get(`
-            SELECT o.id, o.reference_id, o.status, o.created_at, o.reviewed_at, o.revoked_at, o.revocation_reason, o.verification_hash,
-                   t.team_id, t.name as team_name, t.event
-            FROM od_letters o
-            JOIN teams t ON o.team_db_id = t.id
-            WHERE UPPER(o.reference_id) = UPPER(?)
-        `, [cleanRef]);
+        let record = null;
+        if (isDbMongo()) {
+            const letter = await OdLetter.findOne({ reference_id: new RegExp('^' + cleanRef.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&') + '$', 'i') }).lean();
+            if (letter) {
+                const team = await Team.findOne({ team_id: letter.team_id }).lean();
+                record = {
+                    id: letter._id.toString(),
+                    reference_id: letter.reference_id,
+                    status: letter.status,
+                    created_at: letter.created_at,
+                    reviewed_at: letter.reviewed_at,
+                    revoked_at: letter.revoked_at,
+                    revocation_reason: letter.revocation_reason,
+                    verification_hash: letter.verification_hash,
+                    team_id: letter.team_id,
+                    team_name: team ? team.name : 'Unknown Team',
+                    event: team ? team.event : 'XPLOITX 2027'
+                };
+            }
+        } else if (db) {
+            record = await db.get(`
+                SELECT o.id, o.reference_id, o.status, o.created_at, o.reviewed_at, o.revoked_at, o.revocation_reason, o.verification_hash,
+                       t.team_id, t.name as team_name, t.event
+                FROM od_letters o
+                JOIN teams t ON o.team_db_id = t.id
+                WHERE UPPER(o.reference_id) = UPPER(?)
+            `, [cleanRef]);
+        }
 
         if (!record) {
             return res.status(404).json({ verified: false, error: 'Document reference identifier was not found in the official registry.' });
@@ -6829,40 +7108,83 @@ app.get('/api/verify/od/:referenceId', async (req, res) => {
 // 5. Admin: List OD Letter Requests with Filters
 app.get('/api/admin/od-letters', verifyAdmin, async (req, res) => {
     try {
-        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
+        if (!isDbMongo() && !db) return res.status(503).json({ error: 'Database service unavailable' });
         const statusFilter = (req.query.status || 'ALL').toUpperCase();
         const search = (req.query.search || '').trim().toLowerCase();
 
-        let sql = `
-            SELECT o.id, o.team_id, o.team_db_id, o.reference_id, o.status, o.requested_by_name, o.requested_by_email,
-                   o.requested_at, o.reviewed_by, o.reviewed_at, o.admin_notes, o.rejection_reason, o.revocation_reason,
-                   o.revoked_at, o.download_count,
-                   t.name as team_name, t.event, t.participation_type, t.payment_verified,
-                   (SELECT COUNT(*) FROM members m WHERE m.team_db_id = t.id) as member_count
-            FROM od_letters o
-            JOIN teams t ON o.team_db_id = t.id
-        `;
-        const params = [];
-        const conditions = [];
+        let requests = [];
+        if (isDbMongo()) {
+            const query = {};
+            if (statusFilter !== 'ALL') {
+                query.status = statusFilter;
+            }
+            if (search) {
+                query.$or = [
+                    { team_id: new RegExp(search, 'i') },
+                    { reference_id: new RegExp(search, 'i') },
+                    { requested_by_name: new RegExp(search, 'i') }
+                ];
+            }
+            const docs = await OdLetter.find(query).sort({ status: 1, requested_at: -1 }).lean();
+            for (const doc of docs) {
+                const team = await Team.findOne({ team_id: doc.team_id }).lean();
+                const memberCount = await Member.countDocuments({ team_id: doc.team_id });
+                requests.push({
+                    id: doc._id.toString(),
+                    team_id: doc.team_id,
+                    team_db_id: team ? team._id.toString() : doc.team_db_id,
+                    reference_id: doc.reference_id,
+                    status: doc.status,
+                    requested_by_name: doc.requested_by_name,
+                    requested_by_email: doc.requested_by_email,
+                    requested_at: doc.requested_at,
+                    reviewed_by: doc.reviewed_by,
+                    reviewed_at: doc.reviewed_at,
+                    admin_notes: doc.admin_notes,
+                    rejection_reason: doc.rejection_reason,
+                    revocation_reason: doc.revocation_reason,
+                    revoked_at: doc.revoked_at,
+                    download_count: doc.download_count,
+                    team_name: team ? team.name : 'Unknown',
+                    event: team ? team.event : 'XPLOITX 2027',
+                    participation_type: team ? team.participation_type : 'offline',
+                    payment_verified: team ? team.payment_verified : 0,
+                    member_count: memberCount
+                });
+            }
+        } else if (db) {
+            let sql = `
+                SELECT o.id, o.team_id, o.team_db_id, o.reference_id, o.status, o.requested_by_name, o.requested_by_email,
+                       o.requested_at, o.reviewed_by, o.reviewed_at, o.admin_notes, o.rejection_reason, o.revocation_reason,
+                       o.revoked_at, o.download_count,
+                       t.name as team_name, t.event, t.participation_type, t.payment_verified,
+                       (SELECT COUNT(*) FROM members m WHERE m.team_db_id = t.id) as member_count
+                FROM od_letters o
+                JOIN teams t ON o.team_db_id = t.id
+            `;
+            const params = [];
+            const conditions = [];
 
-        if (statusFilter !== 'ALL') {
-            conditions.push(`UPPER(o.status) = ?`);
-            params.push(statusFilter);
+            if (statusFilter !== 'ALL') {
+                conditions.push(`UPPER(o.status) = ?`);
+                params.push(statusFilter);
+            }
+
+            if (search) {
+                conditions.push(`(LOWER(o.team_id) LIKE ? OR LOWER(t.name) LIKE ? OR LOWER(o.reference_id) LIKE ?)`);
+                const q = `%${search}%`;
+                params.push(q, q, q);
+            }
+
+            if (conditions.length > 0) {
+                sql += ` WHERE ` + conditions.join(' AND ');
+            }
+
+            sql += ` ORDER BY CASE WHEN o.status = 'PENDING' THEN 0 ELSE 1 END, o.requested_at DESC`;
+
+            requests = await db.all(sql, params);
         }
 
-        if (search) {
-            conditions.push(`(LOWER(o.team_id) LIKE ? OR LOWER(t.name) LIKE ? OR LOWER(o.reference_id) LIKE ?)`);
-            const q = `%${search}%`;
-            params.push(q, q, q);
-        }
-
-        if (conditions.length > 0) {
-            sql += ` WHERE ` + conditions.join(' AND ');
-        }
-
-        sql += ` ORDER BY CASE WHEN o.status = 'PENDING' THEN 0 ELSE 1 END, o.requested_at DESC`;
-
-        const requests = await db.all(sql, params);
         return res.json({ success: true, requests });
     } catch (e) {
         console.error('Admin OD Letters Error:', e);
@@ -6873,48 +7195,76 @@ app.get('/api/admin/od-letters', verifyAdmin, async (req, res) => {
 // 6. Admin: Approve OD Letter Request
 app.post('/api/admin/od-letters/:id/approve', verifyAdmin, async (req, res) => {
     try {
-        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
-        const id = parseInt(req.params.id);
+        if (!isDbMongo() && !db) return res.status(503).json({ error: 'Database service unavailable' });
+        const id = req.params.id;
         const adminNotes = sanitizeCleanText(req.body.adminNotes || '', 300);
 
-        const letter = await db.get(`SELECT * FROM od_letters WHERE id = ?`, [id]);
-        if (!letter) return res.status(404).json({ error: 'OD letter request not found.' });
+        let letter = null;
+        let team = null;
+        let members = [];
+
+        if (isDbMongo()) {
+            letter = mongoose.Types.ObjectId.isValid(id) ? await OdLetter.findById(id).lean() : await OdLetter.findOne({ reference_id: id }).lean();
+            if (letter) {
+                team = await Team.findOne({ team_id: letter.team_id }).lean();
+                members = await Member.find({ team_id: letter.team_id }).lean();
+            }
+        } else if (db) {
+            letter = await db.get(`SELECT * FROM od_letters WHERE id = ?`, [parseInt(id)]);
+            if (letter) {
+                team = await db.get(`SELECT * FROM teams WHERE id = ?`, [letter.team_db_id]);
+                members = await db.all(`
+                    SELECT id, name, role, college, department, year, register_no 
+                    FROM members 
+                    WHERE team_db_id = ? 
+                    ORDER BY CASE WHEN role = 'LEADER' THEN 0 ELSE 1 END, id ASC
+                `, [letter.team_db_id]);
+            }
+        }
+
+        if (!letter || !team) return res.status(404).json({ error: 'OD letter request or associated team not found.' });
 
         if (letter.status === 'APPROVED') {
             return res.status(400).json({ error: 'This OD letter is already approved.' });
         }
 
-        const team = await db.get(`SELECT * FROM teams WHERE id = ?`, [letter.team_db_id]);
-        const members = await db.all(`
-            SELECT id, name, role, college, department, year, register_no 
-            FROM members 
-            WHERE team_db_id = ? 
-            ORDER BY CASE WHEN role = 'LEADER' THEN 0 ELSE 1 END, id ASC
-        `, [letter.team_db_id]);
-
         const verificationHash = crypto.createHmac('sha256', JWT_SECRET).update(`${letter.reference_id}:${team.team_id}:${members.length}`).digest('hex').substring(0, 16).toUpperCase();
 
-        await db.run(`
-            UPDATE od_letters 
-            SET status = 'APPROVED',
-                reviewed_by = ?,
-                reviewed_at = datetime('now'),
-                admin_notes = ?,
-                roster_snapshot = ?,
-                verification_hash = ?
-            WHERE id = ?
-        `, [
-            req.user.username || 'Admin',
-            adminNotes,
-            JSON.stringify(members),
-            verificationHash,
-            id
-        ]);
+        if (isDbMongo()) {
+            await OdLetter.updateOne(
+                { _id: letter._id },
+                {
+                    status: 'APPROVED',
+                    reviewed_by: req.user.username || 'Admin',
+                    reviewed_at: new Date(),
+                    admin_notes: adminNotes,
+                    roster_snapshot: JSON.stringify(members),
+                    verification_hash: verificationHash
+                }
+            );
+        }
+        if (db) {
+            try {
+                await db.run(`
+                    UPDATE od_letters 
+                    SET status = 'APPROVED',
+                        reviewed_by = ?,
+                        reviewed_at = datetime('now'),
+                        admin_notes = ?,
+                        roster_snapshot = ?,
+                        verification_hash = ?
+                    WHERE id = ?
+                `, [
+                    req.user.username || 'Admin',
+                    adminNotes,
+                    JSON.stringify(members),
+                    verificationHash,
+                    letter.id
+                ]);
+            } catch (e) {}
+        }
 
-        await db.run(`
-            INSERT INTO team_notifications (team_id, title, message, type)
-            VALUES (?, 'On-Duty (OD) Letter Approved', 'Your official On-Duty (OD) letter has been approved and is now ready for download in Event Resources.', 'INFO')
-        `, [team.team_id]);
+        await sendTeamNotification(team.team_id, 'On-Duty (OD) Letter Approved', 'Your official On-Duty (OD) letter has been approved and is now ready for download in Event Resources.', 'INFO');
 
         await logActivity(
             'OD LETTER APPROVED',
@@ -6935,26 +7285,44 @@ app.post('/api/admin/od-letters/:id/approve', verifyAdmin, async (req, res) => {
 // 7. Admin: Reject OD Letter Request
 app.post('/api/admin/od-letters/:id/reject', verifyAdmin, async (req, res) => {
     try {
-        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
-        const id = parseInt(req.params.id);
+        if (!isDbMongo() && !db) return res.status(503).json({ error: 'Database service unavailable' });
+        const id = req.params.id;
         const reason = sanitizeCleanText(req.body.reason || 'Verification criteria not met', 300);
 
-        const letter = await db.get(`SELECT * FROM od_letters WHERE id = ?`, [id]);
+        let letter = null;
+        if (isDbMongo()) {
+            letter = mongoose.Types.ObjectId.isValid(id) ? await OdLetter.findById(id).lean() : await OdLetter.findOne({ reference_id: id }).lean();
+        } else if (db) {
+            letter = await db.get(`SELECT * FROM od_letters WHERE id = ?`, [parseInt(id)]);
+        }
+
         if (!letter) return res.status(404).json({ error: 'OD letter request not found.' });
 
-        await db.run(`
-            UPDATE od_letters 
-            SET status = 'REJECTED',
-                reviewed_by = ?,
-                reviewed_at = datetime('now'),
-                rejection_reason = ?
-            WHERE id = ?
-        `, [req.user.username || 'Admin', reason, id]);
+        if (isDbMongo()) {
+            await OdLetter.updateOne(
+                { _id: letter._id },
+                {
+                    status: 'REJECTED',
+                    reviewed_by: req.user.username || 'Admin',
+                    reviewed_at: new Date(),
+                    rejection_reason: reason
+                }
+            );
+        }
+        if (db) {
+            try {
+                await db.run(`
+                    UPDATE od_letters 
+                    SET status = 'REJECTED',
+                        reviewed_by = ?,
+                        reviewed_at = datetime('now'),
+                        rejection_reason = ?
+                    WHERE id = ?
+                `, [req.user.username || 'Admin', reason, letter.id]);
+            } catch (e) {}
+        }
 
-        await db.run(`
-            INSERT INTO team_notifications (team_id, title, message, type)
-            VALUES (?, 'OD Letter Request Rejected', ?, 'ALERT')
-        `, [letter.team_id, `Your OD letter request was rejected: ${reason}`]);
+        await sendTeamNotification(letter.team_id, 'OD Letter Request Rejected', `Your OD letter request was rejected: ${reason}`, 'ALERT');
 
         await logActivity(
             'OD LETTER REJECTED',
@@ -6971,25 +7339,42 @@ app.post('/api/admin/od-letters/:id/reject', verifyAdmin, async (req, res) => {
 // 8. Admin: Revoke Issued OD Letter
 app.post('/api/admin/od-letters/:id/revoke', verifyAdmin, async (req, res) => {
     try {
-        if (!db) return res.status(503).json({ error: 'Database service unavailable' });
-        const id = parseInt(req.params.id);
+        if (!isDbMongo() && !db) return res.status(503).json({ error: 'Database service unavailable' });
+        const id = req.params.id;
         const reason = sanitizeCleanText(req.body.reason || 'Revoked by organizing committee', 300);
 
-        const letter = await db.get(`SELECT * FROM od_letters WHERE id = ?`, [id]);
+        let letter = null;
+        if (isDbMongo()) {
+            letter = mongoose.Types.ObjectId.isValid(id) ? await OdLetter.findById(id).lean() : await OdLetter.findOne({ reference_id: id }).lean();
+        } else if (db) {
+            letter = await db.get(`SELECT * FROM od_letters WHERE id = ?`, [parseInt(id)]);
+        }
+
         if (!letter) return res.status(404).json({ error: 'OD letter record not found.' });
 
-        await db.run(`
-            UPDATE od_letters 
-            SET status = 'REVOKED',
-                revoked_at = datetime('now'),
-                revocation_reason = ?
-            WHERE id = ?
-        `, [reason, id]);
+        if (isDbMongo()) {
+            await OdLetter.updateOne(
+                { _id: letter._id },
+                {
+                    status: 'REVOKED',
+                    revoked_at: new Date(),
+                    revocation_reason: reason
+                }
+            );
+        }
+        if (db) {
+            try {
+                await db.run(`
+                    UPDATE od_letters 
+                    SET status = 'REVOKED',
+                        revoked_at = datetime('now'),
+                        revocation_reason = ?
+                    WHERE id = ?
+                `, [reason, letter.id]);
+            } catch (e) {}
+        }
 
-        await db.run(`
-            INSERT INTO team_notifications (team_id, title, message, type)
-            VALUES (?, 'OD Letter Revoked', ?, 'ALERT')
-        `, [letter.team_id, `Your issued OD letter (${letter.reference_id}) was revoked: ${reason}`]);
+        await sendTeamNotification(letter.team_id, 'OD Letter Revoked', `Your issued OD letter (${letter.reference_id}) was revoked: ${reason}`, 'ALERT');
 
         await logActivity(
             'OD LETTER REVOKED',
@@ -7008,9 +7393,19 @@ app.post('/api/portal/logout', verifyTeamAuth, async (req, res) => {
     try {
         const authHeader = req.headers && req.headers['authorization'];
         const token = authHeader && authHeader.startsWith('Bearer ') ? authHeader.split(' ')[1] : null;
-        if (token && db) {
+        if (token) {
             const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
-            await db.run(`INSERT OR IGNORE INTO revoked_tokens (token_hash, expires_at) VALUES (?, datetime('now', '+24 hours'))`, [tokenHash]);
+            const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
+            if (isDbMongo()) {
+                try {
+                    await new RevokedToken({ token_hash: tokenHash, expires_at: expiresAt }).save();
+                } catch (e) {}
+            }
+            if (db) {
+                try {
+                    await db.run(`INSERT OR IGNORE INTO revoked_tokens (token_hash, expires_at) VALUES (?, datetime('now', '+24 hours'))`, [tokenHash]);
+                } catch (e) {}
+            }
         }
         res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate');
         return res.json({ success: true, message: 'Portal session invalidated successfully.' });
