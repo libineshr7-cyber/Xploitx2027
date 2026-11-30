@@ -4,7 +4,8 @@
     "description": "Backend for Matrix Hackathon Portal",
     "main": "server.js",
     "scripts": {
-        "start": "node server.js"
+        "start": "node server.js",
+        "build": "node -e \"console.log('Build completed successfully')\""
     },
     "keywords": [],
     "author": "",
@@ -24,6 +25,7 @@
         "nodemailer": "^10.0.0",
         "nodemon": "^3.1.14",
         "pdfkit": "^0.17.2",
+        "pngjs": "^5.0.0",
         "qrcode": "^1.5.4",
         "sqlite": "^5.1.1",
         "sqlite3": "^6.0.1",

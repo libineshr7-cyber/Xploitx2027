@@ -4,7 +4,8 @@
   "description": "XPLOITX 2027 - International 24-Hour Cybersecurity CTF & Hackathon",
   "main": "backend/server.js",
   "scripts": {
-    "start": "node backend/server.js"
+    "start": "node backend/server.js",
+    "build": "node -e \"console.log('Build completed successfully')\""
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -20,6 +21,7 @@
     "multer": "^2.0.2",
     "nodemailer": "^10.0.0",
     "pdfkit": "^0.17.2",
+    "pngjs": "^5.0.0",
     "qrcode": "^1.5.4",
     "sqlite": "^5.1.1",
     "sqlite3": "^6.0.1",

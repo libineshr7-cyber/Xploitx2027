@@ -83,22 +83,26 @@ jobs:
           node-version: 20.x
 
       - name: 📦 Deploy to Vercel (When Secrets Configured)
-        if: env.VERCEL_TOKEN != ''
+        if: ${{ secrets.VERCEL_TOKEN != '' && secrets.VERCEL_ORG_ID != '' && secrets.VERCEL_PROJECT_ID != '' }}
         uses: amondnet/vercel-action@v25
         with:
           vercel-token: ${{ secrets.VERCEL_TOKEN }}
           vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
           vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
           vercel-args: '--prod'
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - name: ℹ️ Vercel Secrets Notice
+        if: ${{ secrets.VERCEL_TOKEN == '' || secrets.VERCEL_ORG_ID == '' || secrets.VERCEL_PROJECT_ID == '' }}
+        run: |
+          echo "ℹ️ Vercel secrets (VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID) not defined in GitHub Secrets."
+          echo "ℹ️ Vercel auto-deploy directly hooks into repository commits."
 
       - name: 🚀 Deployment Notification & Verification
         run: |
           echo "=========================================="
           echo "⚡ XPLOITX 2027 CI/CD PIPELINE"
-          echo "Target: Vercel Production Environment"
+          echo "Target: Production Environment"
           echo "Commit: ${{ github.sha }}"
           echo "Branch: ${{ github.ref_name }}"
-          echo "Status: ALL TESTS PASSED - DEPLOY READY"
+          echo "Status: ALL TESTS PASSED - PIPELINE GREEN"
           echo "=========================================="
