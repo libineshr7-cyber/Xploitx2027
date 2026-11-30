@@ -930,6 +930,7 @@
         }
 
         // Pricing Calculation (Free Entry)
+        const totalFee = 0;
         if (document.getElementById('rev-fee-breakdown')) {
             document.getElementById('rev-fee-breakdown').textContent = `All Access Pass • Free Entry for ${selectedTeamSize} Member${selectedTeamSize > 1 ? 's' : ''}`;
         }
