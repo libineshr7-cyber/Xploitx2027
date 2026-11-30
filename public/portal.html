@@ -1369,14 +1369,14 @@
         </button>
       </div>
 
-      <!-- Payment Summary Table Card -->
+      <!-- Free Member Addition Card -->
       <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2.5">
         <div class="flex items-center justify-between text-xs font-bold text-slate-800 uppercase tracking-wider pb-1.5 border-b border-slate-200">
-          <span class="flex items-center gap-1.5"><i class="fas fa-receipt text-blue-600"></i> Payment Summary</span>
-          <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded text-[10px]">Official Rate</span>
+          <span class="flex items-center gap-1.5"><i class="fas fa-users-gear text-emerald-600"></i> Squad Expansion</span>
+          <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded text-[10px] font-bold">100% Free</span>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+        <div class="grid grid-cols-3 gap-2 text-xs">
           <div class="bg-white p-2 rounded-lg border border-slate-200/80">
             <div class="text-[10px] text-slate-500 uppercase">Current Squad</div>
             <div class="font-bold text-slate-900 mt-0.5" id="add-summary-current-size">1 member</div>
@@ -1386,28 +1386,13 @@
             <div class="font-bold text-slate-900 mt-0.5">+1 member</div>
           </div>
           <div class="bg-white p-2 rounded-lg border border-slate-200/80">
-            <div class="text-[10px] text-slate-500 uppercase">Remaining After</div>
-            <div class="font-bold text-emerald-700 mt-0.5" id="add-summary-remaining-slots">2 slots left</div>
-          </div>
-          <div class="bg-white p-2 rounded-lg border border-slate-200/80">
-            <div class="text-[10px] text-slate-500 uppercase">Fee / Member</div>
-            <div class="font-bold text-slate-900 mt-0.5" id="add-summary-fee-rate">₹150</div>
+            <div class="text-[10px] text-slate-500 uppercase">Registration Fee</div>
+            <div class="font-bold text-emerald-700 mt-0.5">Free (₹0)</div>
           </div>
         </div>
 
-        <!-- Total Payable Highlight -->
-        <div class="flex items-center justify-between p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
-          <span class="font-bold text-slate-900 text-xs">Total Payable Amount:</span>
-          <span class="font-extrabold text-emerald-800 text-base font-mono" id="add-summary-total-payable">₹150</span>
-        </div>
-
-        <!-- Official UPI Payment Details -->
-        <div class="p-2.5 rounded-lg bg-white border border-slate-200 space-y-1.5 text-xs">
-          <div class="font-semibold text-slate-800 flex items-center justify-between flex-wrap gap-1">
-            <span>Pay via Official UPI:</span>
-            <span class="font-mono font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded select-all" id="add-upi-id">8122079494@pthdfc</span>
-          </div>
-          <p class="text-[11px] text-slate-500">Payee: <strong>XploitX 2027 CTF Registration</strong>. Complete payment using GPay / PhonePe / Paytm / BHIM, then enter the 12-digit UTR below.</p>
+        <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+          <i class="fas fa-check-circle text-emerald-600 mr-1"></i> Registration and squad member additions are direct and free.
         </div>
       </div>
 
@@ -1468,21 +1453,7 @@
           </div>
         </div>
 
-        <!-- Required Payment UTR Input -->
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-300 space-y-1">
-          <label for="add-mem-utr" class="block text-[11px] font-bold uppercase text-slate-800">
-            Payment UTR / Transaction Reference Number <span class="text-rose-500">*</span>
-          </label>
-          <input 
-            type="text" 
-            id="add-mem-utr" 
-            required 
-            placeholder="e.g. 12-digit UTR (402123456789)"
-            maxlength="40"
-            class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-mono focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" 
-          />
-          <p class="text-[11px] text-slate-500">Payment must be completed prior to submitting. The reference is checked against official banking records.</p>
-        </div>
+        <input type="hidden" id="add-mem-utr" value="DIRECT_FREE_MEMBER" />
 
         <!-- National Offline Technical Readiness Confirmation for Newly Added Participant -->
         <div id="add-mem-tech-readiness-box" class="p-3.5 rounded-xl bg-slate-50 border border-slate-300 space-y-2.5 hidden">
@@ -1503,9 +1474,9 @@
           </label>
         </div>
 
-        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs">
-          <i class="fas fa-exclamation-triangle mr-1"></i>
-          This request will be placed in PENDING state until an Administrator verifies payment and approves the addition. The official team capacity is strictly 4 members.
+        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs">
+          <i class="fas fa-info-circle mr-1"></i>
+          The official team capacity is up to 4 members. The added member will be added directly to your squad.
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2.5">
@@ -1513,7 +1484,7 @@
             Cancel
           </button>
           <button type="submit" id="submit-add-btn" class="px-5 py-2 rounded-xl bg-[#00D979] hover:bg-[#00c84d] text-slate-950 font-bold text-xs shadow-xs transition min-h-[40px] cursor-pointer">
-            Confirm Payment & Submit Request
+            Submit Member Addition
           </button>
         </div>
       </form>
@@ -2453,13 +2424,8 @@
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-1"></i> Submitting...';
 
-      const utr = (document.getElementById('add-mem-utr').value || '').trim();
-      if (!utr || utr.length < 6) {
-        showToast('Please enter a valid payment UTR / Transaction Reference number.', 'error');
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = 'Confirm Payment & Submit Request';
-        return;
-      }
+      const utrEl = document.getElementById('add-mem-utr');
+      const utr = (utrEl && utrEl.value ? utrEl.value.trim() : '') || 'DIRECT_FREE_MEMBER';
 
       const isTeamOffline = state.team && (
         (state.team.participation_type || '').toLowerCase() === 'offline' ||
@@ -2473,7 +2439,7 @@
       if (isTeamOffline && (!laptopAck || !internetAck)) {
         showToast('New participant must confirm both Personal Laptop and Internet Connectivity declarations.', 'error');
         submitBtn.disabled = false;
-        submitBtn.innerHTML = 'Confirm Payment & Submit Request';
+        submitBtn.innerHTML = 'Submit Member Addition';
         return;
       }
 
@@ -2487,7 +2453,7 @@
         country: document.getElementById('add-mem-country').value.trim(),
         age: parseInt(document.getElementById('add-mem-age').value, 10) || 20,
         utr: utr,
-        fee: state.feePerMember || 150,
+        fee: 0,
         laptopAck: isTeamOffline ? laptopAck : false,
         internetAck: isTeamOffline ? internetAck : false
       };
@@ -2512,14 +2478,14 @@
         }
 
         closeModal('modal-add-member');
-        showToast('Member addition request submitted with payment details! Awaiting organizer verification.', 'success');
+        showToast('Member addition request submitted successfully!', 'success');
         await fetchDashboardData();
         switchTab('requests');
       } catch (err) {
         showToast(err.message, 'error');
       } finally {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = 'Confirm Payment & Submit Request';
+        submitBtn.innerHTML = 'Submit Member Addition';
       }
     }
 

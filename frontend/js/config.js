@@ -8,8 +8,8 @@
  *    set RENDER_BACKEND_URL to your Render service URL (e.g. 'https://xploitx-backend.onrender.com').
  */
 window.XPLOITX_CONFIG = {
-    // Production Render backend URL
-    RENDER_BACKEND_URL: 'https://xploitx-backend.onrender.com'
+    // Empty for Vercel Serverless (same-origin relative URLs: /api/...)
+    RENDER_BACKEND_URL: ''
 };
 
 (function () {

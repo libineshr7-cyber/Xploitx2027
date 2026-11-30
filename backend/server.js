@@ -5655,24 +5655,9 @@ app.post('/api/portal/change-requests', verifyTeamAuth, portalRequestLimiter, as
                 return res.status(400).json({ error: `A pending add-member request for email "${email}" already exists.` });
             }
 
-            // Server-side strict pricing & payment validation (₹150 per member)
-            const FEE_PER_MEMBER = 150;
-            const utr = sanitizeCleanText(data.utr || data.utrNumber || '', 40).trim();
-            if (!utr || utr.length < 6) {
-                return res.status(400).json({ error: 'Valid payment UTR / Transaction Reference number is required for teammate addition.' });
-            }
-
-            const existingUTRInTeams = await db.get(`SELECT id FROM teams WHERE transaction_id = ?`, [utr]);
-            if (existingUTRInTeams) {
-                return res.status(400).json({ error: 'This payment UTR / Transaction Reference has already been used.' });
-            }
-            const existingUTRInRequests = await db.get(
-                `SELECT id FROM team_change_requests WHERE status IN ('PENDING', 'APPROVED') AND requested_data LIKE ?`,
-                [`%"utr":"${utr}"%`]
-            );
-            if (existingUTRInRequests) {
-                return res.status(400).json({ error: 'This payment UTR / Transaction Reference has already been submitted for a change request.' });
-            }
+            // Direct free teammate addition (No payment required)
+            const FEE_PER_MEMBER = 0;
+            const utr = sanitizeCleanText(data.utr || data.utrNumber || 'FREE_ADDITION_' + Date.now(), 40).trim();
 
             // Mandatory Technical Readiness Verification for National Offline Teams
             const isTeamNationalOffline = isNationalOfflineRegistration(team.event, team.participation_type);
