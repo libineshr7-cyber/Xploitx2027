@@ -254,9 +254,9 @@
         <div class="reg-step-line" id="step-line-3"></div>
 
         <!-- Stage 4 -->
-        <button type="button" class="reg-step-node" id="step-node-4" onclick="navigateToStep(4)" title="Go to Stage 4: Review & Submit" aria-label="Stage 4: Review & Submit">
+        <button type="button" class="reg-step-node" id="step-node-4" onclick="navigateToStep(4)" title="Go to Stage 4: Review & Pay" aria-label="Stage 4: Review & Pay">
           <div class="reg-step-circle" id="step-circle-4">4</div>
-          <span class="reg-step-label">Review &amp; Submit</span>
+          <span class="reg-step-label">Review &amp; Pay</span>
         </button>
         <div class="reg-step-line" id="step-line-4"></div>
 
@@ -469,6 +469,18 @@
                 </div>
               </div>
 
+              <!-- Leader Phone / WhatsApp Number Field -->
+              <div class="reg-field-group mt-3">
+                <label for="leaderPhone" class="reg-label">
+                  <span>Leader Phone / WhatsApp Number</span> <span class="req">*</span>
+                </label>
+                <div class="reg-input-wrap">
+                  <i class="fas fa-phone reg-input-icon"></i>
+                  <input type="tel" id="leaderPhone" name="leaderPhone" class="reg-input" placeholder="10-digit Indian Mobile (e.g. 9876543210)" maxlength="10" required autocomplete="off" />
+                </div>
+                <span class="reg-error-msg" id="err-leaderPhone">Valid 10-digit mobile number is required</span>
+              </div>
+
               <!-- Anti-Bot CAPTCHA Challenge Container -->
               <div class="captcha-container-box">
                 <div class="captcha-header">
@@ -650,7 +662,7 @@
                 </div>
                 <h4 class="text-sm font-bold text-slate-900 mb-1">Solo Operative Selected</h4>
                 <p class="text-xs text-slate-500 max-w-md mx-auto">
-                  You are registered as a solo participant. No additional squad member details are needed. Click continue to review your information and proceed to payment.
+                  You are registered as a solo participant. No additional squad member details are needed. Click continue to review your information and confirm registration.
                 </p>
               </div>
 
@@ -741,13 +753,13 @@
                   <span>BACK</span>
                 </button>
                 <button type="button" id="btn-stage3-next" class="btn-reg-primary" onclick="goToStep(4)">
-                  <span>CONTINUE TO REVIEW &amp; PAY</span>
+                  <span>CONTINUE TO REVIEW &amp; CONFIRM</span>
                   <i class="fas fa-arrow-right"></i>
                 </button>
               </div>
             </div>
 
-            <!-- ==================== STAGE 4: REVIEW & PAYMENT ==================== -->
+            <!-- ==================== STAGE 4: REVIEW & CONFIRMATION ==================== -->
             <div id="step-4-content" class="reg-step-pane" style="display: none;">
               <div class="reg-card-header">
                 <div>
@@ -788,6 +800,10 @@
                       <span class="review-data-val" id="rev-leader-email">-</span>
                     </div>
                     <div class="review-data-point">
+                      <span class="review-data-label">Phone / WhatsApp</span>
+                      <span class="review-data-val" id="rev-leader-phone">-</span>
+                    </div>
+                    <div class="review-data-point">
                       <span class="review-data-label">College / University</span>
                       <span class="review-data-val" id="rev-leader-college">-</span>
                     </div>
@@ -809,43 +825,167 @@
                   </div>
                 </div>
 
-                <!-- Summary 3: Direct Registration / No Payment Required -->
+                <!-- Summary 3: Payment Verification & Dynamic NPCI Gateway -->
                 <div class="payment-review-card bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm text-slate-800">
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3.5 mb-4 border-b border-slate-200 gap-2">
                     <div>
                       <div class="flex items-center gap-2">
                         <span class="px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
-                          <i class="fas fa-check-circle text-emerald-600"></i>
-                          <span>FREE PASS • SPONSORED ENTRY</span>
+                          <i class="fas fa-shield-halved text-emerald-600"></i>
+                          <span>NPCI UPI INTENT GATEWAY</span>
                         </span>
                         <span class="text-slate-300 text-xs">•</span>
                         <span class="text-slate-500 text-xs font-mono">XPLOITX 2027</span>
                       </div>
-                      <h4 class="text-slate-900 text-lg font-extrabold mt-1 tracking-tight">Direct National Registration</h4>
-                      <p class="text-[11px] text-slate-500 font-normal mt-0.5">Registration is direct and 100% free. No payment gateway or transaction ID required.</p>
+                      <h4 class="text-slate-900 text-lg font-extrabold mt-1 tracking-tight">Dynamic UPI Payment Gateway</h4>
+                      <p class="text-[11px] text-slate-500 font-normal mt-0.5">Encrypted, server-controlled NPCI payment with pre-filled exact token package fee.</p>
                     </div>
-                    <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-auto flex items-center gap-1.5">
-                      <i class="fas fa-gift text-emerald-600"></i> FREE ENTRY (₹0)
+                    <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 self-start sm:self-auto">
+                      ₹0 HIDDEN FEES • ₹0 TAXES
                     </span>
                   </div>
 
                   <!-- Fee summary strip -->
-                  <div class="p-4 bg-emerald-50/70 border border-emerald-200/80 rounded-xl flex items-center justify-between">
+                  <div class="p-3.5 mb-5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
                     <div>
-                      <span class="text-xs font-semibold text-emerald-950 block font-mono">Package Fee:</span>
-                      <span class="text-[11px] text-emerald-800 font-mono" id="rev-fee-breakdown">All Access Pass • Free Entry for All Squad Members</span>
+                      <span class="text-xs font-semibold text-slate-600 block font-mono">Calculated Package Fee:</span>
+                      <span class="text-[11px] text-slate-500 font-mono" id="rev-fee-breakdown">₹150 × 2 Members = ₹300 Total</span>
                     </div>
                     <div class="text-right">
-                      <span class="text-2xl sm:text-3xl font-black text-emerald-600 font-mono tracking-tight" id="rev-total-fee">₹0</span>
+                      <span class="text-2xl sm:text-3xl font-black text-emerald-600 font-mono tracking-tight" id="rev-total-fee">₹300</span>
                       <span class="text-[10px] text-emerald-700 block uppercase font-bold tracking-wider">Includes Meals &amp; OD</span>
                     </div>
                   </div>
 
+                  <!-- Beneficiary & QR Showcase Grid -->
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch mb-5">
+                    <!-- Left: Beneficiary & VPA Specs -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+                      <div>
+                        <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest block font-medium">OFFICIAL BENEFICIARY NAME</span>
+                        <div class="flex items-center gap-2 mt-1">
+                          <strong class="text-slate-900 text-base sm:text-lg tracking-wide font-sans">PEC Cyber Security / XploitX</strong>
+                          <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-200 font-mono uppercase">Verified</span>
+                        </div>
+                        <span class="text-xs text-slate-500 block mt-0.5">Dept. of Cyber Security, Prathyusha Engineering College</span>
+                      </div>
+
+                      <div class="pt-3 border-t border-slate-200">
+                        <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest block font-medium mb-1.5">OFFICIAL UPI ID / VPA</span>
+                        <div class="flex items-center gap-2">
+                          <code id="display-upi-id" class="bg-white border border-slate-300 rounded-lg px-3 py-2 text-emerald-700 font-mono text-xs sm:text-sm font-bold flex-1 select-all tracking-wide truncate">8122079494@pthdfc</code>
+                          <button type="button" onclick="copyUpiId()" id="btn-copy-upi" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-800 font-mono text-xs font-semibold inline-flex items-center gap-1.5 transition-colors border border-slate-300 shadow-xs" title="Copy UPI ID">
+                            <i class="fas fa-copy text-xs text-slate-500" id="copy-upi-icon"></i>
+                            <span id="copy-upi-text">COPY</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono">
+                        <span class="text-slate-500">Transaction Reference:</span>
+                        <span class="text-blue-600 font-bold tracking-wider" id="dynamic-tx-ref">XP-2027-INIT</span>
+                      </div>
+                    </div>
+
+                    <!-- Right: Dynamic QR Code Box -->
+                    <div class="flex flex-col items-center justify-center bg-slate-50 border border-slate-200 rounded-xl p-5 text-center shadow-xs">
+                      <div class="font-mono text-[11px] font-bold text-emerald-700 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
+                        <i class="fas fa-qrcode text-emerald-600"></i>
+                        <span id="dynamic-qr-title">DYNAMIC NPCI QR (₹300)</span>
+                      </div>
+                      <p class="text-[11px] text-slate-500 mb-3 font-normal">Pre-configured with official payee and exact package amount.</p>
+                      
+                      <div class="bg-white p-3 rounded-xl shadow-md border border-slate-200 inline-block">
+                        <a id="qr-code-link" href="upi://pay?pa=8122079494@pthdfc&pn=XploitX%202027%20CTF%20Registration&am=300&cu=INR" title="Scan or Click to Pay via UPI" target="_blank">
+                          <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&ecc=H&data=upi%3A%2F%2Fpay%3Fpa%3D8122079494%40pthdfc%26pn%3DXploitX%25202027%2520CTF%2520Registration%26am%3D300%26cu%3DINR" id="qr-code-img" alt="Scan to pay" class="w-40 h-40 object-contain mx-auto" />
+                        </a>
+                      </div>
+
+                      <div class="mt-3 text-[11px] text-slate-600 space-y-1">
+                        <span class="block text-slate-900 font-mono text-xs font-semibold">SCAN WITH ANY UPI APP</span>
+                        <span class="text-slate-500 font-mono text-[10px] block">Google Pay • PhonePe • Paytm • BHIM • Cred • Banking Apps</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 1-TAP INSTANT CHECKOUT INTENT BUTTONS -->
+                  <div class="pt-4 border-t border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between font-mono text-[10px] tracking-widest text-slate-500">
+                      <span>INSTANT 1-TAP MOBILE CHECKOUT</span>
+                      <span class="text-emerald-700 font-bold">NPCI UPI INTENT</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                      <button type="button" onclick="triggerUpiApp('gpay')" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold transition-all active:scale-95 shadow-xs hover:border-slate-300">
+                        <i class="fab fa-google text-emerald-600"></i>
+                        <span class="font-mono text-xs">Google Pay</span>
+                      </button>
+                      <button type="button" onclick="triggerUpiApp('phonepe')" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold transition-all active:scale-95 shadow-xs hover:border-purple-300">
+                        <i class="fas fa-wallet text-purple-600"></i>
+                        <span class="font-mono text-xs">PhonePe</span>
+                      </button>
+                      <button type="button" onclick="triggerUpiApp('paytm')" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold transition-all active:scale-95 shadow-xs hover:border-cyan-300">
+                        <i class="fas fa-mobile-screen text-cyan-600"></i>
+                        <span class="font-mono text-xs">Paytm</span>
+                      </button>
+                      <button type="button" onclick="triggerUpiApp('bhim')" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold transition-all active:scale-95 shadow-xs hover:border-emerald-300">
+                        <i class="fas fa-building-columns text-emerald-600"></i>
+                        <span class="font-mono text-xs">BHIM UPI</span>
+                      </button>
+                    </div>
+
+                    <!-- Cred / Any Bank UPI Full-width button -->
+                    <button type="button" onclick="triggerUpiApp('other')" class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold transition-all active:scale-95 font-mono tracking-wide shadow-xs">
+                      <i class="fas fa-bolt text-emerald-600"></i>
+                      <span>Cred / Pay via Any Installed UPI App</span>
+                    </button>
+
+                    <!-- Alert / Status Notice for Intent launch -->
+                    <div id="upi-intent-feedback" class="hidden p-3 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-900 flex items-start gap-2.5">
+                      <i class="fas fa-info-circle text-blue-600 mt-0.5 flex-shrink-0"></i>
+                      <span id="upi-intent-feedback-text">Initiating UPI app...</span>
+                    </div>
+                  </div>
+
+                  <!-- UTR & Screenshot Verification Form -->
+                  <div class="pt-5 border-t border-slate-200 space-y-4">
+                    <div class="flex items-center gap-2 text-xs font-mono font-bold text-slate-700 uppercase tracking-wider">
+                      <i class="fas fa-receipt text-emerald-600"></i>
+                      <span>STEP 2: Enter Transaction ID / UTR &amp; Screenshot</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div class="reg-field-group">
+                        <label for="utrNumber" class="reg-label text-slate-700">
+                          <span>12-Digit UPI UTR / Transaction ID</span> <span class="req">*</span>
+                        </label>
+                        <div class="reg-input-wrap">
+                          <i class="fas fa-receipt reg-input-icon text-slate-400"></i>
+                          <input type="text" id="utrNumber" name="utrNumber" class="reg-input bg-white border-slate-300 text-slate-900" placeholder="e.g. 408192039481 (Min 6 digits)" maxlength="40" required autocomplete="off" />
+                        </div>
+                        <span class="reg-error-msg" id="err-utrNumber">Please enter a valid Transaction / UTR ID</span>
+                      </div>
+
+                      <div class="reg-field-group">
+                        <label class="reg-label text-slate-700">
+                          <span>Payment Screenshot</span>
+                          <span class="text-xs text-slate-400 font-normal ml-auto">(Optional - Recommended)</span>
+                        </label>
+                        <input type="file" id="paymentProof" name="paymentProof" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="display: none;" onchange="handlePaymentFileSelect(this)" />
+                        <label for="paymentProof" class="swiss-dropzone bg-slate-50 border-slate-300 hover:border-emerald-400" id="swiss-dropzone">
+                          <i class="fas fa-cloud-arrow-up text-2xl text-slate-400" id="dropzone-icon"></i>
+                          <div class="text-xs font-semibold text-slate-700" id="dropzone-text">Click or Drag &amp; Drop Screenshot</div>
+                          <span class="text-[11px] text-slate-400">Supported: JPG, JPEG, PNG, WebP (Max 5MB)</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
                   <!-- Security Notice Footer -->
-                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 flex items-start gap-2.5 mt-4">
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600 flex items-start gap-2.5">
                     <i class="fas fa-circle-check text-emerald-600 mt-0.5 flex-shrink-0"></i>
                     <p class="text-[11px] leading-relaxed">
-                      <strong>Direct Enrollment:</strong> Your squad will be registered immediately upon clicking Submit. Team credentials and On-Duty (OD) letters will be dispatched to the verified leader email address.
+                      <strong>Official Security Notice:</strong> Never share your UPI PIN. Payments are direct and verifiable by UTR against bank records.
                     </p>
                   </div>
                 </div>
@@ -1141,6 +1281,6 @@
 
   <!-- Scripts -->
   <script src="script.js"></script>
-  <script src="register.js?v=3.5"></script>
+  <script src="register.js?v=4.3"></script>
 </body>
 </html>

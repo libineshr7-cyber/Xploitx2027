@@ -188,7 +188,11 @@
         }
 
         if (targetStep === 4) {
-            populateReviewSummary();
+            try {
+                populateReviewSummary();
+            } catch (err) {
+                console.warn('populateReviewSummary warning:', err);
+            }
         }
 
         // Save progress to draft
@@ -753,16 +757,29 @@
                 </div>
               </div>
 
-              <!-- Email Address -->
-              <div class="reg-field-group">
-                <label for="member_${i}_email" class="reg-label">
-                  <span>Email Address</span> <span class="req">*</span>
-                </label>
-                <div class="reg-input-wrap">
-                  <i class="fas fa-envelope reg-input-icon"></i>
-                  <input type="email" id="member_${i}_email" class="reg-input" placeholder="member@domain.com" value="${escapeHtml(data.email || '')}" required autocomplete="off" />
+              <!-- Email & Phone -->
+              <div class="reg-form-row two-col">
+                <div class="reg-field-group">
+                  <label for="member_${i}_email" class="reg-label">
+                    <span>Email Address</span> <span class="req">*</span>
+                  </label>
+                  <div class="reg-input-wrap">
+                    <i class="fas fa-envelope reg-input-icon"></i>
+                    <input type="email" id="member_${i}_email" class="reg-input" placeholder="member@domain.com" value="${escapeHtml(data.email || '')}" required autocomplete="off" />
+                  </div>
+                  <span class="reg-error-msg" id="err-member_${i}_email">Valid email is required</span>
                 </div>
-                <span class="reg-error-msg" id="err-member_${i}_email">Valid email is required</span>
+
+                <div class="reg-field-group">
+                  <label for="member_${i}_phone" class="reg-label">
+                    <span>Phone / WhatsApp Number</span> <span class="req">*</span>
+                  </label>
+                  <div class="reg-input-wrap">
+                    <i class="fas fa-phone reg-input-icon"></i>
+                    <input type="tel" id="member_${i}_phone" class="reg-input" placeholder="10-digit mobile" maxlength="10" value="${escapeHtml(data.phone || '')}" required autocomplete="off" />
+                  </div>
+                  <span class="reg-error-msg" id="err-member_${i}_phone">Valid 10-digit phone number is required</span>
+                </div>
               </div>
 
             </div>`;
@@ -905,6 +922,7 @@
               </div>
               <div class="text-[11px] font-mono text-slate-600 sm:text-right">
                 <div>${escapeHtml(leaderEmail)}</div>
+                ${leaderPhone && leaderPhone !== '-' ? `<div class="text-slate-500 font-sans"><i class="fas fa-phone text-[10px] text-emerald-600"></i> ${escapeHtml(leaderPhone)}</div>` : ''}
               </div>
             </div>`;
 
@@ -923,18 +941,20 @@
                   </div>
                   <div class="text-[11px] font-mono text-slate-600 sm:text-right">
                     <div>${escapeHtml(m.email || '')}</div>
+                    ${m.phone ? `<div class="text-slate-500 font-sans"><i class="fas fa-phone text-[10px] text-slate-400"></i> ${escapeHtml(m.phone)}</div>` : ''}
                   </div>
                 </div>`;
             }
             squadRosterEl.innerHTML = rosterHtml;
         }
 
-        // Pricing Calculation (Free Entry)
+        // Pricing Calculation (Authoritative Package Pricing)
+        const totalFee = NATIONAL_PACKAGE_PRICING[selectedTeamSize] || (selectedTeamSize * 150);
         if (document.getElementById('rev-fee-breakdown')) {
-            document.getElementById('rev-fee-breakdown').textContent = `All Access Pass • Free Entry for ${selectedTeamSize} Member${selectedTeamSize > 1 ? 's' : ''}`;
+            document.getElementById('rev-fee-breakdown').textContent = `₹150 × ${selectedTeamSize} Member${selectedTeamSize > 1 ? 's' : ''} = ₹${totalFee} Total`;
         }
         if (document.getElementById('rev-total-fee')) {
-            document.getElementById('rev-total-fee').textContent = `₹0`;
+            document.getElementById('rev-total-fee').textContent = `₹${totalFee}`;
         }
 
         // Skyra Creations Style Dynamic Reference & NPCI Intent URI
@@ -1058,7 +1078,16 @@
     window.handleFinalSubmit = async function () {
         hideAlertBanner();
 
-        const utrVal = 'FREE_ENTRY';
+        // Validate UTR Number
+        const utrInput = document.getElementById('utrNumber');
+        const utrVal = utrInput ? utrInput.value.trim() : '';
+        if (!utrVal || utrVal.length < 6) {
+            setFieldError('utrNumber', 'Please enter a valid 12-digit UPI Transaction / UTR ID');
+            utrInput?.focus();
+            showAlertBanner('error', 'Please enter your 12-digit UPI Transaction ID / UTR number.');
+            return;
+        }
+        clearFieldError('utrNumber');
 
         syncCurrentSquadInputs();
 
@@ -1083,7 +1112,7 @@
 
         // Construct complete squad payload
         const leaderEmail = document.getElementById('leaderEmail')?.value.trim().toLowerCase();
-        const leaderPhone = document.getElementById('leaderPhone')?.value.replace(/\D/g, '').slice(-10) || '0000000000';
+        const leaderPhone = document.getElementById('leaderPhone')?.value.replace(/\D/g, '').slice(-10) || '';
 
         const membersPayload = [
             {
@@ -1105,7 +1134,7 @@
 
         for (let i = 2; i <= selectedTeamSize; i++) {
             const m = squadMembersData[i - 2];
-            const mPhone = (m.phone || '').replace(/\D/g, '').slice(-10) || '0000000000';
+            const mPhone = (m.phone || '').replace(/\D/g, '').slice(-10) || '';
             membersPayload.push({
                 name: m.name,
                 role: 'MEMBER',
@@ -1123,16 +1152,18 @@
             });
         }
 
+        const totalFee = NATIONAL_PACKAGE_PRICING[selectedTeamSize] || (selectedTeamSize * 150);
+
         const registrationPayload = {
             teamName: document.getElementById('teamName')?.value.trim(),
             email: leaderEmail,
             event: 'XPLOITX 2027',
             participationType: 'offline',
             day: 'Day 1',
-            transactionId: 'FREE_ENTRY',
-            utrNumber: 'FREE_ENTRY',
-            amount: 0,
-            paymentProof: 'FREE_ENTRY',
+            transactionId: utrVal,
+            utrNumber: utrVal,
+            amount: totalFee,
+            paymentProof: uploadedPaymentBase64 || 'NOT_PROVIDED',
             members: membersPayload,
             termsVersion: termsVersion,
             termsAcceptedAt: termsAcceptedAt || new Date().toISOString(),
@@ -1162,7 +1193,7 @@
                 if (document.getElementById('conf-team-id-text')) document.getElementById('conf-team-id-text').textContent = data.teamId;
                 if (document.getElementById('conf-team-name')) document.getElementById('conf-team-name').textContent = data.teamName || registrationPayload.teamName;
                 if (document.getElementById('conf-team-members')) document.getElementById('conf-team-members').textContent = `${data.confirmedSize || membersPayload.length} Operative${membersPayload.length > 1 ? 's' : ''}`;
-                if (document.getElementById('conf-amount-paid')) document.getElementById('conf-amount-paid').textContent = '₹0 (Free Pass)';
+                if (document.getElementById('conf-amount-paid')) document.getElementById('conf-amount-paid').textContent = `₹${data.amountPaid !== undefined ? data.amountPaid : totalFee}`;
                 if (document.getElementById('conf-portal-link')) document.getElementById('conf-portal-link').href = `portal.html?teamId=${encodeURIComponent(data.teamId)}`;
 
                 // Advance to Stage 5
@@ -1290,6 +1321,16 @@
                 clearFieldError('leaderEmail');
             }
 
+            // 6.5. Leader Phone Number
+            const leaderPhoneInput = document.getElementById('leaderPhone');
+            const leaderPhoneClean = leaderPhoneInput ? leaderPhoneInput.value.replace(/\D/g, '').slice(-10) : '';
+            if (!/^[6-9]\d{9}$/.test(leaderPhoneClean)) {
+                setFieldError('leaderPhone', 'Please enter a valid 10-digit Indian mobile number');
+                isValid = false;
+            } else {
+                clearFieldError('leaderPhone');
+            }
+
             // 7. CAPTCHA Security Challenge
             const captchaAnsInput = document.getElementById('captchaAnswer');
             const captchaAnsVal = captchaAnsInput ? captchaAnsInput.value.trim() : '';
@@ -1319,21 +1360,47 @@
         if (step === 3) {
             syncCurrentSquadInputs();
             let isValid = true;
+            let firstErrorField = null;
+            let firstErrorMsg = '';
+
+            const leaderCollegeVal = document.getElementById('leaderCollege')?.value.trim() || '';
+            const leaderStateVal = document.getElementById('leaderState')?.value || '';
+            const leaderCityVal = document.getElementById('leaderCity')?.value.trim() || '';
 
             if (selectedTeamSize > 1) {
                 const squadEmails = new Set();
+                const squadPhones = new Set();
                 const leaderEmail = document.getElementById('leaderEmail')?.value.trim().toLowerCase();
-
-                squadEmails.add(leaderEmail);
+                const leaderPhoneClean = (document.getElementById('leaderPhone')?.value || '').replace(/\D/g, '').slice(-10);
+                if (leaderEmail) squadEmails.add(leaderEmail);
+                if (leaderPhoneClean) squadPhones.add(leaderPhoneClean);
 
                 for (let i = 2; i <= selectedTeamSize; i++) {
                     const idx = i - 2;
-                    const m = squadMembersData[idx];
+                    const m = squadMembersData[idx] || {};
+
+                    // Auto-fill college/state/city from Leader if left empty
+                    if (!m.college && leaderCollegeVal) {
+                        m.college = leaderCollegeVal;
+                        const el = document.getElementById(`member_${i}_college`);
+                        if (el) el.value = leaderCollegeVal;
+                    }
+                    if (!m.state && leaderStateVal) {
+                        m.state = leaderStateVal;
+                        const el = document.getElementById(`member_${i}_state`);
+                        if (el) el.value = leaderStateVal;
+                    }
+                    if (!m.city && leaderCityVal) {
+                        m.city = leaderCityVal;
+                        const el = document.getElementById(`member_${i}_city`);
+                        if (el) el.value = leaderCityVal;
+                    }
 
                     // Name
                     if (!m.name || m.name.length < 2) {
-                        setFieldError(`member_${i}_name`, 'Full name is required (min 2 characters)');
+                        setFieldError(`member_${i}_name`, `Squad Member #${i}: Full name is required (min 2 characters)`);
                         isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_name`); firstErrorMsg = `Squad Member #${i}: Full name is required`; }
                     } else {
                         clearFieldError(`member_${i}_name`);
                     }
@@ -1341,82 +1408,122 @@
                     // Age
                     const ageNum = parseInt(m.age, 10);
                     if (isNaN(ageNum) || ageNum < 15 || ageNum > 90) {
-                        setFieldError(`member_${i}_age`, 'Valid age between 15 and 90 is required');
+                        setFieldError(`member_${i}_age`, `Squad Member #${i}: Valid age between 15 and 90 is required`);
                         isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_age`); firstErrorMsg = `Squad Member #${i}: Valid age is required`; }
                     } else {
                         clearFieldError(`member_${i}_age`);
                     }
 
                     // College
-                    if (!m.college || m.college.length < 3) {
-                        setFieldError(`member_${i}_college`, 'College name is required');
+                    if (!m.college || m.college.length < 2) {
+                        setFieldError(`member_${i}_college`, `Squad Member #${i}: College name is required`);
                         isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_college`); firstErrorMsg = `Squad Member #${i}: College name is required`; }
                     } else {
                         clearFieldError(`member_${i}_college`);
                     }
 
                     // State
                     if (!m.state) {
-                        setFieldError(`member_${i}_state`, 'Please select state');
+                        setFieldError(`member_${i}_state`, `Squad Member #${i}: Please select state`);
                         isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_state`); firstErrorMsg = `Squad Member #${i}: State is required`; }
                     } else {
                         clearFieldError(`member_${i}_state`);
                     }
 
                     // City
                     if (!m.city || m.city.length < 2) {
-                        setFieldError(`member_${i}_city`, 'City is required');
+                        setFieldError(`member_${i}_city`, `Squad Member #${i}: City is required`);
                         isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_city`); firstErrorMsg = `Squad Member #${i}: City is required`; }
                     } else {
                         clearFieldError(`member_${i}_city`);
                     }
 
                     // Email
                     if (!validateEmailFormat(m.email)) {
-                        setFieldError(`member_${i}_email`, 'Valid email address is required');
+                        setFieldError(`member_${i}_email`, `Squad Member #${i}: Valid email address is required`);
                         isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_email`); firstErrorMsg = `Squad Member #${i}: Valid email address is required`; }
                     } else if (squadEmails.has(m.email)) {
-                        setFieldError(`member_${i}_email`, 'Duplicate email detected within squad. Each member must have a unique email.');
+                        setFieldError(`member_${i}_email`, `Squad Member #${i}: Duplicate email detected (${m.email}). Each member must have a unique email.`);
                         isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_email`); firstErrorMsg = `Squad Member #${i}: Duplicate email with another squad member (${m.email})`; }
                     } else {
                         squadEmails.add(m.email);
                         clearFieldError(`member_${i}_email`);
                     }
+
+                    // Phone Number
+                    const cleanPhone = (m.phone || '').replace(/\D/g, '').slice(-10);
+                    if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+                        setFieldError(`member_${i}_phone`, `Squad Member #${i}: Valid 10-digit mobile number is required`);
+                        isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_phone`); firstErrorMsg = `Squad Member #${i}: Valid 10-digit mobile number is required`; }
+                    } else if (squadPhones.has(cleanPhone)) {
+                        setFieldError(`member_${i}_phone`, `Squad Member #${i}: Duplicate phone number detected (${cleanPhone}). Each member must have a unique phone number.`);
+                        isValid = false;
+                        if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_phone`); firstErrorMsg = `Squad Member #${i}: Duplicate phone number with another member (${cleanPhone})`; }
+                    } else {
+                        squadPhones.add(cleanPhone);
+                        clearFieldError(`member_${i}_phone`);
+                    }
                 }
             }
 
-            // Mandatory Technical Readiness Declarations (Every participant 1..selectedTeamSize)
-            if (!leaderTechAck.laptopAck) {
+            // Mandatory Technical Readiness Declarations (Direct DOM Check + State Check)
+            const isLeaderLaptopChecked = Boolean(document.getElementById('leader_tech_laptop')?.checked || leaderTechAck.laptopAck);
+            const isLeaderInternetChecked = Boolean(document.getElementById('leader_tech_internet')?.checked || leaderTechAck.internetAck);
+
+            if (!isLeaderLaptopChecked) {
                 setFieldError('leader_tech_laptop', 'Team Leader must confirm bringing their own personal laptop and charger');
                 isValid = false;
+                if (!firstErrorField) { firstErrorField = document.getElementById('leader_tech_laptop'); firstErrorMsg = 'Team Leader: Personal laptop confirmation required'; }
             } else {
                 clearFieldError('leader_tech_laptop');
+                leaderTechAck.laptopAck = true;
             }
-            if (!leaderTechAck.internetAck) {
+            if (!isLeaderInternetChecked) {
                 setFieldError('leader_tech_internet', 'Team Leader must confirm arranging independent internet connectivity');
                 isValid = false;
+                if (!firstErrorField) { firstErrorField = document.getElementById('leader_tech_internet'); firstErrorMsg = 'Team Leader: Internet connectivity confirmation required'; }
             } else {
                 clearFieldError('leader_tech_internet');
+                leaderTechAck.internetAck = true;
             }
 
             for (let i = 2; i <= selectedTeamSize; i++) {
-                const m = squadMembersData[i - 2] || {};
-                if (!m.laptopAck) {
+                const idx = i - 2;
+                const m = squadMembersData[idx] || {};
+                const isMemLaptop = Boolean(document.getElementById(`member_${i}_tech_laptop`)?.checked || m.laptopAck);
+                const isMemInternet = Boolean(document.getElementById(`member_${i}_tech_internet`)?.checked || m.internetAck);
+
+                if (!isMemLaptop) {
                     setFieldError(`member_${i}_tech_laptop`, `Participant #${i} must confirm bringing their own personal laptop and charger`);
                     isValid = false;
+                    if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_tech_laptop`); firstErrorMsg = `Participant #${i}: Laptop confirmation required`; }
                 } else {
                     clearFieldError(`member_${i}_tech_laptop`);
+                    m.laptopAck = true;
                 }
-                if (!m.internetAck) {
+                if (!isMemInternet) {
                     setFieldError(`member_${i}_tech_internet`, `Participant #${i} must confirm arranging independent internet connectivity`);
                     isValid = false;
+                    if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_tech_internet`); firstErrorMsg = `Participant #${i}: Internet confirmation required`; }
                 } else {
                     clearFieldError(`member_${i}_tech_internet`);
+                    m.internetAck = true;
                 }
             }
 
             if (!isValid) {
-                showAlertBanner('error', 'Please resolve all squad member details and ensure every participant accepts both Personal Laptop & Internet Connectivity declarations.');
+                showAlertBanner('error', firstErrorMsg || 'Please complete all required squad details and technical readiness declarations.');
+                if (firstErrorField) {
+                    firstErrorField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstErrorField.focus?.();
+                }
             }
             return isValid;
         }

@@ -305,130 +305,168 @@ body::after {
 }
 
 /* ==========================================================================
-   FLOATING ACTION BUTTON (ORIGINAL RETRO-MODERN SLEEK CTF EDITION)
+   03 ESPORTS GRADIENT FLOATING ACTION BUTTON (ESPORTS CTF EDITION)
    ========================================================================== */
 .register-floating-btn {
     position: fixed;
-    bottom: 25px;
-    right: 25px;
+    bottom: 28px;
+    right: 28px;
     z-index: 1050;
-    background: linear-gradient(135deg, rgba(3, 10, 24, 0.95) 0%, rgba(6, 20, 45, 0.95) 100%);
-    border: 1.5px solid var(--doom-green);
-    padding: 10px 20px;
-    border-radius: 8px;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    display: inline-block;
+    padding: 1.8px; /* neon border thickness */
+    background: linear-gradient(90deg, #00B4D8 0%, #0077B6 35%, #00F0FF 55%, #00E676 80%, #10B981 100%);
+    clip-path: polygon(
+        16px 0%,
+        calc(100% - 14px) 0%,
+        100% 50%,
+        calc(100% - 14px) 100%,
+        16px 100%,
+        0% calc(100% - 16px),
+        0% 16px
+    );
     text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 18px var(--doom-green-glow);
     cursor: pointer;
     user-select: none;
-    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1),
-        box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1),
-        border-color 0.2s ease,
-        background 0.2s ease;
+    filter: drop-shadow(0 0 16px rgba(0, 180, 216, 0.5)) drop-shadow(0 0 24px rgba(0, 230, 118, 0.45));
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
     outline: none;
 }
 
 .register-floating-btn:hover {
-    transform: translateY(-4px) scale(1.03);
-    border-color: var(--doom-gold);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9), 0 0 25px var(--doom-gold-glow), 0 0 10px var(--doom-green-glow);
-    background: linear-gradient(135deg, rgba(6, 18, 40, 0.98) 0%, rgba(12, 32, 70, 0.98) 100%);
+    transform: translateY(-4px) scale(1.025);
+    filter: drop-shadow(0 0 26px rgba(0, 240, 255, 0.85)) drop-shadow(0 0 36px rgba(0, 230, 118, 0.75)) drop-shadow(0 15px 35px rgba(0, 0, 0, 0.9));
 }
 
 .register-floating-btn:active {
-    transform: translateY(2px) scale(0.94);
-    border-color: #ffffff;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.9), inset 0 0 15px rgba(0, 255, 102, 0.5), 0 0 35px var(--doom-green-glow);
-    background: linear-gradient(135deg, rgba(0, 255, 102, 0.25) 0%, rgba(0, 200, 80, 0.4) 100%);
+    transform: translateY(1px) scale(0.97);
 }
 
-.reg-btn-offer {
-    position: absolute;
-    bottom: calc(100% + 6px);
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: var(--font-mono, monospace);
-    font-size: 0.58rem;
-    font-weight: 800;
-    color: #ffd700;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    background: rgba(5, 12, 28, 0.95);
-    border: 1px solid var(--doom-gold, #ffd700);
-    padding: 2px 8px;
-    border-radius: 20px;
-    white-space: nowrap;
-    text-shadow: 0 0 6px rgba(255, 215, 0, 0.5);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8), 0 0 10px var(--doom-gold-glow, rgba(255, 215, 0, 0.3));
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    pointer-events: none;
-}
-
-.reg-btn-status {
-    font-family: var(--font-mono, monospace);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    color: var(--doom-green, #00E676);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    text-shadow: 0 0 6px var(--doom-green-glow, rgba(0, 230, 118, 0.4));
-}
-
-.reg-btn-status .pulse-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--doom-green, #00E676);
-    border-radius: 50%;
-    box-shadow: 0 0 6px var(--doom-green, #00E676);
-    animation: livePulse 1.5s infinite;
-}
-
-@keyframes livePulse {
-    0%, 100% {
-        transform: scale(1);
-        opacity: 1;
-        box-shadow: 0 0 6px var(--doom-green, #00E676);
-    }
-    50% {
-        transform: scale(1.3);
-        opacity: 0.6;
-        box-shadow: 0 0 12px var(--doom-green, #00E676);
-    }
-}
-
-.reg-btn-label {
-    font-family: var(--font-brand, 'Space Grotesk', sans-serif);
-    font-size: 0.92rem;
-    font-weight: 800;
-    color: #ffffff;
-    letter-spacing: 2px;
+.esports-btn-inner {
     display: flex;
     align-items: center;
-    gap: 8px;
-    transition: transform 0.2s ease;
+    height: 52px;
+    background: linear-gradient(90deg, #030d22 0%, #041738 50%, #022026 80%);
+    clip-path: polygon(
+        15px 0%,
+        calc(100% - 13.5px) 0%,
+        100% 50%,
+        calc(100% - 13.5px) 100%,
+        15px 100%,
+        0% calc(100% - 15px),
+        0% 15px
+    );
+    overflow: hidden;
 }
 
-.register-floating-btn:hover .reg-btn-label {
-    color: var(--doom-gold, #ffd700);
-    text-shadow: 0 0 10px var(--doom-gold-glow, rgba(255, 215, 0, 0.5));
+.esports-main-body {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 18px 0 16px;
+    position: relative;
+    height: 100%;
 }
 
-.register-floating-btn:hover .reg-btn-label i {
+.esports-shield-wrap {
+    width: 27px;
+    height: 31px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.9));
+}
+
+.esports-shield-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.esports-divider {
+    width: 1.5px;
+    height: 25px;
+    background: #00F0FF;
+    transform: skewX(-20deg);
+    opacity: 0.85;
+    box-shadow: 0 0 6px #00F0FF;
+}
+
+.esports-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    gap: 1px;
+}
+
+.esports-title {
+    font-family: 'Chakra Petch', 'Orbitron', 'Rajdhani', sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+    font-style: italic;
+    color: #FFFFFF;
+    letter-spacing: 1.2px;
+    line-height: 1;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+    white-space: nowrap;
+}
+
+.esports-subtitle {
+    font-family: 'Share Tech Mono', 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #00F0FF;
+    letter-spacing: 3.2px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.7);
+    white-space: nowrap;
+}
+
+.esports-arrow-plate {
+    height: 100%;
+    width: 58px;
+    background: linear-gradient(135deg, #00E676 0%, #10B981 100%);
+    clip-path: polygon(
+        16px 0%,
+        calc(100% - 13.5px) 0%,
+        100% 50%,
+        calc(100% - 13.5px) 100%,
+        0% 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 10px;
+    padding-right: 4px;
+    flex-shrink: 0;
+    position: relative;
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.esports-arrow-plate svg {
+    width: 22px;
+    height: 22px;
+    stroke: #032313;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.register-floating-btn:hover .esports-arrow-plate svg {
     transform: translateX(4px);
 }
 
-.register-floating-btn:active .reg-btn-label {
-    transform: scale(0.96);
+@media (max-width: 640px) {
+    .register-floating-btn {
+        bottom: 20px;
+        right: 16px;
+        transform-origin: bottom right;
+        transform: scale(0.88);
+    }
+    .register-floating-btn:hover {
+        transform: scale(0.91);
+    }
 }
 
 .container {

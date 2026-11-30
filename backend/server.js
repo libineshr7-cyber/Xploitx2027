@@ -610,7 +610,7 @@ async function deletePhoneOtp(phone, { isMongoConnected, PhoneOtpModel, db }) {
 }
 
 
-const DEFAULT_BREVO_API_KEY = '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';
+const DEFAULT_BREVO_API_KEY = (process.env.BREVO_API_KEY || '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').trim();
 
 async function sendEmail({ to, subject, text, html = null, attachments = [] }) {
     const recipient = Array.isArray(to) ? to.join(',') : to;
@@ -3295,9 +3295,27 @@ app.get('/api/admin/backup-db', verifyAdmin, async (req, res) => {
 
 
 async function validateEmailDomain(email) {
-    const domain = email.split('@')[1];
-    if (!domain) return false;
-    return /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(domain);
+    if (!email || typeof email !== 'string') return { valid: false, reason: 'Email address is required.' };
+    const cleanEmail = email.trim().toLowerCase();
+    const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+    if (!emailRegex.test(cleanEmail)) {
+        return { valid: false, reason: 'Please enter a valid email format.' };
+    }
+    const parts = cleanEmail.split('@');
+    if (parts.length !== 2) return { valid: false, reason: 'Invalid email address.' };
+    const domain = parts[1];
+
+    try {
+        const mxRecords = await dns.promises.resolveMx(domain);
+        if (!mxRecords || mxRecords.length === 0) {
+            return { valid: false, reason: `The email domain "@${domain}" does not appear to accept emails.` };
+        }
+    } catch (dnsErr) {
+        if (dnsErr.code === 'ENOTFOUND' || dnsErr.code === 'ENODATA' || dnsErr.code === 'EREFUSED') {
+            return { valid: false, reason: `The email domain "@${domain}" is not a valid mail domain.` };
+        }
+    }
+    return { valid: true };
 }
 
 const verificationOtps = {};
@@ -3865,16 +3883,17 @@ app.post(['/api/auth/send-verification-otp', '/api/auth/send-otp'], otpRequestLi
             return res.status(400).json({ error: validation.error.issues[0].message });
         }
         let { email, name } = validation.data;
+        email = email.trim().toLowerCase();
 
-        const isValidDomain = await validateEmailDomain(email);
-        if (!isValidDomain) {
-            return res.status(400).json({ error: `Invalid email address format.` });
+        const domainCheck = await validateEmailDomain(email);
+        if (!domainCheck.valid) {
+            return res.status(400).json({ error: domainCheck.reason || 'Invalid email address format.' });
         }
 
         const existingReg = await findRegistrationByEmail(email);
         if (existingReg) {
             return res.status(400).json({
-                error: `The email "${email}" already exists. Please use another email ID for registration.`
+                error: `The email "${email}" is already registered. Please use another email ID for registration.`
             });
         }
 
@@ -3922,19 +3941,27 @@ app.post(['/api/auth/send-verification-otp', '/api/auth/send-otp'], otpRequestLi
             const result = await sendEmail({ to: email, subject, text, html });
             if (!result.success) {
                 let errorMsg = result.error || "Failed to send email.";
-                if (errorMsg.toLowerCase().includes('address not found') || errorMsg.toLowerCase().includes('enotfound') || errorMsg.toLowerCase().includes('rejected') || errorMsg.toLowerCase().includes('does not exist') || errorMsg.toLowerCase().includes('user unknown') || errorMsg.includes('550 5.1.1')) {
-                    errorMsg = "Address not found";
-                }
                 await logActivity('OTP DISPATCH FAILED', `Failed to dispatch verification OTP to ${email}: ${errorMsg}`);
-                return res.status(500).json({ error: 'Unable to send verification email. Please try again.' });
+
+                let userFacingError = 'Unable to deliver verification email. Please check your email address and try again.';
+                const lowerErr = errorMsg.toLowerCase();
+                if (lowerErr.includes('address not found') || lowerErr.includes('does not exist') || lowerErr.includes('user unknown') || lowerErr.includes('rejected') || lowerErr.includes('550 5.1.1')) {
+                    userFacingError = `The email address "${email}" could not be reached. Please check for spelling mistakes and provide an active email.`;
+                }
+
+                if (process.env.NODE_ENV !== 'production') {
+                    console.log(`[Email Dispatch Error]: ${errorMsg}`);
+                }
+
+                return res.status(400).json({ error: userFacingError });
             }
         } else {
-            console.log(`[MOCK EMAIL] OTP for ${email} is ${otp}`);
+            console.log(`[Email Provider Missing]: No email provider credentials configured.`);
+            return res.status(500).json({ error: 'Email service is currently unavailable. Please contact event administrators.' });
         }
 
         await logActivity('OTP DISPATCHED', `Verification OTP dispatched and sent successfully to ${email} (Recipient: "${recipientName}")`);
-        const responsePayload = { success: true, message: 'OTP sent to email address.' };
-        res.json(responsePayload);
+        return res.json({ success: true, message: `Verification code sent to ${email}. Please check your inbox.` });
     } catch (err) {
         console.error('Error in /api/auth/send-verification-otp:', err);
         res.status(500).json({ error: 'Internal server error while sending OTP.' });
@@ -4342,12 +4369,15 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
 
         const leader = members[0];
 
-        // Server-Side Pricing Authority: Free entry (₹0)
+        // Server-Side Pricing Authority: Package Pricing (₹150 per participant for National Offline)
         const memberCount = members.length;
         if (memberCount < 1 || memberCount > 4) {
             return res.status(400).json({ error: 'Team size must be between 1 and 4 members (1 Leader and up to 3 Squad Members).' });
         }
-        const serverCalculatedFee = 0;
+        const NATIONAL_PACKAGE_PRICING = { 1: 150, 2: 300, 3: 450, 4: 600 };
+        const serverCalculatedFee = isNationalOffline
+            ? (NATIONAL_PACKAGE_PRICING[memberCount] || (memberCount * 150))
+            : 0;
 
         // Anti-Bot / CAPTCHA Validation if provided
         if (req.body.captchaToken && req.body.captchaAnswer) {
@@ -4357,12 +4387,12 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             }
         }
 
-        // Squad-wide Phone Uniqueness Check (Only if phone numbers are supplied)
+        // Squad-wide Phone Uniqueness Check (Only if real phone numbers are supplied, ignoring dummy placeholders)
         const squadPhones = new Set();
         for (const m of members) {
             const rawP = m.whatsapp || m.phone || '';
             const cleanP = String(rawP).replace(/\D/g, '').slice(-10);
-            if (cleanP && cleanP.length === 10) {
+            if (cleanP && cleanP.length === 10 && cleanP !== '0000000000' && !/^0+$/.test(cleanP)) {
                 if (squadPhones.has(cleanP)) {
                     return res.status(400).json({
                         error: `Duplicate phone number "${cleanP}" detected within your squad.`
@@ -4408,7 +4438,15 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             }
         }
 
-        if (validUtr && validUtr !== 'FREE_ENTRY' && validUtr !== 'FREE_PASS' && validUtr !== 'NOT_PROVIDED') {
+        if (isNationalOffline) {
+            if (!validUtr || validUtr === 'FREE_ENTRY' || validUtr.length < 6) {
+                return res.status(400).json({ error: 'Valid 12-digit UPI UTR / Transaction ID is required for National Offline registration.' });
+            }
+            const existingUTR = await findTeamByUTR(validUtr);
+            if (existingUTR) {
+                return res.status(400).json({ error: 'This UTR / Transaction ID is already used by another team.' });
+            }
+        } else if (validUtr && validUtr !== 'FREE_ENTRY' && validUtr !== 'FREE_PASS' && validUtr !== 'NOT_PROVIDED') {
             const existingUTR = await findTeamByUTR(validUtr);
             if (existingUTR) {
                 return res.status(400).json({ error: 'UTR already used.' });
@@ -5628,24 +5666,9 @@ app.post('/api/portal/change-requests', verifyTeamAuth, portalRequestLimiter, as
                 return res.status(400).json({ error: `A pending add-member request for email "${email}" already exists.` });
             }
 
-            // Server-side strict pricing & payment validation (₹150 per member)
-            const FEE_PER_MEMBER = 150;
-            const utr = sanitizeCleanText(data.utr || data.utrNumber || '', 40).trim();
-            if (!utr || utr.length < 6) {
-                return res.status(400).json({ error: 'Valid payment UTR / Transaction Reference number is required for teammate addition.' });
-            }
-
-            const existingUTRInTeams = await db.get(`SELECT id FROM teams WHERE transaction_id = ?`, [utr]);
-            if (existingUTRInTeams) {
-                return res.status(400).json({ error: 'This payment UTR / Transaction Reference has already been used.' });
-            }
-            const existingUTRInRequests = await db.get(
-                `SELECT id FROM team_change_requests WHERE status IN ('PENDING', 'APPROVED') AND requested_data LIKE ?`,
-                [`%"utr":"${utr}"%`]
-            );
-            if (existingUTRInRequests) {
-                return res.status(400).json({ error: 'This payment UTR / Transaction Reference has already been submitted for a change request.' });
-            }
+            // Direct free teammate addition (No payment required)
+            const FEE_PER_MEMBER = 0;
+            const utr = sanitizeCleanText(data.utr || data.utrNumber || 'FREE_ADDITION_' + Date.now(), 40).trim();
 
             // Mandatory Technical Readiness Verification for National Offline Teams
             const isTeamNationalOffline = isNationalOfflineRegistration(team.event, team.participation_type);

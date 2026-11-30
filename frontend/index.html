@@ -26,7 +26,8 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=4.0" />
+  <link rel="stylesheet" href="tailwind.css" />
+  <link rel="stylesheet" href="styles.css?v=4.1" />
   <link rel="icon" type="image/jpeg" href="Favicon.jpeg" />
   <link rel="apple-touch-icon" href="Favicon.jpeg" />
 
@@ -273,11 +274,35 @@
     <span class="absolute bottom-72 right-6 sm:right-10 text-blue-500/60 font-mono text-base select-none">+</span>
   </div>
 
-  <!-- FLOATING REGISTER CTA -->
-  <a href="register.html" class="register-floating-btn" id="floating-reg-btn" title="Enlist for XPLOITX 2.0">
-    <span class="reg-btn-offer">⚡ REGISTER NOW</span>
-    <span class="reg-btn-status"><span class="pulse-dot"></span> REGISTRATION OPEN</span>
-    <span class="reg-btn-label">[ REGISTER NOW ] <i class="fas fa-arrow-right"></i></span>
+  <!-- FLOATING REGISTER CTA (03 ESPORTS GRADIENT EDITION) -->
+  <a href="register.html" class="register-floating-btn" id="floating-reg-btn" title="Join The CTF - Register Now">
+    <div class="esports-btn-inner">
+      <div class="esports-main-body">
+        <!-- Glowing Shield Icon with X -->
+        <div class="esports-shield-wrap" aria-hidden="true">
+          <svg class="esports-shield-svg" viewBox="0 0 34 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 1.5L31 6.5V17C31 25.5 24.8 32.8 17 35.5C9.2 32.8 3 25.5 3 17V6.5L17 1.5Z" stroke="#00F0FF" stroke-width="2.6" fill="rgba(0, 240, 255, 0.16)" stroke-linejoin="round"/>
+            <path d="M11 12.5L23 24.5M23 12.5L11 24.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Slanted Cyan Divider -->
+        <div class="esports-divider" aria-hidden="true"></div>
+
+        <!-- Text Stack -->
+        <div class="esports-content">
+          <span class="esports-title">JOIN THE CTF</span>
+          <span class="esports-subtitle">REGISTER NOW</span>
+        </div>
+      </div>
+
+      <!-- Right Green Arrow Chevron Plate -->
+      <div class="esports-arrow-plate" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 12H18M18 12L12 6M18 12L12 18" stroke="#032313" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
   </a>
 
   <!-- TOP INSTITUTIONAL COLLEGE HEADER (CLEAN SWISS LIGHT 3-TIER ARCHITECTURE) -->
