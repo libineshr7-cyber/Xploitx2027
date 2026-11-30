@@ -4369,12 +4369,15 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
 
         const leader = members[0];
 
-        // Server-Side Pricing Authority: Free entry (₹0)
+        // Server-Side Pricing Authority: Package Pricing (₹150 per participant for National Offline)
         const memberCount = members.length;
         if (memberCount < 1 || memberCount > 4) {
             return res.status(400).json({ error: 'Team size must be between 1 and 4 members (1 Leader and up to 3 Squad Members).' });
         }
-        const serverCalculatedFee = 0;
+        const NATIONAL_PACKAGE_PRICING = { 1: 150, 2: 300, 3: 450, 4: 600 };
+        const serverCalculatedFee = isNationalOffline
+            ? (NATIONAL_PACKAGE_PRICING[memberCount] || (memberCount * 150))
+            : 0;
 
         // Anti-Bot / CAPTCHA Validation if provided
         if (req.body.captchaToken && req.body.captchaAnswer) {
@@ -4435,7 +4438,15 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             }
         }
 
-        if (validUtr && validUtr !== 'FREE_ENTRY' && validUtr !== 'FREE_PASS' && validUtr !== 'NOT_PROVIDED') {
+        if (isNationalOffline) {
+            if (!validUtr || validUtr === 'FREE_ENTRY' || validUtr.length < 6) {
+                return res.status(400).json({ error: 'Valid 12-digit UPI UTR / Transaction ID is required for National Offline registration.' });
+            }
+            const existingUTR = await findTeamByUTR(validUtr);
+            if (existingUTR) {
+                return res.status(400).json({ error: 'This UTR / Transaction ID is already used by another team.' });
+            }
+        } else if (validUtr && validUtr !== 'FREE_ENTRY' && validUtr !== 'FREE_PASS' && validUtr !== 'NOT_PROVIDED') {
             const existingUTR = await findTeamByUTR(validUtr);
             if (existingUTR) {
                 return res.status(400).json({ error: 'UTR already used.' });

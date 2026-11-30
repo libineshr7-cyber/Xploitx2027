@@ -948,13 +948,13 @@
             squadRosterEl.innerHTML = rosterHtml;
         }
 
-        // Pricing Calculation (Free Entry)
-        const totalFee = 0;
+        // Pricing Calculation (Authoritative Package Pricing)
+        const totalFee = NATIONAL_PACKAGE_PRICING[selectedTeamSize] || (selectedTeamSize * 150);
         if (document.getElementById('rev-fee-breakdown')) {
-            document.getElementById('rev-fee-breakdown').textContent = `All Access Pass • Free Entry for ${selectedTeamSize} Member${selectedTeamSize > 1 ? 's' : ''}`;
+            document.getElementById('rev-fee-breakdown').textContent = `₹150 × ${selectedTeamSize} Member${selectedTeamSize > 1 ? 's' : ''} = ₹${totalFee} Total`;
         }
         if (document.getElementById('rev-total-fee')) {
-            document.getElementById('rev-total-fee').textContent = `₹0`;
+            document.getElementById('rev-total-fee').textContent = `₹${totalFee}`;
         }
 
         // Skyra Creations Style Dynamic Reference & NPCI Intent URI
@@ -1078,7 +1078,16 @@
     window.handleFinalSubmit = async function () {
         hideAlertBanner();
 
-        const utrVal = 'FREE_ENTRY';
+        // Validate UTR Number
+        const utrInput = document.getElementById('utrNumber');
+        const utrVal = utrInput ? utrInput.value.trim() : '';
+        if (!utrVal || utrVal.length < 6) {
+            setFieldError('utrNumber', 'Please enter a valid 12-digit UPI Transaction / UTR ID');
+            utrInput?.focus();
+            showAlertBanner('error', 'Please enter your 12-digit UPI Transaction ID / UTR number.');
+            return;
+        }
+        clearFieldError('utrNumber');
 
         syncCurrentSquadInputs();
 
@@ -1143,16 +1152,18 @@
             });
         }
 
+        const totalFee = NATIONAL_PACKAGE_PRICING[selectedTeamSize] || (selectedTeamSize * 150);
+
         const registrationPayload = {
             teamName: document.getElementById('teamName')?.value.trim(),
             email: leaderEmail,
             event: 'XPLOITX 2027',
             participationType: 'offline',
             day: 'Day 1',
-            transactionId: 'FREE_ENTRY',
-            utrNumber: 'FREE_ENTRY',
-            amount: 0,
-            paymentProof: 'FREE_ENTRY',
+            transactionId: utrVal,
+            utrNumber: utrVal,
+            amount: totalFee,
+            paymentProof: uploadedPaymentBase64 || 'NOT_PROVIDED',
             members: membersPayload,
             termsVersion: termsVersion,
             termsAcceptedAt: termsAcceptedAt || new Date().toISOString(),
@@ -1182,7 +1193,7 @@
                 if (document.getElementById('conf-team-id-text')) document.getElementById('conf-team-id-text').textContent = data.teamId;
                 if (document.getElementById('conf-team-name')) document.getElementById('conf-team-name').textContent = data.teamName || registrationPayload.teamName;
                 if (document.getElementById('conf-team-members')) document.getElementById('conf-team-members').textContent = `${data.confirmedSize || membersPayload.length} Operative${membersPayload.length > 1 ? 's' : ''}`;
-                if (document.getElementById('conf-amount-paid')) document.getElementById('conf-amount-paid').textContent = '₹0 (Free Pass)';
+                if (document.getElementById('conf-amount-paid')) document.getElementById('conf-amount-paid').textContent = `₹${data.amountPaid !== undefined ? data.amountPaid : totalFee}`;
                 if (document.getElementById('conf-portal-link')) document.getElementById('conf-portal-link').href = `portal.html?teamId=${encodeURIComponent(data.teamId)}`;
 
                 // Advance to Stage 5
