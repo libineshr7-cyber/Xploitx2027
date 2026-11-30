@@ -226,6 +226,80 @@
       animation: floatGlobeSlow 5.5s ease-in-out infinite;
     }
 
+    /* ===================================================================== */
+    /* CYBER-TELEMETRY LAUNCH COUNTDOWN & STAT CAPSULES                      */
+    /* ===================================================================== */
+    .telemetry-hud-chassis {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.07), 0 2px 8px -2px rgba(15, 23, 42, 0.03);
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .telemetry-hud-chassis::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #00D96B 0%, #06B6D4 50%, #2563EB 100%);
+    }
+
+    /* Precision Split-Flap Counter Cell */
+    .telemetry-tile {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 6px rgba(15, 23, 42, 0.04);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .telemetry-tile:hover {
+      border-color: #94A3B8;
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 16px rgba(15, 23, 42, 0.07);
+    }
+    .telemetry-tile::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 52%;
+      height: 1px;
+      background: rgba(226, 232, 240, 0.7);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+    }
+
+    /* Interactive Stat Capsule */
+    .stat-capsule {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.04);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-capsule:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px -4px rgba(15, 23, 42, 0.08);
+    }
+    .stat-capsule-amber:hover {
+      border-color: #F59E0B;
+    }
+    .stat-capsule-green:hover {
+      border-color: #00D96B;
+    }
+    .stat-capsule-blue:hover {
+      border-color: #3B82F6;
+    }
+
     @media (max-width: 640px) {
       .college-info-block {
         padding: 10px 8px !important;
@@ -543,50 +617,94 @@
           <span class="font-semibold text-slate-900">Think. Exploit. Defend.</span>
         </p>
 
-        <!-- Interactive Launch Countdown Component -->
-        <div class="mt-5 p-3.5 sm:p-4 rounded-2xl bg-white border border-slate-200 shadow-sm max-w-lg">
-          <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-100">
-            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-              <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>REGISTRATION LAUNCH COUNTDOWN</span>
-            </span>
-            <span class="text-[11px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-              DEC 1, 2026
-            </span>
+        <!-- Cyber-Telemetry Launch Countdown Station -->
+        <div class="mt-5 max-w-lg telemetry-hud-chassis p-4 sm:p-5">
+          <!-- Top Bar: Live Status & Target Date -->
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100/90">
+            <div class="flex items-center gap-2">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <span class="text-[11px] font-mono font-extrabold uppercase tracking-widest text-slate-800 flex items-center gap-1.5">
+                <span>LAUNCH TELEMETRY</span>
+                <span class="text-slate-300">•</span>
+                <span class="text-emerald-600 font-bold">COUNTDOWN</span>
+              </span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200/90 shadow-2xs">
+              <i class="fas fa-calendar-check text-[10px] text-emerald-600"></i>
+              <span>DEC 1, 2026</span>
+            </div>
           </div>
-          <div class="grid grid-cols-4 gap-2 text-center font-mono">
-            <div class="p-2 sm:p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-              <span id="countdown-days" class="block text-lg xs:text-2xl sm:text-3xl font-black text-slate-950 font-display">--</span>
-              <span class="text-[9px] xs:text-[10px] font-bold uppercase text-slate-400 tracking-wider">DAYS</span>
+
+          <!-- Digital Split-Flap Countdown Units -->
+          <div class="grid grid-cols-4 gap-2 sm:gap-2.5 text-center font-mono">
+            <!-- Days -->
+            <div class="telemetry-tile py-2 sm:py-3 px-1">
+              <span id="countdown-days" class="block text-2xl xs:text-3xl sm:text-4xl font-black text-slate-950 font-display tracking-tight leading-none">--</span>
+              <span class="inline-block mt-2 text-[9px] xs:text-[10px] font-mono font-bold uppercase text-slate-500 tracking-[0.16em]">DAYS</span>
             </div>
-            <div class="p-2 sm:p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-              <span id="countdown-hours" class="block text-lg xs:text-2xl sm:text-3xl font-black text-slate-950 font-display">--</span>
-              <span class="text-[9px] xs:text-[10px] font-bold uppercase text-slate-400 tracking-wider">HOURS</span>
+
+            <!-- Hours -->
+            <div class="telemetry-tile py-2 sm:py-3 px-1">
+              <span id="countdown-hours" class="block text-2xl xs:text-3xl sm:text-4xl font-black text-slate-950 font-display tracking-tight leading-none">--</span>
+              <span class="inline-block mt-2 text-[9px] xs:text-[10px] font-mono font-bold uppercase text-slate-500 tracking-[0.16em]">HOURS</span>
             </div>
-            <div class="p-2 sm:p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-              <span id="countdown-mins" class="block text-lg xs:text-2xl sm:text-3xl font-black text-slate-950 font-display">--</span>
-              <span class="text-[9px] xs:text-[10px] font-bold uppercase text-slate-400 tracking-wider">MINS</span>
+
+            <!-- Mins -->
+            <div class="telemetry-tile py-2 sm:py-3 px-1">
+              <span id="countdown-mins" class="block text-2xl xs:text-3xl sm:text-4xl font-black text-slate-950 font-display tracking-tight leading-none">--</span>
+              <span class="inline-block mt-2 text-[9px] xs:text-[10px] font-mono font-bold uppercase text-slate-500 tracking-[0.16em]">MINS</span>
             </div>
-            <div class="p-2 sm:p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-              <span id="countdown-secs" class="block text-lg xs:text-2xl sm:text-3xl font-black text-emerald-600 font-display">--</span>
-              <span class="text-[9px] xs:text-[10px] font-bold uppercase text-slate-400 tracking-wider">SECS</span>
+
+            <!-- Secs (Glowing Emerald) -->
+            <div class="telemetry-tile py-2 sm:py-3 px-1 border-emerald-200/80 bg-gradient-to-b from-white to-emerald-50/30">
+              <span id="countdown-secs" class="block text-2xl xs:text-3xl sm:text-4xl font-black text-emerald-600 font-display tracking-tight leading-none drop-shadow-[0_2px_10px_rgba(0,230,118,0.25)]">--</span>
+              <span class="inline-block mt-2 text-[9px] xs:text-[10px] font-mono font-extrabold uppercase text-emerald-700 tracking-[0.16em]">SECS</span>
             </div>
+          </div>
+
+          <!-- Bottom Telemetry Indicator -->
+          <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[10.5px] font-mono text-slate-500">
+            <span class="flex items-center gap-1.5">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
+              <span class="font-medium">ARENA QUALIFIERS T-MINUS</span>
+            </span>
+            <span class="font-bold text-slate-700 tracking-wide">00:00:00 IST</span>
           </div>
         </div>
 
-        <!-- Key Metrics Row (Clear & Responsive on All Devices) -->
-        <div class="mt-4 grid grid-cols-3 gap-2 sm:gap-4 max-w-lg font-mono">
-          <div class="p-3 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm text-center sm:text-left transition-transform hover:-translate-y-0.5">
-            <div class="text-base xs:text-xl sm:text-2xl font-black text-slate-950 font-display tracking-tight">24 HRS</div>
-            <div class="text-[9px] xs:text-[10px] sm:text-xs text-slate-500 uppercase tracking-wider font-semibold">NON-STOP</div>
+        <!-- Tactical Metric Capsules -->
+        <div class="mt-3.5 grid grid-cols-3 gap-2 sm:gap-3 max-w-lg font-mono">
+          <!-- 24 HRS -->
+          <div class="stat-capsule stat-capsule-amber p-3 sm:p-3.5 text-center sm:text-left">
+            <div class="flex items-center justify-center sm:justify-start gap-1.5 mb-1 text-amber-500">
+              <i class="fas fa-bolt text-[11px]"></i>
+              <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400">DURATION</span>
+            </div>
+            <div class="text-base xs:text-xl sm:text-2xl font-black text-slate-950 font-display tracking-tight leading-none">24 HRS</div>
+            <div class="text-[9px] xs:text-[10px] text-slate-500 uppercase tracking-wider font-bold mt-1">NON-STOP ARENA</div>
           </div>
-          <div class="p-3 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm text-center sm:text-left transition-transform hover:-translate-y-0.5">
-            <div class="text-base xs:text-xl sm:text-2xl font-black text-emerald-600 font-display tracking-tight">₹1,00,000+</div>
-            <div class="text-[9px] xs:text-[10px] sm:text-xs text-slate-500 uppercase tracking-wider font-semibold">BOUNTY POOL</div>
+
+          <!-- BOUNTY POOL -->
+          <div class="stat-capsule stat-capsule-green p-3 sm:p-3.5 text-center sm:text-left">
+            <div class="flex items-center justify-center sm:justify-start gap-1.5 mb-1 text-emerald-500">
+              <i class="fas fa-trophy text-[11px]"></i>
+              <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-600/70">REWARDS</span>
+            </div>
+            <div class="text-base xs:text-xl sm:text-2xl font-black text-emerald-600 font-display tracking-tight leading-none">₹1,00,000+</div>
+            <div class="text-[9px] xs:text-[10px] text-emerald-800 uppercase tracking-wider font-bold mt-1">BOUNTY POOL</div>
           </div>
-          <div class="p-3 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm text-center sm:text-left transition-transform hover:-translate-y-0.5">
-            <div class="text-base xs:text-xl sm:text-2xl font-black text-blue-600 font-display tracking-tight">6 DOMAINS</div>
-            <div class="text-[9px] xs:text-[10px] sm:text-xs text-slate-500 uppercase tracking-wider font-semibold">ATTACK VECTORS</div>
+
+          <!-- 6 DOMAINS -->
+          <div class="stat-capsule stat-capsule-blue p-3 sm:p-3.5 text-center sm:text-left">
+            <div class="flex items-center justify-center sm:justify-start gap-1.5 mb-1 text-blue-500">
+              <i class="fas fa-shield-virus text-[11px]"></i>
+              <span class="text-[9px] font-bold uppercase tracking-wider text-blue-600/70">CHALLENGES</span>
+            </div>
+            <div class="text-base xs:text-xl sm:text-2xl font-black text-blue-600 font-display tracking-tight leading-none">6 DOMAINS</div>
+            <div class="text-[9px] xs:text-[10px] text-blue-800 uppercase tracking-wider font-bold mt-1">ATTACK VECTORS</div>
           </div>
         </div>
 
