@@ -1088,7 +1088,7 @@
 
         // Construct complete squad payload
         const leaderEmail = document.getElementById('leaderEmail')?.value.trim().toLowerCase();
-        const leaderPhone = document.getElementById('leaderPhone')?.value.replace(/\D/g, '').slice(-10) || '0000000000';
+        const leaderPhone = document.getElementById('leaderPhone')?.value.replace(/\D/g, '').slice(-10) || '';
 
         const membersPayload = [
             {
@@ -1110,7 +1110,7 @@
 
         for (let i = 2; i <= selectedTeamSize; i++) {
             const m = squadMembersData[i - 2];
-            const mPhone = (m.phone || '').replace(/\D/g, '').slice(-10) || '0000000000';
+            const mPhone = (m.phone || '').replace(/\D/g, '').slice(-10) || '';
             membersPayload.push({
                 name: m.name,
                 role: 'MEMBER',

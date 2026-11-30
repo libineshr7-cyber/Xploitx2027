@@ -4384,12 +4384,12 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             }
         }
 
-        // Squad-wide Phone Uniqueness Check (Only if phone numbers are supplied)
+        // Squad-wide Phone Uniqueness Check (Only if real phone numbers are supplied, ignoring dummy placeholders)
         const squadPhones = new Set();
         for (const m of members) {
             const rawP = m.whatsapp || m.phone || '';
             const cleanP = String(rawP).replace(/\D/g, '').slice(-10);
-            if (cleanP && cleanP.length === 10) {
+            if (cleanP && cleanP.length === 10 && cleanP !== '0000000000' && !/^0+$/.test(cleanP)) {
                 if (squadPhones.has(cleanP)) {
                     return res.status(400).json({
                         error: `Duplicate phone number "${cleanP}" detected within your squad.`
