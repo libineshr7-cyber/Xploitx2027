@@ -4,9 +4,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>XPLOITX 2.0 | International Hybrid Capture The Flag</title>
+  <title>XPLOITX 2027 | National &amp; International Cyber Security CTF | Prathyusha Engineering College</title>
   <meta name="description"
-    content="XPLOITX 2.0 - 24-Hour International Hybrid Cybersecurity Capture The Flag Competition organized by Department of Cyber Security, Prathyusha Engineering College, Chennai, India." />
+    content="XPLOITX 2027 - 24-Hour National &amp; International Cybersecurity Capture The Flag (CTF) Competition organized by the Department of Cyber Security, Prathyusha Engineering College, Chennai, India. Register your strike team now for XploitX 2027." />
+  <meta name="keywords"
+    content="XPLOITX 2027, Xploitx 2027, XploitX, xploitx, xploitx ctf, xploitxctf, xploitxctf.me, XPLOITX 2.0, cyber security ctf, chennai ctf, prathyusha engineering college, pec ctf, ethical hacking contest, capture the flag india" />
+  <meta name="author" content="Department of Cyber Security, Prathyusha Engineering College" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="google-site-verification" content="google055d25ee15558478" />
+  <link rel="canonical" href="https://xploitxctf.me/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://xploitxctf.me/" />
+  <meta property="og:title" content="XPLOITX 2027 | National &amp; International Cyber Security CTF" />
+  <meta property="og:description" content="24-Hour Premier Cyber Security Capture The Flag Competition organized by Department of Cyber Security, Prathyusha Engineering College, Chennai. Register your team now." />
+  <meta property="og:image" content="https://xploitxctf.me/Poster.jpeg" />
+  <meta property="og:site_name" content="XPLOITX 2027" />
+
+  <!-- Twitter Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://xploitxctf.me/" />
+  <meta name="twitter:title" content="XPLOITX 2027 | National &amp; International Cyber Security CTF" />
+  <meta name="twitter:description" content="24-Hour Premier Cyber Security Capture The Flag Competition organized by Department of Cyber Security, Prathyusha Engineering College, Chennai." />
+  <meta name="twitter:image" content="https://xploitxctf.me/Poster.jpeg" />
+
+  <!-- Schema.org JSON-LD Structured Data for Google Rich Snippets -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "XPLOITX 2027 - National & International Cyber Security CTF",
+    "description": "24-Hour Premier Cybersecurity Capture The Flag Competition organized by Department of Cyber Security, Prathyusha Engineering College.",
+    "startDate": "2027-02-15T10:00:00+05:30",
+    "endDate": "2027-02-16T10:00:00+05:30",
+    "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": [
+      {
+        "@type": "Place",
+        "name": "Prathyusha Engineering College",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Poonamallee-Tiruvallur Road, Aranvoyalkuppam",
+          "addressLocality": "Tiruvallur, Chennai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "602025",
+          "addressCountry": "IN"
+        }
+      },
+      {
+        "@type": "VirtualLocation",
+        "url": "https://xploitxctf.me/"
+      }
+    ],
+    "organizer": {
+      "@type": "EducationalOrganization",
+      "name": "Department of Cyber Security, Prathyusha Engineering College",
+      "url": "https://xploitxctf.me/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": "https://xploitxctf.me/register-national",
+      "price": "150",
+      "priceCurrency": "INR",
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2026-10-01"
+    }
+  }
+  </script>
 
   <!-- Tailwind CSS (Local for 100% offline & fast rendering) -->
   <script src="tailwind.min.js"></script>
@@ -476,6 +542,53 @@
           A global cybersecurity competition for students.<br />
           <span class="font-semibold text-slate-900">Think. Exploit. Defend.</span>
         </p>
+
+        <!-- Interactive Launch Countdown Component -->
+        <div class="mt-5 p-3.5 sm:p-4 rounded-2xl bg-white border border-slate-200 shadow-sm max-w-lg">
+          <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-100">
+            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+              <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>REGISTRATION LAUNCH COUNTDOWN</span>
+            </span>
+            <span class="text-[11px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+              DEC 1, 2026
+            </span>
+          </div>
+          <div class="grid grid-cols-4 gap-2 text-center font-mono">
+            <div class="p-2 sm:p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span id="countdown-days" class="block text-lg xs:text-2xl sm:text-3xl font-black text-slate-950 font-display">--</span>
+              <span class="text-[9px] xs:text-[10px] font-bold uppercase text-slate-400 tracking-wider">DAYS</span>
+            </div>
+            <div class="p-2 sm:p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span id="countdown-hours" class="block text-lg xs:text-2xl sm:text-3xl font-black text-slate-950 font-display">--</span>
+              <span class="text-[9px] xs:text-[10px] font-bold uppercase text-slate-400 tracking-wider">HOURS</span>
+            </div>
+            <div class="p-2 sm:p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span id="countdown-mins" class="block text-lg xs:text-2xl sm:text-3xl font-black text-slate-950 font-display">--</span>
+              <span class="text-[9px] xs:text-[10px] font-bold uppercase text-slate-400 tracking-wider">MINS</span>
+            </div>
+            <div class="p-2 sm:p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span id="countdown-secs" class="block text-lg xs:text-2xl sm:text-3xl font-black text-emerald-600 font-display">--</span>
+              <span class="text-[9px] xs:text-[10px] font-bold uppercase text-slate-400 tracking-wider">SECS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Metrics Row (Clear & Responsive on All Devices) -->
+        <div class="mt-4 grid grid-cols-3 gap-2 sm:gap-4 max-w-lg font-mono">
+          <div class="p-3 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm text-center sm:text-left transition-transform hover:-translate-y-0.5">
+            <div class="text-base xs:text-xl sm:text-2xl font-black text-slate-950 font-display tracking-tight">24 HRS</div>
+            <div class="text-[9px] xs:text-[10px] sm:text-xs text-slate-500 uppercase tracking-wider font-semibold">NON-STOP</div>
+          </div>
+          <div class="p-3 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm text-center sm:text-left transition-transform hover:-translate-y-0.5">
+            <div class="text-base xs:text-xl sm:text-2xl font-black text-emerald-600 font-display tracking-tight">₹1,00,000+</div>
+            <div class="text-[9px] xs:text-[10px] sm:text-xs text-slate-500 uppercase tracking-wider font-semibold">BOUNTY POOL</div>
+          </div>
+          <div class="p-3 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm text-center sm:text-left transition-transform hover:-translate-y-0.5">
+            <div class="text-base xs:text-xl sm:text-2xl font-black text-blue-600 font-display tracking-tight">6 DOMAINS</div>
+            <div class="text-[9px] xs:text-[10px] sm:text-xs text-slate-500 uppercase tracking-wider font-semibold">ATTACK VECTORS</div>
+          </div>
+        </div>
 
         <!-- Hero CTA Buttons -->
         <div class="mt-6 sm:mt-7 flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-4">
@@ -1068,7 +1181,12 @@
           <div>
             <p class="font-display font-bold text-slate-900 text-xs sm:text-sm leading-snug">Prathyusha Engineering College</p>
             <p class="text-xs text-slate-600 font-semibold">Department of Cyber Security</p>
-            <p class="text-[11px] text-slate-500"><i class="fas fa-map-marker-alt text-red-500 text-[10px] mr-1"></i>Chennai, India</p>
+            <a href="https://maps.google.com/?q=Prathyusha+Engineering+College,+Poonamallee+-+Thiruvallur+High+Road,+Aranvoyalkuppam,+Tamil+Nadu+602025" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-[11px] text-blue-600 hover:text-blue-800 font-medium hover:underline mt-0.5">
+              <i class="fas fa-map-marker-alt text-red-500 text-[10px] mr-1"></i>Chennai, India
+            </a>
+            <a href="mailto:xploitx@prathyusha.edu.in" class="flex items-center text-[11px] text-emerald-700 hover:text-emerald-900 font-semibold mt-1">
+              <i class="fas fa-envelope text-[10px] mr-1.5 text-emerald-600"></i>xploitx@prathyusha.edu.in
+            </a>
           </div>
         </div>
       </div>
@@ -1832,9 +1950,39 @@
       }
     }
 
+    // 5. REGISTRATION LAUNCH COUNTDOWN (DECEMBER 1, 2026)
+    function initLaunchCountdown() {
+      const daysEl = document.getElementById('countdown-days');
+      const hoursEl = document.getElementById('countdown-hours');
+      const minsEl = document.getElementById('countdown-mins');
+      const secsEl = document.getElementById('countdown-secs');
+      if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
+
+      const launchDate = new Date('2026-12-01T00:00:00+05:30').getTime();
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, launchDate - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        daysEl.textContent = String(days).padStart(2, '0');
+        hoursEl.textContent = String(hours).padStart(2, '0');
+        minsEl.textContent = String(mins).padStart(2, '0');
+        secsEl.textContent = String(secs).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    }
+
     window.addEventListener('DOMContentLoaded', function () {
       initCyberGlobe();
       init3DTiltCards();
+      initLaunchCountdown();
     });
   </script>
 

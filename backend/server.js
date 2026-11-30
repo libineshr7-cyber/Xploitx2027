@@ -1432,6 +1432,16 @@ app.get('/api/core/registration.js', (req, res) => {
     res.sendFile(path.join(__dirname, 'assets/register.js'));
 });
 
+// Google Search Console Verification Endpoint
+app.get('/google055d25ee15558478.html', (req, res) => {
+    res.type('text/html');
+    res.send('google-site-verification: google055d25ee15558478.html');
+});
+app.get('/google055d25ee15558478', (req, res) => {
+    res.type('text/html');
+    res.send('google-site-verification: google055d25ee15558478.html');
+});
+
 // Structured Frontend Serving Architecture
 const frontendDir = path.join(__dirname, '../frontend');
 if (fs.existsSync(frontendDir)) {
