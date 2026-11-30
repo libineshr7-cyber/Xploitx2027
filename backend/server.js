@@ -610,7 +610,7 @@ async function deletePhoneOtp(phone, { isMongoConnected, PhoneOtpModel, db }) {
 }
 
 
-const DEFAULT_BREVO_API_KEY = (process.env.BREVO_API_KEY || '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').trim();
+const DEFAULT_BREVO_API_KEY = (process.env.BREVO_API_KEY || '').trim();
 
 async function sendEmail({ to, subject, text, html = null, attachments = [] }) {
     const recipient = Array.isArray(to) ? to.join(',') : to;
