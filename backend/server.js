@@ -3295,9 +3295,27 @@ app.get('/api/admin/backup-db', verifyAdmin, async (req, res) => {
 
 
 async function validateEmailDomain(email) {
-    const domain = email.split('@')[1];
-    if (!domain) return false;
-    return /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(domain);
+    if (!email || typeof email !== 'string') return { valid: false, reason: 'Email address is required.' };
+    const cleanEmail = email.trim().toLowerCase();
+    const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+    if (!emailRegex.test(cleanEmail)) {
+        return { valid: false, reason: 'Please enter a valid email format.' };
+    }
+    const parts = cleanEmail.split('@');
+    if (parts.length !== 2) return { valid: false, reason: 'Invalid email address.' };
+    const domain = parts[1];
+
+    try {
+        const mxRecords = await dns.promises.resolveMx(domain);
+        if (!mxRecords || mxRecords.length === 0) {
+            return { valid: false, reason: `The email domain "@${domain}" does not appear to accept emails.` };
+        }
+    } catch (dnsErr) {
+        if (dnsErr.code === 'ENOTFOUND' || dnsErr.code === 'ENODATA' || dnsErr.code === 'EREFUSED') {
+            return { valid: false, reason: `The email domain "@${domain}" is not a valid mail domain.` };
+        }
+    }
+    return { valid: true };
 }
 
 const verificationOtps = {};
@@ -3865,16 +3883,17 @@ app.post(['/api/auth/send-verification-otp', '/api/auth/send-otp'], otpRequestLi
             return res.status(400).json({ error: validation.error.issues[0].message });
         }
         let { email, name } = validation.data;
+        email = email.trim().toLowerCase();
 
-        const isValidDomain = await validateEmailDomain(email);
-        if (!isValidDomain) {
-            return res.status(400).json({ error: `Invalid email address format.` });
+        const domainCheck = await validateEmailDomain(email);
+        if (!domainCheck.valid) {
+            return res.status(400).json({ error: domainCheck.reason || 'Invalid email address format.' });
         }
 
         const existingReg = await findRegistrationByEmail(email);
         if (existingReg) {
             return res.status(400).json({
-                error: `The email "${email}" already exists. Please use another email ID for registration.`
+                error: `The email "${email}" is already registered. Please use another email ID for registration.`
             });
         }
 
@@ -3922,40 +3941,27 @@ app.post(['/api/auth/send-verification-otp', '/api/auth/send-otp'], otpRequestLi
             const result = await sendEmail({ to: email, subject, text, html });
             if (!result.success) {
                 let errorMsg = result.error || "Failed to send email.";
-                if (errorMsg.toLowerCase().includes('address not found') || errorMsg.toLowerCase().includes('enotfound') || errorMsg.toLowerCase().includes('rejected') || errorMsg.toLowerCase().includes('does not exist') || errorMsg.toLowerCase().includes('user unknown') || errorMsg.includes('550 5.1.1')) {
-                    errorMsg = "Address not found";
-                }
                 await logActivity('OTP DISPATCH FAILED', `Failed to dispatch verification OTP to ${email}: ${errorMsg}`);
 
-                if (process.env.NODE_ENV !== 'production') {
-                    console.log(`\n======================================================`);
-                    console.log(`⚡ [DEV MODE OTP FALLBACK] Email Delivery Blocked (${errorMsg})`);
-                    console.log(`🔑 [DEV MODE OTP] Email: ${email}`);
-                    console.log(`🔑 [DEV MODE OTP] Code:  ${otp}`);
-                    console.log(`======================================================\n`);
-                    return res.json({
-                        success: true,
-                        message: `[DEV MODE] OTP generated: ${otp} (Email provider returned: ${errorMsg})`,
-                        devOtp: otp
-                    });
+                let userFacingError = 'Unable to deliver verification email. Please check your email address and try again.';
+                const lowerErr = errorMsg.toLowerCase();
+                if (lowerErr.includes('address not found') || lowerErr.includes('does not exist') || lowerErr.includes('user unknown') || lowerErr.includes('rejected') || lowerErr.includes('550 5.1.1')) {
+                    userFacingError = `The email address "${email}" could not be reached. Please check for spelling mistakes and provide an active email.`;
                 }
 
-                return res.status(500).json({ error: 'Unable to send verification email. Please try again.' });
+                if (process.env.NODE_ENV !== 'production') {
+                    console.log(`[Email Dispatch Error]: ${errorMsg}`);
+                }
+
+                return res.status(400).json({ error: userFacingError });
             }
         } else {
-            console.log(`[MOCK EMAIL] OTP for ${email} is ${otp}`);
-            if (process.env.NODE_ENV !== 'production') {
-                return res.json({
-                    success: true,
-                    message: `[DEV MODE] OTP generated: ${otp}`,
-                    devOtp: otp
-                });
-            }
+            console.log(`[Email Provider Missing]: No email provider credentials configured.`);
+            return res.status(500).json({ error: 'Email service is currently unavailable. Please contact event administrators.' });
         }
 
         await logActivity('OTP DISPATCHED', `Verification OTP dispatched and sent successfully to ${email} (Recipient: "${recipientName}")`);
-        const responsePayload = { success: true, message: 'OTP sent to email address.' };
-        res.json(responsePayload);
+        return res.json({ success: true, message: `Verification code sent to ${email}. Please check your inbox.` });
     } catch (err) {
         console.error('Error in /api/auth/send-verification-otp:', err);
         res.status(500).json({ error: 'Internal server error while sending OTP.' });
