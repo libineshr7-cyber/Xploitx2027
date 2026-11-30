@@ -3926,10 +3926,31 @@ app.post(['/api/auth/send-verification-otp', '/api/auth/send-otp'], otpRequestLi
                     errorMsg = "Address not found";
                 }
                 await logActivity('OTP DISPATCH FAILED', `Failed to dispatch verification OTP to ${email}: ${errorMsg}`);
+
+                if (process.env.NODE_ENV !== 'production') {
+                    console.log(`\n======================================================`);
+                    console.log(`⚡ [DEV MODE OTP FALLBACK] Email Delivery Blocked (${errorMsg})`);
+                    console.log(`🔑 [DEV MODE OTP] Email: ${email}`);
+                    console.log(`🔑 [DEV MODE OTP] Code:  ${otp}`);
+                    console.log(`======================================================\n`);
+                    return res.json({
+                        success: true,
+                        message: `[DEV MODE] OTP generated: ${otp} (Email provider returned: ${errorMsg})`,
+                        devOtp: otp
+                    });
+                }
+
                 return res.status(500).json({ error: 'Unable to send verification email. Please try again.' });
             }
         } else {
             console.log(`[MOCK EMAIL] OTP for ${email} is ${otp}`);
+            if (process.env.NODE_ENV !== 'production') {
+                return res.json({
+                    success: true,
+                    message: `[DEV MODE] OTP generated: ${otp}`,
+                    devOtp: otp
+                });
+            }
         }
 
         await logActivity('OTP DISPATCHED', `Verification OTP dispatched and sent successfully to ${email} (Recipient: "${recipientName}")`);
