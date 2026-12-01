@@ -805,24 +805,14 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       
       <!-- 1. WEB -->
-      <div onclick="openTrackModal('Web Exploitation')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(0,230,118,0.16)] hover:border-emerald-400/70 overflow-hidden min-h-[178px] h-full p-5 flex flex-col justify-between">
-        <!-- Right Angled 3D Cyber Graphic Window -->
-        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[40%] xs:w-[42%] lg:w-[40%] bg-slate-950 overflow-hidden pointer-events-none">
-          <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_35%,rgba(0,230,118,0.35),transparent_70%)]"></div>
-          <!-- 3D Isometric Browser Exploit Graphic -->
-          <svg class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" viewBox="18 0 182 180" fill="none">
-            <g transform="translate(35,18) skewY(-12)">
-              <rect x="10" y="15" width="130" height="90" rx="8" fill="#0F172A" stroke="#00E676" stroke-width="2"/>
-              <rect x="10" y="15" width="130" height="18" rx="4" fill="#1E293B"/>
-              <circle cx="22" cy="24" r="3" fill="#EF4444"/>
-              <circle cx="32" cy="24" r="3" fill="#F59E0B"/>
-              <circle cx="42" cy="24" r="3" fill="#00E676"/>
-              <path d="M28 52 L42 64 L28 76 M50 76 H85" stroke="#00E676" stroke-width="3" stroke-linecap="round"/>
-              <rect x="28" y="86" width="80" height="8" rx="4" fill="#38BDF8" fill-opacity="0.4"/>
-            </g>
-            <circle cx="145" cy="128" r="22" fill="#064E3B" stroke="#00E676" stroke-width="2"/>
-            <path d="M138 128h14M145 121v14" stroke="#00E676" stroke-width="2.5"/>
-          </svg>
+      <div onclick="openTrackModal('Web Exploitation')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(0,230,118,0.16)] hover:border-emerald-400/70 overflow-hidden min-h-[184px] h-full p-5 flex flex-col justify-between">
+        <!-- Right Angled Photorealistic Track Window -->
+        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
+          <picture class="block w-full h-full">
+            <source srcset="tracks/track_web.webp" type="image/webp" />
+            <img src="tracks/track_web.jpg" alt="Web Exploitation Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+          </picture>
+          <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-emerald-500/15"></div>
         </div>
 
         <!-- Left Content -->
@@ -831,23 +821,21 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7l4 10 4-7 4 7 4-10"></path>
           </svg>
         </div>
-        <div class="tilt-card-inner relative z-10 max-w-[58%]">
+        <div class="tilt-card-inner relative z-10 max-w-[56%]">
           <h3 class="font-display font-bold text-[15px] sm:text-base text-slate-950 group-hover:text-emerald-600 transition-colors leading-tight">Web</h3>
-          <p class="text-[11.5px] sm:text-xs text-slate-500 leading-snug mt-1">Exploit web vulnerabilities</p>
+          <p class="text-[11.5px] sm:text-xs text-slate-600 leading-snug mt-1">Exploit web vulnerabilities</p>
         </div>
       </div>
 
       <!-- 2. PWN -->
-      <div onclick="openTrackModal('PWN & Binary Exploitation')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(239,68,68,0.16)] hover:border-red-400/70 overflow-hidden min-h-[178px] h-full p-5 flex flex-col justify-between">
-        <!-- Right Angled 3D Cyber Graphic Window -->
-        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[40%] xs:w-[42%] lg:w-[40%] bg-slate-950 overflow-hidden pointer-events-none">
-          <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_40%,rgba(239,68,68,0.38),rgba(37,99,235,0.25),transparent_75%)]"></div>
-          <svg class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" viewBox="20 0 180 180" fill="none">
-            <circle cx="130" cy="88" r="52" fill="#090D16" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="6 4"/>
-            <circle cx="130" cy="88" r="38" fill="#1E1B4B" stroke="#EF4444" stroke-width="2"/>
-            <text x="112" y="96" fill="#38BDF8" font-family="JetBrains Mono" font-weight="bold" font-size="26">01</text>
-            <path d="M90 50 L170 130 M165 55 L95 125" stroke="#EF4444" stroke-width="2" stroke-opacity="0.7"/>
-          </svg>
+      <div onclick="openTrackModal('PWN & Binary Exploitation')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(239,68,68,0.16)] hover:border-red-400/70 overflow-hidden min-h-[184px] h-full p-5 flex flex-col justify-between">
+        <!-- Right Angled Photorealistic Track Window -->
+        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
+          <picture class="block w-full h-full">
+            <source srcset="tracks/track_pwn.webp" type="image/webp" />
+            <img src="tracks/track_pwn.jpg" alt="PWN Binary Exploitation Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+          </picture>
+          <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-red-500/15"></div>
         </div>
 
         <div class="tilt-card-inner relative z-10 w-10 h-10 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center text-red-500 shadow-sm">
@@ -855,27 +843,21 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"></path>
           </svg>
         </div>
-        <div class="tilt-card-inner relative z-10 max-w-[58%]">
+        <div class="tilt-card-inner relative z-10 max-w-[56%]">
           <h3 class="font-display font-bold text-[15px] sm:text-base text-slate-950 group-hover:text-red-600 transition-colors leading-tight">PWN</h3>
-          <p class="text-[11.5px] sm:text-xs text-slate-500 leading-snug mt-1">Binary exploitation & reversing</p>
+          <p class="text-[11.5px] sm:text-xs text-slate-600 leading-snug mt-1">Binary exploitation & reversing</p>
         </div>
       </div>
 
       <!-- 3. NETWORK -->
-      <div onclick="openTrackModal('Network Security')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(37,99,235,0.16)] hover:border-blue-400/70 overflow-hidden min-h-[178px] h-full p-5 flex flex-col justify-between">
-        <!-- Right Angled 3D Cyber Router Graphic -->
-        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[40%] xs:w-[42%] lg:w-[40%] bg-slate-950 overflow-hidden pointer-events-none">
-          <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(56,189,248,0.32),transparent_70%)]"></div>
-          <svg class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" viewBox="20 0 180 180" fill="none">
-            <line x1="95" y1="88" x2="95" y2="28" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
-            <line x1="130" y1="78" x2="138" y2="18" stroke="#00E676" stroke-width="4" stroke-linecap="round"/>
-            <line x1="162" y1="92" x2="172" y2="34" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
-            <polygon points="75,105 135,82 185,105 125,130" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
-            <polygon points="75,105 125,130 125,148 75,122" fill="#0F172A" stroke="#0284C7" stroke-width="1.5"/>
-            <polygon points="125,130 185,105 185,122 125,148" fill="#090D16" stroke="#38BDF8" stroke-width="1.5"/>
-            <circle cx="95" cy="122" r="3" fill="#00E676"/>
-            <circle cx="106" cy="127" r="3" fill="#38BDF8"/>
-          </svg>
+      <div onclick="openTrackModal('Network Security')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(37,99,235,0.16)] hover:border-blue-400/70 overflow-hidden min-h-[184px] h-full p-5 flex flex-col justify-between">
+        <!-- Right Angled Photorealistic Track Window -->
+        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
+          <picture class="block w-full h-full">
+            <source srcset="tracks/track_network.webp" type="image/webp" />
+            <img src="tracks/track_network.jpg" alt="Network Security Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+          </picture>
+          <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-blue-500/15"></div>
         </div>
 
         <div class="tilt-card-inner relative z-10 w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 shadow-sm">
@@ -883,23 +865,21 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"></path>
           </svg>
         </div>
-        <div class="tilt-card-inner relative z-10 max-w-[58%]">
+        <div class="tilt-card-inner relative z-10 max-w-[56%]">
           <h3 class="font-display font-bold text-[15px] sm:text-base text-slate-950 group-hover:text-blue-600 transition-colors leading-tight">Network</h3>
-          <p class="text-[11.5px] sm:text-xs text-slate-500 leading-snug mt-1">Protocols & traffic analysis</p>
+          <p class="text-[11.5px] sm:text-xs text-slate-600 leading-snug mt-1">Protocols & traffic analysis</p>
         </div>
       </div>
 
       <!-- 4. DIGITAL FORENSICS -->
-      <div onclick="openTrackModal('Digital Forensics')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(0,230,118,0.16)] hover:border-emerald-400/70 overflow-hidden min-h-[178px] h-full p-5 flex flex-col justify-between">
-        <!-- Right Angled 3D Forensics Magnifier Graphic -->
-        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[40%] xs:w-[42%] lg:w-[40%] bg-slate-950 overflow-hidden pointer-events-none">
-          <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_40%,rgba(56,189,248,0.3),rgba(0,230,118,0.2),transparent_70%)]"></div>
-          <svg class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" viewBox="20 0 180 180" fill="none">
-            <rect x="75" y="25" width="110" height="90" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
-            <circle cx="122" cy="82" r="28" fill="#042F2E" fill-opacity="0.7" stroke="#00E676" stroke-width="3"/>
-            <line x1="142" y1="102" x2="175" y2="135" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
-            <path d="M110 82h24M122 70v24" stroke="#00E676" stroke-width="1.8"/>
-          </svg>
+      <div onclick="openTrackModal('Digital Forensics')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(0,230,118,0.16)] hover:border-emerald-400/70 overflow-hidden min-h-[184px] h-full p-5 flex flex-col justify-between">
+        <!-- Right Angled Photorealistic Track Window -->
+        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
+          <picture class="block w-full h-full">
+            <source srcset="tracks/track_forensics.webp" type="image/webp" />
+            <img src="tracks/track_forensics.jpg" alt="Digital Forensics Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+          </picture>
+          <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-emerald-500/15"></div>
         </div>
 
         <div class="tilt-card-inner relative z-10 w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-500 shadow-sm">
@@ -908,24 +888,21 @@
             <circle cx="12" cy="12" r="3"></circle>
           </svg>
         </div>
-        <div class="tilt-card-inner relative z-10 max-w-[58%]">
+        <div class="tilt-card-inner relative z-10 max-w-[56%]">
           <h3 class="font-display font-bold text-[13.5px] sm:text-[14.5px] text-slate-950 group-hover:text-emerald-600 transition-colors leading-tight">Digital Forensics</h3>
-          <p class="text-[11.5px] sm:text-xs text-slate-500 leading-snug mt-1">Investigate digital evidence</p>
+          <p class="text-[11.5px] sm:text-xs text-slate-600 leading-snug mt-1">Investigate digital evidence</p>
         </div>
       </div>
 
       <!-- 5. OSINT -->
-      <div onclick="openTrackModal('OSINT (Open Source Intelligence)')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(37,99,235,0.16)] hover:border-blue-400/70 overflow-hidden min-h-[178px] h-full p-5 flex flex-col justify-between">
-        <!-- Right Angled 3D Cyber Eye & Map Graphic -->
-        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[40%] xs:w-[42%] lg:w-[40%] bg-slate-900 overflow-hidden pointer-events-none">
-          <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(56,189,248,0.45),transparent_70%)]"></div>
-          <svg class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" viewBox="20 0 180 180" fill="none">
-            <polygon points="60,135 115,95 190,125 135,168" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
-            <circle cx="128" cy="78" r="28" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
-            <circle cx="128" cy="78" r="12" fill="#00E676"/>
-            <circle cx="132" cy="74" r="4" fill="#FFFFFF"/>
-            <path d="M128 106 L128 132" stroke="#00E676" stroke-width="2.5" stroke-dasharray="4 3"/>
-          </svg>
+      <div onclick="openTrackModal('OSINT (Open Source Intelligence)')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(37,99,235,0.16)] hover:border-blue-400/70 overflow-hidden min-h-[184px] h-full p-5 flex flex-col justify-between">
+        <!-- Right Angled Photorealistic Track Window -->
+        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
+          <picture class="block w-full h-full">
+            <source srcset="tracks/track_osint.webp" type="image/webp" />
+            <img src="tracks/track_osint.jpg" alt="OSINT Intelligence Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+          </picture>
+          <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-blue-500/15"></div>
         </div>
 
         <div class="tilt-card-inner relative z-10 w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 shadow-sm">
@@ -934,23 +911,21 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M20 20l-3.5-3.5"></path>
           </svg>
         </div>
-        <div class="tilt-card-inner relative z-10 max-w-[58%]">
+        <div class="tilt-card-inner relative z-10 max-w-[56%]">
           <h3 class="font-display font-bold text-[15px] sm:text-base text-slate-950 group-hover:text-blue-600 transition-colors leading-tight">OSINT</h3>
-          <p class="text-[11.5px] sm:text-xs text-slate-500 leading-snug mt-1">Open source intelligence</p>
+          <p class="text-[11.5px] sm:text-xs text-slate-600 leading-snug mt-1">Open source intelligence</p>
         </div>
       </div>
 
       <!-- 6. CRYPTOGRAPHY -->
-      <div onclick="openTrackModal('Cryptography')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(239,68,68,0.16)] hover:border-red-400/70 overflow-hidden min-h-[178px] h-full p-5 flex flex-col justify-between">
-        <!-- Right Angled 3D Neon Padlock Matrix Graphic -->
-        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[40%] xs:w-[42%] lg:w-[40%] bg-slate-950 overflow-hidden pointer-events-none">
-          <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(0,230,118,0.4),transparent_70%)]"></div>
-          <svg class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" viewBox="20 0 180 180" fill="none">
-            <rect x="98" y="68" width="64" height="58" rx="10" fill="#064E3B" stroke="#00E676" stroke-width="3"/>
-            <path d="M112 68V50a18 18 0 0136 0v18" stroke="#00E676" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="130" cy="94" r="6" fill="#00E676"/>
-            <path d="M130 100v12" stroke="#00E676" stroke-width="3" stroke-linecap="round"/>
-          </svg>
+      <div onclick="openTrackModal('Cryptography')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(239,68,68,0.16)] hover:border-red-400/70 overflow-hidden min-h-[184px] h-full p-5 flex flex-col justify-between">
+        <!-- Right Angled Photorealistic Track Window -->
+        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
+          <picture class="block w-full h-full">
+            <source srcset="tracks/track_crypto.webp" type="image/webp" />
+            <img src="tracks/track_crypto.jpg" alt="Cryptography Track" width="720" height="720" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+          </picture>
+          <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-red-500/15"></div>
         </div>
 
         <div class="tilt-card-inner relative z-10 w-10 h-10 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center text-red-500 shadow-sm">
@@ -959,24 +934,21 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0v4"></path>
           </svg>
         </div>
-        <div class="tilt-card-inner relative z-10 max-w-[58%]">
+        <div class="tilt-card-inner relative z-10 max-w-[56%]">
           <h3 class="font-display font-bold text-[14px] sm:text-[15px] text-slate-950 group-hover:text-red-600 transition-colors leading-tight">Cryptography</h3>
-          <p class="text-[11.5px] sm:text-xs text-slate-500 leading-snug mt-1">Break, analyse & build ciphers</p>
+          <p class="text-[11.5px] sm:text-xs text-slate-600 leading-snug mt-1">Break, analyse & build ciphers</p>
         </div>
       </div>
 
       <!-- 7. STEGANOGRAPHY -->
-      <div onclick="openTrackModal('Steganography')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(0,230,118,0.16)] hover:border-emerald-400/70 overflow-hidden min-h-[178px] h-full p-5 flex flex-col justify-between">
-        <!-- Right Angled 3D Stego Layer Graphic -->
-        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[40%] xs:w-[42%] lg:w-[40%] bg-slate-950 overflow-hidden pointer-events-none">
-          <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_45%,rgba(239,68,68,0.3),rgba(0,230,118,0.25),transparent_70%)]"></div>
-          <svg class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" viewBox="20 0 180 180" fill="none">
-            <g transform="translate(75,25) rotate(12)">
-              <rect x="0" y="0" width="95" height="65" rx="6" fill="#1E293B" stroke="#EF4444" stroke-width="2"/>
-              <rect x="12" y="18" width="95" height="65" rx="6" fill="#0F172A" stroke="#00E676" stroke-width="2"/>
-              <path d="M28 50h60M28 64h40" stroke="#00E676" stroke-width="3" stroke-linecap="round"/>
-            </g>
-          </svg>
+      <div onclick="openTrackModal('Steganography')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(0,230,118,0.16)] hover:border-emerald-400/70 overflow-hidden min-h-[184px] h-full p-5 flex flex-col justify-between">
+        <!-- Right Angled Photorealistic Track Window -->
+        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
+          <picture class="block w-full h-full">
+            <source srcset="tracks/track_stego.webp" type="image/webp" />
+            <img src="tracks/track_stego.jpg" alt="Steganography Track" width="720" height="720" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+          </picture>
+          <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-emerald-500/15"></div>
         </div>
 
         <div class="tilt-card-inner relative z-10 w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-500 shadow-sm">
@@ -984,22 +956,21 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
           </svg>
         </div>
-        <div class="tilt-card-inner relative z-10 max-w-[58%]">
+        <div class="tilt-card-inner relative z-10 max-w-[56%]">
           <h3 class="font-display font-bold text-[14px] sm:text-[15px] text-slate-950 group-hover:text-emerald-600 transition-colors leading-tight">Steganography</h3>
-          <p class="text-[11.5px] sm:text-xs text-slate-500 leading-snug mt-1">Hidden payloads & deep analysis</p>
+          <p class="text-[11.5px] sm:text-xs text-slate-600 leading-snug mt-1">Hidden payloads & deep analysis</p>
         </div>
       </div>
 
       <!-- 8. MISC -->
-      <div onclick="openTrackModal('Miscellaneous')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(37,99,235,0.16)] hover:border-blue-400/70 overflow-hidden min-h-[178px] h-full p-5 flex flex-col justify-between">
-        <!-- Right Angled 3D Glowing Portal Core Graphic -->
-        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[40%] xs:w-[42%] lg:w-[40%] bg-slate-950 overflow-hidden pointer-events-none">
-          <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_55%,rgba(0,230,118,0.45),transparent_70%)]"></div>
-          <svg class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" viewBox="20 0 180 180" fill="none">
-            <ellipse cx="135" cy="95" rx="46" ry="28" fill="#0F172A" stroke="#00E676" stroke-width="3"/>
-            <ellipse cx="135" cy="95" rx="28" ry="16" fill="#064E3B" stroke="#38BDF8" stroke-width="2"/>
-            <circle cx="135" cy="92" r="9" fill="#00E676"/>
-          </svg>
+      <div onclick="openTrackModal('Miscellaneous')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(37,99,235,0.16)] hover:border-blue-400/70 overflow-hidden min-h-[184px] h-full p-5 flex flex-col justify-between">
+        <!-- Right Angled Photorealistic Track Window -->
+        <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
+          <picture class="block w-full h-full">
+            <source srcset="tracks/track_misc.webp" type="image/webp" />
+            <img src="tracks/track_misc.jpg" alt="Misc and AI Hacks Track" width="720" height="720" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+          </picture>
+          <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-blue-500/15"></div>
         </div>
 
         <div class="tilt-card-inner relative z-10 w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 shadow-sm">
@@ -1010,9 +981,9 @@
             <path d="M8.5 7.5L11 15M15.5 7.5L13 15"></path>
           </svg>
         </div>
-        <div class="tilt-card-inner relative z-10 max-w-[58%]">
+        <div class="tilt-card-inner relative z-10 max-w-[56%]">
           <h3 class="font-display font-bold text-[15px] sm:text-base text-slate-950 group-hover:text-blue-600 transition-colors leading-tight">Misc</h3>
-          <p class="text-[11.5px] sm:text-xs text-slate-500 leading-snug mt-1">Unexpected puzzles & AI hacks</p>
+          <p class="text-[11.5px] sm:text-xs text-slate-600 leading-snug mt-1">Unexpected puzzles & AI hacks</p>
         </div>
       </div>
 
