@@ -3578,7 +3578,7 @@ function getEmailHeaderHtml(subtitle = 'DEPARTMENT OF CYBER SECURITY') {
             <tr>
                 <!-- PEC Logo on Left Side -->
                 <td align="left" valign="middle" style="width: 75px; min-width: 70px; padding-right: 8px;">
-                    <img src="https://raw.githubusercontent.com/ashish1207kh/XploitX-2026-beta-/main/public/PEC%20Logo.png" alt="Prathyusha Engineering College Logo" width="75" style="width: 75px; max-width: 75px; height: auto; display: block; border: 0; outline: none;" />
+                    <img src="https://www.xploitxctf.me/PEC%20Logo.png" alt="Prathyusha Engineering College Logo" width="75" style="width: 75px; max-width: 75px; height: auto; display: block; border: 0; outline: none;" />
                 </td>
                 <!-- Center: First Prathyusha Engineering College, then Department of Cyber Security (All in White) -->
                 <td align="center" valign="middle" style="padding: 0 6px; text-align: center;">
@@ -3587,9 +3587,9 @@ function getEmailHeaderHtml(subtitle = 'DEPARTMENT OF CYBER SECURITY') {
                     <div style="color: #ffffff; font-size: 12.5px; font-weight: bold; letter-spacing: 0.8px; text-transform: uppercase; margin: 0 0 4px 0;">${deptText}</div>
                     <div style="color: #00ff66; font-size: 18px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin: 4px 0 0 0;">XPLOITX 2027</div>
                 </td>
-                <!-- XploitX Beta Logo on Right Side (Larger & Clearer) -->
+                <!-- XploitX 2.0 Logo on Right Side (Larger & Clearer) -->
                 <td align="right" valign="middle" style="width: 150px; min-width: 135px; padding-left: 8px;">
-                    <img src="https://raw.githubusercontent.com/ashish1207kh/XploitX-2026-beta-/main/public/xploitx_logo.png" alt="XPLOITX 2027 Logo" width="150" style="width: 150px; max-width: 155px; height: auto; display: block; border: 0; outline: none;" />
+                    <img src="https://www.xploitxctf.me/xploitx_logo.png" alt="XPLOITX 2.0 Logo" width="150" style="width: 150px; max-width: 155px; height: auto; display: block; border: 0; outline: none;" />
                 </td>
             </tr>
         </table>
@@ -3600,10 +3600,10 @@ function getEmailHeaderHtml(subtitle = 'DEPARTMENT OF CYBER SECURITY') {
             <!-- Row 1: College & Event Logos side-by-side with balanced alignment -->
             <tr>
                 <td align="left" valign="middle" style="padding-bottom: 12px; width: 45%;">
-                    <img src="https://raw.githubusercontent.com/ashish1207kh/XploitX-2026-beta-/main/public/PEC%20Logo.png" alt="Prathyusha Engineering College Logo" width="58" style="width: 58px; max-width: 58px; height: auto; display: block; border: 0; outline: none;" />
+                    <img src="https://www.xploitxctf.me/PEC%20Logo.png" alt="Prathyusha Engineering College Logo" width="58" style="width: 58px; max-width: 58px; height: auto; display: block; border: 0; outline: none;" />
                 </td>
                 <td align="right" valign="middle" style="padding-bottom: 12px; width: 55%;">
-                    <img src="https://raw.githubusercontent.com/ashish1207kh/XploitX-2026-beta-/main/public/xploitx_logo.png" alt="XPLOITX 2027 Logo" width="112" style="width: 112px; max-width: 115px; height: auto; display: block; border: 0; outline: none;" />
+                    <img src="https://www.xploitxctf.me/xploitx_logo.png" alt="XPLOITX 2.0 Logo" width="112" style="width: 112px; max-width: 115px; height: auto; display: block; border: 0; outline: none;" />
                 </td>
             </tr>
             <!-- Row 2: College & Event Details centered across 100% width -->
@@ -4740,7 +4740,7 @@ app.post('/api/admin/verify_payment', verifyAdmin, async (req, res) => {
 
 
 
-            const logoUrl = 'https://raw.githubusercontent.com/ashish1207kh/XploitX-2026-beta-/main/public/xploitx_logo.png';
+            const logoUrl = 'https://www.xploitxctf.me/xploitx_logo.png';
             let publicQrUrl = `https://quickchart.io/qr?text=${encodeURIComponent(qrData)}&centerImageUrl=${encodeURIComponent(logoUrl)}&ecLevel=H&size=350&centerImageSizeRatio=0.32`;
             const hostUrl = process.env.APP_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : null);
             if (hostUrl && hostUrl.startsWith('http') && !hostUrl.includes('localhost')) {
