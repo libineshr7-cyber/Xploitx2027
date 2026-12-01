@@ -7529,8 +7529,26 @@ body.intro-locked {
   width: 100%;
   height: 100dvh;
   pointer-events: none;
-  z-index: 1;
-  opacity: 0.55;
+  z-index: 0;
+  opacity: 0.24;
+}
+
+.swiss-page-header,
+.swiss-page-content,
+.swiss-footer,
+main,
+section,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+.swiss-card-white,
+.about-patron-card,
+.about-alliance-card {
+  position: relative;
+  z-index: 2;
+  background-color: #FFFFFF;
 }
 
 .swiss-motion-fade {
