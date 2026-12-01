@@ -15,8 +15,8 @@
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
 
-  <link rel="stylesheet" href="tailwind.css?v=5.0" />
-    <link rel="stylesheet" href="styles.css?v=5.1">
+  <link rel="stylesheet" href="tailwind.css?v=5.2" />
+    <link rel="stylesheet" href="styles.css?v=5.2">
     <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
     <link rel="apple-touch-icon" href="Favicon.jpeg">
   <style>
@@ -502,63 +502,106 @@
         <div class="container">
 
             <!-- ABOUT THE INSTITUTION & DEPARTMENT -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-bottom: 50px;">
-                <div class="swiss-card-white" style="border-top: 4px solid var(--electric-blue);">
-                    <div class="cyber-badge cyber-badge-blue" style="margin-bottom: 12px;">ACADEMIC EXCELLENCE</div>
-                    <h3 style="font-family: var(--font-heading); font-size: 1.35rem; color: #080A0D; margin-bottom: 12px;">
-                        Prathyusha Engineering College
-                    </h3>
-                    <p style="color: #475569; line-height: 1.7; font-size: 0.95rem; margin-bottom: 15px;">
-                        Prathyusha Engineering College (PEC) is a premier Autonomous Institution, approved by AICTE, affiliated to Anna University, and accredited with NAAC "A" Grade. With NBA-accredited programs and high-tier research centers, PEC fosters technological innovations across critical computing disciplines.
-                    </p>
-                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <span class="cyber-badge cyber-badge-black">NAAC "A" GRADE</span>
-                        <span class="cyber-badge cyber-badge-blue">AUTONOMOUS</span>
-                        <span class="cyber-badge cyber-badge-green">NBA ACCREDITED</span>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+                <!-- Institution Card -->
+                <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between border-t-4 border-t-blue-600">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-5">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 font-mono text-[11px] font-bold uppercase tracking-wider text-blue-800">
+                                <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span> ACADEMIC EXCELLENCE
+                            </div>
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center text-lg flex-shrink-0" aria-hidden="true">
+                                <i class="fas fa-university"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-950 mb-3">
+                            Prathyusha Engineering College
+                        </h3>
+                        <p class="text-slate-600 text-[15.5px] sm:text-base leading-relaxed mb-6">
+                            Prathyusha Engineering College (PEC) is a premier Autonomous Institution, approved by AICTE, affiliated to Anna University, and accredited with NAAC "A" Grade. With NBA-accredited programs and high-tier research centers, PEC fosters technological innovations across critical computing disciplines.
+                        </p>
                     </div>
-                </div>
+                    <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-md bg-slate-900 text-white font-mono text-[11px] font-bold">NAAC "A" GRADE</span>
+                        <span class="px-2.5 py-1 rounded-md bg-blue-50 border border-blue-200 text-blue-800 font-mono text-[11px] font-bold">AUTONOMOUS</span>
+                        <span class="px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-[11px] font-bold">NBA ACCREDITED</span>
+                    </div>
+                </article>
 
-                <div class="swiss-card-white" style="border-top: 4px solid var(--neon-green);">
-                    <div class="cyber-badge cyber-badge-green" style="margin-bottom: 12px;">DEFENSE & FORENSICS</div>
-                    <h3 style="font-family: var(--font-heading); font-size: 1.35rem; color: #080A0D; margin-bottom: 12px;">
-                        Department of Cyber Security
-                    </h3>
-                    <p style="color: #475569; line-height: 1.7; font-size: 0.95rem; margin-bottom: 15px;">
-                        The Department of Cyber Security at PEC provides specialized training in offensive penetration testing, incident response, digital forensics, and secure software development. Students engage regularly with live industry threat intelligence and cyber warfare simulations.
-                    </p>
-                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <span class="cyber-badge cyber-badge-green">ETHICAL HACKING CLUB</span>
-                        <span class="cyber-badge cyber-badge-blue">HACKSHIELD ASSOC.</span>
+                <!-- Department Card -->
+                <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between border-t-4 border-t-emerald-500">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-5">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> DEFENSE &amp; FORENSICS
+                            </div>
+                            <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center text-lg flex-shrink-0" aria-hidden="true">
+                                <i class="fas fa-shield-halved"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-950 mb-3">
+                            Department of Cyber Security
+                        </h3>
+                        <p class="text-slate-600 text-[15.5px] sm:text-base leading-relaxed mb-6">
+                            The Department of Cyber Security at PEC provides specialized training in offensive penetration testing, incident response, digital forensics, and secure software development. Students engage regularly with live industry threat intelligence and cyber warfare simulations.
+                        </p>
                     </div>
-                </div>
+                    <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-[11px] font-bold">ETHICAL HACKING CLUB</span>
+                        <span class="px-2.5 py-1 rounded-md bg-blue-50 border border-blue-200 text-blue-800 font-mono text-[11px] font-bold">HACKSHIELD ASSOC.</span>
+                    </div>
+                </article>
             </div>
 
             <!-- EVENT VISION & FORMAT -->
-            <div class="swiss-card-white" style="margin-bottom: 55px; background: #FFFFFF;">
-                <div class="swiss-section-header-split" style="margin-bottom: 20px;">
+            <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-9 lg:p-10 shadow-sm mb-14 overflow-hidden relative" aria-labelledby="vision-heading">
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-6 border-b border-slate-100">
                     <div>
-                        <span class="cyber-badge cyber-badge-red" style="margin-bottom: 8px;">24-HOUR HYBRID ARENA</span>
-                        <h2 class="swiss-section-title" style="font-size: 1.8rem;">THE XPLOITX <span class="cyber-text-green">VISION</span></h2>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 font-mono text-[11px] font-bold uppercase tracking-wider text-red-700 mb-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> 24-HOUR HYBRID ARENA
+                        </span>
+                        <h2 id="vision-heading" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">
+                            THE XPLOITX <span class="text-emerald-600">VISION</span>
+                        </h2>
                     </div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 self-start md:self-auto">
+                        GLOBAL PROVING GROUND • CHENNAI &amp; REMOTE
+                    </span>
                 </div>
-                <p style="color: #475569; font-size: 1.05rem; line-height: 1.8; margin-bottom: 20px;">
-                    Cyber threats operate across borders without warning. <strong>XPLOITX 2027</strong> was engineered as an international hybrid platform where theoretical security knowledge converts directly into live incident response and vulnerability research. Across 24 continuous hours, participants tackle real-world target environments mimicking actual critical infrastructure, cloud instances, proprietary binaries, and industrial protocols.
+
+                <p class="text-slate-600 text-base sm:text-[17px] leading-relaxed mt-6 max-w-4xl">
+                    Cyber threats operate across borders without warning. <strong class="text-slate-900">XPLOITX 2027</strong> was engineered as an international hybrid platform where theoretical security knowledge converts directly into live incident response and vulnerability research. Across 24 continuous hours, participants tackle real-world target environments mimicking actual critical infrastructure, cloud instances, proprietary binaries, and industrial protocols.
                 </p>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px; margin-top: 25px;">
-                    <div style="background: #F8FAFC; padding: 18px; border-radius: 8px; border: 1px solid var(--border-light);">
-                        <strong style="color: #080A0D; font-family: var(--font-heading); display: block; margin-bottom: 5px;">24 Continuous Hours</strong>
-                        <span style="font-size: 0.85rem; color: #64748B;">Endurance testing replicating high-pressure CSIRT incident response.</span>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-7">
+                    <div class="bg-slate-50/90 border border-slate-200/90 rounded-xl p-5 border-t-2 border-t-blue-500">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-blue-700">01 // ENDURANCE</span>
+                            <i class="fas fa-clock text-blue-600 text-sm" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">24 Continuous Hours</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed m-0">Endurance testing replicating high-pressure CSIRT incident response.</p>
                     </div>
-                    <div style="background: #F8FAFC; padding: 18px; border-radius: 8px; border: 1px solid var(--border-light);">
-                        <strong style="color: #080A0D; font-family: var(--font-heading); display: block; margin-bottom: 5px;">International Hybrid</strong>
-                        <span style="font-size: 0.85rem; color: #64748B;">Simultaneous offline battlefield at PEC Chennai and encrypted global VPN.</span>
+
+                    <div class="bg-slate-50/90 border border-slate-200/90 rounded-xl p-5 border-t-2 border-t-emerald-500">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-emerald-700">02 // DUAL ARENA</span>
+                            <i class="fas fa-globe text-emerald-600 text-sm" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">International Hybrid</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed m-0">Simultaneous offline battlefield at PEC Chennai and encrypted global VPN.</p>
                     </div>
-                    <div style="background: #F8FAFC; padding: 18px; border-radius: 8px; border: 1px solid var(--border-light);">
-                        <strong style="color: #080A0D; font-family: var(--font-heading); display: block; margin-bottom: 5px;">₹5,00,000+ Prize Pool</strong>
-                        <span style="font-size: 0.85rem; color: #64748B;">Cash rewards, championship trophies, sponsored bounties, and awards.</span>
+
+                    <div class="bg-slate-50/90 border border-slate-200/90 rounded-xl p-5 border-t-2 border-t-amber-500">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-amber-700">03 // REWARDS</span>
+                            <i class="fas fa-trophy text-amber-500 text-sm" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">₹5,00,000+ Prize Pool</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed m-0">Cash rewards, championship trophies, sponsored bounties, and awards.</p>
                     </div>
                 </div>
-            </div>
+            </section>
 
             <!-- PATRONS & LEADERSHIP -->
             <div style="margin-bottom: 50px;">
