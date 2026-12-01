@@ -1785,10 +1785,208 @@ function initActiveNavbarRoute() {
     window.addEventListener('popstate', updateActiveNavbarLink);
 }
 
+/* ==========================================================================
+   THREE.JS AMBIENT MOTION + GSAP SCROLL FADE IN/OUT + 3D INTERACTIVE BOXES
+   ========================================================================== */
+function initThreeMotionBackdrop() {
+    if (typeof THREE === 'undefined') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.getElementById('xploitx-three-bg')) return;
+
+    try {
+        const canvas = document.createElement('canvas');
+        canvas.id = 'xploitx-three-bg';
+        canvas.setAttribute('aria-hidden', 'true');
+        document.body.prepend(canvas);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 12;
+
+        const group = new THREE.Group();
+        scene.add(group);
+
+        // Wireframe cyber polyhedron + accent ring
+        const icoGeo = new THREE.IcosahedronGeometry(3.2, 1);
+        const icoWire = new THREE.WireframeGeometry(icoGeo);
+        const icoMat = new THREE.LineBasicMaterial({ color: 0x00D96B, transparent: true, opacity: 0.16 });
+        const icoLines = new THREE.LineSegments(icoWire, icoMat);
+        icoLines.position.set(4.5, 1.2, -3);
+        group.add(icoLines);
+
+        const torusGeo = new THREE.TorusGeometry(2.1, 0.03, 12, 64);
+        const torusMat = new THREE.MeshBasicMaterial({ color: 0x2563EB, transparent: true, opacity: 0.16 });
+        const torus = new THREE.Mesh(torusGeo, torusMat);
+        torus.position.set(-4.8, -1.5, -2.5);
+        group.add(torus);
+
+        // Ambient 3D cyber particle constellation
+        const count = window.innerWidth < 768 ? 55 : 110;
+        const positions = new Float32Array(count * 3);
+        for (let i = 0; i < count; i++) {
+            positions[i * 3] = (Math.random() - 0.5) * 20;
+            positions[i * 3 + 1] = (Math.random() - 0.5) * 14;
+            positions[i * 3 + 2] = (Math.random() - 0.5) * 8 - 2;
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const pMat = new THREE.PointsMaterial({ color: 0x10B981, size: 0.09, transparent: true, opacity: 0.4 });
+        const points = new THREE.Points(pGeo, pMat);
+        group.add(points);
+
+        let targetX = 0, targetY = 0;
+        window.addEventListener('pointermove', (e) => {
+            targetX = ((e.clientX / window.innerWidth) - 0.5) * 0.45;
+            targetY = ((e.clientY / window.innerHeight) - 0.5) * 0.45;
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }, { passive: true });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const scrollFactor = (window.scrollY || 0) * 0.0014;
+            icoLines.rotation.x += 0.0022;
+            icoLines.rotation.y += 0.003;
+            torus.rotation.x += 0.003;
+            torus.rotation.y -= 0.002;
+            points.rotation.y = scrollFactor * 0.45 + targetX * 0.6;
+            group.rotation.x += (targetY * 0.25 + scrollFactor * 0.2 - group.rotation.x) * 0.06;
+            group.rotation.y += (targetX * 0.35 - group.rotation.y) * 0.06;
+            renderer.render(scene, camera);
+        }
+        animate();
+    } catch (e) {}
+}
+
+function initScrollMotionGraphics() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const selectors = [
+        '#about .bg-white\\/95',
+        '.swiss-card-white',
+        '.tilt-card',
+        '.stat-capsule',
+        '.swiss-track-card',
+        '.swiss-podium-card',
+        '.swiss-accordion-item',
+        '.swiss-gallery-item',
+        '.about-patron-card',
+        '.about-alliance-card',
+        '.swiss-section-header-split',
+        '.swiss-table-responsive',
+        '.swiss-phases-chain',
+        '.swiss-footer, footer'
+    ];
+    const targets = Array.from(document.querySelectorAll(selectors.join(',')))
+        .filter((el, idx, arr) => arr.indexOf(el) === idx && !el.closest('#mobile-nav-drawer') && !el.closest('#xploitx-intro-overlay'));
+
+    if (!targets.length) return;
+
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        targets.forEach((el) => {
+            const isCard3D = el.hasAttribute('data-3d-flip-card');
+            gsap.fromTo(
+                el,
+                {
+                    autoAlpha: 0,
+                    y: isCard3D ? 30 : 22,
+                    rotateX: isCard3D ? 12 : 4,
+                    rotateY: isCard3D ? -6 : 0,
+                    scale: 0.975
+                },
+                {
+                    autoAlpha: 1,
+                    y: 0,
+                    rotateX: 0,
+                    rotateY: 0,
+                    scale: 1,
+                    duration: 0.55,
+                    ease: 'power3.out',
+                    overwrite: 'auto',
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 93%',
+                        end: 'bottom 7%',
+                        toggleActions: 'play reverse play reverse'
+                    }
+                }
+            );
+        });
+        window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+    } else if ('IntersectionObserver' in window) {
+        targets.forEach(el => el.classList.add('swiss-motion-fade', 'is-out'));
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-in');
+                    entry.target.classList.remove('is-out');
+                } else {
+                    entry.target.classList.remove('is-in');
+                    entry.target.classList.add('is-out');
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+        targets.forEach(el => io.observe(el));
+    }
+}
+
+function init3DProfileCards() {
+    const cards = document.querySelectorAll('[data-3d-flip-card]');
+    if (!cards.length) return;
+
+    cards.forEach((card) => {
+        // Click / Tap to 3D-flip while preserving links (like tel:)
+        card.addEventListener('click', (e) => {
+            if (e.target.closest('a, button')) return;
+            card.classList.toggle('is-flipped');
+            const expanded = card.classList.contains('is-flipped');
+            card.setAttribute('aria-pressed', expanded ? 'true' : 'false');
+        });
+        card.addEventListener('keydown', (e) => {
+            if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a, button')) {
+                e.preventDefault();
+                card.click();
+            }
+        });
+
+        // Smooth 3D tilt on pointer move
+        if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const rx = (((e.clientY - rect.top) / rect.height) - 0.5) * -12;
+                const ry = (((e.clientX - rect.left) / rect.width) - 0.5) * 12;
+                card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        }
+    });
+}
+
+function initXploitxMotionSuite() {
+    initThreeMotionBackdrop();
+    init3DProfileCards();
+    initScrollMotionGraphics();
+}
+
 if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initActiveNavbarRoute);
+        document.addEventListener('DOMContentLoaded', () => {
+            initActiveNavbarRoute();
+            initXploitxMotionSuite();
+        });
     } else {
         initActiveNavbarRoute();
+        initXploitxMotionSuite();
     }
 }

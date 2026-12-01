@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Team Portal | XPLOITX 2.0 - International 24-Hour Cybersecurity CTF</title>
   <meta name="description" content="Official Team Portal for XPLOITX 2.0. Manage team roster, track change requests with admin approval, and view verified team registration details.">
 
@@ -253,11 +253,11 @@
 
       <!-- Right: User Auth Status & Buttons -->
       <div class="flex items-center space-x-2 sm:space-x-3">
-        <div id="nav-unauth-actions" class="flex items-center space-x-2">
-          <a href="register.html" class="hidden sm:inline-flex px-3.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-xs transition">
-            Register Team
+        <div id="nav-unauth-actions" class="flex items-center space-x-1.5 sm:space-x-2 flex-shrink-0">
+          <a href="register.html" class="inline-flex items-center justify-center px-2.5 sm:px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-[11px] sm:text-xs transition whitespace-nowrap min-h-[38px]">
+            Register
           </a>
-          <button onclick="scrollToLogin()" class="inline-flex px-3.5 py-1.5 rounded-lg bg-[#00e659] hover:bg-[#00c84d] text-slate-950 font-bold text-xs transition shadow-xs">
+          <button onclick="scrollToLogin()" class="inline-flex items-center justify-center px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-[#00e659] hover:bg-[#00c84d] text-slate-950 font-bold text-[11px] sm:text-xs transition shadow-xs whitespace-nowrap min-h-[38px]">
             Sign In
           </button>
         </div>
@@ -274,7 +274,7 @@
         </div>
 
         <!-- Mobile Menu Toggle -->
-        <button id="mobile-menu-toggle" onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 focus:outline-none" aria-label="Toggle navigation menu">
+        <button id="mobile-menu-toggle" onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Toggle navigation menu">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -1123,7 +1123,7 @@
       <div id="tab-content-resources" class="hidden space-y-4">
         
         <!-- Resource Mode Toggle -->
-        <div class="flex items-center gap-2 p-1.5 rounded-xl bg-slate-100 border border-slate-200/80 w-fit no-print">
+        <div class="flex flex-wrap items-center gap-2 p-1.5 rounded-xl bg-slate-100 border border-slate-200/80 w-fit max-w-full no-print">
           <button onclick="switchResourceView('slip')" id="res-toggle-slip" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs flex items-center gap-1.5 cursor-pointer">
             <i class="fas fa-file-invoice text-emerald-600"></i>
             <span>Official Confirmation Slip</span>
@@ -1148,20 +1148,20 @@
             </button>
           </div>
 
-          <div id="printable-dossier" class="bg-white rounded-2xl border border-slate-300 p-6 sm:p-8 shadow-xs max-w-4xl mx-auto text-slate-900">
+          <div id="printable-dossier" class="bg-white rounded-2xl border border-slate-300 p-4 xs:p-6 sm:p-8 shadow-xs max-w-4xl mx-auto text-slate-900">
             
             <!-- Institutional Header on Confirmation Slip -->
-            <div class="flex items-center justify-between border-b-2 border-slate-900 pb-4 mb-5">
-              <div class="flex items-center gap-3.5">
-                <img src="PEC Logo.png" alt="PEC Crest" class="h-14 w-auto object-contain" />
-                <div>
-                  <h2 class="text-base sm:text-lg font-bold uppercase tracking-wider text-slate-950">PRATHYUSHA ENGINEERING COLLEGE</h2>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-slate-900 pb-4 mb-5">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <img src="PEC Logo.png" alt="PEC Crest" class="h-12 sm:h-14 w-auto object-contain flex-shrink-0" />
+                <div class="min-w-0">
+                  <h2 class="text-sm sm:text-lg font-bold uppercase tracking-wider text-slate-950">PRATHYUSHA ENGINEERING COLLEGE</h2>
                   <p class="text-[11px] text-slate-600 font-semibold">[AN AUTONOMOUS INSTITUTION]</p>
                   <p class="text-[10px] text-slate-500">Approved by AICTE &amp; Affiliated to Anna University | NAAC "A" Grade | NBA Accredited</p>
                   <p class="text-[11px] font-bold text-emerald-700 mt-0.5">DEPARTMENT OF CYBER SECURITY</p>
                 </div>
               </div>
-              <div class="text-right">
+              <div class="text-left sm:text-right flex-shrink-0">
                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">EVENT CODE</span>
                 <span class="text-lg font-mono font-extrabold text-slate-950">XPLOITX 2027</span>
                 <span class="text-[10px] text-slate-500 block">15 - 16 FEB 2027</span>
@@ -1197,7 +1197,8 @@
             <!-- Official Roster on Slip -->
             <div class="mb-5">
               <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2 border-b border-slate-200 pb-1">Verified Roster Members</h4>
-              <table class="w-full text-left text-xs border border-slate-200">
+              <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Verified Roster Members">
+              <table class="w-full min-w-[480px] text-left text-xs border border-slate-200">
                 <thead class="bg-slate-100 font-mono text-[10px] text-slate-600 uppercase">
                   <tr>
                     <th class="p-2 border-b border-r border-slate-200">Role</th>
@@ -1210,6 +1211,7 @@
                   <!-- Populated via JS -->
                 </tbody>
               </table>
+              </div>
             </div>
 
             <!-- Verification Stamp & Signatures -->
@@ -1357,26 +1359,26 @@
 
   <!-- 1. ADD MEMBER MODAL -->
   <!-- 1. PAID TEAMMATE ADDITION MODAL -->
-  <div id="modal-add-member" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-5 sm:p-6 overflow-y-auto max-h-[90vh]">
+  <div id="modal-add-member" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 xs:p-4 bg-slate-950/60 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-5 sm:p-6 overflow-y-auto max-h-[92dvh]">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <div>
           <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Add Squad Member (Paid Addition)</h3>
           <p class="text-xs text-slate-500 mt-0.5">Maximum 4 members allowed. Addition requires organizer verification.</p>
         </div>
-        <button onclick="closeModal('modal-add-member')" type="button" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
+        <button onclick="closeModal('modal-add-member')" type="button" class="text-slate-400 hover:text-slate-600 p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg cursor-pointer" aria-label="Close modal">
           <i class="fas fa-times text-sm"></i>
         </button>
       </div>
 
       <!-- Free Member Addition Card -->
       <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2.5">
-        <div class="flex items-center justify-between text-xs font-bold text-slate-800 uppercase tracking-wider pb-1.5 border-b border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-800 uppercase tracking-wider pb-1.5 border-b border-slate-200">
           <span class="flex items-center gap-1.5"><i class="fas fa-users-gear text-emerald-600"></i> Squad Expansion</span>
           <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded text-[10px] font-bold">100% Free</span>
         </div>
 
-        <div class="grid grid-cols-3 gap-2 text-xs">
+        <div class="grid grid-cols-1 xs:grid-cols-3 gap-2 text-xs">
           <div class="bg-white p-2 rounded-lg border border-slate-200/80">
             <div class="text-[10px] text-slate-500 uppercase">Current Squad</div>
             <div class="font-bold text-slate-900 mt-0.5" id="add-summary-current-size">1 member</div>
@@ -1492,14 +1494,14 @@
   </div>
 
   <!-- 2. EDIT MEMBER MODAL -->
-  <div id="modal-edit-member" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-5 sm:p-6 overflow-y-auto max-h-[90vh]">
+  <div id="modal-edit-member" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 xs:p-4 bg-slate-950/50 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-5 sm:p-6 overflow-y-auto max-h-[92dvh]">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <div>
           <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Request Detail Corrections</h3>
           <p class="text-xs text-slate-500 mt-0.5">Target: <span id="edit-target-label" class="font-bold text-slate-800">Member</span></p>
         </div>
-        <button onclick="closeModal('modal-edit-member')" class="text-slate-400 hover:text-slate-600 p-1">
+        <button onclick="closeModal('modal-edit-member')" class="text-slate-400 hover:text-slate-600 p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg" aria-label="Close modal">
           <i class="fas fa-times text-sm"></i>
         </button>
       </div>
@@ -3661,5 +3663,9 @@
     }
 
   </script>
+  <script src="three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js?v=4.2" defer></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>About Us | XPLOITX 2027 - International Hybrid CTF</title>
     <meta name="description"
         content="Learn about XPLOITX 2027, the Department of Cyber Security at Prathyusha Engineering College, our leadership, faculty mentors, and student organizing committee.">
@@ -63,14 +63,14 @@
     /* Uniform Profile Cards Grid (Faculty & Students) */
     .about-profiles-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
       gap: 20px;
       align-items: stretch;
     }
 
     @media (max-width: 640px) {
       .about-profiles-grid {
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr));
         gap: 14px;
       }
     }
@@ -189,7 +189,7 @@
     /* Organizing Alliances Cards */
     .about-alliances-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
       gap: 20px;
       align-items: stretch;
     }
@@ -200,6 +200,7 @@
       border-radius: 14px;
       padding: 18px 20px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 18px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
@@ -229,14 +230,14 @@
     /* Sponsors & Partners Uniform Tiles */
     .about-partners-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 165px), 1fr));
       gap: 16px;
       align-items: stretch;
     }
 
     @media (max-width: 640px) {
       .about-partners-grid {
-        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 135px), 1fr));
         gap: 12px;
       }
     }
@@ -392,7 +393,7 @@
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       <!-- Left: XPLOITX Logo -->
       <a href="index.html" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
-        <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
+        <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-8 xs:h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
       </a>
 
             <!-- Center: Navigation Links to Separate Pages (Desktop) -->
@@ -407,16 +408,17 @@
         <a href="faq.html" class="swiss-nav-pill">FAQ<span class="nav-active-indicator"></span></a>
       </nav>
 
-            <!-- Right: Login, Register, & Mobile Hamburger -->
-      <div class="flex items-center space-x-2 sm:space-x-3">
-        <a href="portal.html" class="hidden sm:inline-flex px-4 sm:px-5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm transition shadow-sm">
-          Login
+      <!-- Right: Team Portal, Register, & Mobile Hamburger -->
+      <div class="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
+        <a href="portal.html" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-[11px] xs:text-xs sm:text-sm transition shadow-sm whitespace-nowrap min-h-[38px]">
+          <i class="fas fa-id-badge text-emerald-600 text-xs sm:text-sm" aria-hidden="true"></i>
+          <span>Team Portal</span>
         </a>
-        <a href="register.html" class="inline-flex px-4 sm:px-6 py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)]">
+        <a href="register.html" class="inline-flex items-center justify-center px-2.5 sm:px-6 py-1.5 sm:py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-[11px] xs:text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)] whitespace-nowrap min-h-[38px]">
           Register
         </a>
         <!-- Mobile Hamburger Button -->
-        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none" aria-label="Toggle navigation menu">
+        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Toggle navigation menu">
           <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -428,13 +430,13 @@
   <!-- MOBILE SLIDE-OUT NAVIGATION DRAWER -->
   <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
     <div id="mobile-nav-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
-    <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
+    <div class="fixed inset-y-0 right-0 max-w-xs w-[min(85dvw,20rem)] bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
           <div class="flex items-center">
             <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-10 sm:h-12 w-auto object-contain" />
           </div>
-          <button id="mobile-nav-close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition">✕</button>
+          <button id="mobile-nav-close" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition" aria-label="Close navigation menu">✕</button>
         </div>
 
         <nav class="mt-5 flex flex-col space-y-1.5 text-sm font-semibold">
@@ -542,7 +544,7 @@
                 <p style="color: #475569; font-size: 1.05rem; line-height: 1.8; margin-bottom: 20px;">
                     Cyber threats operate across borders without warning. <strong>XPLOITX 2027</strong> was engineered as an international hybrid platform where theoretical security knowledge converts directly into live incident response and vulnerability research. Across 24 continuous hours, participants tackle real-world target environments mimicking actual critical infrastructure, cloud instances, proprietary binaries, and industrial protocols.
                 </p>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 25px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px; margin-top: 25px;">
                     <div style="background: #F8FAFC; padding: 18px; border-radius: 8px; border: 1px solid var(--border-light);">
                         <strong style="color: #080A0D; font-family: var(--font-heading); display: block; margin-bottom: 5px;">24 Continuous Hours</strong>
                         <span style="font-size: 0.85rem; color: #64748B;">Endurance testing replicating high-pressure CSIRT incident response.</span>
@@ -552,7 +554,7 @@
                         <span style="font-size: 0.85rem; color: #64748B;">Simultaneous offline battlefield at PEC Chennai and encrypted global VPN.</span>
                     </div>
                     <div style="background: #F8FAFC; padding: 18px; border-radius: 8px; border: 1px solid var(--border-light);">
-                        <strong style="color: #080A0D; font-family: var(--font-heading); display: block; margin-bottom: 5px;">₹1,00,000+ Prize Pool</strong>
+                        <strong style="color: #080A0D; font-family: var(--font-heading); display: block; margin-bottom: 5px;">₹50,000 + $500 Prize Pool</strong>
                         <span style="font-size: 0.85rem; color: #64748B;">Cash rewards, championship trophies, sponsored bounties, and awards.</span>
                     </div>
                 </div>
@@ -568,14 +570,24 @@
                 </div>
 
                 <div style="max-width: 340px; margin: 0 auto;">
-                    <div class="about-patron-card">
-                        <div class="about-patron-avatar-wrap">
-                            <img src="Raja Rao.jpeg" alt="Shri. P. Raja Rao" class="about-patron-img focal-top" width="140" height="140">
+                    <div class="about-patron-card" data-3d-flip-card tabindex="0" role="button" aria-pressed="false" aria-label="Shri. P. Raja Rao - Click to flip card">
+                        <div class="flip-3d-inner">
+                            <div class="flip-3d-front">
+                                <div class="about-patron-avatar-wrap">
+                                    <img src="Raja Rao.jpeg" alt="Shri. P. Raja Rao" class="about-patron-img focal-top" width="140" height="140">
+                                </div>
+                                <span class="cyber-badge cyber-badge-black" style="margin-bottom: 8px;">CHAIRMAN</span>
+                                <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: #080A0D; margin-bottom: 4px;">Shri. P. Raja Rao</h3>
+                                <div style="font-size: 0.9rem; color: #64748B;">Chairman, Prathyusha Engineering College</div>
+                                <span class="flip-3d-hint"><i class="fas fa-sync-alt"></i> Tap / Click for 3D Info</span>
+                            </div>
+                            <div class="flip-3d-back">
+                                <span class="cyber-badge cyber-badge-black" style="margin-bottom: 10px;">CHIEF PATRON</span>
+                                <h3 style="font-family: var(--font-heading); font-size: 1.15rem; color: #080A0D; margin-bottom: 6px;">Shri. P. Raja Rao</h3>
+                                <p style="font-size: 0.85rem; color: #475569; line-height: 1.55; margin: 0;">Guiding Prathyusha Engineering College (Autonomous, NAAC "A" Grade) toward global excellence in engineering research &amp; cyber defense innovation.</p>
+                                <span class="flip-3d-hint"><i class="fas fa-undo"></i> Tap to flip back</span>
+                            </div>
                         </div>
-                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 8px;">CHAIRMAN</span>
-                        <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: #080A0D; margin-bottom: 4px;">Shri. P. Raja Rao</h3>
-                        <div style="font-size: 0.9rem; color: #64748B;">Chairman, Prathyusha Engineering College</div>
-                    </div>
                     </div>
                 </div>
             </div>
@@ -585,162 +597,155 @@
                 <div class="swiss-section-header-split">
                     <div>
                         <h2 class="swiss-section-title">FACULTY <span class="cyber-text-blue">MENTORS & COORDINATORS</span></h2>
-                        <p class="swiss-section-subtitle">Department leadership guiding academic rigor and technical validation.</p>
+                        <p class="swiss-section-subtitle">Department leadership guiding academic rigor and technical validation. Tap any card for 3D details.</p>
                     </div>
                     <span class="cyber-badge cyber-badge-blue">CYBER SECURITY FACULTY</span>
                 </div>
 
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 20px;">
 
                     <!-- HOD -->
-                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px; border-top: 3px solid #F59E0B;">
-                        <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #F59E0B;">
-                            <img src="Anithalakshmi Mam.jpeg" alt="Mrs. Anithalakshmi" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="swiss-card-white" data-3d-flip-card tabindex="0" role="button" aria-pressed="false" style="text-align: center; padding: 22px 16px; border-top: 3px solid #F59E0B; min-height: 265px;">
+                        <div class="flip-3d-inner">
+                            <div class="flip-3d-front">
+                                <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #F59E0B;">
+                                    <img src="Anithalakshmi Mam.jpeg" alt="Mrs. Anithalakshmi" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <span class="cyber-badge cyber-badge-green" style="margin-bottom: 6px;">HEAD OF DEPARTMENT</span>
+                                <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Anithalakshmi</h4>
+                                <div style="font-size: 0.8rem; color: #64748B;">HOD, Cyber Security</div>
+                                <span class="flip-3d-hint"><i class="fas fa-cube"></i> Tap for 3D Brief</span>
+                            </div>
+                            <div class="flip-3d-back">
+                                <span class="cyber-badge cyber-badge-green" style="margin-bottom: 8px;">CONVENER • HOD</span>
+                                <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 6px;">Mrs. Anithalakshmi</h4>
+                                <p style="font-size: 0.8rem; color: #475569; line-height: 1.5; margin: 0;">Department Chair overseeing XPLOITX 2027 academic charter, challenge integrity, and inter-institutional participation.</p>
+                                <span class="flip-3d-hint"><i class="fas fa-undo"></i> Tap to return</span>
+                            </div>
                         </div>
-                        <span class="cyber-badge cyber-badge-green" style="margin-bottom: 6px;">HEAD OF DEPARTMENT</span>
-                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Anithalakshmi</h4>
-                        <div style="font-size: 0.8rem; color: #64748B;">HOD, Cyber Security</div>
                     </div>
 
                     <!-- Staff Coordinator -->
-                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
-                        <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
-                            <img src="Devi Mam.jpeg" alt="Mrs. Devi" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="swiss-card-white" data-3d-flip-card tabindex="0" role="button" aria-pressed="false" style="text-align: center; padding: 22px 16px; min-height: 265px;">
+                        <div class="flip-3d-inner">
+                            <div class="flip-3d-front">
+                                <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
+                                    <img src="Devi Mam.jpeg" alt="Mrs. Devi" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <span class="cyber-badge cyber-badge-blue" style="margin-bottom: 6px;">STAFF COORDINATOR</span>
+                                <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Devi</h4>
+                                <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 6px;">Staff Coordinator</div>
+                                <a href="tel:+919940592672" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 99405 92672</a>
+                                <span class="flip-3d-hint"><i class="fas fa-cube"></i> Tap for 3D Brief</span>
+                            </div>
+                            <div class="flip-3d-back">
+                                <span class="cyber-badge cyber-badge-blue" style="margin-bottom: 8px;">STAFF COORDINATOR</span>
+                                <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 6px;">Mrs. Devi</h4>
+                                <p style="font-size: 0.8rem; color: #475569; line-height: 1.5; margin: 0 0 8px 0;">Faculty point-of-contact for campus logistics, OD letters, and National Offline team coordination.</p>
+                                <a href="tel:+919940592672" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 99405 92672</a>
+                                <span class="flip-3d-hint"><i class="fas fa-undo"></i> Tap to return</span>
+                            </div>
                         </div>
-                        <span class="cyber-badge cyber-badge-blue" style="margin-bottom: 6px;">STAFF COORDINATOR</span>
-                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Devi</h4>
-                        <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 6px;">Staff Coordinator</div>
-                        <a href="tel:+919940592672" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 99405 92672</a>
                     </div>
 
-                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
-                        <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
-                            <img src="Ramya Mam.jpeg" alt="Mrs. Ramya" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="swiss-card-white" data-3d-flip-card tabindex="0" role="button" aria-pressed="false" style="text-align: center; padding: 22px 16px; min-height: 265px;">
+                        <div class="flip-3d-inner">
+                            <div class="flip-3d-front">
+                                <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
+                                    <img src="Ramya Mam.jpeg" alt="Mrs. Ramya" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">FACULTY</span>
+                                <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Ramya</h4>
+                                <div style="font-size: 0.8rem; color: #64748B;">Assistant Professor</div>
+                                <span class="flip-3d-hint"><i class="fas fa-cube"></i> Tap for 3D Brief</span>
+                            </div>
+                            <div class="flip-3d-back">
+                                <span class="cyber-badge cyber-badge-black" style="margin-bottom: 8px;">FACULTY MENTOR</span>
+                                <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 6px;">Mrs. Ramya</h4>
+                                <p style="font-size: 0.8rem; color: #475569; line-height: 1.5; margin: 0;">Department of Cyber Security • Academic Jury &amp; Technical Track Reviewer.</p>
+                                <span class="flip-3d-hint"><i class="fas fa-undo"></i> Tap to return</span>
+                            </div>
                         </div>
-                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">FACULTY</span>
-                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Ramya</h4>
-                        <div style="font-size: 0.8rem; color: #64748B;">Assistant Professor</div>
                     </div>
 
-                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
-                        <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
-                            <img src="Rama Mam.jpeg" alt="Mrs. Rama Mathrasi" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="swiss-card-white" data-3d-flip-card tabindex="0" role="button" aria-pressed="false" style="text-align: center; padding: 22px 16px; min-height: 265px;">
+                        <div class="flip-3d-inner">
+                            <div class="flip-3d-front">
+                                <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
+                                    <img src="Rama Mam.jpeg" alt="Mrs. Rama Mathrasi" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">FACULTY</span>
+                                <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Rama Mathrasi</h4>
+                                <div style="font-size: 0.8rem; color: #64748B;">Assistant Professor</div>
+                                <span class="flip-3d-hint"><i class="fas fa-cube"></i> Tap for 3D Brief</span>
+                            </div>
+                            <div class="flip-3d-back">
+                                <span class="cyber-badge cyber-badge-black" style="margin-bottom: 8px;">FACULTY MENTOR</span>
+                                <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 6px;">Mrs. Rama Mathrasi</h4>
+                                <p style="font-size: 0.8rem; color: #475569; line-height: 1.5; margin: 0;">Department of Cyber Security • Forensics &amp; Security Architecture Mentor.</p>
+                                <span class="flip-3d-hint"><i class="fas fa-undo"></i> Tap to return</span>
+                            </div>
                         </div>
-                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">FACULTY</span>
-                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Rama Mathrasi</h4>
-                        <div style="font-size: 0.8rem; color: #64748B;">Assistant Professor</div>
                     </div>
 
-                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
-                        <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
-                            <img src="Aswini Mam.jpeg" alt="Mrs. Aswini" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="swiss-card-white" data-3d-flip-card tabindex="0" role="button" aria-pressed="false" style="text-align: center; padding: 22px 16px; min-height: 265px;">
+                        <div class="flip-3d-inner">
+                            <div class="flip-3d-front">
+                                <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
+                                    <img src="Aswini Mam.jpeg" alt="Mrs. Aswini" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">FACULTY</span>
+                                <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Aswini</h4>
+                                <div style="font-size: 0.8rem; color: #64748B;">Assistant Professor</div>
+                                <span class="flip-3d-hint"><i class="fas fa-cube"></i> Tap for 3D Brief</span>
+                            </div>
+                            <div class="flip-3d-back">
+                                <span class="cyber-badge cyber-badge-black" style="margin-bottom: 8px;">FACULTY MENTOR</span>
+                                <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 6px;">Mrs. Aswini</h4>
+                                <p style="font-size: 0.8rem; color: #475569; line-height: 1.5; margin: 0;">Department of Cyber Security • Network Security &amp; Operations Faculty Advisor.</p>
+                                <span class="flip-3d-hint"><i class="fas fa-undo"></i> Tap to return</span>
+                            </div>
                         </div>
-                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">FACULTY</span>
-                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Aswini</h4>
-                        <div style="font-size: 0.8rem; color: #64748B;">Assistant Professor</div>
                     </div>
 
-                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
-                        <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
-                            <img src="Kalai.jpeg" alt="Mr. Kalaimani" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="swiss-card-white" data-3d-flip-card tabindex="0" role="button" aria-pressed="false" style="text-align: center; padding: 22px 16px; min-height: 265px;">
+                        <div class="flip-3d-inner">
+                            <div class="flip-3d-front">
+                                <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
+                                    <img src="Kalai.jpeg" alt="Mr. Kalaimani" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">FACULTY</span>
+                                <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mr. Kalaimani</h4>
+                                <div style="font-size: 0.8rem; color: #64748B;">Assistant Professor</div>
+                                <span class="flip-3d-hint"><i class="fas fa-cube"></i> Tap for 3D Brief</span>
+                            </div>
+                            <div class="flip-3d-back">
+                                <span class="cyber-badge cyber-badge-black" style="margin-bottom: 8px;">FACULTY MENTOR</span>
+                                <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 6px;">Mr. Kalaimani</h4>
+                                <p style="font-size: 0.8rem; color: #475569; line-height: 1.5; margin: 0;">Department of Cyber Security • Infrastructure, Labs &amp; Cryptography Jury.</p>
+                                <span class="flip-3d-hint"><i class="fas fa-undo"></i> Tap to return</span>
+                            </div>
                         </div>
-                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">FACULTY</span>
-                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mr. Kalaimani</h4>
-                        <div style="font-size: 0.8rem; color: #64748B;">Assistant Professor</div>
                     </div>
 
-                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
-                        <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
-                            <img src="Keerthana.jpeg" alt="Mrs. Keerthana" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="swiss-card-white" data-3d-flip-card tabindex="0" role="button" aria-pressed="false" style="text-align: center; padding: 22px 16px; min-height: 265px;">
+                        <div class="flip-3d-inner">
+                            <div class="flip-3d-front">
+                                <div style="width: 110px; height: 110px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
+                                    <img src="Keerthana.jpeg" alt="Mrs. Keerthana" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">FACULTY</span>
+                                <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Keerthana</h4>
+                                <div style="font-size: 0.8rem; color: #64748B;">Assistant Professor</div>
+                                <span class="flip-3d-hint"><i class="fas fa-cube"></i> Tap for 3D Brief</span>
+                            </div>
+                            <div class="flip-3d-back">
+                                <span class="cyber-badge cyber-badge-black" style="margin-bottom: 8px;">FACULTY MENTOR</span>
+                                <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 6px;">Mrs. Keerthana</h4>
+                                <p style="font-size: 0.8rem; color: #475569; line-height: 1.5; margin: 0;">Department of Cyber Security • Student Mentorship &amp; Arena Compliance.</p>
+                                <span class="flip-3d-hint"><i class="fas fa-undo"></i> Tap to return</span>
+                            </div>
                         </div>
-                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">FACULTY</span>
-                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Mrs. Keerthana</h4>
-                        <div style="font-size: 0.8rem; color: #64748B;">Assistant Professor</div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- STUDENT COORDINATORS -->
-            <div style="margin-bottom: 55px;">
-                <div class="swiss-section-header-split">
-                    <div>
-                        <h2 class="swiss-section-title">STUDENT <span class="cyber-text-green">COMMAND LEADS</span></h2>
-                        <p class="swiss-section-subtitle">Student leads orchestrating the platform, operations, challenges, and support desk.</p>
-                    </div>
-                    <span class="cyber-badge cyber-badge-green">OPERATIONS TEAM</span>
-                </div>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;">
-
-                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px; border-top: 3px solid #00D26A;">
-                        <div style="width: 105px; height: 105px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #00D26A;">
-                            <img src="Ashish(1st).jpeg" alt="N Ashish" style="width: 100%; height: 100%; object-fit: cover;">
-                        </div>
-                        <span class="cyber-badge cyber-badge-green" style="margin-bottom: 6px;">OVERALL COORDINATOR</span>
-                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">N Ashish</h4>
-                        <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 6px;">Overall Coordinator</div>
-                        <a href="tel:+918122079494" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 81220 79494</a>
-                    </div>
-
-                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px; border-top: 3px solid #00D26A;">
-                        <div style="width: 105px; height: 105px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #00D26A;">
-                            <img src="Madhu(2nd).jpeg" alt="Madhumitha Narayanan" style="width: 100%; height: 100%; object-fit: cover;">
-                        </div>
-                        <span class="cyber-badge cyber-badge-green" style="margin-bottom: 6px;">OVERALL COORDINATOR</span>
-                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Madhumitha Narayanan</h4>
-                        <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 6px;">Overall Coordinator</div>
-                        <a href="tel:+917305456171" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 73054 56171</a>
-                    </div>
-
-                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
-                        <div style="width: 105px; height: 105px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
-                            <img src="Amuthini.jpeg" alt="Amuthini K" style="width: 100%; height: 100%; object-fit: cover;">
-                        </div>
-                        <span class="cyber-badge cyber-badge-blue" style="margin-bottom: 6px;">CTF TECH HEAD</span>
-                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Amuthini K</h4>
-                        <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 6px;">Overall CTF Tech Head</div>
-                        <a href="tel:+916383898745" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 63838 98745</a>
-                    </div>
-
-                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
-                        <div style="width: 105px; height: 105px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
-                            <img src="Nirajan.jpeg" alt="Niranjan M" style="width: 100%; height: 100%; object-fit: cover;">
-                        </div>
-                        <span class="cyber-badge cyber-badge-blue" style="margin-bottom: 6px;">CTF HEAD</span>
-                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Niranjan M</h4>
-                        <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 6px;">CTF Head</div>
-                        <a href="tel:+918667365915" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 86673 65915</a>
-                    </div>
-
-                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
-                        <div style="width: 105px; height: 105px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
-                            <img src="Jesin Milesh.png" alt="M Jesin Milesh" style="width: 100%; height: 100%; object-fit: cover;">
-                        </div>
-                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">TECH & REGISTRATION</span>
-                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">M Jesin Milesh</h4>
-                        <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 6px;">Tech & Registration Head</div>
-                        <a href="tel:+917418431480" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 74184 31480</a>
-                    </div>
-
-                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
-                        <div style="width: 105px; height: 105px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
-                            <img src="Libinesh.png" alt="Libinesh R U" style="width: 100%; height: 100%; object-fit: cover;">
-                        </div>
-                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">MARKETING HEAD</span>
-                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Libinesh R U</h4>
-                        <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 6px;">Marketing Head</div>
-                        <a href="tel:+919514159632" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 95141 59632</a>
-                    </div>
-
-                    <div class="swiss-card-white" style="text-align: center; padding: 22px 16px;">
-                        <div style="width: 105px; height: 105px; margin: 0 auto 14px auto; border-radius: 50%; overflow: hidden; border: 2px solid #E2E8F0;">
-                            <img src="Jeswanth.jpeg" alt="Jeshwanth V" style="width: 100%; height: 100%; object-fit: cover;">
-                        </div>
-                        <span class="cyber-badge cyber-badge-black" style="margin-bottom: 6px;">MARKETING HEAD</span>
-                        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; color: #080A0D; margin-bottom: 2px;">Jeshwanth V</h4>
-                        <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 6px;">Marketing Head</div>
-                        <a href="tel:+917200355299" style="font-size: 0.78rem; font-family: var(--font-mono); color: #2563EB; text-decoration: none;"><i class="fas fa-phone-alt"></i> +91 72003 55299</a>
                     </div>
 
                 </div>
@@ -777,40 +782,6 @@
                     </div>
                 </div>
             </div>
-            </div>
-
-            <!-- SPONSORS & PARTNERS -->
-            <div>
-                <div class="swiss-section-header-split">
-                    <div>
-                        <h2 class="swiss-section-title">INDUSTRY <span class="cyber-text-blue">SPONSORS & PARTNERS</span></h2>
-                        <p class="swiss-section-subtitle">Organizations supporting technical bounties and infrastructure for XPLOITX 2027.</p>
-                    </div>
-                    <span class="cyber-badge cyber-badge-green">OUR BACKERS</span>
-                </div>
-
-                <div class="about-partners-grid">
-                    <a href="https://dragotool.shop/" target="_blank" rel="noopener noreferrer" class="about-partner-tile" title="DragoZ">
-                        <img src="Dragoz.jpeg" alt="DragoZ" class="about-partner-logo">
-                    </a>
-                    <div class="about-partner-tile" title="Learncorp">
-                        <img src="learncorp.jpeg" alt="Learncorp" class="about-partner-logo">
-                    </div>
-                    <div class="about-partner-tile" title="Cyber Defenders">
-                        <img src="CyberDefenders.png" alt="Cyber Defenders" class="about-partner-logo">
-                    </div>
-                    <div class="about-partner-tile" title="ThunderCipher">
-                        <img src="ThunderCipher.png" alt="ThunderCipher" class="about-partner-logo">
-                    </div>
-                    <div class="about-partner-tile" title="K7 Security">
-                        <img src="K7.png" alt="K7 Security" class="about-partner-logo">
-                    </div>
-                    <div class="about-partner-tile" title="Rocheston">
-                        <img src="Rocheston.png" alt="Rocheston" class="about-partner-logo">
-                    </div>
-                </div>
-            </div>
-        </div>
 
         </div>
     </main>
@@ -881,6 +852,9 @@
             </div>
         </div>
     </footer>
+    <script src="three.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
     <script src="script.js?v=3.2"></script>
 </body>
