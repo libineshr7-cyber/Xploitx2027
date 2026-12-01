@@ -84,48 +84,21 @@
   }
   </script>
 
-  <!-- Tailwind CSS (Local for 100% offline & fast rendering) -->
-  <script src="tailwind.min.js"></script>
   <!-- FontAwesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
 
   <!-- Google Fonts: Space Grotesk, Orbitron, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap"
-    rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap" /></noscript>
 
-  <link rel="stylesheet" href="tailwind.css" />
-  <link rel="stylesheet" href="styles.css?v=4.1" />
+  <link rel="stylesheet" href="tailwind.css?v=5.0" />
+  <link rel="stylesheet" href="styles.css?v=5.1" />
   <link rel="icon" type="image/jpeg" href="Favicon.jpeg" />
   <link rel="apple-touch-icon" href="Favicon.jpeg" />
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          screens: {
-            'xs': '420px',
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Space Grotesk', 'sans-serif'],
-            cyber: ['Orbitron', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            swissBg: '#F6F8FB',
-            xGreen: '#00E676',
-            xGreenDark: '#00C864',
-            xRed: '#EF4444',
-            xBlue: '#2563EB',
-            darkCard: '#0B101B',
-          }
-        }
-      }
-    }
-  </script>
 
   <style>
     /* Swiss Technical Grid & Crosshair Aesthetics */
@@ -395,7 +368,9 @@
         var forceIntro = sessionStorage.getItem('xploitx_force_intro') === 'true' || 
                          (window.location.search && window.location.search.indexOf('intro=1') !== -1);
         if (!forceIntro) {
-          if (sessionStorage.getItem('xploitx_intro_seen') === 'true' || 
+          var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+          var slowNet = conn && (conn.saveData || /^(slow-2g|2g|3g)$/i.test(conn.effectiveType || ''));
+          if (slowNet || sessionStorage.getItem('xploitx_intro_seen') === 'true' || 
               (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
             var intro = document.getElementById('xploitx-intro-overlay');
             if (intro) {
@@ -613,7 +588,7 @@
       <div class="md:col-span-7 z-10 pt-2 text-center md:text-left">
         <!-- Event Brand Logo Hero Replacement -->
         <div class="flex justify-center md:justify-start mb-2 sm:mb-3">
-          <img src="xploitx_logo.png" alt="XPLOITX 2.0 (2027)" class="h-20 xs:h-24 sm:h-28 md:h-32 lg:h-36 w-auto object-contain drop-shadow-[0_12px_30px_rgba(0,230,118,0.22)] select-none" width="320" height="110" />
+          <img src="xploitx_logo.png" alt="XPLOITX 2.0 (2027)" fetchpriority="high" decoding="async" class="h-20 xs:h-24 sm:h-28 md:h-32 lg:h-36 w-auto object-contain drop-shadow-[0_12px_30px_rgba(0,230,118,0.22)] select-none" width="320" height="110" />
           <h1 class="sr-only">XPLOITX 2.0 — XPLOITX 2027 National &amp; International Cyber Security Capture The Flag Competition</h1>
         </div>
 
@@ -694,7 +669,7 @@
           <!-- Cyber Globe Artwork (Exact Reference Image: Transparent WebP / PNG) -->
           <picture class="relative z-10 w-full h-full flex items-center justify-center">
             <source srcset="cyber_globe_art.webp" type="image/webp" />
-            <img src="cyber_globe_art.png" alt="XPLOITX 2027 Global Cyber CTF Network" class="w-full h-full object-contain filter drop-shadow-[0_12px_32px_rgba(0,230,118,0.22)] transition-transform duration-500 group-hover:scale-105 animate-float-globe" width="400" height="400" />
+            <picture><source type="image/webp" srcset="cyber_globe_art.webp" /><img src="cyber_globe_art.png" alt="XPLOITX 2027 Global Cyber CTF Network" class="w-full h-full object-contain filter drop-shadow-[0_12px_32px_rgba(0,230,118,0.22)] transition-transform duration-500 group-hover:scale-105 animate-float-globe" width="400" height="400" / fetchpriority="high" decoding="async"></picture>
           </picture>
         </div>
       </div>
@@ -814,7 +789,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="tracks/track_web.webp" type="image/webp" />
-            <img src="tracks/track_web.jpg" alt="Web Exploitation Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="tracks/track_web.jpg" alt="Web Exploitation Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-emerald-500/15"></div>
         </div>
@@ -837,7 +812,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="tracks/track_pwn.webp" type="image/webp" />
-            <img src="tracks/track_pwn.jpg" alt="PWN Binary Exploitation Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="tracks/track_pwn.jpg" alt="PWN Binary Exploitation Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-red-500/15"></div>
         </div>
@@ -859,7 +834,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="tracks/track_network.webp" type="image/webp" />
-            <img src="tracks/track_network.jpg" alt="Network Security Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="tracks/track_network.jpg" alt="Network Security Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-blue-500/15"></div>
         </div>
@@ -881,7 +856,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="tracks/track_forensics.webp" type="image/webp" />
-            <img src="tracks/track_forensics.jpg" alt="Digital Forensics Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="tracks/track_forensics.jpg" alt="Digital Forensics Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-emerald-500/15"></div>
         </div>
@@ -904,7 +879,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="tracks/track_osint.webp" type="image/webp" />
-            <img src="tracks/track_osint.jpg" alt="OSINT Intelligence Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="tracks/track_osint.jpg" alt="OSINT Intelligence Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-blue-500/15"></div>
         </div>
@@ -927,7 +902,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="tracks/track_crypto.webp" type="image/webp" />
-            <img src="tracks/track_crypto.jpg" alt="Cryptography Track" width="720" height="720" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="tracks/track_crypto.jpg" alt="Cryptography Track" width="720" height="720" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-red-500/15"></div>
         </div>
@@ -950,7 +925,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="tracks/track_stego.webp" type="image/webp" />
-            <img src="tracks/track_stego.jpg" alt="Steganography Track" width="720" height="720" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="tracks/track_stego.jpg" alt="Steganography Track" width="720" height="720" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-emerald-500/15"></div>
         </div>
@@ -972,7 +947,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="tracks/track_misc.webp" type="image/webp" />
-            <img src="tracks/track_misc.jpg" alt="Misc and AI Hacks Track" width="720" height="720" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="tracks/track_misc.jpg" alt="Misc and AI Hacks Track" width="720" height="720" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-blue-500/15"></div>
         </div>
@@ -1457,6 +1432,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
-  <script src="script.js?v=4.0"></script>
+  <script src="script.js?v=5.0"></script>
 </body>
 </html>

@@ -9,14 +9,16 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&display=swap" /></noscript>
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
     
-    <link rel="stylesheet" href="styles.css?v=3.7">
+  <link rel="stylesheet" href="tailwind.css?v=5.0" />
+    <link rel="stylesheet" href="styles.css?v=5.1">
     <link rel="stylesheet" href="register.css?v=3.2">
     <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
     <link rel="apple-touch-icon" href="Favicon.jpeg">
-    <script src="tailwind.min.js"></script>
 </head>
 
 <body class="reg-page-body antialiased selection:bg-blue-600 selection:text-white relative" data-mode="international">
@@ -213,7 +215,7 @@
           </p>
           <div class="p-3 bg-white/90 border border-blue-200 rounded-xl text-xs text-blue-950 font-semibold flex items-center gap-2">
             <i class="fas fa-circle-info text-blue-600 flex-shrink-0"></i>
-            <span><strong>Pricing Notice:</strong> National offline pricing (₹150/participant) does not apply to international participants. Official international registration fees and currency options will be published here.</span>
+            <span><strong>International Registration Fee:</strong> <strong>$5 USD per participant</strong> ($5 for 1 Member, $10 for 2 Members, $15 for 3 Members, $20 for 4 Members).</span>
           </div>
         </div>
       </div>
@@ -286,13 +288,14 @@
                 </label>
                 <div class="reg-input-wrap">
                   <i class="fas fa-user-group reg-input-icon"></i>
-                  <select id="intlTeamSize" class="reg-select">
-                    <option value="1">1 Member (Solo Operator)</option>
-                    <option value="2">2 Members</option>
-                    <option value="3">3 Members</option>
-                    <option value="4" selected>4 Members (Full Squad)</option>
+                  <select id="intlTeamSize" class="reg-select" onchange="updateIntlFeeSummary()">
+                    <option value="1">1 Member (Solo Operator) — $5 USD</option>
+                    <option value="2">2 Members — $10 USD</option>
+                    <option value="3">3 Members — $15 USD</option>
+                    <option value="4" selected>4 Members (Full Squad) — $20 USD</option>
                   </select>
                 </div>
+                <p id="intl-fee-summary" class="text-[11px] font-mono font-bold text-blue-700 mt-1">$5 × 4 Members = $20 USD Total</p>
               </div>
 
               <div class="reg-field-group">
@@ -449,12 +452,20 @@
       </div>
     </div>
   </footer>
-    <script src="three.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=5.0"></script>
   <script>
+    function updateIntlFeeSummary() {
+      const sel = document.getElementById('intlTeamSize');
+      const out = document.getElementById('intl-fee-summary');
+      if (!sel || !out) return;
+      const n = parseInt(sel.value, 10) || 1;
+      out.textContent = `$5 × ${n} Member${n > 1 ? 's' : ''} = ${n * 5} USD Total`;
+    }
+    updateIntlFeeSummary();
+
     function handleInternationalInterest(e) {
       e.preventDefault();
       const teamName = document.getElementById('intlTeamName').value.trim();
