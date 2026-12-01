@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>FAQ & Support | XPLOITX 2027 - International Hybrid CTF</title>
     <meta name="description"
         content="Frequently asked questions and support guide for XPLOITX 2027 International Cybersecurity CTF at Prathyusha Engineering College.">
@@ -141,7 +141,7 @@
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       <!-- Left: XPLOITX Logo -->
       <a href="index.html" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
-        <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
+        <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-8 xs:h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
       </a>
 
             <!-- Center: Navigation Links to Separate Pages (Desktop) -->
@@ -156,16 +156,17 @@
         <a href="faq.html" class="swiss-nav-pill active" aria-current="page">FAQ<span class="nav-active-indicator"></span></a>
       </nav>
 
-            <!-- Right: Login, Register, & Mobile Hamburger -->
-      <div class="flex items-center space-x-2 sm:space-x-3">
-        <a href="portal.html" class="hidden sm:inline-flex px-4 sm:px-5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm transition shadow-sm">
-          Login
+      <!-- Right: Team Portal, Register, & Mobile Hamburger -->
+      <div class="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
+        <a href="portal.html" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-[11px] xs:text-xs sm:text-sm transition shadow-sm whitespace-nowrap min-h-[38px]">
+          <i class="fas fa-id-badge text-emerald-600 text-xs sm:text-sm" aria-hidden="true"></i>
+          <span>Team Portal</span>
         </a>
-        <a href="register.html" class="inline-flex px-4 sm:px-6 py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)]">
+        <a href="register.html" class="inline-flex items-center justify-center px-2.5 sm:px-6 py-1.5 sm:py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-[11px] xs:text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)] whitespace-nowrap min-h-[38px]">
           Register
         </a>
         <!-- Mobile Hamburger Button -->
-        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none" aria-label="Toggle navigation menu">
+        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Toggle navigation menu">
           <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -177,13 +178,13 @@
   <!-- MOBILE SLIDE-OUT NAVIGATION DRAWER -->
   <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
     <div id="mobile-nav-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
-    <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
+    <div class="fixed inset-y-0 right-0 max-w-xs w-[min(85dvw,20rem)] bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
           <div class="flex items-center">
             <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-10 sm:h-12 w-auto object-contain" />
           </div>
-          <button id="mobile-nav-close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition">✕</button>
+          <button id="mobile-nav-close" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition" aria-label="Close navigation menu">✕</button>
         </div>
 
         <nav class="mt-5 flex flex-col space-y-1.5 text-sm font-semibold">
@@ -488,6 +489,9 @@
             </div>
         </div>
     </footer>
+    <script src="three.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
     <script src="script.js?v=3.2"></script>
     <script>

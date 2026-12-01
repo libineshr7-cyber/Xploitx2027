@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Event Gallery | XPLOITX 2027 - International Hybrid CTF</title>
     <meta name="description"
         content="Visual gallery and photo archive of XPLOITX cybersecurity hackathons, workshops, and competitions at Prathyusha Engineering College.">
@@ -137,9 +137,10 @@
 
     .gallery-edition-header {
         display: flex;
+        flex-wrap: wrap;
         align-items: flex-end;
         justify-content: space-between;
-        gap: 20px;
+        gap: 12px 20px;
         margin-bottom: 24px;
         padding-bottom: 14px;
         border-bottom: 1px solid #E2E8F0;
@@ -282,8 +283,9 @@
 
     .swiss-lightbox-container {
         position: relative;
-        max-width: 92vw;
-        max-height: 92vh;
+        width: 100%;
+        max-width: min(94dvw, 1100px);
+        max-height: 92dvh;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -291,8 +293,8 @@
 
     .swiss-lightbox-img-wrap {
         position: relative;
-        max-width: 90vw;
-        max-height: 74vh;
+        max-width: 100%;
+        max-height: 70dvh;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -303,8 +305,8 @@
     }
 
     .swiss-lightbox-img {
-        max-width: 90vw;
-        max-height: 74vh;
+        max-width: 100%;
+        max-height: 70dvh;
         width: auto;
         height: auto;
         object-fit: contain;
@@ -314,16 +316,16 @@
     }
 
     .swiss-lightbox-topbar {
-        position: absolute;
-        top: -46px;
-        left: 0;
-        right: 0;
+        width: 100%;
+        margin-bottom: 10px;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
+        gap: 8px;
         color: #FFFFFF;
         font-family: var(--font-mono, monospace);
-        font-size: 13px;
+        font-size: clamp(11px, 2.5vw, 13px);
         padding: 0 4px;
     }
 
@@ -338,8 +340,8 @@
         background: rgba(255, 255, 255, 0.12);
         border: 1px solid rgba(255, 255, 255, 0.2);
         color: #FFFFFF;
-        width: 36px;
-        height: 36px;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -347,6 +349,7 @@
         font-size: 18px;
         cursor: pointer;
         transition: all 0.2s ease;
+        flex-shrink: 0;
     }
 
     .swiss-lightbox-close:hover {
@@ -540,7 +543,7 @@
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       <!-- Left: XPLOITX Logo -->
       <a href="index.html" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
-        <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
+        <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-8 xs:h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
       </a>
 
             <!-- Center: Navigation Links to Separate Pages (Desktop) -->
@@ -555,16 +558,17 @@
         <a href="faq.html" class="swiss-nav-pill">FAQ<span class="nav-active-indicator"></span></a>
       </nav>
 
-            <!-- Right: Login, Register, & Mobile Hamburger -->
-      <div class="flex items-center space-x-2 sm:space-x-3">
-        <a href="portal.html" class="hidden sm:inline-flex px-4 sm:px-5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm transition shadow-sm">
-          Login
+      <!-- Right: Team Portal, Register, & Mobile Hamburger -->
+      <div class="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
+        <a href="portal.html" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-[11px] xs:text-xs sm:text-sm transition shadow-sm whitespace-nowrap min-h-[38px]">
+          <i class="fas fa-id-badge text-emerald-600 text-xs sm:text-sm" aria-hidden="true"></i>
+          <span>Team Portal</span>
         </a>
-        <a href="register.html" class="inline-flex px-4 sm:px-6 py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)]">
+        <a href="register.html" class="inline-flex items-center justify-center px-2.5 sm:px-6 py-1.5 sm:py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-[11px] xs:text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)] whitespace-nowrap min-h-[38px]">
           Register
         </a>
         <!-- Mobile Hamburger Button -->
-        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none" aria-label="Toggle navigation menu">
+        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Toggle navigation menu">
           <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -576,13 +580,13 @@
   <!-- MOBILE SLIDE-OUT NAVIGATION DRAWER -->
   <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
     <div id="mobile-nav-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
-    <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
+    <div class="fixed inset-y-0 right-0 max-w-xs w-[min(85dvw,20rem)] bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
           <div class="flex items-center">
             <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-10 sm:h-12 w-auto object-contain" />
           </div>
-          <button id="mobile-nav-close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition">✕</button>
+          <button id="mobile-nav-close" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition" aria-label="Close navigation menu">✕</button>
         </div>
 
         <nav class="mt-5 flex flex-col space-y-1.5 text-sm font-semibold">
@@ -673,16 +677,16 @@
                     <button class="gallery-edition-tab active" data-edition="v2" role="tab" aria-selected="true" onclick="switchEdition('v2', this)">
                         <span class="edition-tab-pill">LATEST</span>
                         <span class="edition-tab-title">XPLOITX 2.0 (Beta)</span>
-                        <span class="edition-tab-count">18 Captures</span>
+                        <span class="edition-tab-count">10 Captures</span>
                     </button>
                     <button class="gallery-edition-tab" data-edition="v1" role="tab" aria-selected="false" onclick="switchEdition('v1', this)">
                         <span class="edition-tab-pill edition-tab-pill-origins">ORIGINS</span>
                         <span class="edition-tab-title">XPLOITX 1.0</span>
-                        <span class="edition-tab-count">15 Captures</span>
+                        <span class="edition-tab-count">13 Captures</span>
                     </button>
                     <button class="gallery-edition-tab" data-edition="all" role="tab" aria-selected="false" onclick="switchEdition('all', this)">
                         <span class="edition-tab-title">All Editions</span>
-                        <span class="edition-tab-count">33 Captures</span>
+                        <span class="edition-tab-count">23 Captures</span>
                     </button>
                 </div>
             </div>
@@ -695,7 +699,7 @@
                         <h2 class="gallery-edition-title">XPLOITX 2.0 <span class="cyber-text-green">BETA</span> ARCHIVE</h2>
                         <p class="gallery-edition-desc">High-intensity incursion arena, automated flag telemetry, and hybrid team competition captures from the latest October 2026 edition.</p>
                     </div>
-                    <span class="cyber-badge cyber-badge-green">18 CAPTURES</span>
+                    <span class="cyber-badge cyber-badge-green">10 CAPTURES</span>
                 </div>
 
                 <!-- 2.0 Pure Photo Grid -->
@@ -720,17 +724,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(2)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_2978.JPG" alt="Auditorium Inauguration" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(3)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(2)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/xploitx_2_beta/IMG_2980.JPG" alt="Security Desk Verification" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -740,7 +735,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(4)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(3)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/xploitx_2_beta/IMG_2987.JPG" alt="Traditional Lamp Lighting Inauguration" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -750,17 +745,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(5)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_2991.JPG" alt="Department of Cyber Security Presidential Address" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(6)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(4)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/xploitx_2_beta/IMG_3004.JPG" alt="Problem Statements Announcement" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -770,17 +756,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(7)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_3005.JPG" alt="Participants In The Arena" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(8)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(5)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/xploitx_2_beta/IMG_3007.JPG" alt="Teams at Workstations" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -790,27 +767,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(9)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_3008.JPG" alt="CTF Arena Operations" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(10)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_3009.JPG" alt="Scoreboard Telemetry" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(11)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(6)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/xploitx_2_beta/IMG_3011.JPG" alt="Mentorship Session" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -820,27 +779,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(12)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_3012.JPG" alt="Team Discussion" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(13)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_3015.JPG" alt="Deep Binary Analysis" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(14)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(7)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/xploitx_2_beta/IMG_3018.JPG" alt="Faculty Evaluators Panel" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -850,17 +791,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(15)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_3023.JPG" alt="Countdown & Code Freeze" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(16)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(8)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/xploitx_2_beta/IMG_3024.JPG" alt="Jury Evaluation" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -870,7 +802,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(17)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(9)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/xploitx_2_beta/IMG_3030.JPG" alt="Awards and Trophy" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -891,12 +823,12 @@
                         <h2 class="gallery-edition-title">XPLOITX 1.0 <span class="cyber-text-blue">ORIGINS</span> ARCHIVE</h2>
                         <p class="gallery-edition-desc">Founding memories, keynote inaugurations, physical cybersecurity laboratory sprints, and pioneer felicitations from the first edition.</p>
                     </div>
-                    <span class="cyber-badge cyber-badge-blue">15 CAPTURES</span>
+                    <span class="cyber-badge cyber-badge-blue">13 CAPTURES</span>
                 </div>
 
                 <!-- 1.0 Pure Photo Grid -->
                 <div class="swiss-gallery-grid" id="gallery-grid-v1">
-                    <div class="swiss-gallery-item" onclick="openLightbox(18)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(10)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/0D4A0741.JPG" alt="Inauguration Ceremony & Keynote" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -906,7 +838,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(19)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(11)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/0D4A0770.JPG" alt="Dignitaries & Chief Guests" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -916,7 +848,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(20)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(12)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/0D4A0788.JPG" alt="Auditorium Gathering" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -926,7 +858,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(21)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(13)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/0D4A0793.JPG" alt="Faculty Leadership & Organizers" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -936,7 +868,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(22)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(14)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/0D4A0798.JPG" alt="Participant Registration Desk" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -946,7 +878,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(23)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(15)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/0D4A0818.JPG" alt="Technical Arena In Action" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -956,7 +888,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(24)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(16)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/0D4A0824.JPG" alt="Squad Collaboration & Exploitation" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -966,7 +898,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(25)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(17)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/0D4A0839.JPG" alt="Lab Workstations & Mentorship" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -976,17 +908,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(26)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/0D4A0862.JPG" alt="Flag Submission & Telemetry Review" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(27)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(18)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/0D4A0865.JPG" alt="Security Researchers In Discussion" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -996,7 +919,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(28)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(19)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/0D4A0981.JPG" alt="Late Night Hacking Sprint" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -1006,7 +929,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(29)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(20)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/0D4A1005.JPG" alt="Jury Evaluation & Write-Up Audit" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -1016,7 +939,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(30)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(21)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/0D4A1034.JPG" alt="Trophy Presentation & Honors" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -1026,17 +949,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(31)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/0D4A1038.JPG" alt="Prize Felicitation Ceremony" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(32)">
+                    <div class="swiss-gallery-item" onclick="openLightbox(22)">
                         <div class="swiss-gallery-thumb">
                             <img src="gallery/0D4A1045.JPG" alt="Group Valedictory & Closing" loading="lazy" />
                             <div class="gallery-thumb-overlay">
@@ -1146,6 +1060,9 @@
             </div>
         </div>
     </footer>
+    <script src="three.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
     
     
@@ -1153,240 +1070,170 @@
     <script src="script.js?v=3.2"></script>
         <script>
         const allGalleryItems = [
-  {
-    "file": "gallery/xploitx_2_beta/IMG_2953.JPG",
-    "title": "Participant Onboarding & Badging",
-    "alt": "Participant Check-in & Registration",
-    "sub": "Credential Check & Welcome Desk • Reception Hall",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/xploitx_2_beta/IMG_2956.JPG",
-    "title": "Organizers & Technical Volunteers",
-    "alt": "Organizers and Tech Volunteers",
-    "sub": "CTF Infrastructure & Arena Operations Crew",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/xploitx_2_beta/IMG_2978.JPG",
-    "title": "Auditorium Opening Briefing",
-    "alt": "Auditorium Inauguration",
-    "sub": "Keynote Stage & Participant Inception Briefing",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/xploitx_2_beta/IMG_2980.JPG",
-    "title": "Security Operations Desk",
-    "alt": "Security Desk Verification",
-    "sub": "Access Control & Live Credential Provisioning",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/xploitx_2_beta/IMG_2987.JPG",
-    "title": "Traditional Lamp Lighting Ceremony",
-    "alt": "Traditional Lamp Lighting Inauguration",
-    "sub": "Dignitaries, Faculty & Chief Guest Inauguration",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/xploitx_2_beta/IMG_2991.JPG",
-    "title": "Keynote & Department Address",
-    "alt": "Department of Cyber Security Presidential Address",
-    "sub": "Department of Cyber Security Presidential Address",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/xploitx_2_beta/IMG_3004.JPG",
-    "title": "CTF Challenge Track Release",
-    "alt": "Problem Statements Announcement",
-    "sub": "Flag Categories & Target Vector Announcement",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/xploitx_2_beta/IMG_3005.JPG",
-    "title": "Arena Squad Deployment",
-    "alt": "Participants In The Arena",
-    "sub": "Live Arena Deployment • Teams Taking Positions",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/xploitx_2_beta/IMG_3007.JPG",
-    "title": "Squads at Workstation Clusters",
-    "alt": "Teams at Workstations",
-    "sub": "Hardware Pods & High-Intensity Laboratory Incursion",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/xploitx_2_beta/IMG_3008.JPG",
-    "title": "Live 24-Hour Hacking Arena",
-    "alt": "CTF Arena Operations",
-    "sub": "Continuous 24-Hour Exploitation Sprint",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/xploitx_2_beta/IMG_3009.JPG",
-    "title": "Live Leaderboard & Telemetry Matrix",
-    "alt": "Scoreboard Telemetry",
-    "sub": "Dynamic Scoreboard Matrix & First Blood Logs",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/xploitx_2_beta/IMG_3011.JPG",
-    "title": "Mentor Guidance & Technical Audits",
-    "alt": "Mentorship Session",
-    "sub": "Industry Mentors Guiding Security Researchers",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/xploitx_2_beta/IMG_3012.JPG",
-    "title": "Security Researchers in Strategy",
-    "alt": "Team Discussion",
-    "sub": "Exploit Formulation & Binary Cryptanalysis",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/xploitx_2_beta/IMG_3015.JPG",
-    "title": "Deep Binary & Crypto Exploitation",
-    "alt": "Deep Binary Analysis",
-    "sub": "Reverse Engineering & Cryptographic Solving",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/xploitx_2_beta/IMG_3018.JPG",
-    "title": "Faculty & Evaluators Panel",
-    "alt": "Faculty Evaluators Panel",
-    "sub": "Academic Convenors & Infrastructure Observers",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/xploitx_2_beta/IMG_3023.JPG",
-    "title": "Final Countdown to Code Freeze",
-    "alt": "Countdown & Code Freeze",
-    "sub": "T-Minus 15 Minutes to Arena Shutdown",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/xploitx_2_beta/IMG_3024.JPG",
-    "title": "Jury Write-Up Review & Audit",
-    "alt": "Jury Evaluation",
-    "sub": "Proof-of-Concept Exploit Validation Station",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/xploitx_2_beta/IMG_3030.JPG",
-    "title": "Podium Honors & Trophy Felicitation",
-    "alt": "Awards and Trophy",
-    "sub": "XPLOITX 2.0 Beta Winners & Podium Champions",
-    "edition": "XPLOITX 2.0 (Beta)"
-  },
-  {
-    "file": "gallery/0D4A0741.JPG",
-    "title": "Inaugural Lamp Lighting Ceremony",
-    "alt": "Inauguration Ceremony & Keynote",
-    "sub": "Inauguration Ceremony & Keynote • Main Auditorium",
-    "edition": "XPLOITX 1.0"
-  },
-  {
-    "file": "gallery/0D4A0770.JPG",
-    "title": "Distinguished Keynote Address",
-    "alt": "Dignitaries & Chief Guests",
-    "sub": "Distinguished Keynote Address • Industry Leaders & Dignitaries",
-    "edition": "XPLOITX 1.0"
-  },
-  {
-    "file": "gallery/0D4A0788.JPG",
-    "title": "Grand Auditorium Assembly",
-    "alt": "Auditorium Gathering",
-    "sub": "Grand Assembly • Participant Briefing & Orientation",
-    "edition": "XPLOITX 1.0"
-  },
-  {
-    "file": "gallery/0D4A0793.JPG",
-    "title": "Cyber Security Faculty & Chairs",
-    "alt": "Faculty Leadership & Organizers",
-    "sub": "Cyber Security Faculty Leadership & Academic Convenors",
-    "edition": "XPLOITX 1.0"
-  },
-  {
-    "file": "gallery/0D4A0798.JPG",
-    "title": "Registration Desk & Kit Distribution",
-    "alt": "Participant Registration Desk",
-    "sub": "Registration Desk & Welcome Kit Distribution",
-    "edition": "XPLOITX 1.0"
-  },
-  {
-    "file": "gallery/0D4A0818.JPG",
-    "title": "Technical Incursion Arena",
-    "alt": "Technical Arena In Action",
-    "sub": "Live CTF Arena • 24-Hour Active Operations",
-    "edition": "XPLOITX 1.0"
-  },
-  {
-    "file": "gallery/0D4A0824.JPG",
-    "title": "Squad Offensive Operations",
-    "alt": "Squad Collaboration & Exploitation",
-    "sub": "Squad Collaboration & Offensive Target Infiltration",
-    "edition": "XPLOITX 1.0"
-  },
-  {
-    "file": "gallery/0D4A0839.JPG",
-    "title": "Advanced Workstation Clusters",
-    "alt": "Lab Workstations & Mentorship",
-    "sub": "Lab Workstations & Mentorship Cluster Pods",
-    "edition": "XPLOITX 1.0"
-  },
-  {
-    "file": "gallery/0D4A0862.JPG",
-    "title": "Flag Submission Telemetry",
-    "alt": "Flag Submission & Telemetry Review",
-    "sub": "Real-time Exploit Verification & Challenge Submissions",
-    "edition": "XPLOITX 1.0"
-  },
-  {
-    "file": "gallery/0D4A0865.JPG",
-    "title": "Security Researchers In Discussion",
-    "alt": "Security Researchers In Discussion",
-    "sub": "Triage & Exploit Strategy in the Cyber Arena",
-    "edition": "XPLOITX 1.0"
-  },
-  {
-    "file": "gallery/0D4A0981.JPG",
-    "title": "Midnight Hacking Sprint",
-    "alt": "Late Night Hacking Sprint",
-    "sub": "Overnight Deep Exploitation & Buffer Overflow Challenges",
-    "edition": "XPLOITX 1.0"
-  },
-  {
-    "file": "gallery/0D4A1005.JPG",
-    "title": "Jury Evaluation & Write-Up Audit",
-    "alt": "Jury Evaluation & Write-Up Audit",
-    "sub": "Judges Scoring & Methodology Validation Panel",
-    "edition": "XPLOITX 1.0"
-  },
-  {
-    "file": "gallery/0D4A1034.JPG",
-    "title": "Trophy Presentation & Podium Honors",
-    "alt": "Trophy Presentation & Honors",
-    "sub": "Podium Winners Felicitation & Trophy Handover",
-    "edition": "XPLOITX 1.0"
-  },
-  {
-    "file": "gallery/0D4A1038.JPG",
-    "title": "Prize Felicitation Ceremony",
-    "alt": "Prize Felicitation Ceremony",
-    "sub": "Cash Rewards & Official Merit Certificate Distribution",
-    "edition": "XPLOITX 1.0"
-  },
-  {
-    "file": "gallery/0D4A1045.JPG",
-    "title": "Group Valedictory & Closing",
-    "alt": "Group Valedictory & Closing",
-    "sub": "All Participating Teams & Mentors Valedictory Photo",
-    "edition": "XPLOITX 1.0"
-  }
+    {
+        "file":  "gallery/xploitx_2_beta/IMG_2953.JPG",
+        "title":  "Participant Onboarding \u0026 Badging",
+        "alt":  "Participant Check-in \u0026 Registration",
+        "sub":  "Credential Check \u0026 Welcome Desk • Reception Hall",
+        "edition":  "XPLOITX 2.0 (Beta)"
+    },
+    {
+        "file":  "gallery/xploitx_2_beta/IMG_2956.JPG",
+        "title":  "Organizers \u0026 Technical Volunteers",
+        "alt":  "Organizers and Tech Volunteers",
+        "sub":  "CTF Infrastructure \u0026 Arena Operations Crew",
+        "edition":  "XPLOITX 2.0 (Beta)"
+    },
+    {
+        "file":  "gallery/xploitx_2_beta/IMG_2980.JPG",
+        "title":  "Security Operations Desk",
+        "alt":  "Security Desk Verification",
+        "sub":  "Access Control \u0026 Live Credential Provisioning",
+        "edition":  "XPLOITX 2.0 (Beta)"
+    },
+    {
+        "file":  "gallery/xploitx_2_beta/IMG_2987.JPG",
+        "title":  "Traditional Lamp Lighting Ceremony",
+        "alt":  "Traditional Lamp Lighting Inauguration",
+        "sub":  "Dignitaries, Faculty \u0026 Chief Guest Inauguration",
+        "edition":  "XPLOITX 2.0 (Beta)"
+    },
+    {
+        "file":  "gallery/xploitx_2_beta/IMG_3004.JPG",
+        "title":  "CTF Challenge Track Release",
+        "alt":  "Problem Statements Announcement",
+        "sub":  "Flag Categories \u0026 Target Vector Announcement",
+        "edition":  "XPLOITX 2.0 (Beta)"
+    },
+    {
+        "file":  "gallery/xploitx_2_beta/IMG_3007.JPG",
+        "title":  "Squads at Workstation Clusters",
+        "alt":  "Teams at Workstations",
+        "sub":  "Hardware Pods \u0026 High-Intensity Laboratory Incursion",
+        "edition":  "XPLOITX 2.0 (Beta)"
+    },
+    {
+        "file":  "gallery/xploitx_2_beta/IMG_3011.JPG",
+        "title":  "Mentor Guidance \u0026 Technical Audits",
+        "alt":  "Mentorship Session",
+        "sub":  "Industry Mentors Guiding Security Researchers",
+        "edition":  "XPLOITX 2.0 (Beta)"
+    },
+    {
+        "file":  "gallery/xploitx_2_beta/IMG_3018.JPG",
+        "title":  "Faculty \u0026 Evaluators Panel",
+        "alt":  "Faculty Evaluators Panel",
+        "sub":  "Academic Convenors \u0026 Infrastructure Observers",
+        "edition":  "XPLOITX 2.0 (Beta)"
+    },
+    {
+        "file":  "gallery/xploitx_2_beta/IMG_3024.JPG",
+        "title":  "Jury Write-Up Review \u0026 Audit",
+        "alt":  "Jury Evaluation",
+        "sub":  "Proof-of-Concept Exploit Validation Station",
+        "edition":  "XPLOITX 2.0 (Beta)"
+    },
+    {
+        "file":  "gallery/xploitx_2_beta/IMG_3030.JPG",
+        "title":  "Podium Honors \u0026 Trophy Felicitation",
+        "alt":  "Awards and Trophy",
+        "sub":  "XPLOITX 2.0 Beta Winners \u0026 Podium Champions",
+        "edition":  "XPLOITX 2.0 (Beta)"
+    },
+    {
+        "file":  "gallery/0D4A0741.JPG",
+        "title":  "Inaugural Lamp Lighting Ceremony",
+        "alt":  "Inauguration Ceremony \u0026 Keynote",
+        "sub":  "Inauguration Ceremony \u0026 Keynote • Main Auditorium",
+        "edition":  "XPLOITX 1.0"
+    },
+    {
+        "file":  "gallery/0D4A0770.JPG",
+        "title":  "Distinguished Keynote Address",
+        "alt":  "Dignitaries \u0026 Chief Guests",
+        "sub":  "Distinguished Keynote Address • Industry Leaders \u0026 Dignitaries",
+        "edition":  "XPLOITX 1.0"
+    },
+    {
+        "file":  "gallery/0D4A0788.JPG",
+        "title":  "Grand Auditorium Assembly",
+        "alt":  "Auditorium Gathering",
+        "sub":  "Grand Assembly • Participant Briefing \u0026 Orientation",
+        "edition":  "XPLOITX 1.0"
+    },
+    {
+        "file":  "gallery/0D4A0793.JPG",
+        "title":  "Cyber Security Faculty \u0026 Chairs",
+        "alt":  "Faculty Leadership \u0026 Organizers",
+        "sub":  "Cyber Security Faculty Leadership \u0026 Academic Convenors",
+        "edition":  "XPLOITX 1.0"
+    },
+    {
+        "file":  "gallery/0D4A0798.JPG",
+        "title":  "Registration Desk \u0026 Kit Distribution",
+        "alt":  "Participant Registration Desk",
+        "sub":  "Registration Desk \u0026 Welcome Kit Distribution",
+        "edition":  "XPLOITX 1.0"
+    },
+    {
+        "file":  "gallery/0D4A0818.JPG",
+        "title":  "Technical Incursion Arena",
+        "alt":  "Technical Arena In Action",
+        "sub":  "Live CTF Arena • 24-Hour Active Operations",
+        "edition":  "XPLOITX 1.0"
+    },
+    {
+        "file":  "gallery/0D4A0824.JPG",
+        "title":  "Squad Offensive Operations",
+        "alt":  "Squad Collaboration \u0026 Exploitation",
+        "sub":  "Squad Collaboration \u0026 Offensive Target Infiltration",
+        "edition":  "XPLOITX 1.0"
+    },
+    {
+        "file":  "gallery/0D4A0839.JPG",
+        "title":  "Advanced Workstation Clusters",
+        "alt":  "Lab Workstations \u0026 Mentorship",
+        "sub":  "Lab Workstations \u0026 Mentorship Cluster Pods",
+        "edition":  "XPLOITX 1.0"
+    },
+    {
+        "file":  "gallery/0D4A0865.JPG",
+        "title":  "Security Researchers In Discussion",
+        "alt":  "Security Researchers In Discussion",
+        "sub":  "Triage \u0026 Exploit Strategy in the Cyber Arena",
+        "edition":  "XPLOITX 1.0"
+    },
+    {
+        "file":  "gallery/0D4A0981.JPG",
+        "title":  "Midnight Hacking Sprint",
+        "alt":  "Late Night Hacking Sprint",
+        "sub":  "Overnight Deep Exploitation \u0026 Buffer Overflow Challenges",
+        "edition":  "XPLOITX 1.0"
+    },
+    {
+        "file":  "gallery/0D4A1005.JPG",
+        "title":  "Jury Evaluation \u0026 Write-Up Audit",
+        "alt":  "Jury Evaluation \u0026 Write-Up Audit",
+        "sub":  "Judges Scoring \u0026 Methodology Validation Panel",
+        "edition":  "XPLOITX 1.0"
+    },
+    {
+        "file":  "gallery/0D4A1034.JPG",
+        "title":  "Trophy Presentation \u0026 Podium Honors",
+        "alt":  "Trophy Presentation \u0026 Honors",
+        "sub":  "Podium Winners Felicitation \u0026 Trophy Handover",
+        "edition":  "XPLOITX 1.0"
+    },
+    {
+        "file":  "gallery/0D4A1045.JPG",
+        "title":  "Group Valedictory \u0026 Closing",
+        "alt":  "Group Valedictory \u0026 Closing",
+        "sub":  "All Participating Teams \u0026 Mentors Valedictory Photo",
+        "edition":  "XPLOITX 1.0"
+    }
 ];
-        const v2Count = 18;
-        const v1Count = 15;
+        const v2Count = allGalleryItems.filter(i => i.edition.indexOf('2.0') !== -1).length;
+        const v1Count = allGalleryItems.length - v2Count;
 
         let currentActiveIndex = 0;
         let currentEditionMode = 'v2'; // 'v2', 'v1', 'all'
@@ -1419,6 +1266,26 @@
                 secV1.style.display = 'block';
                 currentActiveIndices = Array.from({ length: allGalleryItems.length }, (_, i) => i);
             }
+
+            requestAnimationFrame(() => {
+                if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+                document.querySelectorAll('.gallery-edition-section').forEach(sec => {
+                    if (sec.style.display === 'none') return;
+                    sec.querySelectorAll('.swiss-gallery-item, .gallery-edition-header').forEach(el => {
+                        const rect = el.getBoundingClientRect();
+                        if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+                            if (typeof gsap !== 'undefined') {
+                                gsap.to(el, { autoAlpha: 1, y: 0, rotateX: 0, scale: 1, duration: 0.4, overwrite: 'auto' });
+                            } else {
+                                el.style.opacity = '1';
+                                el.style.visibility = 'visible';
+                                el.classList.add('is-in');
+                                el.classList.remove('is-out');
+                            }
+                        }
+                    });
+                });
+            });
         }
 
         // Initialize display to XPLOITX 2.0 by default

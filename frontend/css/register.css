@@ -1603,7 +1603,7 @@ body.reg-page-body {
 /* Pricing Package Selector */
 .pricing-package-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
     gap: 12px;
     margin-bottom: 20px;
 }
@@ -1692,22 +1692,25 @@ body.reg-page-body {
 
 .team-id-display-box {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 12px;
+    max-width: 100%;
     background: #F8FAFC;
     border: 2px dashed #00D979;
     border-radius: 14px;
-    padding: 14px 24px;
+    padding: 12px 16px;
     margin: 18px 0;
 }
 
 .team-id-text {
     font-family: var(--sw-font-mono);
-    font-size: 1.6rem;
+    font-size: clamp(1.15rem, 4.5vw, 1.6rem);
     font-weight: 800;
     color: #0F172A;
     letter-spacing: 1px;
+    overflow-wrap: anywhere;
 }
 
 .team-id-copy-btn {
@@ -1742,8 +1745,10 @@ body.reg-page-body {
 
 .confirmation-row {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    padding: 10px 16px;
+    gap: 4px 12px;
+    padding: 10px 14px;
     border-bottom: 1px solid #F1F5F9;
     font-size: 0.84rem;
 }
@@ -1760,5 +1765,21 @@ body.reg-page-body {
 .confirmation-row-val {
     color: #0F172A;
     font-weight: 700;
+    overflow-wrap: anywhere;
+    text-align: right;
+}
+
+@media (max-width: 480px) {
+    .reg-draft-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .confirmation-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .confirmation-row-val {
+        text-align: left;
+    }
 }
 

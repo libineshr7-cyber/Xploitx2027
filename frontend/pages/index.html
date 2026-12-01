@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <title>XPLOITX 2.0 (2027) | National &amp; International Cyber Security CTF | Prathyusha Engineering College</title>
   <meta name="description"
     content="XPLOITX 2.0 (Xploitx 2027) - 24-Hour National &amp; International Cybersecurity Capture The Flag (CTF) Competition organized by the Department of Cyber Security, Prathyusha Engineering College, Chennai, India. Register your strike team now for XploitX 2027." />
@@ -136,7 +136,7 @@
         linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px) !important;
       background-size: 64px 64px !important;
       color: #0F172A;
-      overflow-x: hidden;
+      min-height: 100dvh;
     }
 
     /* Hollow 2.0 Outlined Text */
@@ -512,7 +512,7 @@
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       <!-- Left: XPLOITX Logo -->
       <a href="index.html" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
-        <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" width="220" height="64" />
+        <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="h-8 xs:h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" width="220" height="64" />
       </a>
 
             <!-- Center: Navigation Links to Separate Pages (Desktop) -->
@@ -527,16 +527,17 @@
         <a href="faq.html" class="swiss-nav-pill">FAQ<span class="nav-active-indicator"></span></a>
       </nav>
 
-      <!-- Right: Login, Register, & Mobile Hamburger -->
-      <div class="flex items-center space-x-2 sm:space-x-3">
-        <a href="portal.html" class="hidden sm:inline-flex px-4 sm:px-5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm transition shadow-sm">
-          Login
+      <!-- Right: Team Portal, Register, & Mobile Hamburger -->
+      <div class="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
+        <a href="portal.html" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-[11px] xs:text-xs sm:text-sm transition shadow-sm whitespace-nowrap min-h-[38px]">
+          <i class="fas fa-id-badge text-emerald-600 text-xs sm:text-sm" aria-hidden="true"></i>
+          <span>Team Portal</span>
         </a>
-        <a href="register.html" class="inline-flex px-4 sm:px-6 py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)]">
+        <a href="register.html" class="inline-flex items-center justify-center px-2.5 sm:px-6 py-1.5 sm:py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-[11px] xs:text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)] whitespace-nowrap min-h-[38px]">
           Register
         </a>
         <!-- Mobile Hamburger Button -->
-        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none" aria-label="Toggle navigation menu">
+        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Toggle navigation menu">
           <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -548,13 +549,13 @@
   <!-- MOBILE SLIDE-OUT NAVIGATION DRAWER -->
   <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
     <div id="mobile-nav-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
-    <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
+    <div class="fixed inset-y-0 right-0 max-w-xs w-[min(85dvw,20rem)] bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
           <div class="flex items-center">
             <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="h-10 sm:h-12 w-auto object-contain" width="160" height="48" />
           </div>
-          <button id="mobile-nav-close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition">✕</button>
+          <button id="mobile-nav-close" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition" aria-label="Close navigation menu">✕</button>
         </div>
 
         <nav class="mt-5 flex flex-col space-y-1.5 text-sm font-semibold">
@@ -583,12 +584,16 @@
           <a href="faq.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
             <i class="fas fa-question-circle text-teal-500 text-xs"></i> FAQ & Support
           </a>
+          <a href="portal.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-id-badge text-emerald-600 text-xs"></i> Team Portal
+          </a>
         </nav>
       </div>
 
       <div class="pt-5 border-t border-slate-100 space-y-2">
-        <a href="attendance.html" class="block w-full py-2.5 text-center rounded-xl border border-slate-300 font-semibold text-slate-800 text-xs sm:text-sm hover:bg-slate-50 transition">
-          Team Portal Login
+        <a href="portal.html" class="flex items-center justify-center gap-2 w-full py-2.5 text-center rounded-xl border border-slate-300 font-semibold text-slate-800 text-xs sm:text-sm hover:bg-slate-50 transition">
+          <i class="fas fa-id-badge text-emerald-600 text-xs" aria-hidden="true"></i>
+          <span>Team Portal</span>
         </a>
         <a href="register.html" class="block w-full py-2.5 text-center rounded-xl bg-xGreen font-bold text-slate-950 text-xs sm:text-sm shadow-[0_4px_16px_rgba(0,230,118,0.35)] hover:bg-xGreenDark transition">
           Register Now →
@@ -630,42 +635,46 @@
         </p>
 
         <!-- Tactical Metric Capsules -->
-        <div class="mt-6 grid grid-cols-3 gap-2 sm:gap-3 max-w-lg font-mono">
+        <div class="mt-5 grid grid-cols-1 xs:grid-cols-3 gap-2 sm:gap-3 max-w-lg mx-auto md:mx-0 font-mono">
           <!-- 24 HRS -->
-          <div class="stat-capsule stat-capsule-amber p-3 sm:p-3.5 text-center sm:text-left">
+          <div class="stat-capsule stat-capsule-amber p-3 sm:p-3.5 text-center sm:text-left min-w-0">
             <div class="flex items-center justify-center sm:justify-start gap-1.5 mb-1 text-amber-500">
               <i class="fas fa-bolt text-[11px]"></i>
               <span class="text-[9px] font-bold uppercase tracking-wider text-slate-600">DURATION</span>
             </div>
-            <div class="text-base xs:text-xl sm:text-2xl font-black text-slate-950 font-display tracking-tight leading-none">24 HRS</div>
+            <div class="text-lg xs:text-base sm:text-xl md:text-2xl font-black text-slate-950 font-display tracking-tight leading-none">24 HRS</div>
             <div class="text-[9px] xs:text-[10px] text-slate-500 uppercase tracking-wider font-bold mt-1">NON-STOP ARENA</div>
           </div>
 
           <!-- BOUNTY POOL -->
-          <div class="stat-capsule stat-capsule-green p-3 sm:p-3.5 text-center sm:text-left">
+          <div class="stat-capsule stat-capsule-green p-3 sm:p-3.5 text-center sm:text-left min-w-0">
             <div class="flex items-center justify-center sm:justify-start gap-1.5 mb-1 text-emerald-500">
               <i class="fas fa-trophy text-[11px]"></i>
               <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-600/70">REWARDS</span>
             </div>
-            <div class="text-base xs:text-xl sm:text-2xl font-black text-emerald-600 font-display tracking-tight leading-none">₹1,00,000+</div>
+            <div class="text-lg xs:text-base sm:text-xl md:text-2xl font-black text-emerald-600 font-display tracking-tight leading-none whitespace-nowrap">₹50K + $500</div>
             <div class="text-[9px] xs:text-[10px] text-emerald-800 uppercase tracking-wider font-bold mt-1">BOUNTY POOL</div>
           </div>
 
           <!-- 6 DOMAINS -->
-          <div class="stat-capsule stat-capsule-blue p-3 sm:p-3.5 text-center sm:text-left">
+          <div class="stat-capsule stat-capsule-blue p-3 sm:p-3.5 text-center sm:text-left min-w-0">
             <div class="flex items-center justify-center sm:justify-start gap-1.5 mb-1 text-blue-500">
               <i class="fas fa-shield-virus text-[11px]"></i>
               <span class="text-[9px] font-bold uppercase tracking-wider text-blue-600/70">CHALLENGES</span>
             </div>
-            <div class="text-base xs:text-xl sm:text-2xl font-black text-blue-600 font-display tracking-tight leading-none">6 DOMAINS</div>
+            <div class="text-lg xs:text-base sm:text-xl md:text-2xl font-black text-blue-600 font-display tracking-tight leading-none">6 DOMAINS</div>
             <div class="text-[9px] xs:text-[10px] text-blue-800 uppercase tracking-wider font-bold mt-1">ATTACK VECTORS</div>
           </div>
         </div>
 
         <!-- Hero CTA Buttons -->
-        <div class="mt-6 sm:mt-7 flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-4">
+        <div class="mt-6 sm:mt-7 flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3.5">
           <a href="register.html" class="w-full xs:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-sm sm:text-base transition-all shadow-[0_10px_28px_rgba(0,230,118,0.45)] hover:-translate-y-0.5 active:translate-y-0 text-center">
             Register Now
+          </a>
+          <a href="portal.html" class="w-full xs:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm sm:text-base transition-all shadow-[0_10px_24px_rgba(37,99,235,0.28)] hover:-translate-y-0.5 active:translate-y-0 text-center">
+            <i class="fas fa-id-badge text-sm" aria-hidden="true"></i>
+            <span>Team Portal</span>
           </a>
           <a href="challenges.html" class="w-full xs:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-sm sm:text-base border-[1.5px] border-slate-800 transition-all shadow-sm hover:-translate-y-0.5 text-center">
             Explore Challenges
@@ -674,9 +683,9 @@
       </div>
 
       <!-- Right Column: Interactive Cyber Globe (Visible on Desktop, Tablet & Mobile) -->
-      <div class="flex col-span-1 md:col-span-5 relative items-center justify-center min-h-[300px] xs:min-h-[340px] sm:min-h-[380px] md:min-h-[420px] max-w-full overflow-hidden py-4 mt-6 md:mt-0">
+      <div class="flex col-span-1 md:col-span-5 relative items-center justify-center min-h-[270px] xs:min-h-[320px] sm:min-h-[360px] md:min-h-[400px] max-w-full overflow-hidden py-4 mt-4 md:mt-0">
         <!-- Floating Globe Showcase Wrapper with 3D Tilt -->
-        <div class="relative flex items-center justify-center w-[270px] xs:w-[310px] sm:w-[350px] md:w-[380px] lg:w-[430px] aspect-square select-none group" data-tilt title="XPLOITX 2.0 Global Cyber CTF Network">
+        <div class="relative flex items-center justify-center w-[min(78vw,290px)] sm:w-[340px] md:w-full md:max-w-[380px] lg:max-w-[430px] aspect-square select-none group" data-tilt title="XPLOITX 2.0 Global Cyber CTF Network">
           
           <!-- Outer Pulsing HUD Rings -->
           <div class="pointer-events-none absolute inset-2 rounded-full border border-slate-300/80 shadow-[inset_0_0_25px_rgba(0,230,118,0.12)]"></div>
@@ -687,11 +696,6 @@
             <source srcset="cyber_globe_art.webp" type="image/webp" />
             <img src="cyber_globe_art.png" alt="XPLOITX 2027 Global Cyber CTF Network" class="w-full h-full object-contain filter drop-shadow-[0_12px_32px_rgba(0,230,118,0.22)] transition-transform duration-500 group-hover:scale-105 animate-float-globe" width="400" height="400" />
           </picture>
-
-          <!-- Bottom-Right "// 2.0" Marker -->
-          <div class="absolute bottom-2 right-2 font-mono font-bold text-xs sm:text-sm text-slate-700 tracking-wider bg-white/85 backdrop-blur-sm px-2 py-0.5 rounded border border-slate-200 shadow-sm z-20">
-            // 2.0
-          </div>
         </div>
       </div>
     </div>
@@ -1115,7 +1119,7 @@
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_55%,rgba(168,85,247,0.32),rgba(56,189,248,0.22),transparent_68%)] pointer-events-none"></div>
 
         <!-- 3D Cyber Holographic Stage & Frames Visual -->
-        <div class="tilt-art-pop absolute right-2 bottom-2 w-40 sm:w-44 h-40 sm:h-44 pointer-events-none flex items-center justify-center">
+        <div class="tilt-art-pop absolute right-2 bottom-2 w-28 xs:w-36 sm:w-44 h-28 xs:h-36 sm:h-44 opacity-85 sm:opacity-100 pointer-events-none flex items-center justify-center">
           <svg class="w-full h-full group-hover:scale-105 transition-transform duration-500" viewBox="0 0 180 170" fill="none">
             <g transform="translate(22,22) rotate(-8)">
               <rect x="20" y="15" width="110" height="78" rx="8" fill="#1E1B4B" stroke="#38BDF8" stroke-width="2"/>
@@ -1144,7 +1148,7 @@
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_82%_55%,rgba(239,68,68,0.28),rgba(0,230,118,0.22),transparent_68%)] pointer-events-none"></div>
 
         <!-- 3D Cyber Ledger / Rulebook Visual -->
-        <div class="tilt-art-pop absolute right-2 bottom-2 w-40 sm:w-44 h-40 sm:h-44 pointer-events-none flex items-center justify-center">
+        <div class="tilt-art-pop absolute right-2 bottom-2 w-28 xs:w-36 sm:w-44 h-28 xs:h-36 sm:h-44 opacity-85 sm:opacity-100 pointer-events-none flex items-center justify-center">
           <svg class="w-full h-full group-hover:scale-105 transition-transform duration-500" viewBox="0 0 180 170" fill="none">
             <polygon points="35,115 95,85 160,115 100,148" fill="#1E293B" stroke="#EF4444" stroke-width="2"/>
             <polygon points="45,92 98,64 152,92 99,122" fill="#0F172A" stroke="#00E676" stroke-width="2.2"/>
@@ -1171,10 +1175,10 @@
 
   <!-- 7. FOOTER -->
   <footer class="bg-white border-t border-slate-200/90 py-10 sm:py-12 px-4 sm:px-8">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 items-start">
       
       <!-- Col 1: Brand + Socials -->
-      <div class="md:col-span-4">
+      <div class="sm:col-span-2 md:col-span-4">
         <a href="index.html" class="inline-block group focus:outline-none" aria-label="XPLOITX Home">
           <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="h-12 sm:h-14 md:h-16 w-auto object-contain transition-transform group-hover:scale-105" width="180" height="54" />
         </a>
@@ -1214,11 +1218,11 @@
         <div><a href="rules.html" class="text-slate-600 hover:text-slate-950">Rulebook & Ethics</a></div>
         <div><a href="gallery.html" class="text-slate-600 hover:text-slate-950">Gallery Archives</a></div>
         <div><a href="faq.html" class="text-slate-600 hover:text-slate-950">FAQ & Support</a></div>
-        <div><a href="attendance.html" class="text-slate-600 hover:text-slate-950">Portal Login</a></div>
+        <div><a href="portal.html" class="text-slate-600 hover:text-slate-950">Team Portal</a></div>
       </div>
 
       <!-- Col 4: Organized By Prathyusha Engineering College -->
-      <div class="md:col-span-3">
+      <div class="sm:col-span-2 md:col-span-3">
         <h3 class="font-display font-bold text-slate-950 text-sm mb-3">Organized By</h3>
         <div class="flex items-center gap-3.5">
           <img src="PEC Logo.png" alt="Prathyusha Engineering College" class="w-12 h-12 object-contain rounded-lg border border-slate-200 bg-white p-1 shadow-sm" width="48" height="48" />
@@ -1243,9 +1247,9 @@
   <!-- ===================================================================== -->
 
   <!-- 1. HYBRID REGISTRATION MODAL -->
-  <div id="registerModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
-      <button onclick="closeModal('registerModal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+  <div id="registerModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 xs:p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[92dvh] overflow-y-auto p-5 xs:p-6 sm:p-8 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+      <button onclick="closeModal('registerModal')" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold" aria-label="Close registration modal">✕</button>
       
       <div class="font-mono text-[11px] font-bold text-emerald-600 uppercase tracking-widest">// TEAM ENLISTMENT PORTAL</div>
       <h3 class="font-display font-extrabold text-2xl text-slate-950 mt-1">Register for XPLOITX 2.0</h3>
@@ -1296,9 +1300,9 @@
   </div>
 
   <!-- 2. CHALLENGE TRACK PREVIEW MODAL -->
-  <div id="trackModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
-      <button onclick="closeModal('trackModal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+  <div id="trackModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 xs:p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[92dvh] overflow-y-auto p-5 xs:p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal('trackModal')" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold" aria-label="Close track preview modal">✕</button>
       <span class="font-mono text-[11px] font-bold text-blue-600 uppercase tracking-widest">// CHALLENGE DOMAIN BRIEFING</span>
       <h3 id="trackModalTitle" class="font-display font-extrabold text-2xl text-slate-950 mt-1">Web Exploitation</h3>
       <p id="trackModalDesc" class="text-sm text-slate-600 mt-2">
@@ -1450,6 +1454,8 @@
       init3DTiltCards();
     });
   </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
   <script src="script.js?v=4.0"></script>
 </body>

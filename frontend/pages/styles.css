@@ -14,8 +14,11 @@
 }
 
 /* Responsive Mobile Navigation Drawer */
-#mobile-nav-drawer.hidden,
-#mobile-nav-drawer[class*="hidden"] {
+#mobile-nav-drawer {
+    z-index: 1100 !important;
+}
+
+#mobile-nav-drawer.hidden {
     display: none !important;
     visibility: hidden !important;
     pointer-events: none !important;
@@ -181,21 +184,33 @@ a[aria-label="XPLOITX Home"] img {
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     font-size: 16px;
     width: 100%;
-    max-width: 100vw;
-    overflow-x: hidden;
     background-color: #FFFFFF;
 }
 
-img {
-    max-width: 100%;
-    height: auto;
+img, video, svg {
+    max-inline-size: 100%;
+    block-size: auto;
+}
+
+:where(a, code) {
+    overflow-wrap: anywhere;
+}
+
+:where(h1, h2, h3) {
+    text-wrap: balance;
+}
+
+:where(p, li) {
+    text-wrap: pretty;
 }
 
 body {
     position: relative;
     min-height: 100vh;
+    min-height: 100dvh;
     background-color: #F6F8FB !important;
     background-image: 
         linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
@@ -205,7 +220,7 @@ body {
     font-family: var(--font-body);
     font-size: 1rem;
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-wrap: break-word;
 }
 
 /* Hollow 2.0 Outlined Text */
@@ -4846,6 +4861,8 @@ body.intro-locked {
 
 .swiss-college-details {
     width: auto;
+    min-width: 0;
+    flex: 1 1 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -4918,9 +4935,9 @@ body.intro-locked {
 .swiss-partner-container {
     max-width: 1320px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 clamp(12px, 2.5vw, 20px);
     display: flex;
-    justify-content: center;
+    justify-content: safe center;
     align-items: center;
     overflow-x: auto;
     overflow-y: hidden;
@@ -4933,14 +4950,14 @@ body.intro-locked {
 }
 
 .swiss-partner-logos-img {
-    height: clamp(24px, 2.2vw, 27px);
-    width: auto;
-    max-width: none;
+    width: 100%;
+    max-width: 980px;
+    height: auto;
+    max-height: 30px;
     object-fit: contain;
     display: block;
     margin: 0 auto;
     user-select: none;
-    flex-shrink: 0;
 }
 
 /* Tier 3: XPLOITX Event Ticker */
@@ -5112,11 +5129,13 @@ body.intro-locked {
         padding: 3px 0;
     }
     .swiss-partner-container {
-        justify-content: center;
-        padding: 0 12px;
+        justify-content: safe center;
+        padding: 0 10px;
     }
     .swiss-partner-logos-img {
-        height: 14px;
+        width: 100%;
+        height: auto;
+        max-height: 24px;
     }
     .swiss-event-ticker {
         padding: 6px 0;
@@ -5152,7 +5171,9 @@ body.intro-locked {
         line-height: 1.3;
     }
     .swiss-partner-logos-img {
-        height: 12px;
+        width: 100%;
+        height: auto;
+        max-height: 20px;
     }
     .swiss-ticker-group {
         font-size: 9.5px;
@@ -5930,7 +5951,8 @@ body.intro-locked {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 16px 20px;
     margin-bottom: 35px;
 }
 
@@ -6386,7 +6408,8 @@ body.intro-locked {
 
 .swiss-footer-bottom-links {
     display: flex;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 12px 20px;
 }
 
 .swiss-footer-bottom-links a {
@@ -7385,5 +7408,213 @@ body.intro-locked {
 @media (prefers-reduced-motion: reduce) {
   .animate-float-globe {
     animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   UNIVERSAL MULTI-DEVICE RESPONSIVE HARDENING (320px -> 2560px+)
+   ========================================================================== */
+
+/* Safe-area insets & dynamic viewport sizing */
+.register-floating-btn {
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+#mobile-nav-drawer > div:last-child {
+  height: 100dvh;
+  max-height: 100dvh;
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* Coarse-pointer touch target sizing (WCAG 2.5.5 / 2.5.8) */
+@media (pointer: coarse) {
+  :where(#mobile-nav-drawer nav a, .swiss-accordion-header, .sb-nav-item, .tab-btn, #mobile-nav-close, #hamburger-btn) {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
+/* Responsive Tables & Phase Chains */
+.swiss-table-responsive {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+@media (max-width: 960px) {
+  .swiss-phases-chain {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 12px;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+  .swiss-phase-node {
+    width: 100%;
+  }
+  .phase-chevron,
+  .phase-arrow {
+    display: none !important;
+  }
+  .swiss-podium-card.rank-1 { order: -1; }
+}
+
+@media (max-width: 768px) {
+  .swiss-page-header {
+    padding: 36px 0 30px 0;
+  }
+  .swiss-page-subtitle {
+    font-size: 0.96rem;
+  }
+  .swiss-page-content {
+    padding: 36px 0 60px 0;
+  }
+  .swiss-card-white {
+    padding: 20px 16px;
+  }
+  .swiss-table th,
+  .swiss-table td {
+    padding: 12px 12px;
+    font-size: 0.85rem;
+  }
+  .swiss-podium-card {
+    padding: 22px 16px;
+  }
+  .swiss-podium-cash {
+    font-size: clamp(1.45rem, 5.5vw, 2rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .swiss-section-header-split {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .swiss-footer {
+    padding: 40px 0 24px 0;
+  }
+  .swiss-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-bottom: 32px;
+  }
+  .swiss-org-card {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .swiss-accordion-header {
+    padding: 14px 16px;
+    font-size: 0.95rem;
+    gap: 12px;
+  }
+  .swiss-accordion-body,
+  .swiss-accordion-item.active .swiss-accordion-body {
+    padding-inline: 16px;
+    font-size: 0.88rem;
+  }
+  .swiss-podium-trophy-img {
+    height: 84px;
+  }
+}
+
+/* ==========================================================================
+   GSAP SCROLL MOTION + THREE.JS BACKDROP + 3D PROFILE FLIP CARDS
+   ========================================================================== */
+#xploitx-three-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.55;
+}
+
+.swiss-motion-fade {
+  will-change: transform, opacity;
+  transform-origin: center top;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.swiss-motion-fade.is-out {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+}
+
+.swiss-motion-fade.is-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 3D Flip & Perspective Motion Cards for Faculty & Leadership Boxes */
+[data-3d-flip-card] {
+  perspective: 1200px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.flip-3d-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-3d-flip-card].is-flipped .flip-3d-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-3d-front,
+.flip-3d-back {
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flip-3d-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  justify-content: center;
+  padding: 18px 14px;
+  text-align: center;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border-radius: inherit;
+}
+
+.flip-3d-hint {
+  margin-top: auto;
+  padding-top: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748B;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+[data-3d-flip-card]:hover .flip-3d-hint {
+  color: #2563EB;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #xploitx-three-bg { display: none !important; }
+  .swiss-motion-fade,
+  .swiss-motion-fade.is-out,
+  .flip-3d-inner {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
