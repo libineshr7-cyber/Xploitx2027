@@ -15,55 +15,57 @@ jobs:
     name: Build & Codebase Verification
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        node-version: [18.x, 20.x, 22.x]
+        node-version: ["20.x", "22.x"]
 
     steps:
-      - name: 📥 Checkout Repository Code
+      - name: Checkout Repository Code
         uses: actions/checkout@v4
 
-      - name: ⚡ Set up Node.js ${{ matrix.node-version }}
+      - name: Set up Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
 
-      - name: 📦 Install Root Dependencies
-        run: npm ci || npm install
+      - name: Install Root Dependencies
+        run: npm ci || npm install --no-audit --no-fund
 
-      - name: 📦 Install Backend Server Dependencies
+      - name: Install Backend Server Dependencies
         run: |
           cd backend
-          npm ci || npm install
+          npm ci || npm install --no-audit --no-fund
 
-      - name: 🔍 Verify Backend Syntax & Server Module
+      - name: Verify Backend Syntax & Server Module
         run: |
           node -c backend/server.js
           node -c api/index.js
-          node -e "console.log('✅ Server and API syntax validated successfully')"
+          node -e "console.log('Server and API syntax validated successfully')"
 
-      - name: 🛡️ Validate Core Frontend Assets & Pages
+      - name: Validate Core Frontend Assets & Pages
         run: |
-          test -f public/index.html && echo "✅ index.html verified"
-          test -f public/about.html && echo "✅ about.html verified"
-          test -f public/challenges.html && echo "✅ challenges.html verified"
-          test -f public/schedule.html && echo "✅ schedule.html verified"
-          test -f public/rules.html && echo "✅ rules.html verified"
-          test -f public/leaderboard.html && echo "✅ leaderboard.html verified"
-          test -f public/gallery.html && echo "✅ gallery.html verified"
-          test -f public/prizes.html && echo "✅ prizes.html verified"
-          test -f public/faq.html && echo "✅ faq.html verified"
-          test -f public/register.html && echo "✅ register.html verified"
-          test -f public/register-national.html && echo "✅ register-national.html verified"
-          test -f public/register-international.html && echo "✅ register-international.html verified"
-          test -f public/attendance.html && echo "✅ attendance.html verified"
-          test -f public/portal.html && echo "✅ portal.html verified"
-          test -f public/styles.css && echo "✅ styles.css verified"
-          test -f public/register.css && echo "✅ register.css verified"
-          test -f "public/PEC Logo.png" && echo "✅ PEC Logo.png verified"
-          test -f "public/Header(2nd).jpeg" && echo "✅ Header(2nd).jpeg verified"
-          test -f public/xploitx_logo.png && echo "✅ xploitx_logo.png verified"
-          test -f vercel.json && echo "✅ vercel.json verified"
+          test -f public/index.html && echo "index.html verified"
+          test -f public/about.html && echo "about.html verified"
+          test -f public/challenges.html && echo "challenges.html verified"
+          test -f public/schedule.html && echo "schedule.html verified"
+          test -f public/rules.html && echo "rules.html verified"
+          test -f public/leaderboard.html && echo "leaderboard.html verified"
+          test -f public/gallery.html && echo "gallery.html verified"
+          test -f public/prizes.html && echo "prizes.html verified"
+          test -f public/faq.html && echo "faq.html verified"
+          test -f public/register.html && echo "register.html verified"
+          test -f public/register-national.html && echo "register-national.html verified"
+          test -f public/register-international.html && echo "register-international.html verified"
+          test -f public/attendance.html && echo "attendance.html verified"
+          test -f public/portal.html && echo "portal.html verified"
+          test -f public/styles.css && echo "styles.css verified"
+          test -f public/tailwind.css && echo "tailwind.css verified"
+          test -f public/register.css && echo "register.css verified"
+          test -f "public/PEC Logo.png" && echo "PEC Logo.png verified"
+          test -f "public/Header(2nd).jpeg" && echo "Header(2nd).jpeg verified"
+          test -f public/xploitx_logo.png && echo "xploitx_logo.png verified"
+          test -f vercel.json && echo "vercel.json verified"
 
   # ==========================================
   # 2. CONTINUOUS DEPLOYMENT (VERCEL DEPLOY)
@@ -71,20 +73,22 @@ jobs:
   continuous-deployment:
     name: Vercel Production Deployment
     needs: continuous-integration
-    if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && github.event_name == 'push'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     runs-on: ubuntu-latest
 
     steps:
-      - name: 📥 Checkout Repository Code
+      - name: Checkout Repository Code
         uses: actions/checkout@v4
 
-      - name: ⚡ Set up Node.js
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20.x
+          node-version: "20.x"
 
-      - name: 📦 Deploy to Vercel (When Secrets Configured)
-        if: ${{ secrets.VERCEL_TOKEN != '' && secrets.VERCEL_ORG_ID != '' && secrets.VERCEL_PROJECT_ID != '' }}
+      - name: Deploy to Vercel (When Secrets Configured)
+        env:
+          HAS_VERCEL: ${{ secrets.VERCEL_TOKEN != '' && secrets.VERCEL_ORG_ID != '' && secrets.VERCEL_PROJECT_ID != '' }}
+        if: env.HAS_VERCEL == 'true'
         uses: amondnet/vercel-action@v25
         with:
           vercel-token: ${{ secrets.VERCEL_TOKEN }}
@@ -92,16 +96,18 @@ jobs:
           vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
           vercel-args: '--prod'
 
-      - name: ℹ️ Vercel Secrets Notice
-        if: ${{ secrets.VERCEL_TOKEN == '' || secrets.VERCEL_ORG_ID == '' || secrets.VERCEL_PROJECT_ID == '' }}
+      - name: Vercel Secrets Notice
+        env:
+          VERCEL_CONFIGURED: ${{ secrets.VERCEL_TOKEN != '' && secrets.VERCEL_ORG_ID != '' && secrets.VERCEL_PROJECT_ID != '' }}
+        if: env.VERCEL_CONFIGURED != 'true'
         run: |
-          echo "ℹ️ Vercel secrets (VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID) not defined in GitHub Secrets."
-          echo "ℹ️ Vercel auto-deploy directly hooks into repository commits."
+          echo "Vercel secrets (VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID) not defined in GitHub Secrets."
+          echo "Vercel auto-deploy directly hooks into repository commits."
 
-      - name: 🚀 Deployment Notification & Verification
+      - name: Deployment Notification & Verification
         run: |
           echo "=========================================="
-          echo "⚡ XPLOITX 2027 CI/CD PIPELINE"
+          echo "XPLOITX 2027 CI/CD PIPELINE"
           echo "Target: Production Environment"
           echo "Commit: ${{ github.sha }}"
           echo "Branch: ${{ github.ref_name }}"

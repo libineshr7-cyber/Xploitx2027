@@ -2479,9 +2479,10 @@ section {
 
     html,
     body {
-        overflow-x: hidden !important;
+        overflow-x: clip !important;
+        overflow-y: visible;
         width: 100%;
-        max-width: 100vw;
+        max-width: 100%;
     }
 
     body {
@@ -7616,5 +7617,131 @@ body.intro-locked {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   CONTAINER-QUERY STRUCTURAL ADAPTATION & BELOW-FOLD CONTENT-VISIBILITY
+   ========================================================================== */
+@supports (container-type: inline-size) {
+  .swiss-section-header-split,
+  .about-alliance-card,
+  .stat-capsule,
+  .swiss-track-card,
+  .swiss-timeline-item,
+  .swiss-podium-card {
+    container-type: inline-size;
+  }
+
+  .swiss-section-header-split {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  @container (min-width: 560px) {
+    .swiss-section-header-split {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+
+  @container (max-width: 340px) {
+    .about-alliance-card {
+      flex-direction: column !important;
+      text-align: center !important;
+      padding: 18px 14px !important;
+    }
+    .about-alliance-card .about-alliance-logo-frame {
+      margin: 0 auto 8px auto !important;
+    }
+  }
+
+  @container (min-width: 341px) {
+    .about-alliance-card {
+      flex-direction: row !important;
+      text-align: left !important;
+    }
+  }
+
+  @container (max-width: 155px) {
+    .stat-capsule {
+      padding: 10px 8px !important;
+    }
+  }
+
+  .swiss-track-card img,
+  .about-alliance-logo,
+  .swiss-gallery-item img {
+    aspect-ratio: attr(width) / attr(height);
+  }
+
+  @container (max-width: 260px) {
+    .swiss-track-card .p-5,
+    .swiss-track-card .p-6 {
+      padding: 14px !important;
+    }
+  }
+
+  @container (max-width: 460px) {
+    .swiss-timeline-item {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 8px !important;
+    }
+  }
+}
+
+/* WCAG 1.4.4 compliant fluid clamp typography (max <= 2.5x min) */
+.swiss-page-title {
+  font-size: clamp(1.5rem, 1.05rem + 2.2vw, 2.75rem);
+  line-height: 1.12;
+}
+.swiss-section-title {
+  font-size: clamp(1.25rem, 0.98rem + 1.4vw, 2.15rem);
+  line-height: 1.18;
+}
+
+/* Defer layout/paint strictly for below-the-fold sections on low-end devices */
+@supports (content-visibility: auto) {
+  section#challenges,
+  section#about,
+  section#gallery,
+  section#cta,
+  main.swiss-page-content > .container > div:nth-child(n+2),
+  footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 340px;
+  }
+}
+
+/* Micro-screen (320px-374px) sticky navbar guarantee: unclipped hamburger + CTAs */
+@media (max-width: 374px) {
+  header.sticky {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  header.sticky > div {
+    gap: 4px !important;
+  }
+  header.sticky a[aria-label="XPLOITX Home"] img,
+  header.sticky img[src*="xploitx_logo"] {
+    height: 26px !important;
+    max-height: 28px !important;
+    max-width: 76px !important;
+  }
+  header.sticky a[href="portal.html"],
+  header.sticky a[href="register.html"] {
+    padding: 4px 7px !important;
+    font-size: 10px !important;
+    min-height: 36px !important;
+  }
+  header.sticky #hamburger-btn {
+    min-width: 36px !important;
+    width: 36px !important;
+    min-height: 36px !important;
+    padding: 4px !important;
   }
 }

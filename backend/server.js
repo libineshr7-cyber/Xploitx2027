@@ -11,6 +11,7 @@ const express = require('express');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
+const zlib = require('zlib');
 const bcrypt = require('bcrypt');
 const envBackend = path.resolve(__dirname, '.env');
 const envRoot = path.resolve(__dirname, '../.env');
@@ -947,6 +948,72 @@ app.disable('x-powered-by');
 app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 
+// Fast, zero-stream-bug gzip middleware for static web assets (.html, .css, .js, .svg)
+const gzStaticCache = new Map();
+const gzMimeMap = {
+    '.html': 'text/html; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.js': 'application/javascript; charset=utf-8',
+    '.svg': 'image/svg+xml',
+    '.xml': 'application/xml; charset=utf-8',
+    '.txt': 'text/plain; charset=utf-8'
+};
+const gzSearchDirs = [
+    path.join(__dirname, '../frontend'),
+    path.join(__dirname, '../frontend/pages'),
+    path.join(__dirname, '../frontend/css'),
+    path.join(__dirname, '../frontend/js'),
+    path.join(__dirname, '../frontend/assets'),
+    path.join(__dirname, '../frontend/assets/brand'),
+    path.join(__dirname, '../public')
+];
+
+app.use(async (req, res, next) => {
+    if (req.method !== 'GET' || !/\bgzip\b/i.test(String(req.headers['accept-encoding'] || ''))) return next();
+    if (req.path.startsWith('/api/') || req.path.startsWith('/uploads/')) return next();
+
+    let cleanPath = req.path;
+    if (cleanPath === '/' || cleanPath === '/home' || cleanPath === '/index') cleanPath = '/index.html';
+    else if (!path.extname(cleanPath) && /^\/[a-z0-9-]+$/i.test(cleanPath)) cleanPath = `${cleanPath}.html`;
+
+    const ext = path.extname(cleanPath).toLowerCase();
+    const mime = gzMimeMap[ext];
+    if (!mime) return next();
+
+    const relPath = cleanPath.replace(/^\/+/, '');
+    if (relPath.includes('..')) return next();
+
+    try {
+        for (const base of gzSearchDirs) {
+            const fullPath = path.resolve(base, relPath);
+            if (!fullPath.startsWith(path.resolve(base))) continue;
+            if (!fs.existsSync(fullPath)) continue;
+            const stat = await fs.promises.stat(fullPath);
+            if (!stat.isFile() || stat.size < 1024 || stat.size > 2 * 1024 * 1024) continue;
+
+            const cacheKey = `${fullPath}:${stat.mtimeMs}`;
+            let gzBuf = gzStaticCache.get(cacheKey);
+            if (!gzBuf) {
+                const raw = await fs.promises.readFile(fullPath);
+                gzBuf = zlib.gzipSync(raw, { level: 6 });
+                if (gzStaticCache.size > 80) gzStaticCache.clear();
+                gzStaticCache.set(cacheKey, gzBuf);
+            }
+
+            res.setHeader('Content-Type', mime);
+            res.setHeader('Content-Encoding', 'gzip');
+            res.setHeader('Vary', 'Accept-Encoding');
+            res.setHeader('Cache-Control', ext === '.html'
+                ? 'public, max-age=0, must-revalidate'
+                : 'public, max-age=86400, stale-while-revalidate=604800');
+            return res.send(gzBuf);
+        }
+    } catch (_) {
+        // Fall through cleanly to express.static
+    }
+    next();
+});
+
 // Enforce HTTPS redirection in production behind reverse proxies
 app.use((req, res, next) => {
     if (process.env.NODE_ENV === 'production') {
@@ -1442,32 +1509,44 @@ app.get('/google055d25ee15558478', (req, res) => {
     res.send('google-site-verification: google055d25ee15558478.html');
 });
 
-// Structured Frontend Serving Architecture
+// Structured Frontend Serving Architecture (with fast-revalidate cache headers)
+const staticCacheOpts = {
+    etag: true,
+    setHeaders: (res, filePath) => {
+        if (/\.html?$/i.test(filePath)) {
+            res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+        } else {
+            res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+        }
+    }
+};
+const staticHtmlCacheOpts = { ...staticCacheOpts, extensions: ['html'] };
+
 const frontendDir = path.join(__dirname, '../frontend');
 if (fs.existsSync(frontendDir)) {
     // 1. Explicit subfolder static mounts
-    app.use('/pages', express.static(path.join(frontendDir, 'pages'), { extensions: ['html'] }));
-    app.use('/css', express.static(path.join(frontendDir, 'css')));
-    app.use('/js', express.static(path.join(frontendDir, 'js')));
-    app.use('/assets', express.static(path.join(frontendDir, 'assets')));
+    app.use('/pages', express.static(path.join(frontendDir, 'pages'), staticHtmlCacheOpts));
+    app.use('/css', express.static(path.join(frontendDir, 'css'), staticCacheOpts));
+    app.use('/js', express.static(path.join(frontendDir, 'js'), staticCacheOpts));
+    app.use('/assets', express.static(path.join(frontendDir, 'assets'), staticCacheOpts));
 
     // 2. Direct root mounting for backward compatibility with existing relative URLs
-    app.use(express.static(frontendDir, { extensions: ['html'] }));
-    app.use(express.static(path.join(frontendDir, 'pages'), { extensions: ['html'] }));
-    app.use(express.static(path.join(frontendDir, 'css')));
-    app.use(express.static(path.join(frontendDir, 'js')));
-    app.use(express.static(path.join(frontendDir, 'assets')));
-    app.use(express.static(path.join(frontendDir, 'assets/brand')));
-    app.use(express.static(path.join(frontendDir, 'assets/gallery')));
-    app.use(express.static(path.join(frontendDir, 'assets/tracks')));
-    app.use(express.static(path.join(frontendDir, 'assets/sponsors')));
-    app.use(express.static(path.join(frontendDir, 'assets/team')));
-    app.use(express.static(path.join(frontendDir, 'assets/docs')));
+    app.use(express.static(frontendDir, staticHtmlCacheOpts));
+    app.use(express.static(path.join(frontendDir, 'pages'), staticHtmlCacheOpts));
+    app.use(express.static(path.join(frontendDir, 'css'), staticCacheOpts));
+    app.use(express.static(path.join(frontendDir, 'js'), staticCacheOpts));
+    app.use(express.static(path.join(frontendDir, 'assets'), staticCacheOpts));
+    app.use(express.static(path.join(frontendDir, 'assets/brand'), staticCacheOpts));
+    app.use(express.static(path.join(frontendDir, 'assets/gallery'), staticCacheOpts));
+    app.use(express.static(path.join(frontendDir, 'assets/tracks'), staticCacheOpts));
+    app.use(express.static(path.join(frontendDir, 'assets/sponsors'), staticCacheOpts));
+    app.use(express.static(path.join(frontendDir, 'assets/team'), staticCacheOpts));
+    app.use(express.static(path.join(frontendDir, 'assets/docs'), staticCacheOpts));
 }
 
 // 3. Fallback to public/ if present
 if (fs.existsSync(path.join(__dirname, '../public'))) {
-    app.use(express.static(path.join(__dirname, '../public'), { extensions: ['html'] }));
+    app.use(express.static(path.join(__dirname, '../public'), staticHtmlCacheOpts));
 }
 
 
@@ -2367,6 +2446,13 @@ const NATIONAL_PACKAGE_PRICING = {
     2: 300,
     3: 450,
     4: 600
+};
+
+const INTERNATIONAL_PACKAGE_PRICING = {
+    1: 5,
+    2: 10,
+    3: 15,
+    4: 20
 };
 
 const TERMS_VERSION = 'v2027.1';
@@ -3685,8 +3771,19 @@ app.get('/api/registration/pricing-config', (req, res) => {
         international: {
             track: 'international',
             name: 'International — Online',
-            status: 'CONFIGURABLE_PENDING_ORGANIZER',
-            message: 'International online registration fields, currency, and payment options will be announced soon. National pricing does not apply to international participants.'
+            venue: 'Virtual CTF Platform (Worldwide)',
+            currency: 'USD',
+            currencySymbol: '$',
+            feePerParticipant: 5,
+            minMembers: 1,
+            maxMembers: 4,
+            packages: {
+                1: { members: 1, price: 5, label: '1 Member (Solo Leader)', total: 5 },
+                2: { members: 2, price: 10, label: '2 Members (Leader + 1 Member)', total: 10 },
+                3: { members: 3, price: 15, label: '3 Members (Leader + 2 Members)', total: 15 },
+                4: { members: 4, price: 20, label: '4 Members (Leader + 3 Members)', total: 20 }
+            },
+            message: 'International online registration fee is $5 USD per participant ($5 for 1 member, $10 for 2, $15 for 3, $20 for 4).'
         }
     });
 });
@@ -4385,9 +4482,10 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             return res.status(400).json({ error: 'Team size must be between 1 and 4 members (1 Leader and up to 3 Squad Members).' });
         }
         const NATIONAL_PACKAGE_PRICING = { 1: 150, 2: 300, 3: 450, 4: 600 };
+        const INTERNATIONAL_PACKAGE_PRICING = { 1: 5, 2: 10, 3: 15, 4: 20 };
         const serverCalculatedFee = isNationalOffline
             ? (NATIONAL_PACKAGE_PRICING[memberCount] || (memberCount * 150))
-            : 0;
+            : (INTERNATIONAL_PACKAGE_PRICING[memberCount] || (memberCount * 5));
 
         // Anti-Bot / CAPTCHA Validation if provided
         if (req.body.captchaToken && req.body.captchaAnswer) {
@@ -5595,8 +5693,8 @@ app.get('/api/portal/team', verifyTeamAuth, async (req, res) => {
             allowedCapacity: 4,
             minCapacity: 1,
             currentSize: members.length,
-            feePerMember: 150,
-            currency: 'INR',
+            feePerMember: (String(team.participation_type || '').toLowerCase() === 'online' || String(team.event || '').toLowerCase().includes('international')) ? 5 : 150,
+            currency: (String(team.participation_type || '').toLowerCase() === 'online' || String(team.event || '').toLowerCase().includes('international')) ? 'USD' : 'INR',
             paymentUpi: '8122079494@pthdfc',
             paymentPayee: 'XploitX 2027 CTF Registration'
         });

@@ -10,15 +10,15 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" /></noscript>
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
 
-    <link rel="stylesheet" href="styles.css?v=3.6">
+  <link rel="stylesheet" href="tailwind.css?v=5.0" />
+    <link rel="stylesheet" href="styles.css?v=5.1">
     <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
     <link rel="apple-touch-icon" href="Favicon.jpeg">
-  <script src="tailwind.min.js"></script>
 </head>
 
 <body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
@@ -283,7 +283,7 @@
                             <i class="fas fa-chevron-down swiss-accordion-icon"></i>
                         </div>
                         <div class="swiss-accordion-body">
-                            For National (Offline On-Campus) squads, the registration fee is dynamic at <strong>₹150 per operative</strong> (₹150 for 1 member, ₹300 for 2 members, ₹450 for 3 members, and ₹600 for a full 4-member squad). This includes on-campus lab access, network credentials, Wi-Fi keys, catering across 24 hours, and swag kits. For International (Online) teams, registration is completely complimentary.
+                            For National (Offline On-Campus) squads, the registration fee is dynamic at <strong>₹150 per operative</strong> (₹150 for 1 member, ₹300 for 2 members, ₹450 for 3 members, and ₹600 for a full 4-member squad). This includes on-campus lab access, network credentials, Wi-Fi keys, catering across 24 hours, and swag kits. For International (Online) teams, the registration fee is <strong>$5 USD per participant</strong> ($5 for 1 member, $10 for 2 members, $15 for 3 members, and $20 for a full 4-member squad).
                         </div>
                     </div>
 
@@ -489,11 +489,10 @@
             </div>
         </div>
     </footer>
-    <script src="three.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
-    <script src="script.js?v=3.2"></script>
+    <script src="script.js?v=5.0"></script>
     <script>
         function toggleFaq(header) {
             const item = header.parentElement;

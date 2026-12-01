@@ -1788,9 +1788,51 @@ function initActiveNavbarRoute() {
 /* ==========================================================================
    THREE.JS AMBIENT MOTION + GSAP SCROLL FADE IN/OUT + 3D INTERACTIVE BOXES
    ========================================================================== */
+function isLowBandwidthOrReducedMotion() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn) {
+        if (conn.saveData) return true;
+        if (/^(slow-2g|2g)$/i.test(conn.effectiveType || '')) return true;
+    }
+    return false;
+}
+
+function scheduleThreeLazyLoad() {
+    if (typeof THREE !== 'undefined') {
+        initThreeMotionBackdrop();
+        return;
+    }
+    if (isLowBandwidthOrReducedMotion() || document.querySelector('script[data-three-lazy]')) return;
+    const inject = () => {
+        if (typeof THREE !== 'undefined' || document.querySelector('script[data-three-lazy]')) return;
+        const s = document.createElement('script');
+        s.src = 'three.min.js';
+        s.async = true;
+        s.dataset.threeLazy = '1';
+        s.onload = () => initThreeMotionBackdrop();
+        document.body.appendChild(s);
+    };
+    const startIdle = () => {
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(inject, { timeout: 2500 });
+        } else {
+            setTimeout(inject, 900);
+        }
+    };
+    if (document.readyState === 'complete') {
+        startIdle();
+    } else {
+        window.addEventListener('load', startIdle, { once: true });
+    }
+}
+
 function initThreeMotionBackdrop() {
-    if (typeof THREE === 'undefined') return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (isLowBandwidthOrReducedMotion()) return;
+    if (typeof THREE === 'undefined') {
+        scheduleThreeLazyLoad();
+        return;
+    }
     if (document.getElementById('xploitx-three-bg')) return;
 
     try {
@@ -1799,8 +1841,8 @@ function initThreeMotionBackdrop() {
         canvas.setAttribute('aria-hidden', 'true');
         document.body.prepend(canvas);
 
-        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         renderer.setSize(window.innerWidth, window.innerHeight);
 
         const scene = new THREE.Scene();
@@ -1818,14 +1860,14 @@ function initThreeMotionBackdrop() {
         icoLines.position.set(4.5, 1.2, -3);
         group.add(icoLines);
 
-        const torusGeo = new THREE.TorusGeometry(2.1, 0.03, 12, 64);
+        const torusGeo = new THREE.TorusGeometry(2.1, 0.03, 10, 48);
         const torusMat = new THREE.MeshBasicMaterial({ color: 0x2563EB, transparent: true, opacity: 0.16 });
         const torus = new THREE.Mesh(torusGeo, torusMat);
         torus.position.set(-4.8, -1.5, -2.5);
         group.add(torus);
 
         // Ambient 3D cyber particle constellation
-        const count = window.innerWidth < 768 ? 55 : 110;
+        const count = window.innerWidth < 768 ? 40 : 90;
         const positions = new Float32Array(count * 3);
         for (let i = 0; i < count; i++) {
             positions[i * 3] = (Math.random() - 0.5) * 20;
@@ -1839,6 +1881,7 @@ function initThreeMotionBackdrop() {
         group.add(points);
 
         let targetX = 0, targetY = 0;
+        let rafId = 0;
         window.addEventListener('pointermove', (e) => {
             targetX = ((e.clientX / window.innerWidth) - 0.5) * 0.45;
             targetY = ((e.clientY / window.innerHeight) - 0.5) * 0.45;
@@ -1851,7 +1894,11 @@ function initThreeMotionBackdrop() {
         }, { passive: true });
 
         function animate() {
-            requestAnimationFrame(animate);
+            if (document.hidden) {
+                rafId = 0;
+                return;
+            }
+            rafId = requestAnimationFrame(animate);
             const scrollFactor = (window.scrollY || 0) * 0.0014;
             icoLines.rotation.x += 0.0022;
             icoLines.rotation.y += 0.003;
@@ -1862,18 +1909,20 @@ function initThreeMotionBackdrop() {
             group.rotation.y += (targetX * 0.35 - group.rotation.y) * 0.06;
             renderer.render(scene, camera);
         }
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !rafId) animate();
+        });
         animate();
     } catch (e) {}
 }
 
 function initScrollMotionGraphics() {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (isLowBandwidthOrReducedMotion()) return;
 
     const selectors = [
         '#about .bg-white\\/95',
         '.swiss-card-white',
         '.tilt-card',
-        '.stat-capsule',
         '.swiss-track-card',
         '.swiss-podium-card',
         '.swiss-accordion-item',
@@ -1898,10 +1947,10 @@ function initScrollMotionGraphics() {
                 el,
                 {
                     autoAlpha: 0,
-                    y: isCard3D ? 30 : 22,
-                    rotateX: isCard3D ? 12 : 4,
-                    rotateY: isCard3D ? -6 : 0,
-                    scale: 0.975
+                    y: isCard3D ? 28 : 20,
+                    rotateX: isCard3D ? 10 : 3,
+                    rotateY: isCard3D ? -5 : 0,
+                    scale: 0.98
                 },
                 {
                     autoAlpha: 1,
@@ -1909,7 +1958,7 @@ function initScrollMotionGraphics() {
                     rotateX: 0,
                     rotateY: 0,
                     scale: 1,
-                    duration: 0.55,
+                    duration: 0.5,
                     ease: 'power3.out',
                     overwrite: 'auto',
                     scrollTrigger: {
