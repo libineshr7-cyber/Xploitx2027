@@ -1061,12 +1061,44 @@
 
         const reader = new FileReader();
         reader.onload = function (e) {
-            uploadedPaymentBase64 = e.target.result;
-            const dropzoneText = document.getElementById('dropzone-text');
-            const dropzoneIcon = document.getElementById('dropzone-icon');
-            if (dropzoneText) dropzoneText.textContent = `✓ Uploaded: ${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
-            if (dropzoneIcon) dropzoneIcon.className = 'fas fa-circle-check text-2xl text-emerald-600';
-            clearFieldError('paymentProof');
+            const rawDataUrl = e.target.result;
+            const finalizeProof = (finalDataUrl, finalKb) => {
+                uploadedPaymentBase64 = finalDataUrl;
+                const dropzoneText = document.getElementById('dropzone-text');
+                const dropzoneIcon = document.getElementById('dropzone-icon');
+                if (dropzoneText) dropzoneText.textContent = `✓ Uploaded: ${file.name} (${finalKb} KB)`;
+                if (dropzoneIcon) dropzoneIcon.className = 'fas fa-circle-check text-2xl text-emerald-600';
+                clearFieldError('paymentProof');
+            };
+
+            // Compress large screenshots client-side so base64 JSON stays well within Vercel 4.5MB payload limit
+            if (file.size > 350 * 1024) {
+                const imgObj = new Image();
+                imgObj.onload = function () {
+                    const maxDim = 1400;
+                    let w = imgObj.width || 1200;
+                    let h = imgObj.height || 1200;
+                    if (w > maxDim || h > maxDim) {
+                        const scale = Math.min(maxDim / w, maxDim / h);
+                        w = Math.round(w * scale);
+                        h = Math.round(h * scale);
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(imgObj, 0, 0, w, h);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.85);
+                    const approxKb = Math.max(1, Math.round((compressed.length * 0.75) / 1024));
+                    finalizeProof(compressed, approxKb);
+                };
+                imgObj.onerror = function () {
+                    finalizeProof(rawDataUrl, Math.max(1, Math.round(file.size / 1024)));
+                };
+                imgObj.src = rawDataUrl;
+            } else {
+                finalizeProof(rawDataUrl, Math.max(1, Math.round(file.size / 1024)));
+            }
         };
         reader.readAsDataURL(file);
     };

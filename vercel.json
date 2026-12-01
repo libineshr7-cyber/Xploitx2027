@@ -318,6 +318,22 @@
       "destination": "/frontend/assets/brand/Favicon.jpeg"
     },
     {
+      "source": "/favicon.ico",
+      "destination": "/frontend/assets/brand/favicon.ico"
+    },
+    {
+      "source": "/favicon-48x48.png",
+      "destination": "/frontend/assets/brand/favicon-48x48.png"
+    },
+    {
+      "source": "/favicon-96x96.png",
+      "destination": "/frontend/assets/brand/favicon-96x96.png"
+    },
+    {
+      "source": "/favicon-192x192.png",
+      "destination": "/frontend/assets/brand/favicon-192x192.png"
+    },
+    {
       "source": "/tag.png",
       "destination": "/frontend/assets/brand/tag.png"
     },

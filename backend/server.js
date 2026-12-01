@@ -1585,6 +1585,77 @@ app.use('/uploads', verifyAdmin, express.static(path.join(os.tmpdir(), 'uploads'
 }));
 
 
+function sendTeamPaymentProofResponse(res, team) {
+    if (!team) return false;
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Content-Security-Policy', "default-src 'none'");
+    res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate, max-age=0');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+
+    // 1. Prefer persistent DB base64 image (survives serverless ephemeral storage)
+    const rawData = team.payment_proof_data || (team.payment_proof && team.payment_proof.startsWith('data:') ? team.payment_proof : null);
+    if (rawData && typeof rawData === 'string') {
+        const trimmed = rawData.trim();
+        const matches = trimmed.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/s);
+        if (matches) {
+            const mimeType = matches[1] === 'image/jpg' ? 'image/jpeg' : matches[1];
+            const imgBuffer = Buffer.from(matches[2].replace(/\s+/g, ''), 'base64');
+            res.set('Content-Type', mimeType);
+            res.send(imgBuffer);
+            return true;
+        }
+        // Fallback if stored as raw base64 without data URI prefix
+        if (!trimmed.startsWith('/') && !trimmed.startsWith('http') && trimmed.length > 64) {
+            const imgBuffer = Buffer.from(trimmed.replace(/\s+/g, ''), 'base64');
+            res.set('Content-Type', 'image/jpeg');
+            res.send(imgBuffer);
+            return true;
+        }
+    }
+
+    // 2. Fallback to disk file path if present
+    if (team.payment_proof && team.payment_proof !== 'NOT_PROVIDED' && !team.payment_proof.startsWith('data:') && !team.payment_proof.startsWith('/api/')) {
+        const proofFile = path.basename(team.payment_proof);
+        const dirs = [path.resolve(__dirname, 'uploads'), path.resolve(os.tmpdir(), 'uploads')];
+        for (const dir of dirs) {
+            const candidate = path.resolve(dir, proofFile);
+            if (candidate.startsWith(dir) && fs.existsSync(candidate)) {
+                res.sendFile(candidate, { maxAge: 0 });
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+app.get('/api/admin/payment-proof/:teamId', verifyAdmin, async (req, res) => {
+    try {
+        const rawId = String(req.params.teamId || '').trim();
+        if (!rawId) return res.status(400).json({ error: 'Missing teamId parameter.' });
+
+        let team = null;
+        if (isDbMongo()) {
+            const escapedId = rawId.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+            team = await Team.findOne({
+                $or: [
+                    { team_id: rawId },
+                    { team_id: { $regex: `^${escapedId}$`, $options: 'i' } }
+                ]
+            }).lean();
+        } else if (db) {
+            team = await db.get(`SELECT * FROM teams WHERE UPPER(team_id) = UPPER(?)`, [rawId]);
+        }
+
+        if (!team) return res.status(404).send('Team not found');
+        if (sendTeamPaymentProofResponse(res, team)) return;
+        return res.status(404).send('Payment proof not uploaded or unavailable');
+    } catch (e) {
+        console.error('[Admin Payment Proof] Lookup error:', e.message);
+        return res.status(500).send('Failed to retrieve payment proof');
+    }
+});
+
 app.get('/uploads/:filename', verifyAdmin, async (req, res) => {
     const rawFilename = req.params.filename;
     if (!rawFilename || typeof rawFilename !== 'string' || !/^[a-zA-Z0-9_\-\.]+$/.test(rawFilename)) {
@@ -1615,9 +1686,10 @@ app.get('/uploads/:filename', verifyAdmin, async (req, res) => {
         return res.sendFile(tmpPath, { maxAge: 0 });
     }
 
-
     try {
-        const teamIdMatch = path.basename(filename).split('.')[0].replace(/[^a-zA-Z0-9_-]/g, '');
+        const baseNameNoExt = path.basename(filename, ext);
+        const fullMatch = baseNameNoExt.replace(/[^a-zA-Z0-9_-]/g, '');
+        const splitTeamId = baseNameNoExt.split('_')[0].replace(/[^a-zA-Z0-9_-]/g, '');
         const escapedFilename = filename.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
         let team = null;
 
@@ -1626,32 +1698,18 @@ app.get('/uploads/:filename', verifyAdmin, async (req, res) => {
                 $or: [
                     { payment_proof: filename },
                     { payment_proof: { $regex: escapedFilename, $options: 'i' } },
-                    { team_id: teamIdMatch }
+                    { team_id: fullMatch },
+                    { team_id: splitTeamId }
                 ]
             }).lean();
         } else if (db) {
             team = await db.get(
-                `SELECT * FROM teams WHERE payment_proof LIKE ? OR team_id = ?`,
-                [`%${filename}%`, teamIdMatch]
+                `SELECT * FROM teams WHERE payment_proof LIKE ? OR team_id IN (?, ?)`,
+                [`%${filename}%`, fullMatch, splitTeamId]
             );
         }
 
-        if (team) {
-            const rawData = team.payment_proof_data || (team.payment_proof && team.payment_proof.startsWith('data:') ? team.payment_proof : null);
-            if (rawData) {
-                const matches = rawData.match(/^data:(image\/[a-zA-Z+]+);base64,(.+)$/);
-                if (matches) {
-                    const mimeType = matches[1];
-                    const base64Data = matches[2];
-                    const imgBuffer = Buffer.from(base64Data, 'base64');
-                    res.set('Content-Type', mimeType);
-                    res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate, max-age=0');
-                    res.setHeader('Pragma', 'no-cache');
-                    res.setHeader('Expires', '0');
-                    return res.send(imgBuffer);
-                }
-            }
-        }
+        if (sendTeamPaymentProofResponse(res, team)) return;
     } catch (dbErr) {
         console.error('[Upload Serve] DB Fallback lookup error:', dbErr.message);
     }
@@ -2624,24 +2682,32 @@ async function deleteRegistrationDraftRecord(draftToken) {
 
 async function getAllTeamsData() {
     if (isDbMongo()) {
-        const [teams, allMembers] = await Promise.all([
+        const [teams, allMembers, teamsWithProof] = await Promise.all([
             Team.find({}, { payment_proof_data: 0 }).lean(),
-            Member.find().lean()
+            Member.find().lean(),
+            Team.find({ payment_proof_data: { $exists: true, $nin: ["", null] } }, { team_id: 1, _id: 0 }).lean()
         ]);
+        const proofDataSet = new Set(teamsWithProof.map(x => x.team_id));
         const memberMap = new Map();
         for (const m of allMembers) {
             if (!memberMap.has(m.team_id)) memberMap.set(m.team_id, []);
             memberMap.get(m.team_id).push(m);
         }
-        return teams.map(t => ({
-            ...t,
-            id: t._id.toString(),
-            members: memberMap.get(t.team_id) || []
-        }));
+        return teams.map(t => {
+            const hasDiskOrPath = Boolean(t.payment_proof && t.payment_proof !== 'NOT_PROVIDED' && String(t.payment_proof).trim() !== '');
+            const hasDbBlob = proofDataSet.has(t.team_id);
+            return {
+                ...t,
+                id: t._id.toString(),
+                has_payment_proof: hasDiskOrPath || hasDbBlob,
+                payment_proof: hasDiskOrPath ? t.payment_proof : (hasDbBlob ? `/api/admin/payment-proof/${t.team_id}` : 'NOT_PROVIDED'),
+                members: memberMap.get(t.team_id) || []
+            };
+        });
     }
     if (db) {
         const [teams, allMembers] = await Promise.all([
-            db.all(`SELECT id, team_id, name, email, event, transaction_id, created_at, payment_proof, payment_verified, day FROM teams`),
+            db.all(`SELECT id, team_id, name, email, event, transaction_id, created_at, payment_proof, payment_verified, day, (CASE WHEN payment_proof_data IS NOT NULL AND payment_proof_data != '' THEN 1 ELSE 0 END) AS has_db_proof FROM teams`),
             db.all(`SELECT * FROM members`)
         ]);
         const memberMap = new Map();
@@ -2649,10 +2715,16 @@ async function getAllTeamsData() {
             if (!memberMap.has(m.team_db_id)) memberMap.set(m.team_db_id, []);
             memberMap.get(m.team_db_id).push(m);
         }
-        return teams.map(team => ({
-            ...team,
-            members: memberMap.get(team.id) || []
-        }));
+        return teams.map(team => {
+            const hasDiskOrPath = Boolean(team.payment_proof && team.payment_proof !== 'NOT_PROVIDED' && String(team.payment_proof).trim() !== '');
+            const hasDbBlob = Boolean(team.has_db_proof);
+            return {
+                ...team,
+                has_payment_proof: hasDiskOrPath || hasDbBlob,
+                payment_proof: hasDiskOrPath ? team.payment_proof : (hasDbBlob ? `/api/admin/payment-proof/${team.team_id}` : 'NOT_PROVIDED'),
+                members: memberMap.get(team.id) || []
+            };
+        });
     }
     return [];
 }
@@ -4630,6 +4702,8 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             }
 
             await updatePaymentProof(teamIdStr, newDbPath, utrNumber, proofBase64);
+        } else if (proofBase64) {
+            await updatePaymentProof(teamIdStr, `/api/admin/payment-proof/${teamIdStr}`, utrNumber, proofBase64);
         }
 
 

@@ -14,8 +14,11 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <link rel="stylesheet" href="styles.css?v=3.7">
-  <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
-  <link rel="apple-touch-icon" href="Favicon.jpeg">
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="/favicon-192x192.png" />
   <script src="tailwind.min.js"></script>
 
   <style>
@@ -2105,8 +2108,8 @@
           : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-bold"><i class="fas fa-globe"></i> International Online</span>';
 
         let proofHtml = '<span class="text-slate-400 font-mono text-xs">No File</span>';
-        if ((t.payment_proof && t.payment_proof !== 'NOT_PROVIDED') || t.payment_proof_data) {
-          proofHtml = `<button onclick="openVerifyModal('${t.team_id}')" class="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-900 font-bold text-xs"><i class="fas fa-eye"></i> View</button>`;
+        if (t.has_payment_proof || (t.payment_proof && t.payment_proof !== 'NOT_PROVIDED') || t.payment_proof_data) {
+          proofHtml = `<button onclick="openVerifyModal('${t.team_id}')" class="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-900 font-bold text-xs cursor-pointer"><i class="fas fa-eye"></i> View Receipt</button>`;
         } else if (t.transaction_id) {
           proofHtml = `<span class="text-amber-700 font-mono text-xs"><i class="fas fa-receipt"></i> UTR Stored</span>`;
         }
@@ -2249,15 +2252,26 @@
       const team = window.teamsData.find(t => t.team_id === teamId);
       if (!team) return;
 
+      const tokenParam = inMemoryAdminToken ? `?token=${encodeURIComponent(inMemoryAdminToken)}` : '';
       let proofUrl = null;
+      let fallbackUrl = null;
+
       if (team.payment_proof_data) {
         proofUrl = team.payment_proof_data;
-      } else if (team.payment_proof && team.payment_proof !== 'NOT_PROVIDED') {
-        const tokenParam = inMemoryAdminToken ? `?token=${encodeURIComponent(inMemoryAdminToken)}` : '';
-        if (team.payment_proof.startsWith('data:')) proofUrl = team.payment_proof;
-        else if (team.payment_proof.startsWith('/uploads/')) proofUrl = `${API_BASE_URL}${team.payment_proof}${tokenParam}`;
-        else if (team.payment_proof.startsWith('/')) proofUrl = `${API_BASE_URL}${team.payment_proof}${tokenParam}`;
-        else proofUrl = `${API_BASE_URL}/uploads/${team.payment_proof}${tokenParam}`;
+      } else if (team.has_payment_proof || (team.payment_proof && team.payment_proof !== 'NOT_PROVIDED')) {
+        if (team.payment_proof && team.payment_proof.startsWith('data:')) {
+          proofUrl = team.payment_proof;
+        } else {
+          // Always prefer resilient DB+disk endpoint by team_id, fallback to raw /uploads path
+          proofUrl = `${API_BASE_URL}/api/admin/payment-proof/${encodeURIComponent(team.team_id)}${tokenParam}`;
+          if (team.payment_proof && team.payment_proof !== 'NOT_PROVIDED') {
+            if (team.payment_proof.startsWith('/')) {
+              fallbackUrl = `${API_BASE_URL}${team.payment_proof}${tokenParam}`;
+            } else {
+              fallbackUrl = `${API_BASE_URL}/uploads/${team.payment_proof}${tokenParam}`;
+            }
+          }
+        }
       }
 
       document.getElementById('verify-team-id').innerText = team.team_id;
@@ -2266,13 +2280,35 @@
       const imgContainer = document.getElementById('verify-img-container');
       imgContainer.innerHTML = '';
       if (proofUrl) {
+        const wrapper = document.createElement('div');
+        wrapper.className = "flex flex-col items-center gap-2 w-full";
+
         const img = document.createElement('img');
         img.src = proofUrl;
-        img.className = "max-w-full max-h-[400px] object-contain rounded-lg border border-slate-300 shadow-xs";
+        img.alt = `Payment Receipt for ${team.team_id}`;
+        img.className = "max-w-full max-h-[400px] object-contain rounded-lg border border-slate-300 shadow-xs bg-white";
+        let triedFallback = false;
         img.onerror = () => {
-          imgContainer.innerHTML = '<span class="text-rose-600 font-mono font-bold text-xs"><i class="fas fa-exclamation-triangle"></i> FILE EXPIRED / NOT FOUND ON DISK</span>';
+          if (!triedFallback && fallbackUrl && fallbackUrl !== proofUrl) {
+            triedFallback = true;
+            img.src = fallbackUrl;
+            return;
+          }
+          wrapper.innerHTML = '<span class="text-rose-600 font-mono font-bold text-xs"><i class="fas fa-exclamation-triangle"></i> PAYMENT RECEIPT NOT FOUND OR UNAVAILABLE</span>';
         };
-        imgContainer.appendChild(img);
+        wrapper.appendChild(img);
+
+        if (!proofUrl.startsWith('data:')) {
+          const openLink = document.createElement('a');
+          openLink.href = proofUrl;
+          openLink.target = '_blank';
+          openLink.rel = 'noopener noreferrer';
+          openLink.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-700 hover:text-blue-900 underline mt-1';
+          openLink.innerHTML = '<i class="fas fa-up-right-from-square"></i> Open Full-Size Receipt';
+          wrapper.appendChild(openLink);
+        }
+
+        imgContainer.appendChild(wrapper);
       } else {
         imgContainer.innerHTML = '<span class="text-slate-500 font-bold text-xs">NO PAYMENT PROOF UPLOADED YET</span>';
       }
