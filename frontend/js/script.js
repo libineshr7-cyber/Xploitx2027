@@ -1672,22 +1672,9 @@ function initSwissCyberGlobe() {
 }
 
 /**
- * DECORATIVE SWISS GRID CROSSHAIRS (+)
+ * DECORATIVE SWISS GRID CROSSHAIRS (+) — disabled to avoid text overlap
  */
-function initSwissCrosshairs() {
-    if (document.querySelector('.swiss-crosshair-overlay') || document.querySelector('.pointer-events-none.fixed.inset-0.z-0')) return;
-    const overlay = document.createElement('div');
-    overlay.className = 'swiss-crosshair-overlay pointer-events-none fixed inset-0 z-0 overflow-hidden';
-    overlay.innerHTML = `
-        <span style="top: 112px; left: 40px;">+</span>
-        <span style="top: 112px; right: 40px;">+</span>
-        <span style="top: 480px; left: 48px; color: rgba(57, 133, 255, 0.6); font-size: 16px;">+</span>
-        <span style="top: 880px; right: 48px;">+</span>
-        <span style="bottom: 288px; left: 40px; color: rgba(57, 133, 255, 0.6); font-size: 16px;">+</span>
-        <span style="bottom: 288px; right: 40px; color: rgba(57, 133, 255, 0.6); font-size: 16px;">+</span>
-    `;
-    document.body.appendChild(overlay);
-}
+function initSwissCrosshairs() {}
 
 /**
  * 3D PERSPECTIVE TILT EFFECT ON CARDS ([data-tilt])
