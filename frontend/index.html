@@ -84,18 +84,17 @@
   }
   </script>
 
-  <!-- FontAwesome (Self-hosted with font-display: swap) -->
-  <link rel="preload" as="style" href="vendor/fontawesome/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" /></noscript>
+  <!-- FontAwesome (Self-hosted, preloaded woff2 for 0 CLS) -->
+  <link rel="preload" as="font" type="font/woff2" href="vendor/fontawesome/webfonts/fa-solid-900.woff2" crossorigin />
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
 
   <!-- Preload Hero LCP Globe -->
-  <link rel="preload" as="image" href="cyber_globe_art-480.webp" imagesrcset="cyber_globe_art-480.webp 480w, cyber_globe_art-860.webp 860w" imagesizes="(max-width: 639px) 290px, (max-width: 767px) 340px, (max-width: 1023px) 390px, 440px" fetchpriority="high" />
+  <link rel="preload" as="image" href="cyber_globe_art-480.webp" imagesrcset="cyber_globe_art-480.webp 480w, cyber_globe_art-680.webp 680w" imagesizes="(max-width: 639px) 290px, (max-width: 767px) 340px, 424px" fetchpriority="high" />
 
-  <!-- Google Fonts: Space Grotesk, Orbitron, Inter, JetBrains Mono -->
+  <!-- Google Fonts: display=optional prevents FOUT layout shift (0 CLS) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap" /></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700;800&display=optional" />
 
   <link rel="stylesheet" href="tailwind.css?v=5.4" />
   <link rel="stylesheet" href="styles.min.css?v=5.4" />
@@ -386,7 +385,7 @@
       <div class="swiss-branding-container">
         <a href="https://prathyusha.edu.in" target="_blank" rel="noopener noreferrer" class="swiss-college-seal-link" title="Prathyusha Engineering College - Estd. 2001">
           <picture>
-            <source srcset="PEC Logo.webp" type="image/webp" />
+            <source srcset="PEC%20Logo.webp" type="image/webp" />
             <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="105" height="105" />
           </picture>
         </a>
@@ -449,8 +448,8 @@
       <!-- Left: XPLOITX Logo -->
       <a href="index.html" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
         <picture>
-          <source srcset="xploitx_logo-360.webp 360w, xploitx_logo.webp 560w" sizes="(max-width: 639px) 160px, 220px" type="image/webp" />
-          <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="h-8 xs:h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" width="560" height="204" />
+          <source srcset="xploitx_logo-240.webp 240w, xploitx_logo.webp 460w" sizes="172px" type="image/webp" />
+          <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="h-8 xs:h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" width="460" height="168" />
         </picture>
       </a>
 
@@ -556,8 +555,8 @@
         <!-- Event Brand Logo Hero Replacement -->
         <div class="flex justify-center md:justify-start mb-2 sm:mb-3">
           <picture>
-            <source srcset="xploitx_logo-360.webp 360w, xploitx_logo.webp 560w" sizes="(max-width: 639px) 260px, 473px" type="image/webp" />
-            <img src="xploitx_logo.png" alt="XPLOITX 2.0 (2027)" fetchpriority="high" decoding="async" class="h-20 xs:h-24 sm:h-28 md:h-32 lg:h-36 w-auto object-contain drop-shadow-[0_12px_30px_rgba(0,230,118,0.22)] select-none" width="560" height="204" />
+            <source srcset="xploitx_logo-240.webp 240w, xploitx_logo.webp 460w" sizes="(max-width: 639px) 240px, 439px" type="image/webp" />
+            <img src="xploitx_logo.png" alt="XPLOITX 2.0 (2027)" fetchpriority="high" decoding="async" class="h-20 xs:h-24 sm:h-28 md:h-32 lg:h-36 w-auto object-contain drop-shadow-[0_12px_30px_rgba(0,230,118,0.22)] select-none" width="460" height="168" />
           </picture>
           <h1 class="sr-only">XPLOITX 2.0 — XPLOITX 2027 National &amp; International Cyber Security Capture The Flag Competition</h1>
         </div>
@@ -639,7 +638,7 @@
           
           <!-- Cyber Globe Artwork (Responsive WebP + PNG Fallback) -->
           <picture class="relative z-10 w-full h-full flex items-center justify-center">
-            <source srcset="cyber_globe_art-480.webp 480w, cyber_globe_art-860.webp 860w" sizes="(max-width: 639px) 290px, (max-width: 767px) 340px, (max-width: 1023px) 390px, 440px" type="image/webp" />
+            <source srcset="cyber_globe_art-480.webp 480w, cyber_globe_art-680.webp 680w" sizes="(max-width: 639px) 290px, (max-width: 767px) 340px, 424px" type="image/webp" />
             <img src="cyber_globe_art.png" alt="XPLOITX 2027 Global Cyber CTF Network" fetchpriority="high" decoding="async" class="w-full h-full object-contain filter drop-shadow-[0_12px_32px_rgba(0,230,118,0.22)] transition-transform duration-500 group-hover:scale-105 animate-float-globe" width="480" height="480" />
           </picture>
         </div>
@@ -760,7 +759,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="tracks/track_web.webp" type="image/webp" />
-            <img src="tracks/track_web.jpg" alt="Web Exploitation Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
+            <img src="tracks/track_web.jpg" alt="Web Exploitation Track" width="440" height="246" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-emerald-500/15"></div>
         </div>
@@ -783,7 +782,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="tracks/track_pwn.webp" type="image/webp" />
-            <img src="tracks/track_pwn.jpg" alt="PWN Binary Exploitation Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
+            <img src="tracks/track_pwn.jpg" alt="PWN Binary Exploitation Track" width="440" height="246" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-red-500/15"></div>
         </div>
@@ -805,7 +804,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="tracks/track_network.webp" type="image/webp" />
-            <img src="tracks/track_network.jpg" alt="Network Security Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
+            <img src="tracks/track_network.jpg" alt="Network Security Track" width="440" height="246" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-blue-500/15"></div>
         </div>
@@ -827,7 +826,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="tracks/track_forensics.webp" type="image/webp" />
-            <img src="tracks/track_forensics.jpg" alt="Digital Forensics Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
+            <img src="tracks/track_forensics.jpg" alt="Digital Forensics Track" width="440" height="246" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-emerald-500/15"></div>
         </div>
@@ -850,7 +849,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="tracks/track_osint.webp" type="image/webp" />
-            <img src="tracks/track_osint.jpg" alt="OSINT Intelligence Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
+            <img src="tracks/track_osint.jpg" alt="OSINT Intelligence Track" width="440" height="246" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-blue-500/15"></div>
         </div>
@@ -873,7 +872,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="tracks/track_crypto.webp" type="image/webp" />
-            <img src="tracks/track_crypto.jpg" alt="Cryptography Track" width="720" height="720" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
+            <img src="tracks/track_crypto.jpg" alt="Cryptography Track" width="280" height="280" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-red-500/15"></div>
         </div>
@@ -896,7 +895,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="tracks/track_stego.webp" type="image/webp" />
-            <img src="tracks/track_stego.jpg" alt="Steganography Track" width="720" height="720" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
+            <img src="tracks/track_stego.jpg" alt="Steganography Track" width="280" height="280" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-emerald-500/15"></div>
         </div>
@@ -918,7 +917,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="tracks/track_misc.webp" type="image/webp" />
-            <img src="tracks/track_misc.jpg" alt="Misc and AI Hacks Track" width="720" height="720" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
+            <img src="tracks/track_misc.jpg" alt="Misc and AI Hacks Track" width="280" height="280" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" decoding="async">
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-blue-500/15"></div>
         </div>
@@ -1122,8 +1121,8 @@
         <div class="swiss-footer-brand">
           <a href="index.html" class="inline-block" aria-label="XPLOITX Home">
             <picture>
-              <source srcset="xploitx_logo-360.webp 360w, xploitx_logo.webp 560w" sizes="180px" type="image/webp" />
-              <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="swiss-footer-logo" width="560" height="204" loading="lazy" decoding="async" />
+              <source srcset="xploitx_logo-240.webp 240w, xploitx_logo.webp 460w" sizes="180px" type="image/webp" />
+              <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="swiss-footer-logo" width="460" height="168" loading="lazy" decoding="async" />
             </picture>
           </a>
           <p class="swiss-footer-tagline">
@@ -1167,7 +1166,7 @@
           <div class="swiss-org-card" style="align-items: flex-start;">
             <a href="https://prathyusha.edu.in/rt-department/cybersecurity/" target="_blank" rel="noopener noreferrer" class="flex-shrink-0" title="Department of Cyber Security — Prathyusha Engineering College">
               <picture>
-                <source srcset="PEC Logo.webp" type="image/webp" />
+                <source srcset="PEC%20Logo.webp" type="image/webp" />
                 <img src="PEC Logo.png" alt="Prathyusha Engineering College" class="swiss-org-logo" width="64" height="64" loading="lazy" decoding="async" />
               </picture>
             </a>

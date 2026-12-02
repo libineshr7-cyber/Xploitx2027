@@ -319,6 +319,10 @@
       "destination": "/frontend/assets/brand/cyber_globe_art-480.webp"
     },
     {
+      "source": "/cyber_globe_art-680.webp",
+      "destination": "/frontend/assets/brand/cyber_globe_art-680.webp"
+    },
+    {
       "source": "/cyber_globe_art-860.webp",
       "destination": "/frontend/assets/brand/cyber_globe_art-860.webp"
     },
@@ -337,6 +341,10 @@
     {
       "source": "/xploitx_logo.webp",
       "destination": "/frontend/assets/brand/xploitx_logo.webp"
+    },
+    {
+      "source": "/xploitx_logo-240.webp",
+      "destination": "/frontend/assets/brand/xploitx_logo-240.webp"
     },
     {
       "source": "/xploitx_logo-360.webp",
