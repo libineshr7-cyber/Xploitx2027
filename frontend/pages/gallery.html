@@ -16,7 +16,7 @@
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
 
   <link rel="stylesheet" href="tailwind.css?v=5.3" />
-    <link rel="stylesheet" href="styles.css?v=5.3">
+    <link rel="stylesheet" href="styles.css?v=5.4">
     <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
     <link rel="apple-touch-icon" href="Favicon.jpeg">
 
@@ -822,6 +822,33 @@
         color: #FFFFFF;
         border-color: #0F172A;
       }
+
+      @media (max-width: 639px) {
+        .gallery-edition-tabs {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          padding: 6px;
+        }
+        .gallery-edition-tab {
+          padding: 7px 10px;
+          font-size: 0.76rem;
+          gap: 6px;
+          flex: 1 1 auto;
+          justify-content: center;
+        }
+        .edition-tab-count {
+          display: none;
+        }
+        .gallery-nav-btn {
+          width: 36px;
+          height: 36px;
+        }
+        .gallery-thumb-btn {
+          width: 68px;
+          height: 46px;
+        }
+      }
     </style>
 
     <!-- MAIN CONTENT -->
@@ -829,8 +856,8 @@
         <div class="container">
 
             <!-- EDITION SWITCHER & VIEW MODE BAR -->
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
-                <div class="gallery-edition-nav-wrap" style="margin-bottom: 0;">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
+                <div class="gallery-edition-nav-wrap w-full lg:w-auto" style="margin-bottom: 0;">
                     <div class="gallery-edition-tabs" role="tablist" aria-label="XPLOITX Event Editions">
                         <button class="gallery-edition-tab active" data-edition="v2" role="tab" aria-selected="true" onclick="switchEdition('v2', this)">
                             <span class="edition-tab-pill">LATEST</span>
@@ -849,7 +876,7 @@
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2 self-start lg:self-auto" role="group" aria-label="Gallery View Mode">
+                <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto" role="group" aria-label="Gallery View Mode">
                     <button type="button" id="view-btn-screen" class="gallery-view-btn is-active" onclick="setGalleryViewMode('screen')" aria-pressed="true">
                         <i class="fas fa-desktop" aria-hidden="true"></i> Screen Slider
                     </button>
