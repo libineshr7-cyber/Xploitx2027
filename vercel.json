@@ -326,6 +326,22 @@
       "destination": "/frontend/assets/brand/feature_trophy.jpg"
     },
     {
+      "source": "/feature_gallery.webp",
+      "destination": "/frontend/assets/brand/feature_gallery.webp"
+    },
+    {
+      "source": "/feature_gallery.jpg",
+      "destination": "/frontend/assets/brand/feature_gallery.jpg"
+    },
+    {
+      "source": "/feature_rulebook.webp",
+      "destination": "/frontend/assets/brand/feature_rulebook.webp"
+    },
+    {
+      "source": "/feature_rulebook.jpg",
+      "destination": "/frontend/assets/brand/feature_rulebook.jpg"
+    },
+    {
       "source": "/Poster.jpeg",
       "destination": "/frontend/assets/brand/Poster.jpeg"
     },
@@ -364,6 +380,22 @@
     {
       "source": "/White-Hub.jpeg",
       "destination": "/frontend/assets/sponsors/White-Hub.jpeg"
+    },
+    {
+      "source": "/secure_worldz.webp",
+      "destination": "/frontend/assets/sponsors/secure_worldz.webp"
+    },
+    {
+      "source": "/secure_worldz.jpg",
+      "destination": "/frontend/assets/sponsors/secure_worldz.jpg"
+    },
+    {
+      "source": "/dragoz.webp",
+      "destination": "/frontend/assets/sponsors/dragoz.webp"
+    },
+    {
+      "source": "/dragoz.jpg",
+      "destination": "/frontend/assets/sponsors/dragoz.jpg"
     }
   ]
 }
