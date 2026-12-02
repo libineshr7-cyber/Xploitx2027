@@ -364,6 +364,22 @@
     {
       "source": "/White-Hub.jpeg",
       "destination": "/frontend/assets/sponsors/White-Hub.jpeg"
+    },
+    {
+      "source": "/secure_worldz.webp",
+      "destination": "/frontend/assets/sponsors/secure_worldz.webp"
+    },
+    {
+      "source": "/secure_worldz.jpg",
+      "destination": "/frontend/assets/sponsors/secure_worldz.jpg"
+    },
+    {
+      "source": "/dragoz.webp",
+      "destination": "/frontend/assets/sponsors/dragoz.webp"
+    },
+    {
+      "source": "/dragoz.jpg",
+      "destination": "/frontend/assets/sponsors/dragoz.jpg"
     }
   ]
 }
