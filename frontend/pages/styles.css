@@ -7615,12 +7615,19 @@ footer {
   color: #2563EB;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
   #xploitx-three-bg { display: none !important; }
   .swiss-motion-fade,
-  .swiss-motion-fade.is-out,
-  .flip-3d-inner {
+  .swiss-motion-fade.is-out {
     opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-3d-inner {
     transform: none !important;
     transition: none !important;
   }
@@ -7710,16 +7717,44 @@ footer {
   line-height: 1.18;
 }
 
-/* Defer layout/paint strictly for below-the-fold sections on low-end devices */
-@supports (content-visibility: auto) {
-  section#challenges,
-  section#about,
-  section#gallery,
-  section#cta,
-  main.swiss-page-content > .container > div:nth-child(n+2),
-  footer {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 340px;
+/* Compact Desktop Nav (1024px-1180px) so all 8 links stay single-line without wrapping */
+@media (min-width: 1024px) and (max-width: 1180px) {
+  header.sticky > div {
+    gap: 8px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  #desktop-navbar-links {
+    padding: 6px 14px !important;
+    font-size: 12.5px !important;
+  }
+  #desktop-navbar-links > * + * {
+    margin-left: 12px !important;
+  }
+  #desktop-navbar-links > a,
+  #desktop-navbar-links .swiss-nav-pill {
+    white-space: nowrap !important;
+  }
+  header.sticky a[href="portal.html"],
+  header.sticky a[href="register.html"] {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Mobile scroll rendering kept crisp (avoid content-visibility height jumps) */
+@media (min-width: 1024px) {
+  @supports (content-visibility: auto) {
+    section#challenges,
+    section#about,
+    section#gallery,
+    section#cta,
+    main.swiss-page-content > .container > div:nth-child(n+2),
+    footer {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 340px;
+    }
   }
 }
 

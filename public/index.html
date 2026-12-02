@@ -94,7 +94,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap" /></noscript>
 
   <link rel="stylesheet" href="tailwind.css?v=5.5" />
-  <link rel="stylesheet" href="styles.css?v=5.5" />
+  <link rel="stylesheet" href="styles.css?v=5.7" />
   <link rel="icon" type="image/jpeg" href="Favicon.jpeg" />
   <link rel="apple-touch-icon" href="Favicon.jpeg" />
 
@@ -141,127 +141,6 @@
     }
     .tilt-art-pop {
       transform: translateZ(34px);
-    }
-
-    /* Home Feature Cards (Gallery & Rulebook) Artwork Container */
-    .feature-card-row {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      min-height: 210px;
-    }
-    .feature-card-copy {
-      position: relative;
-      z-index: 10;
-      flex: 1 1 auto;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-self: stretch;
-      gap: 24px;
-    }
-    .feature-card-art {
-      position: relative;
-      z-index: 5;
-      flex: 0 0 auto;
-      width: 124px;
-      height: 124px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      transform: translateZ(28px);
-    }
-    @media (min-width: 640px) {
-      .feature-card-art {
-        width: 172px;
-        height: 172px;
-      }
-    }
-    .feature-card-art img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 16px;
-      mix-blend-mode: lighten;
-      -webkit-mask-image: radial-gradient(circle at center, #000 62%, transparent 98%);
-      mask-image: radial-gradient(circle at center, #000 62%, transparent 98%);
-    }
-
-    /* Landing Page Community Partners Infinite Scrolling Marquee */
-    .community-marquee-wrap {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      padding: 10px 0;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
-    }
-    .community-marquee-track {
-      display: flex;
-      width: max-content;
-      animation: communityPartnerScroll 20s linear infinite;
-      will-change: transform;
-    }
-    .community-marquee-wrap:hover .community-marquee-track {
-      animation-play-state: paused;
-    }
-    .community-marquee-group {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      padding-right: 20px;
-    }
-    .community-partner-card {
-      background: #000000;
-      border: 1px solid #1E293B;
-      border-radius: 16px;
-      width: 220px;
-      height: 148px;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .community-partner-card:hover {
-      transform: translateY(-3px);
-      border-color: #3985FF;
-      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.22);
-    }
-    .community-partner-logo {
-      width: 120px;
-      height: 120px;
-      object-fit: contain;
-      display: block;
-    }
-    @keyframes communityPartnerScroll {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-50%, 0, 0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .community-marquee-wrap {
-        -webkit-mask-image: none;
-        mask-image: none;
-      }
-      .community-marquee-track {
-        animation: none;
-        width: 100%;
-        justify-content: center;
-      }
-      .community-marquee-group {
-        flex-wrap: wrap;
-        justify-content: center;
-        padding-right: 0;
-      }
-      .community-marquee-dup {
-        display: none;
-      }
     }
 
     /* Angled Cyber Window on Right Side of Challenge Track Cards */
@@ -459,7 +338,7 @@
           <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="105" height="105" />
         </a>
         <div class="swiss-college-details">
-          <h1 class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</h1>
+          <p class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</p>
           <div class="swiss-college-autonomous">[AN AUTONOMOUS INSTITUTION]</div>
           <div class="swiss-college-accreditation">
             <span class="accred-line">Approved by AICTE &amp; Affiliated to Anna University, NAAC "A" Grade Accredited Institution</span>
@@ -1108,136 +987,60 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
       <!-- Dark Card 1: GALLERY -->
-      <a href="gallery.html" data-tilt class="tilt-card feature-card-row cursor-pointer group relative rounded-2xl bg-[#070B14] border border-slate-800 p-6 sm:p-7 overflow-hidden shadow-[0_18px_40px_rgba(7,11,20,0.28)]">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_50%,rgba(168,85,247,0.32),rgba(56,189,248,0.22),transparent_68%)] pointer-events-none"></div>
+      <a href="gallery.html" data-tilt class="tilt-card cursor-pointer group relative rounded-2xl bg-[#070B14] border border-slate-800 p-6 sm:p-7 overflow-hidden min-h-[210px] flex flex-col justify-between shadow-[0_18px_40px_rgba(7,11,20,0.28)]">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_55%,rgba(168,85,247,0.32),rgba(56,189,248,0.22),transparent_68%)] pointer-events-none"></div>
 
-        <div class="tilt-card-inner feature-card-copy">
-          <div>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide uppercase">GALLERY</h3>
-            <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">Moments that define XPLOITX.</p>
-          </div>
-          <div>
-            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/90 border border-xGreen/70 text-xGreen font-mono font-semibold text-xs group-hover:bg-xGreen group-hover:text-slate-950 transition shadow-[0_0_16px_rgba(0,230,118,0.25)]">
-              <span>Explore Gallery</span>
-              <span>→</span>
-            </span>
-          </div>
+        <!-- 3D Cyber Holographic Stage & Frames Visual -->
+        <div class="tilt-art-pop absolute right-2 bottom-2 w-28 xs:w-36 sm:w-44 h-28 xs:h-36 sm:h-44 opacity-85 sm:opacity-100 pointer-events-none flex items-center justify-center">
+          <svg class="w-full h-full group-hover:scale-105 transition-transform duration-500" viewBox="0 0 180 170" fill="none">
+            <g transform="translate(22,22) rotate(-8)">
+              <rect x="20" y="15" width="110" height="78" rx="8" fill="#1E1B4B" stroke="#38BDF8" stroke-width="2"/>
+              <rect x="8" y="30" width="110" height="78" rx="8" fill="#0F172A" stroke="#A855F7" stroke-width="2.2"/>
+              <circle cx="38" cy="56" r="9" fill="#38BDF8"/>
+              <path d="M18 96 L48 68 L74 88 L92 74 L108 96 Z" fill="#00E676" fill-opacity="0.65"/>
+            </g>
+          </svg>
         </div>
 
-        <!-- 3D Cyber Holographic Lens & Frames Visual -->
-        <div class="feature-card-art">
-          <picture class="w-full h-full flex items-center justify-center">
-            <source srcset="feature_gallery.webp" type="image/webp" />
-            <img src="feature_gallery.jpg" alt="" aria-hidden="true" width="172" height="172" loading="lazy" decoding="async" class="group-hover:scale-105 transition-transform duration-500" />
-          </picture>
+        <div class="tilt-card-inner relative z-10 max-w-[62%]">
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide uppercase">GALLERY</h3>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">Moments that define XPLOITX.</p>
+        </div>
+
+        <div class="tilt-card-inner relative z-10 mt-6">
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/90 border border-xGreen/70 text-xGreen font-mono font-semibold text-xs group-hover:bg-xGreen group-hover:text-slate-950 transition shadow-[0_0_16px_rgba(0,230,118,0.25)]">
+            <span>Explore Gallery</span>
+            <span>→</span>
+          </span>
         </div>
       </a>
 
       <!-- Dark Card 2: RULEBOOK -->
-      <a href="rules.html" data-tilt class="tilt-card feature-card-row cursor-pointer group relative rounded-2xl bg-[#070B14] border border-slate-800 p-6 sm:p-7 overflow-hidden shadow-[0_18px_40px_rgba(7,11,20,0.28)]">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_50%,rgba(239,68,68,0.28),rgba(0,230,118,0.22),transparent_68%)] pointer-events-none"></div>
+      <a href="rules.html" data-tilt class="tilt-card cursor-pointer group relative rounded-2xl bg-[#070B14] border border-slate-800 p-6 sm:p-7 overflow-hidden min-h-[210px] flex flex-col justify-between shadow-[0_18px_40px_rgba(7,11,20,0.28)]">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_82%_55%,rgba(239,68,68,0.28),rgba(0,230,118,0.22),transparent_68%)] pointer-events-none"></div>
 
-        <div class="tilt-card-inner feature-card-copy">
-          <div>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide uppercase">RULEBOOK</h3>
-            <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">Fair play. Real challenges.</p>
-          </div>
-          <div>
-            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/90 border border-xGreen/70 text-xGreen font-mono font-semibold text-xs group-hover:bg-xGreen group-hover:text-slate-950 transition shadow-[0_0_16px_rgba(0,230,118,0.25)]">
-              <span>Read Rulebook</span>
-              <span>→</span>
-            </span>
-          </div>
+        <!-- 3D Cyber Ledger / Rulebook Visual -->
+        <div class="tilt-art-pop absolute right-2 bottom-2 w-28 xs:w-36 sm:w-44 h-28 xs:h-36 sm:h-44 opacity-85 sm:opacity-100 pointer-events-none flex items-center justify-center">
+          <svg class="w-full h-full group-hover:scale-105 transition-transform duration-500" viewBox="0 0 180 170" fill="none">
+            <polygon points="35,115 95,85 160,115 100,148" fill="#1E293B" stroke="#EF4444" stroke-width="2"/>
+            <polygon points="45,92 98,64 152,92 99,122" fill="#0F172A" stroke="#00E676" stroke-width="2.2"/>
+            <path d="M78 88 L95 98 L122 82" stroke="#00E676" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
 
-        <!-- 3D Cyber Codex & Security Shield Visual -->
-        <div class="feature-card-art">
-          <picture class="w-full h-full flex items-center justify-center">
-            <source srcset="feature_rulebook.webp" type="image/webp" />
-            <img src="feature_rulebook.jpg" alt="" aria-hidden="true" width="172" height="172" loading="lazy" decoding="async" class="group-hover:scale-105 transition-transform duration-500" />
-          </picture>
+        <div class="tilt-card-inner relative z-10 max-w-[62%]">
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide uppercase">RULEBOOK</h3>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">Fair play. Real challenges.</p>
+        </div>
+
+        <div class="tilt-card-inner relative z-10 mt-6">
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/90 border border-xGreen/70 text-xGreen font-mono font-semibold text-xs group-hover:bg-xGreen group-hover:text-slate-950 transition shadow-[0_0_16px_rgba(0,230,118,0.25)]">
+            <span>Read Rulebook</span>
+            <span>→</span>
+          </span>
         </div>
       </a>
 
-    </div>
-  </section>
-
-  <!-- 7. COMMUNITY PARTNERS (SCROLLING MARQUEE) -->
-  <section id="community-partners" class="max-w-7xl mx-auto px-4 sm:px-8 pb-16">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-      <div>
-        <div class="flex items-center gap-2 mb-2">
-          <span class="w-3.5 h-3.5 rounded-[3px] bg-blue-600 flex items-center justify-center text-white text-[9px] font-bold shadow-sm">+</span>
-          <span class="font-mono font-bold text-[11px] tracking-widest uppercase text-blue-700">ECOSYSTEM ALLIANCE</span>
-        </div>
-        <h2 class="font-display font-extrabold text-2xl xs:text-3xl sm:text-4xl text-slate-950 tracking-tight uppercase">
-          COMMUNITY <span class="text-blue-600">PARTNERS</span>
-        </h2>
-        <p class="text-slate-600 text-xs sm:text-sm md:text-[15px] mt-1.5 max-w-xl">
-          Cybersecurity communities powering outreach and collaboration for XPLOITX 2027.
-        </p>
-      </div>
-      <a href="about.html#community-partners" class="inline-flex items-center gap-1.5 font-semibold text-sm text-blue-700 hover:text-blue-900 transition group shrink-0">
-        <span>View Partners</span>
-        <span class="group-hover:translate-x-1 transition-transform">→</span>
-      </a>
-    </div>
-
-    <div class="community-marquee-wrap" aria-label="Community Partners">
-      <div class="community-marquee-track">
-        <div class="community-marquee-group">
-          <div class="community-partner-card" title="Secure Worldz">
-            <picture>
-              <source srcset="secure_worldz.webp" type="image/webp" />
-              <img src="secure_worldz.jpg" alt="Secure Worldz" class="community-partner-logo" width="120" height="120" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-          <div class="community-partner-card" title="DragoZ">
-            <picture>
-              <source srcset="dragoz.webp" type="image/webp" />
-              <img src="dragoz.jpg" alt="DragoZ" class="community-partner-logo" width="120" height="120" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-          <div class="community-partner-card" title="Secure Worldz">
-            <picture>
-              <source srcset="secure_worldz.webp" type="image/webp" />
-              <img src="secure_worldz.jpg" alt="Secure Worldz" class="community-partner-logo" width="120" height="120" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-          <div class="community-partner-card" title="DragoZ">
-            <picture>
-              <source srcset="dragoz.webp" type="image/webp" />
-              <img src="dragoz.jpg" alt="DragoZ" class="community-partner-logo" width="120" height="120" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-        </div>
-        <div class="community-marquee-group community-marquee-dup" aria-hidden="true">
-          <div class="community-partner-card" title="Secure Worldz">
-            <picture>
-              <source srcset="secure_worldz.webp" type="image/webp" />
-              <img src="secure_worldz.jpg" alt="" class="community-partner-logo" width="120" height="120" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-          <div class="community-partner-card" title="DragoZ">
-            <picture>
-              <source srcset="dragoz.webp" type="image/webp" />
-              <img src="dragoz.jpg" alt="" class="community-partner-logo" width="120" height="120" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-          <div class="community-partner-card" title="Secure Worldz">
-            <picture>
-              <source srcset="secure_worldz.webp" type="image/webp" />
-              <img src="secure_worldz.jpg" alt="" class="community-partner-logo" width="120" height="120" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-          <div class="community-partner-card" title="DragoZ">
-            <picture>
-              <source srcset="dragoz.webp" type="image/webp" />
-              <img src="dragoz.jpg" alt="" class="community-partner-logo" width="120" height="120" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
   </main>
@@ -1535,6 +1338,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
-  <script src="script.js?v=5.1"></script>
+  <script src="script.js?v=5.2"></script>
 </body>
 </html>

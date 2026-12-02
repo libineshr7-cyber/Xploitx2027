@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
   <link rel="stylesheet" href="tailwind.css?v=5.5" />
-    <link rel="stylesheet" href="styles.css?v=5.5">
+    <link rel="stylesheet" href="styles.css?v=5.7">
     <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
     <link rel="apple-touch-icon" href="Favicon.jpeg">
 
@@ -292,8 +292,11 @@
 
     .swiss-lightbox-img-wrap {
         position: relative;
+        width: 100%;
         max-width: 100%;
-        max-height: 70dvh;
+        max-height: 62dvh;
+        min-height: 0;
+        flex: 0 1 auto;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -305,7 +308,7 @@
 
     .swiss-lightbox-img {
         max-width: 100%;
-        max-height: 70dvh;
+        max-height: 62dvh;
         width: auto;
         height: auto;
         object-fit: contain;
@@ -315,10 +318,13 @@
     }
 
     .swiss-lightbox-topbar {
+        position: relative;
+        z-index: 30;
+        flex-shrink: 0;
         width: 100%;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
@@ -421,6 +427,17 @@
         margin-top: 3px;
     }
   </style>
+  <link rel="canonical" href="https://xploitxctf.me/gallery" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="XPLOITX 2.0 / 2027" />
+  <meta property="og:url" content="https://xploitxctf.me/gallery" />
+  <meta property="og:title" content="Event Gallery | XPLOITX 2027 - International Hybrid CTF" />
+  <meta property="og:description" content="Visual gallery and photo archive of XPLOITX cybersecurity hackathons, workshops, and competitions at Prathyusha Engineering College." />
+  <meta property="og:image" content="https://xploitxctf.me/xploitx_logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Event Gallery | XPLOITX 2027 - International Hybrid CTF" />
+  <meta name="twitter:description" content="Visual gallery and photo archive of XPLOITX cybersecurity hackathons, workshops, and competitions at Prathyusha Engineering College." />
+  <meta name="twitter:image" content="https://xploitxctf.me/xploitx_logo.png" />
 </head>
 <body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
 <!-- SITE-WIDE 3D CYBER CORE AMBIENT BACKGROUND SYSTEM -->
@@ -456,7 +473,7 @@
           <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="105" height="105" />
         </a>
         <div class="swiss-college-details">
-          <h1 class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</h1>
+          <p class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</p>
           <div class="swiss-college-autonomous">[AN AUTONOMOUS INSTITUTION]</div>
           <div class="swiss-college-accreditation">
             <span class="accred-line">Approved by AICTE &amp; Affiliated to Anna University, NAAC "A" Grade Accredited Institution</span>
@@ -971,7 +988,7 @@
             <!-- Top Bar: Counter & Close -->
             <div class="swiss-lightbox-topbar">
                 <span class="swiss-lightbox-counter" id="lightbox-counter">XPLOITX 2.0 (Beta) • Photo 1 of 15</span>
-                <button class="swiss-lightbox-close" onclick="closeLightbox()" title="Close (Esc)" aria-label="Close Lightbox">
+                <button type="button" id="lightbox-close" class="swiss-lightbox-close" onclick="closeLightbox()" title="Close (Esc)" aria-label="Close Lightbox">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
@@ -1077,7 +1094,7 @@
     
     
     
-    <script src="script.js?v=5.1"></script>
+    <script src="script.js?v=5.2"></script>
         <script>
         const allGalleryItems = [
     {
@@ -1347,7 +1364,7 @@
                 const isCur = idx === safePos;
                 btn.setAttribute('aria-current', isCur ? 'true' : 'false');
                 if (isCur && btn.scrollIntoView) {
-                    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                    btn.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
                 }
             });
 
@@ -1357,17 +1374,19 @@
             }
         }
 
+        let programmaticScrollUntil = 0;
+
         function goToScreenSlide(pos) {
             const track = document.getElementById('gallery-carousel-track');
             if (!track || !currentActiveIndices.length) return;
             const total = currentActiveIndices.length;
             const targetPos = ((pos % total) + total) % total;
             userInitiatedSlide = true;
+            programmaticScrollUntil = Date.now() + 650;
             syncScreenUI(targetPos, false);
             const targetSlide = track.children[targetPos];
-            if (targetSlide) {
-                track.scrollTo({ left: targetSlide.offsetLeft, behavior: 'smooth' });
-            }
+            const targetLeft = targetSlide ? targetSlide.offsetLeft : targetPos * track.clientWidth;
+            track.scrollTo({ left: targetLeft, behavior: 'smooth' });
         }
 
         function stepScreenSlide(delta) {
@@ -1447,21 +1466,28 @@
             if (!track) return;
 
             const computeNearestIndex = () => {
+                const total = currentActiveIndices.length;
+                if (total > 0 && track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) {
+                    return total - 1;
+                }
                 const w = track.clientWidth || 1;
                 return Math.round(track.scrollLeft / w);
             };
 
             track.addEventListener('scroll', () => {
                 userInitiatedSlide = true;
+                if (Date.now() < programmaticScrollUntil) return;
                 if (scrollRaf) return;
                 scrollRaf = requestAnimationFrame(() => {
                     scrollRaf = 0;
+                    if (Date.now() < programmaticScrollUntil) return;
                     const nearest = computeNearestIndex();
                     if (nearest !== screenSlidePos) syncScreenUI(nearest, false);
                 });
                 if (!('onscrollend' in window)) {
                     clearTimeout(settleDebounce);
                     settleDebounce = setTimeout(() => {
+                        if (Date.now() < programmaticScrollUntil) return;
                         syncScreenUI(computeNearestIndex(), userInitiatedSlide);
                     }, 120);
                 }
@@ -1469,6 +1495,7 @@
 
             if ('onscrollend' in window) {
                 track.addEventListener('scrollend', () => {
+                    if (Date.now() < programmaticScrollUntil) return;
                     syncScreenUI(computeNearestIndex(), userInitiatedSlide);
                 }, { passive: true });
             }

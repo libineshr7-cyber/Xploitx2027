@@ -195,7 +195,7 @@ const inMemoryOtps = new Map();
 const MESSAGE_ENCRYPTION_PREFIX = 'v1:';
 
 function getMessageCryptoKey() {
-    const rawKey = process.env.MESSAGE_ENCRYPTION_KEY || JWT_SECRET || 'xploitx_message_crypto_master_key_2027';
+    const rawKey = process.env.MESSAGE_ENCRYPTION_KEY || JWT_SECRET;
     return crypto.createHash('sha256').update(String(rawKey).trim()).digest();
 }
 
@@ -243,7 +243,7 @@ function decryptMessagePayload(storedText) {
 }
 
 function hashOtp(identifier, rawOtp) {
-    const salt = (process.env.OTP_SALT || JWT_SECRET || 'xploitx_otp_secure_salt_2027').trim();
+    const salt = (process.env.OTP_SALT || JWT_SECRET).trim();
     return crypto.createHmac('sha256', salt).update(String(identifier).trim().toLowerCase() + ':' + String(rawOtp).trim()).digest('hex');
 }
 
@@ -1487,6 +1487,11 @@ app.get(['/register-national', '/register-national.html'], (req, res) => {
     res.sendFile(filePath);
 });
 
+app.get('/api/health', (req, res) => {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.json({ status: 'ok', service: 'xploitx-api', timestamp: new Date().toISOString() });
+});
+
 app.get('/api/core/system.js', (req, res) => {
     res.type('application/javascript');
     res.setHeader('Cache-Control', 'public, max-age=86400');
@@ -2456,7 +2461,7 @@ const INTERNATIONAL_PACKAGE_PRICING = {
 };
 
 const TERMS_VERSION = 'v2027.1';
-const CAPTCHA_SECRET = process.env.CAPTCHA_SECRET || 'xploitx_2027_sec_captcha_token_key';
+const CAPTCHA_SECRET = process.env.CAPTCHA_SECRET || JWT_SECRET;
 
 function generateCaptchaChallenge() {
     const num1 = Math.floor(Math.random() * 20) + 5;
@@ -4088,8 +4093,8 @@ app.post(['/api/auth/verify-email-otp', '/api/auth/verify-otp'], otpVerifyLimite
         function createEmailToken(verifiedEmail) {
             const token = jwt.sign(
                 { email: verifiedEmail, purpose: 'registration_email_verified', iat: Math.floor(Date.now() / 1000) },
-                process.env.JWT_SECRET || 'xploitx_super_secret_jwt_key_2027_pec',
-                { expiresIn: '2h' }
+                JWT_SECRET,
+                { expiresIn: '2h', algorithm: 'HS256' }
             );
             serverVerifiedEmails.set(verifiedEmail, { token, timestamp: Date.now() });
             return token;
@@ -4404,7 +4409,7 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
         let isEmailVerified = false;
         if (clientToken) {
             try {
-                const decoded = jwt.verify(clientToken, process.env.JWT_SECRET || 'xploitx_super_secret_jwt_key_2027_pec');
+                const decoded = jwt.verify(clientToken, JWT_SECRET, { algorithms: ['HS256'] });
                 if (decoded && decoded.email === leaderEmail && decoded.purpose === 'registration_email_verified') {
                     isEmailVerified = true;
                 }
