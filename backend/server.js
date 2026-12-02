@@ -1014,19 +1014,12 @@ app.use(async (req, res, next) => {
     next();
 });
 
-// Enforce HTTPS and canonical www host redirection in production behind reverse proxies
+// Enforce HTTPS redirection in production behind reverse proxies
 app.use((req, res, next) => {
-    const isProdHostCheck = process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' || !!process.env.VERCEL_ENV;
-    if (isProdHostCheck) {
-        const host = String(req.headers.host || '').toLowerCase().split(':')[0];
+    if (process.env.NODE_ENV === 'production') {
         const proto = req.headers['x-forwarded-proto'];
-        const isGetHead = req.method === 'GET' || req.method === 'HEAD';
-        const isApiPath = req.url && req.url.startsWith('/api/');
-        if (host === 'xploitxctf.me' && isGetHead && !isApiPath) {
-            return res.redirect(308, `https://www.xploitxctf.me${req.originalUrl || req.url}`);
-        }
         if (proto && proto.toLowerCase() !== 'https') {
-            return res.redirect(301, `https://${req.headers.host}${req.originalUrl || req.url}`);
+            return res.redirect(301, `https://${req.headers.host}${req.url}`);
         }
     }
     next();
@@ -1057,7 +1050,6 @@ app.use(helmet({
             frameAncestors: ["'none'"],
             objectSrc: ["'none'"],
             baseUri: ["'self'"],
-            formAction: ["'self'"],
             upgradeInsecureRequests: null
         }
     } : false,
@@ -1283,11 +1275,14 @@ app.use((req, res, next) => {
 const IS_PROD_RUNTIME = process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' || !!process.env.VERCEL_ENV;
 const getJwtSecret = () => {
     const secret = process.env.JWT_SECRET;
-    if (secret && secret.trim().length >= 16) {
+    if (secret && secret.trim().length > 0) {
         return secret.trim();
     }
     if (IS_PROD_RUNTIME) {
-        throw new Error('[SECURITY GUARD] Fatal: JWT_SECRET environment variable must be configured in production (min 16 characters).');
+        if (require.main === module && !process.env.VERCEL) {
+            throw new Error('[SECURITY GUARD] FATAL: JWT_SECRET environment variable is mandatory in production.');
+        }
+        console.error('[SECURITY GUARD] CRITICAL: JWT_SECRET environment variable is missing in production. Admin/portal token auth should fail closed.');
     }
     if (!global._ephemeralJwtSecret) {
         global._ephemeralJwtSecret = crypto.randomBytes(32).toString('hex');
@@ -1297,22 +1292,6 @@ const getJwtSecret = () => {
 
 const JWT_SECRET = getJwtSecret();
 const HAS_CONFIGURED_JWT_SECRET = !!(process.env.JWT_SECRET && process.env.JWT_SECRET.trim().length > 0);
-
-if (process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' || !!process.env.VERCEL_ENV) {
-    const configuredAdmins = [
-        process.env.ADMIN_PASS_ADMINISTRATOR,
-        process.env.ADMIN_PASS_JESIN,
-        process.env.ADMIN_PASS_ASHISH,
-        process.env.ADMIN_PASS_MADHU,
-        process.env.ADMIN_PASS_JESHWANTH
-    ].filter(v => typeof v === 'string' && v.trim().length > 0);
-    if (configuredAdmins.length === 0) {
-        throw new Error('[SECURITY GUARD] Fatal: At least one ADMIN_PASS_* environment variable must be configured in production.');
-    }
-    if (!process.env.MONGODB_URI || !process.env.MONGODB_URI.trim()) {
-        throw new Error('[SECURITY GUARD] Fatal: MONGODB_URI environment variable must be configured in production.');
-    }
-}
 
 
 const parseCookies = (req) => {
@@ -1514,12 +1493,7 @@ app.get(['/register-national', '/register-national.html'], (req, res) => {
 
 app.get('/api/health', (req, res) => {
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-    res.json({
-        status: 'ok',
-        service: 'xploitx-api',
-        commit: process.env.VERCEL_GIT_COMMIT_SHA || null,
-        timestamp: new Date().toISOString()
-    });
+    res.json({ status: 'ok', service: 'xploitx-api', timestamp: new Date().toISOString() });
 });
 
 app.get('/api/core/system.js', (req, res) => {
@@ -1764,7 +1738,7 @@ const fileFilter = (req, file, cb) => {
 const upload = multer({
     storage: storage,
     fileFilter: fileFilter,
-    limits: {
+    limits: { 
         fileSize: 5 * 1024 * 1024, // 5MB limit
         files: 1,
         fields: 30
@@ -1967,11 +1941,6 @@ const initialiseDBAndServer = async () => {
     const isProductionEnv = process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' || !!process.env.VERCEL_ENV;
     if (isProductionEnv && !mongoUri) {
         console.error('[SECURITY GUARD] MONGODB_URI environment variable is required in production. Refusing insecure fallback.');
-        return;
-    }
-
-    if (!mongoUri && isProductionEnv) {
-        console.error('[SECURITY GUARD] Fatal: MONGODB_URI missing in production.');
         return;
     }
 
@@ -2208,7 +2177,7 @@ async function initDb() {
         CREATE INDEX IF NOT EXISTS idx_announcement_reads_lookup ON announcement_reads(team_id, announcement_id);
         CREATE INDEX IF NOT EXISTS idx_team_notifications_lookup ON team_notifications(team_id, is_read, created_at DESC);
     `);
-    try { await db.run(`CREATE INDEX IF NOT EXISTS idx_team_messages_team ON team_messages(team_id)`); } catch (e) { }
+    try { await db.run(`CREATE INDEX IF NOT EXISTS idx_team_messages_team ON team_messages(team_id)`); } catch (e) {}
 
     await db.run(`CREATE TABLE IF NOT EXISTS revoked_tokens (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -2657,10 +2626,10 @@ async function getRegistrationDraftRecord(draftToken) {
 async function deleteRegistrationDraftRecord(draftToken) {
     if (!draftToken) return;
     if (isDbMongo()) {
-        try { await RegistrationDraft.deleteOne({ draft_token: draftToken }); } catch (e) { }
+        try { await RegistrationDraft.deleteOne({ draft_token: draftToken }); } catch (e) {}
     }
     if (db) {
-        try { await db.run('DELETE FROM registration_drafts WHERE draft_token = ?', [draftToken]); } catch (e) { }
+        try { await db.run('DELETE FROM registration_drafts WHERE draft_token = ?', [draftToken]); } catch (e) {}
     }
 }
 
@@ -2925,17 +2894,17 @@ async function updateTeamAndMembers(teamId, name, event, members) {
                     await db.run(
                         `INSERT INTO members (team_db_id, name, age, email, phone, whatsapp, college, district, department, year, country, role) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
                         [
-                            team.id,
-                            sanitizeCleanText(m.name, 60),
-                            parsedAge,
-                            (m.email || '').trim().toLowerCase().substring(0, 100),
-                            String(m.phone || '').replace(/[^0-9]/g, '').slice(-10),
-                            String(m.whatsapp || m.phone || '').replace(/[^0-9]/g, '').slice(-10),
-                            sanitizeCleanText(m.college, 120),
-                            sanitizeCleanText(m.district || m.department || '', 100),
-                            sanitizeCleanText(m.department || m.district || '', 100),
-                            sanitizeCleanText(m.year || '3rd Year', 40),
-                            sanitizeCleanText(m.country || 'India', 60),
+                            team.id, 
+                            sanitizeCleanText(m.name, 60), 
+                            parsedAge, 
+                            (m.email || '').trim().toLowerCase().substring(0, 100), 
+                            String(m.phone || '').replace(/[^0-9]/g, '').slice(-10), 
+                            String(m.whatsapp || m.phone || '').replace(/[^0-9]/g, '').slice(-10), 
+                            sanitizeCleanText(m.college, 120), 
+                            sanitizeCleanText(m.district || m.department || '', 100), 
+                            sanitizeCleanText(m.department || m.district || '', 100), 
+                            sanitizeCleanText(m.year || '3rd Year', 40), 
+                            sanitizeCleanText(m.country || 'India', 60), 
                             role
                         ]
                     );
@@ -2971,9 +2940,9 @@ async function deleteTeamRecord(teamId) {
                 await db.run('DELETE FROM members WHERE team_db_id = ?', [team.id]);
                 await db.run('DELETE FROM teams WHERE id = ?', [team.id]);
                 await db.run('DELETE FROM attendance WHERE team_id = ?', [teamId]);
-                await db.run('DELETE FROM technical_acknowledgements WHERE team_id = ?', [teamId]).catch(() => { });
-                await db.run('DELETE FROM od_letters WHERE team_id = ?', [teamId]).catch(() => { });
-                await db.run('DELETE FROM team_notifications WHERE team_id = ?', [teamId]).catch(() => { });
+                await db.run('DELETE FROM technical_acknowledgements WHERE team_id = ?', [teamId]).catch(() => {});
+                await db.run('DELETE FROM od_letters WHERE team_id = ?', [teamId]).catch(() => {});
+                await db.run('DELETE FROM team_notifications WHERE team_id = ?', [teamId]).catch(() => {});
             }
         } catch (e) {
             console.error('[SQLite Delete Team Error]:', e.message);
@@ -3200,7 +3169,7 @@ app.post('/api/admin/logout', async (req, res) => {
     }
     await logActivity('ADMIN LOGOUT', `Operative "${user}" logged out of Admin Console`);
     res.clearCookie('admin_token', { path: '/' });
-
+    
     if (token && db) {
         try {
             const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
@@ -3837,28 +3806,36 @@ app.get('/api/registration/pricing-config', (req, res) => {
 app.get('/api/registration/terms', (req, res) => {
     res.json({
         version: TERMS_VERSION,
-        title: 'XPLOITX 2027 Official Rules & Competition Terms',
+        title: 'XPLOITX 2027 – National Track Terms & Conditions',
         effectiveDate: '2026-10-20',
         sections: [
             {
                 title: '1. Eligibility & Team Composition',
-                content: 'XPLOITX 2027 National Offline Track is open to bonafide college and university students across India. Teams must consist of 1 to 4 members, including the team leader. Each participant may register with only one team.'
+                content: 'XPLOITX 2027 National Track is an in-person, on-campus cybersecurity competition held at Prathyusha Engineering College, Chennai. Participation is strictly open to bona fide college and university students across India pursuing undergraduate or postgraduate programs. Teams may consist of 1 to 4 members (1 Team Leader and up to 3 Squad Members). Each participant may register with only one team. All participants must provide valid institutional details during registration.'
             },
             {
-                title: '2. On-Campus Code of Conduct',
-                content: 'Participants must abide by Prathyusha Engineering College campus regulations, maintain academic integrity, and compete ethically. Denial-of-Service attacks against competition infrastructure, organizers, or fellow teams are strictly prohibited.'
+                title: '2. On-Campus Code of Conduct & Ethics',
+                content: 'All participants must abide by Prathyusha Engineering College campus safety regulations, academic honesty, and ethical hacking principles. Strictly prohibited activities include Denial-of-Service (DoS/DDoS) attacks against competition infrastructure or the college network, physical tampering with networking hardware or event infrastructure, unauthorized interference with fellow teams or their systems, and any activity that disrupts the competition or compromises its integrity.'
             },
             {
-                title: '3. Physical Attendance & OD Letter Requirement',
-                content: 'All registered members must carry valid institutional identity cards. Physical on-campus entry requires completing arrival check-in. Official On-Duty (OD) certificates will be issued based on verified physical attendance.'
+                title: '3. Physical Attendance & OD Letter Policy',
+                content: 'Every registered team member must report physically to Prathyusha Engineering College, Chennai, on 15 February 2027 by 09:00 AM IST, carrying a valid institutional identity card. Physical on-campus entry check-in is mandatory. Official Anna University / Prathyusha Engineering College On-Duty (OD) letters are issued exclusively to participants who complete physical attendance check-in. Participants must follow the prescribed campus entry and verification procedures.'
             },
             {
-                title: '4. Fixed Package Pricing & Post-Payment Changes',
-                content: 'Fixed national package fees apply: 1 Member = ₹150, 2 Members = ₹300, 3 Members = ₹450, 4 Members = ₹600. Registration is finalized upon organizer verification. Post-payment roster modifications require official approval through the Team Portal.'
+                title: '4. Fixed Package Pricing & Modifications',
+                content: 'The National Track operates under a fixed registration fee of ₹150 per participant: 1 Member (Solo Leader) = ₹150, 2 Members = ₹300, 3 Members = ₹450, 4 Members = ₹600. Package includes full 24-hour event participation and competition access, and official On-Duty (OD) certificates subject to attendance and verification requirements. Food and refreshments are not included in the registration fee; food stalls and mess facilities will be available at the venue, and food tokens will be provided at the venue for convenient food purchases. ₹0 hidden charges and ₹0 additional taxes apply. Post-registration squad composition changes must receive formal approval through the official Team Portal.'
             },
             {
-                title: '5. Organizer Notice & Legal Disclaimer',
-                content: '[OFFICIAL NOTICE: Final formal legal terms and conditions will be provided by the organizing committee prior to competition commencement. These rules represent the authoritative operational guidelines for XPLOITX 2027.]'
+                title: '5. Equipment & Network Environment',
+                content: 'Participants are expected to bring their own laptops and chargers. The organizers will provide isolated gigabit LAN connections, Wi-Fi connectivity as a fallback, and UPS power backup for network infrastructure. Organizers will not be liable for personal hardware damage incurred through improper power usage, faulty equipment, or external devices.'
+            },
+            {
+                title: '6. Organizer Authority & Disqualification',
+                content: 'The XPLOITX 2027 Technical Committee and jury reserve the authority to make final decisions regarding challenge scoring, flag validations, rule violations, and competition disputes. Activities that may result in immediate disqualification include flag sharing between teams, credential trading or unauthorized sharing of access credentials, malicious activities targeting competition infrastructure, and any attempt to manipulate scores or compromise competition fairness. The Technical Committee\'s decisions shall be final.'
+            },
+            {
+                title: '7. Registration, Withdrawal & Refund Policy',
+                content: 'All registration fees are strictly non-refundable once registration has been completed, regardless of the reason for cancellation or withdrawal. Participants who voluntarily leave or withdraw from the event while the competition is in progress will not be eligible to receive event participation certificates. No refund will be provided to participants who leave the event before its official conclusion. All participants are expected to remain present and comply with the event schedule and participation requirements.'
             }
         ]
     });
@@ -4452,7 +4429,7 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
         // Server-Side Email OTP Verification Guard (Cryptographically Enforced)
         const leaderEmail = (validEmail || members[0]?.email || '').trim().toLowerCase();
         const clientToken = req.body.emailVerificationToken || req.headers['x-email-verification-token'];
-
+        
         let isEmailVerified = false;
         if (clientToken) {
             try {
@@ -4708,166 +4685,6 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
         console.error("Registration Error:", err);
         const safeMsg = process.env.NODE_ENV === 'production' ? 'Registration processing failed. Please verify your details and try again.' : err.message;
         res.status(500).json({ error: safeMsg });
-    }
-});
-
-const intlRegistrationSchema = z.object({
-    teamName: z.string().trim().min(2, 'Team Name must be at least 2 characters').max(50, 'Team Name must be at most 50 characters'),
-    leaderName: z.string().trim().min(2, 'Leader Full Name is required').max(60),
-    country: z.string().trim().min(2, 'Country is required').max(60),
-    email: z.string().trim().email('Valid contact email address is required').max(100),
-    teamSize: z.coerce.number().int().min(1).max(4),
-    institution: z.string().trim().max(120).optional().default(''),
-    discord: z.string().trim().max(60).optional().default(''),
-    paymentReference: z.string().trim().max(80).optional().default(''),
-    paymentProofData: z.string().max(1500000).optional().default(''),
-    captchaToken: z.string().min(1, 'Security challenge token is required'),
-    captchaAnswer: z.string().min(1, 'Please solve the security challenge')
-});
-
-app.post('/api/auth/register-international', registrationLimiter, async (req, res) => {
-    try {
-        await initialiseDBAndServer();
-        const isProd = process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' || !!process.env.VERCEL_ENV;
-        if (isProd && !isDbMongo()) {
-            return res.status(503).json({ error: 'Database unavailable. Please try again in a moment.' });
-        }
-
-        const parsed = intlRegistrationSchema.safeParse(req.body || {});
-        if (!parsed.success) {
-            return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid registration data.' });
-        }
-
-        const {
-            teamName,
-            leaderName,
-            country,
-            email,
-            teamSize,
-            institution,
-            discord,
-            paymentReference,
-            paymentProofData,
-            captchaToken,
-            captchaAnswer
-        } = parsed.data;
-
-        if (!verifyCaptchaChallenge(captchaToken, captchaAnswer)) {
-            return res.status(400).json({ error: 'Anti-bot verification failed. Please refresh and solve the security question.' });
-        }
-
-        const cleanTeamName = sanitizeCleanText(teamName, 50);
-        const cleanLeaderName = sanitizeCleanText(leaderName, 60);
-        const cleanCountry = sanitizeCleanText(country, 60);
-        const cleanEmail = email.trim().toLowerCase();
-        const cleanInstitution = sanitizeCleanText(institution || 'International Online Squad', 120);
-        const cleanDiscord = sanitizeCleanText(discord || 'International Online', 60);
-        const cleanPayRef = sanitizeCleanText(paymentReference || '', 50);
-
-        if (cleanCountry.toLowerCase() === 'india') {
-            return res.status(400).json({ error: 'Indian student squads must register through the National Offline Track.' });
-        }
-
-        const existingTeam = await findTeamByName(cleanTeamName);
-        if (existingTeam) {
-            return res.status(409).json({ error: 'Team Name is already taken. Please choose another name.' });
-        }
-
-        const existingEmail = await findRegistrationByEmail(cleanEmail);
-        if (existingEmail) {
-            return res.status(409).json({ error: 'This email address is already registered with an existing team.' });
-        }
-
-        if (cleanPayRef && !/^INTL_PENDING/i.test(cleanPayRef) && cleanPayRef !== 'NOT_PROVIDED') {
-            const existingRef = await findTeamByUTR(cleanPayRef);
-            if (existingRef) {
-                return res.status(409).json({ error: 'This payment reference ID has already been submitted.' });
-            }
-        }
-
-        let validatedProofBase64 = '';
-        if (paymentProofData && typeof paymentProofData === 'string' && paymentProofData.startsWith('data:image/')) {
-            const b64 = paymentProofData.split(';base64,').pop() || '';
-            const buf = Buffer.from(b64, 'base64');
-            const magic = verifyImageMagicBytes(buf);
-            if (!magic.valid) {
-                return res.status(400).json({ error: 'Uploaded payment proof must be a valid JPEG, PNG, or WebP image.' });
-            }
-            validatedProofBase64 = `data:${magic.mime || 'image/jpeg'};base64,${buf.toString('base64')}`;
-        }
-
-        const serverFeeUsd = INTERNATIONAL_PACKAGE_PRICING[teamSize] || (teamSize * 5);
-        const txRecord = cleanPayRef || 'INTL_PENDING_CHECKOUT';
-        const regStatus = cleanPayRef ? 'PENDING_PAYMENT_VERIFICATION' : 'REGISTERED_PENDING_CHECKOUT';
-
-        const created = await createTeamRecord({
-            teamName: cleanTeamName,
-            email: cleanEmail,
-            event: `XPLOITX 2.0 International Online (${teamSize} Members - $${serverFeeUsd} USD)`,
-            participationType: 'online',
-            day: '15 - 16 FEBRUARY 2027',
-            transactionId: txRecord,
-            paymentProof: validatedProofBase64 ? 'INLINE_BASE64' : 'NOT_PROVIDED',
-            paymentProofData: validatedProofBase64,
-            members: [{
-                name: cleanLeaderName,
-                email: cleanEmail,
-                college: cleanInstitution,
-                department: cleanDiscord,
-                country: cleanCountry,
-                role: 'LEADER',
-                phone: '0000000000',
-                whatsapp: '0000000000'
-            }]
-        });
-
-        const teamIdStr = created.teamId;
-        let emailDispatched = false;
-        try {
-            const subject = `XPLOITX 2027 International Team Registered — ${teamIdStr}`;
-            const textContent = `Dear ${cleanLeaderName},\n\nYour international squad "${cleanTeamName}" has been registered in the XPLOITX 2027 server database.\n\nTeam ID: ${teamIdStr}\nCountry: ${cleanCountry}\nDeclared Squad Size: ${teamSize} Member(s)\nRegistration Fee: $${serverFeeUsd} USD ($5 per member)\nStatus: ${cleanPayRef ? 'Pending Administrative Payment Verification' : 'Registered — Checkout / Invoice Verification Pending'}\n\nOur organizing team will review your submission and email your international checkout/portal access details shortly.\n\nRegards,\nTeam XploitX\nDepartment of Cyber Security, Prathyusha Engineering College`;
-            const htmlContent = wrapEmailHtml(`
-                <div style="font-family: Arial, sans-serif; background-color: #050914; color: #ffffff; padding: 24px; border-radius: 8px; border: 1px solid #3985ff; max-width: 600px; margin: 0 auto;">
-                    ${getEmailHeaderHtml('INTERNATIONAL ONLINE TRACK')}
-                    <div style="background: rgba(2, 6, 18, 0.9); padding: 20px; border-radius: 6px; border-left: 4px solid #3985ff; color: #d1d5db; font-size: 14px; line-height: 1.6;">
-                        <p style="color: #ffffff; margin-top: 0;">Dear <b>${escapeHtml(cleanLeaderName)}</b>,</p>
-                        <p>Your International Online squad has been recorded on the XPLOITX 2027 server and queued for administrative verification.</p>
-                        <div style="background: #02040a; padding: 14px; border-radius: 6px; border: 1px solid #3985ff; margin: 16px 0;">
-                            <p style="margin: 4px 0;"><b>Team ID:</b> ${escapeHtml(teamIdStr)}</p>
-                            <p style="margin: 4px 0;"><b>Team Name:</b> ${escapeHtml(cleanTeamName)}</p>
-                            <p style="margin: 4px 0;"><b>Country:</b> ${escapeHtml(cleanCountry)}</p>
-                            <p style="margin: 4px 0;"><b>Declared Team Size:</b> ${teamSize} Member(s)</p>
-                            <p style="margin: 4px 0;"><b>Fee Total:</b> $${serverFeeUsd} USD ($5 USD / participant)</p>
-                            <p style="margin: 4px 0;"><b>Payment Reference:</b> ${escapeHtml(txRecord)}</p>
-                        </div>
-                        <p>Admins will verify your squad details and dispatch international checkout/VPN instructions to this email address.</p>
-                    </div>
-                    ${getEmailFooterHtml(false)}
-                </div>
-            `, subject);
-            const mailRes = await sendEmail({ to: cleanEmail, subject, text: textContent, html: htmlContent });
-            emailDispatched = Boolean(mailRes && mailRes.success);
-        } catch (mailErr) {
-            console.warn('[Intl Reg Email Warning]:', mailErr.message);
-        }
-
-        await logActivity('NEW INTERNATIONAL REGISTRATION', `International squad "${cleanTeamName}" [${teamIdStr}] (${cleanCountry}) | Leader: ${cleanEmail} | Size: ${teamSize} | Fee: $${serverFeeUsd} USD | Ref: ${txRecord}`);
-
-        return res.json({
-            success: true,
-            teamId: teamIdStr,
-            teamName: cleanTeamName,
-            country: cleanCountry,
-            teamSize,
-            feeUsd: serverFeeUsd,
-            currency: 'USD',
-            status: regStatus,
-            emailDispatched
-        });
-    } catch (err) {
-        console.error('International Registration Error:', err);
-        const safeMsg = process.env.NODE_ENV === 'production' ? 'Registration failed. Please verify your entries and try again.' : err.message;
-        return res.status(500).json({ error: safeMsg });
     }
 });
 
@@ -5169,8 +4986,8 @@ async function generateODPdfInternal(teamObj, options = {}) {
 
             const brandDir = path.join(__dirname, '../frontend/assets/brand');
             const publicDir = path.join(__dirname, '../public');
-            const pecLogoPath = fs.existsSync(path.join(brandDir, 'PEC Logo.png'))
-                ? path.join(brandDir, 'PEC Logo.png')
+            const pecLogoPath = fs.existsSync(path.join(brandDir, 'PEC Logo.png')) 
+                ? path.join(brandDir, 'PEC Logo.png') 
                 : path.join(publicDir, 'PEC Logo.png');
 
             // 1. Institutional Header
@@ -5443,22 +5260,15 @@ app.post('/api/attendance/login', attendanceLoginLimiter, (req, res) => {
                 if (expectedPass.startsWith('$2b$') || expectedPass.startsWith('$2a$')) {
                     isValid = bcrypt.compareSync(cleanPassword, expectedPass);
                 } else {
-                    const userBuf = Buffer.from(cleanPassword);
-                    const expBuf = Buffer.from(expectedPass);
-                    if (userBuf.length === expBuf.length && crypto.timingSafeEqual(userBuf, expBuf)) {
-                        isValid = true;
-                    }
+                    isValid = (cleanPassword === expectedPass);
                 }
             }
-        } else {
-            const DUMMY_BCRYPT_HASH = "$2b$10$EsQblWKBZo7/kfD8B0lkPuhxEFzO5AQFU7Qc/FZKl1YWi72zVCxWK";
-            bcrypt.compareSync(cleanPassword, DUMMY_BCRYPT_HASH);
         }
 
         if (isValid) {
             const canonicalUser = matchedKey ? (canonicalMap[matchedKey] || matchedKey) : cleanUsername;
             logActivity('ATTENDANCE LOGIN', `Operative "${canonicalUser}" authenticated into Attendance Terminal`);
-
+            
             const adminUsers = ["Administrator", "Admin", "Jesin Milesh", "Jesin", "Ashish", "Madhu", "Jeshwanth", "Jeswanth"];
             const assignedRole = adminUsers.includes(canonicalUser) ? 'admin' : 'attendance_operative';
 
@@ -5904,8 +5714,8 @@ app.get('/api/portal/team', verifyTeamAuth, async (req, res) => {
             changeRequests: changeRequests.map(r => {
                 let parsedReq = {};
                 let parsedCur = {};
-                try { parsedReq = JSON.parse(r.requested_data); } catch (e) { }
-                try { parsedCur = JSON.parse(r.current_data); } catch (e) { }
+                try { parsedReq = JSON.parse(r.requested_data); } catch(e) {}
+                try { parsedCur = JSON.parse(r.current_data); } catch(e) {}
                 return { ...r, requested_data: parsedReq, current_data: parsedCur };
             }),
             notifications,
@@ -6214,8 +6024,8 @@ app.get('/api/admin/change-requests', verifyAdmin, async (req, res) => {
         const parsedRows = rows.map(r => {
             let requested = {};
             let current = {};
-            try { requested = JSON.parse(r.requested_data); } catch (e) { }
-            try { current = JSON.parse(r.current_data); } catch (e) { }
+            try { requested = JSON.parse(r.requested_data); } catch(e) {}
+            try { current = JSON.parse(r.current_data); } catch(e) {}
             return {
                 ...r,
                 requested_data: requested,
@@ -7166,8 +6976,7 @@ app.delete('/api/admin/communications/announcement/:id', verifyAdmin, async (req
     }
 });
 
-
-
+
 
 // ==========================================
 // OD LETTER WORKFLOW & SECURITY APIS
@@ -7379,7 +7188,7 @@ app.get('/api/portal/od-letter/download', verifyTeamAuth, async (req, res) => {
                     SET download_count = download_count + 1, last_downloaded_at = datetime('now')
                     WHERE id = ?
                 `, [approvedLetter.id]);
-            } catch (e) { }
+            } catch (e) {}
         }
 
         await logActivity(
@@ -7448,7 +7257,7 @@ app.get('/api/verify/od/:referenceId', async (req, res) => {
             issueDate: record.reviewed_at || record.created_at,
             isRevoked: record.status === 'REVOKED',
             revocationReason: record.status === 'REVOKED' ? record.revocation_reason : null,
-            message: record.status === 'APPROVED'
+            message: record.status === 'APPROVED' 
                 ? 'Official document authenticated and verified in the XPLOITX registry.'
                 : (record.status === 'REVOKED' ? 'Warning: This document has been officially REVOKED and is no longer valid.' : 'This document is currently pending administrative review.')
         });
@@ -7613,7 +7422,7 @@ app.post('/api/admin/od-letters/:id/approve', verifyAdmin, async (req, res) => {
                     verificationHash,
                     letter.id
                 ]);
-            } catch (e) { }
+            } catch (e) {}
         }
 
         await sendTeamNotification(team.team_id, 'On-Duty (OD) Letter Approved', 'Your official On-Duty (OD) letter has been approved and is now ready for download in Event Resources.', 'INFO');
@@ -7671,7 +7480,7 @@ app.post('/api/admin/od-letters/:id/reject', verifyAdmin, async (req, res) => {
                         rejection_reason = ?
                     WHERE id = ?
                 `, [req.user.username || 'Admin', reason, letter.id]);
-            } catch (e) { }
+            } catch (e) {}
         }
 
         await sendTeamNotification(letter.team_id, 'OD Letter Request Rejected', `Your OD letter request was rejected: ${reason}`, 'ALERT');
@@ -7723,7 +7532,7 @@ app.post('/api/admin/od-letters/:id/revoke', verifyAdmin, async (req, res) => {
                         revocation_reason = ?
                     WHERE id = ?
                 `, [reason, letter.id]);
-            } catch (e) { }
+            } catch (e) {}
         }
 
         await sendTeamNotification(letter.team_id, 'OD Letter Revoked', `Your issued OD letter (${letter.reference_id}) was revoked: ${reason}`, 'ALERT');
@@ -7751,12 +7560,12 @@ app.post('/api/portal/logout', verifyTeamAuth, async (req, res) => {
             if (isDbMongo()) {
                 try {
                     await new RevokedToken({ token_hash: tokenHash, expires_at: expiresAt }).save();
-                } catch (e) { }
+                } catch (e) {}
             }
             if (db) {
                 try {
                     await db.run(`INSERT OR IGNORE INTO revoked_tokens (token_hash, expires_at) VALUES (?, datetime('now', '+24 hours'))`, [tokenHash]);
-                } catch (e) { }
+                } catch (e) {}
             }
         }
         res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate');
