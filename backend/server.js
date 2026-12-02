@@ -1014,12 +1014,19 @@ app.use(async (req, res, next) => {
     next();
 });
 
-// Enforce HTTPS redirection in production behind reverse proxies
+// Enforce HTTPS and canonical www host redirection in production behind reverse proxies
 app.use((req, res, next) => {
-    if (process.env.NODE_ENV === 'production') {
+    const isProdHostCheck = process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' || !!process.env.VERCEL_ENV;
+    if (isProdHostCheck) {
+        const host = String(req.headers.host || '').toLowerCase().split(':')[0];
         const proto = req.headers['x-forwarded-proto'];
+        const isGetHead = req.method === 'GET' || req.method === 'HEAD';
+        const isApiPath = req.url && req.url.startsWith('/api/');
+        if (host === 'xploitxctf.me' && isGetHead && !isApiPath) {
+            return res.redirect(308, `https://www.xploitxctf.me${req.originalUrl || req.url}`);
+        }
         if (proto && proto.toLowerCase() !== 'https') {
-            return res.redirect(301, `https://${req.headers.host}${req.url}`);
+            return res.redirect(301, `https://${req.headers.host}${req.originalUrl || req.url}`);
         }
     }
     next();
@@ -1050,6 +1057,7 @@ app.use(helmet({
             frameAncestors: ["'none'"],
             objectSrc: ["'none'"],
             baseUri: ["'self'"],
+            formAction: ["'self'"],
             upgradeInsecureRequests: null
         }
     } : false,
@@ -1275,14 +1283,11 @@ app.use((req, res, next) => {
 const IS_PROD_RUNTIME = process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' || !!process.env.VERCEL_ENV;
 const getJwtSecret = () => {
     const secret = process.env.JWT_SECRET;
-    if (secret && secret.trim().length > 0) {
+    if (secret && secret.trim().length >= 16) {
         return secret.trim();
     }
     if (IS_PROD_RUNTIME) {
-        if (require.main === module && !process.env.VERCEL) {
-            throw new Error('[SECURITY GUARD] FATAL: JWT_SECRET environment variable is mandatory in production.');
-        }
-        console.error('[SECURITY GUARD] CRITICAL: JWT_SECRET environment variable is missing in production. Admin/portal token auth should fail closed.');
+        throw new Error('[SECURITY GUARD] Fatal: JWT_SECRET environment variable must be configured in production (min 16 characters).');
     }
     if (!global._ephemeralJwtSecret) {
         global._ephemeralJwtSecret = crypto.randomBytes(32).toString('hex');
@@ -1292,6 +1297,22 @@ const getJwtSecret = () => {
 
 const JWT_SECRET = getJwtSecret();
 const HAS_CONFIGURED_JWT_SECRET = !!(process.env.JWT_SECRET && process.env.JWT_SECRET.trim().length > 0);
+
+if (process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' || !!process.env.VERCEL_ENV) {
+    const configuredAdmins = [
+        process.env.ADMIN_PASS_ADMINISTRATOR,
+        process.env.ADMIN_PASS_JESIN,
+        process.env.ADMIN_PASS_ASHISH,
+        process.env.ADMIN_PASS_MADHU,
+        process.env.ADMIN_PASS_JESHWANTH
+    ].filter(v => typeof v === 'string' && v.trim().length > 0);
+    if (configuredAdmins.length === 0) {
+        throw new Error('[SECURITY GUARD] Fatal: At least one ADMIN_PASS_* environment variable must be configured in production.');
+    }
+    if (!process.env.MONGODB_URI || !process.env.MONGODB_URI.trim()) {
+        throw new Error('[SECURITY GUARD] Fatal: MONGODB_URI environment variable must be configured in production.');
+    }
+}
 
 
 const parseCookies = (req) => {
@@ -1493,7 +1514,12 @@ app.get(['/register-national', '/register-national.html'], (req, res) => {
 
 app.get('/api/health', (req, res) => {
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-    res.json({ status: 'ok', service: 'xploitx-api', timestamp: new Date().toISOString() });
+    res.json({
+        status: 'ok',
+        service: 'xploitx-api',
+        commit: process.env.VERCEL_GIT_COMMIT_SHA || null,
+        timestamp: new Date().toISOString()
+    });
 });
 
 app.get('/api/core/system.js', (req, res) => {
@@ -1941,6 +1967,11 @@ const initialiseDBAndServer = async () => {
     const isProductionEnv = process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' || !!process.env.VERCEL_ENV;
     if (isProductionEnv && !mongoUri) {
         console.error('[SECURITY GUARD] MONGODB_URI environment variable is required in production. Refusing insecure fallback.');
+        return;
+    }
+
+    if (!mongoUri && isProductionEnv) {
+        console.error('[SECURITY GUARD] Fatal: MONGODB_URI missing in production.');
         return;
     }
 
@@ -4680,6 +4711,166 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
     }
 });
 
+const intlRegistrationSchema = z.object({
+    teamName: z.string().trim().min(2, 'Team Name must be at least 2 characters').max(50, 'Team Name must be at most 50 characters'),
+    leaderName: z.string().trim().min(2, 'Leader Full Name is required').max(60),
+    country: z.string().trim().min(2, 'Country is required').max(60),
+    email: z.string().trim().email('Valid contact email address is required').max(100),
+    teamSize: z.coerce.number().int().min(1).max(4),
+    institution: z.string().trim().max(120).optional().default(''),
+    discord: z.string().trim().max(60).optional().default(''),
+    paymentReference: z.string().trim().max(80).optional().default(''),
+    paymentProofData: z.string().max(1500000).optional().default(''),
+    captchaToken: z.string().min(1, 'Security challenge token is required'),
+    captchaAnswer: z.string().min(1, 'Please solve the security challenge')
+});
+
+app.post('/api/auth/register-international', registrationLimiter, async (req, res) => {
+    try {
+        await initialiseDBAndServer();
+        const isProd = process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' || !!process.env.VERCEL_ENV;
+        if (isProd && !isDbMongo()) {
+            return res.status(503).json({ error: 'Database unavailable. Please try again in a moment.' });
+        }
+
+        const parsed = intlRegistrationSchema.safeParse(req.body || {});
+        if (!parsed.success) {
+            return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid registration data.' });
+        }
+
+        const {
+            teamName,
+            leaderName,
+            country,
+            email,
+            teamSize,
+            institution,
+            discord,
+            paymentReference,
+            paymentProofData,
+            captchaToken,
+            captchaAnswer
+        } = parsed.data;
+
+        if (!verifyCaptchaChallenge(captchaToken, captchaAnswer)) {
+            return res.status(400).json({ error: 'Anti-bot verification failed. Please refresh and solve the security question.' });
+        }
+
+        const cleanTeamName = sanitizeCleanText(teamName, 50);
+        const cleanLeaderName = sanitizeCleanText(leaderName, 60);
+        const cleanCountry = sanitizeCleanText(country, 60);
+        const cleanEmail = email.trim().toLowerCase();
+        const cleanInstitution = sanitizeCleanText(institution || 'International Online Squad', 120);
+        const cleanDiscord = sanitizeCleanText(discord || 'International Online', 60);
+        const cleanPayRef = sanitizeCleanText(paymentReference || '', 50);
+
+        if (cleanCountry.toLowerCase() === 'india') {
+            return res.status(400).json({ error: 'Indian student squads must register through the National Offline Track.' });
+        }
+
+        const existingTeam = await findTeamByName(cleanTeamName);
+        if (existingTeam) {
+            return res.status(409).json({ error: 'Team Name is already taken. Please choose another name.' });
+        }
+
+        const existingEmail = await findRegistrationByEmail(cleanEmail);
+        if (existingEmail) {
+            return res.status(409).json({ error: 'This email address is already registered with an existing team.' });
+        }
+
+        if (cleanPayRef && !/^INTL_PENDING/i.test(cleanPayRef) && cleanPayRef !== 'NOT_PROVIDED') {
+            const existingRef = await findTeamByUTR(cleanPayRef);
+            if (existingRef) {
+                return res.status(409).json({ error: 'This payment reference ID has already been submitted.' });
+            }
+        }
+
+        let validatedProofBase64 = '';
+        if (paymentProofData && typeof paymentProofData === 'string' && paymentProofData.startsWith('data:image/')) {
+            const b64 = paymentProofData.split(';base64,').pop() || '';
+            const buf = Buffer.from(b64, 'base64');
+            const magic = verifyImageMagicBytes(buf);
+            if (!magic.valid) {
+                return res.status(400).json({ error: 'Uploaded payment proof must be a valid JPEG, PNG, or WebP image.' });
+            }
+            validatedProofBase64 = `data:${magic.mime || 'image/jpeg'};base64,${buf.toString('base64')}`;
+        }
+
+        const serverFeeUsd = INTERNATIONAL_PACKAGE_PRICING[teamSize] || (teamSize * 5);
+        const txRecord = cleanPayRef || 'INTL_PENDING_CHECKOUT';
+        const regStatus = cleanPayRef ? 'PENDING_PAYMENT_VERIFICATION' : 'REGISTERED_PENDING_CHECKOUT';
+
+        const created = await createTeamRecord({
+            teamName: cleanTeamName,
+            email: cleanEmail,
+            event: `XPLOITX 2.0 International Online (${teamSize} Members - $${serverFeeUsd} USD)`,
+            participationType: 'online',
+            day: '15 - 16 FEBRUARY 2027',
+            transactionId: txRecord,
+            paymentProof: validatedProofBase64 ? 'INLINE_BASE64' : 'NOT_PROVIDED',
+            paymentProofData: validatedProofBase64,
+            members: [{
+                name: cleanLeaderName,
+                email: cleanEmail,
+                college: cleanInstitution,
+                department: cleanDiscord,
+                country: cleanCountry,
+                role: 'LEADER',
+                phone: '0000000000',
+                whatsapp: '0000000000'
+            }]
+        });
+
+        const teamIdStr = created.teamId;
+        let emailDispatched = false;
+        try {
+            const subject = `XPLOITX 2027 International Team Registered — ${teamIdStr}`;
+            const textContent = `Dear ${cleanLeaderName},\n\nYour international squad "${cleanTeamName}" has been registered in the XPLOITX 2027 server database.\n\nTeam ID: ${teamIdStr}\nCountry: ${cleanCountry}\nDeclared Squad Size: ${teamSize} Member(s)\nRegistration Fee: $${serverFeeUsd} USD ($5 per member)\nStatus: ${cleanPayRef ? 'Pending Administrative Payment Verification' : 'Registered — Checkout / Invoice Verification Pending'}\n\nOur organizing team will review your submission and email your international checkout/portal access details shortly.\n\nRegards,\nTeam XploitX\nDepartment of Cyber Security, Prathyusha Engineering College`;
+            const htmlContent = wrapEmailHtml(`
+                <div style="font-family: Arial, sans-serif; background-color: #050914; color: #ffffff; padding: 24px; border-radius: 8px; border: 1px solid #3985ff; max-width: 600px; margin: 0 auto;">
+                    ${getEmailHeaderHtml('INTERNATIONAL ONLINE TRACK')}
+                    <div style="background: rgba(2, 6, 18, 0.9); padding: 20px; border-radius: 6px; border-left: 4px solid #3985ff; color: #d1d5db; font-size: 14px; line-height: 1.6;">
+                        <p style="color: #ffffff; margin-top: 0;">Dear <b>${escapeHtml(cleanLeaderName)}</b>,</p>
+                        <p>Your International Online squad has been recorded on the XPLOITX 2027 server and queued for administrative verification.</p>
+                        <div style="background: #02040a; padding: 14px; border-radius: 6px; border: 1px solid #3985ff; margin: 16px 0;">
+                            <p style="margin: 4px 0;"><b>Team ID:</b> ${escapeHtml(teamIdStr)}</p>
+                            <p style="margin: 4px 0;"><b>Team Name:</b> ${escapeHtml(cleanTeamName)}</p>
+                            <p style="margin: 4px 0;"><b>Country:</b> ${escapeHtml(cleanCountry)}</p>
+                            <p style="margin: 4px 0;"><b>Declared Team Size:</b> ${teamSize} Member(s)</p>
+                            <p style="margin: 4px 0;"><b>Fee Total:</b> $${serverFeeUsd} USD ($5 USD / participant)</p>
+                            <p style="margin: 4px 0;"><b>Payment Reference:</b> ${escapeHtml(txRecord)}</p>
+                        </div>
+                        <p>Admins will verify your squad details and dispatch international checkout/VPN instructions to this email address.</p>
+                    </div>
+                    ${getEmailFooterHtml(false)}
+                </div>
+            `, subject);
+            const mailRes = await sendEmail({ to: cleanEmail, subject, text: textContent, html: htmlContent });
+            emailDispatched = Boolean(mailRes && mailRes.success);
+        } catch (mailErr) {
+            console.warn('[Intl Reg Email Warning]:', mailErr.message);
+        }
+
+        await logActivity('NEW INTERNATIONAL REGISTRATION', `International squad "${cleanTeamName}" [${teamIdStr}] (${cleanCountry}) | Leader: ${cleanEmail} | Size: ${teamSize} | Fee: $${serverFeeUsd} USD | Ref: ${txRecord}`);
+
+        return res.json({
+            success: true,
+            teamId: teamIdStr,
+            teamName: cleanTeamName,
+            country: cleanCountry,
+            teamSize,
+            feeUsd: serverFeeUsd,
+            currency: 'USD',
+            status: regStatus,
+            emailDispatched
+        });
+    } catch (err) {
+        console.error('International Registration Error:', err);
+        const safeMsg = process.env.NODE_ENV === 'production' ? 'Registration failed. Please verify your entries and try again.' : err.message;
+        return res.status(500).json({ error: safeMsg });
+    }
+});
+
 app.post('/api/payment/upload', paymentUploadLimiter, verifyTeamAuth, upload.single('paymentProof'), async (req, res) => {
     const { teamId, utrNumber } = req.body;
     const authTeamId = (req.teamUser && req.teamUser.team_id) ? req.teamUser.team_id.toUpperCase().trim() : '';
@@ -5252,9 +5443,16 @@ app.post('/api/attendance/login', attendanceLoginLimiter, (req, res) => {
                 if (expectedPass.startsWith('$2b$') || expectedPass.startsWith('$2a$')) {
                     isValid = bcrypt.compareSync(cleanPassword, expectedPass);
                 } else {
-                    isValid = (cleanPassword === expectedPass);
+                    const userBuf = Buffer.from(cleanPassword);
+                    const expBuf = Buffer.from(expectedPass);
+                    if (userBuf.length === expBuf.length && crypto.timingSafeEqual(userBuf, expBuf)) {
+                        isValid = true;
+                    }
                 }
             }
+        } else {
+            const DUMMY_BCRYPT_HASH = "$2b$10$EsQblWKBZo7/kfD8B0lkPuhxEFzO5AQFU7Qc/FZKl1YWi72zVCxWK";
+            bcrypt.compareSync(cleanPassword, DUMMY_BCRYPT_HASH);
         }
 
         if (isValid) {
