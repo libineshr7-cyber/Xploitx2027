@@ -1038,7 +1038,7 @@ app.use(helmet({
     contentSecurityPolicy: isProduction ? {
         directives: {
             defaultSrc: ["'self'"],
-            scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "blob:", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net", "https://unpkg.com", "https://cdn.tailwindcss.com"],
+            scriptSrc: ["'self'", "'unsafe-inline'", "blob:", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net", "https://unpkg.com"],
             scriptSrcAttr: ["'unsafe-inline'"],
             styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com", "https://use.fontawesome.com"],
             styleSrcElem: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com", "https://use.fontawesome.com"],
@@ -1272,22 +1272,26 @@ app.use((req, res, next) => {
 });
 
 
+const IS_PROD_RUNTIME = process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' || !!process.env.VERCEL_ENV;
 const getJwtSecret = () => {
     const secret = process.env.JWT_SECRET;
     if (secret && secret.trim().length > 0) {
         return secret.trim();
     }
-    if (process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' || !!process.env.VERCEL_ENV) {
-        console.warn('[SECURITY GUARD] WARNING: JWT_SECRET environment variable not defined. Generating secure ephemeral fallback secret.');
-        if (!global._ephemeralJwtSecret) {
-            global._ephemeralJwtSecret = crypto.randomBytes(32).toString('hex');
+    if (IS_PROD_RUNTIME) {
+        if (require.main === module && !process.env.VERCEL) {
+            throw new Error('[SECURITY GUARD] FATAL: JWT_SECRET environment variable is mandatory in production.');
         }
-        return global._ephemeralJwtSecret;
+        console.error('[SECURITY GUARD] CRITICAL: JWT_SECRET environment variable is missing in production. Admin/portal token auth should fail closed.');
     }
-    return 'xploitx_dev_only_jwt_secret_key_2027';
+    if (!global._ephemeralJwtSecret) {
+        global._ephemeralJwtSecret = crypto.randomBytes(32).toString('hex');
+    }
+    return global._ephemeralJwtSecret;
 };
 
 const JWT_SECRET = getJwtSecret();
+const HAS_CONFIGURED_JWT_SECRET = !!(process.env.JWT_SECRET && process.env.JWT_SECRET.trim().length > 0);
 
 
 const parseCookies = (req) => {
@@ -1891,8 +1895,6 @@ const revokedTokenSchema = new mongoose.Schema({
 });
 const RevokedToken = mongoose.models.RevokedToken || mongoose.model('RevokedToken', revokedTokenSchema);
 
-const DEFAULT_MONGO_URI = 'mongodb+srv://healthcare:Xploitx%402027@cluster0.fmufvxr.mongodb.net/xploitx_2027?authSource=admin&retryWrites=true&w=majority&compressors=zlib';
-
 async function sendTeamNotification(teamId, title, message, type = 'INFO') {
     if (isDbMongo()) {
         try {
@@ -1935,8 +1937,12 @@ const initialiseDBAndServer = async () => {
         isMongoConnected = true;
         return;
     }
-    const mongoUri = (process.env.MONGODB_URI || DEFAULT_MONGO_URI).trim();
+    const mongoUri = (process.env.MONGODB_URI || '').trim();
     const isProductionEnv = process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' || !!process.env.VERCEL_ENV;
+    if (isProductionEnv && !mongoUri) {
+        console.error('[SECURITY GUARD] MONGODB_URI environment variable is required in production. Refusing insecure fallback.');
+        return;
+    }
 
     if (mongoUri) {
         try {
@@ -3069,6 +3075,9 @@ const otpVerifySchema = z.object({
 
 app.post('/api/admin/login', adminLoginLimiter, async (req, res) => {
     try {
+        if (IS_PROD_RUNTIME && !HAS_CONFIGURED_JWT_SECRET) {
+            return res.status(503).json({ error: 'Authentication service is not configured for production.' });
+        }
         const validation = adminLoginSchema.safeParse(req.body);
         if (!validation.success) {
             return res.status(400).json({ error: validation.error.issues[0].message });
@@ -3078,13 +3087,13 @@ app.post('/api/admin/login', adminLoginLimiter, async (req, res) => {
         const cleanUsername = username.trim();
         const cleanPassword = password.trim();
 
-        // Salted bcrypt password hashes for authorized administrator accounts
+        // Server-configured bcrypt password hashes / secrets for authorized administrator accounts (no hardcoded credential fallbacks)
         const adminAccounts = {
-            "Administrator": process.env.ADMIN_PASS_ADMINISTRATOR || "$2b$10$EsQblWKBZo7/kfD8B0lkPuhxEFzO5AQFU7Qc/FZKl1YWi72zVCxWK",
-            "Jesin Milesh": process.env.ADMIN_PASS_JESIN || "$2b$10$EsQblWKBZo7/kfD8B0lkPuhxEFzO5AQFU7Qc/FZKl1YWi72zVCxWK",
-            "Ashish": process.env.ADMIN_PASS_ASHISH || "$2b$10$EsQblWKBZo7/kfD8B0lkPuhxEFzO5AQFU7Qc/FZKl1YWi72zVCxWK",
-            "Madhu": process.env.ADMIN_PASS_MADHU || "$2b$10$EsQblWKBZo7/kfD8B0lkPuhxEFzO5AQFU7Qc/FZKl1YWi72zVCxWK",
-            "Jeshwanth": process.env.ADMIN_PASS_JESHWANTH || "$2b$10$EsQblWKBZo7/kfD8B0lkPuhxEFzO5AQFU7Qc/FZKl1YWi72zVCxWK"
+            "Administrator": process.env.ADMIN_PASS_ADMINISTRATOR,
+            "Jesin Milesh": process.env.ADMIN_PASS_JESIN,
+            "Ashish": process.env.ADMIN_PASS_ASHISH,
+            "Madhu": process.env.ADMIN_PASS_MADHU,
+            "Jeshwanth": process.env.ADMIN_PASS_JESHWANTH
         };
 
         const canonicalMap = {
@@ -4402,6 +4411,13 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
         const validUtr = validData.utrNumber;
         const members = validData.members;
 
+        const isNationalOffline = isNationalOfflineRegistration(validData.event, validData.participationType);
+        if (!isNationalOffline && process.env.ENABLE_INTERNATIONAL_REGISTRATION !== 'true') {
+            return res.status(503).json({
+                error: 'International Online Registration is currently closed (Opening Soon) while payment gateway configuration is finalized.'
+            });
+        }
+
         // Server-Side Email OTP Verification Guard (Cryptographically Enforced)
         const leaderEmail = (validEmail || members[0]?.email || '').trim().toLowerCase();
         const clientToken = req.body.emailVerificationToken || req.headers['x-email-verification-token'];
@@ -4429,8 +4445,6 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
                 error: 'Server verification required: Team Leader email has not been verified with OTP. Please complete email verification before submitting.'
             });
         }
-
-        const isNationalOffline = isNationalOfflineRegistration(validData.event, validData.participationType);
 
         // Mandatory National Offline Technical Readiness Validation (Server-Side Enforced)
         // Every registered participant must individually confirm both Personal Laptop & Internet declarations.
@@ -4653,10 +4667,10 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             success: true,
             teamId: teamIdStr,
             teamName: validTeamName,
-            track: 'National — Offline',
+            track: isNationalOffline ? 'National — Offline' : 'International — Online',
             confirmedSize: members.length,
             amountPaid: serverCalculatedFee,
-            status: 'VERIFIED'
+            status: 'PENDING_VERIFICATION'
         });
 
     } catch (err) {
@@ -5185,6 +5199,9 @@ const attendanceLoginSchema = z.object({
 
 app.post('/api/attendance/login', attendanceLoginLimiter, (req, res) => {
     try {
+        if (IS_PROD_RUNTIME && !HAS_CONFIGURED_JWT_SECRET) {
+            return res.status(503).json({ error: 'Authentication service is not configured for production.' });
+        }
         const validation = attendanceLoginSchema.safeParse(req.body);
         if (!validation.success) {
             return res.status(400).json({ error: validation.error.issues[0].message });
@@ -5195,15 +5212,15 @@ app.post('/api/attendance/login', attendanceLoginLimiter, (req, res) => {
 
 
         const adminAccounts = {
-            "Administrator": process.env.ADMIN_PASS_ADMINISTRATOR || (process.env.NODE_ENV !== 'production' ? "Administrator@Beta2026" : undefined),
-            "Jesin Milesh": process.env.ADMIN_PASS_JESIN || (process.env.NODE_ENV !== 'production' ? "Jesin@Beta2026" : undefined),
-            "Ashish": process.env.ADMIN_PASS_ASHISH || (process.env.NODE_ENV !== 'production' ? "Ashish@Beta2026" : undefined),
-            "Madhu": process.env.ADMIN_PASS_MADHU || (process.env.NODE_ENV !== 'production' ? "Madhu@Beta2026" : undefined),
-            "Jeshwanth": process.env.ADMIN_PASS_JESHWANTH || (process.env.NODE_ENV !== 'production' ? "Jeshwanth@Beta2026" : undefined),
-            "Rubika": process.env.ATTENDANCE_PASS_RUBIKA || (process.env.NODE_ENV !== 'production' ? "Rubika@Beta2026" : undefined),
-            "Subashini": process.env.ATTENDANCE_PASS_SUBASHINI || (process.env.NODE_ENV !== 'production' ? "Subashini@Beta2026" : undefined),
-            "Tharun": process.env.ATTENDANCE_PASS_THARUN || (process.env.NODE_ENV !== 'production' ? "Tharun@Beta2026" : undefined),
-            "attendance": process.env.ATTENDANCE_SECURITY_KEY || process.env.ADMIN_PASS_ADMINISTRATOR || (process.env.NODE_ENV !== 'production' ? "Attendance@Beta2026" : undefined)
+            "Administrator": process.env.ADMIN_PASS_ADMINISTRATOR,
+            "Jesin Milesh": process.env.ADMIN_PASS_JESIN,
+            "Ashish": process.env.ADMIN_PASS_ASHISH,
+            "Madhu": process.env.ADMIN_PASS_MADHU,
+            "Jeshwanth": process.env.ADMIN_PASS_JESHWANTH,
+            "Rubika": process.env.ATTENDANCE_PASS_RUBIKA,
+            "Subashini": process.env.ATTENDANCE_PASS_SUBASHINI,
+            "Tharun": process.env.ATTENDANCE_PASS_THARUN,
+            "attendance": process.env.ATTENDANCE_SECURITY_KEY || process.env.ADMIN_PASS_ADMINISTRATOR
         };
 
         const canonicalMap = {

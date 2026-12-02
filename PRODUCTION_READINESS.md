@@ -32,3 +32,17 @@
 | **P13** | Broken links and external resources | **PASS** | All local assets, gallery images, scripts, stylesheets, and internal page links verified present (`MISSING ASSETS: NONE`); `0` `>= 400` HTTP errors during live browser loads. |
 | **P14** | Security headers & dependency vulnerabilities | **OPEN (`AUD-07` Dependencies)** / **PASS (Headers)** | Live Vercel & Helmet security headers verified (`HSTS`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `CSP`). `npm audit` reports `2` high-severity advisories (`mongoose`, `tar`) scheduled for maintenance upgrade. |
 | **P15** | Registration spam & duplicate submission protection | **PASS** | Verified `registrationLimiter`, `otpRequestLimiter`, `otpVerifyLimiter`, HMAC-signed arithmetic CAPTCHA (`GET /api/auth/captcha-challenge`), and server-side email OTP verification enforcement (`403` guard). |
+
+---
+
+## FINAL RELEASE GATE
+
+- **AUD-01 Status:** Configured in [vercel.json](file:///o:/Xploitx%202027/vercel.json) (`xploitxctf.me` -> `https://www.xploitxctf.me/$1` permanent `308`) and synchronized canonical/OG/Twitter/`robots.txt`/`sitemap.xml` to `https://www.xploitxctf.me/`. Requires Vercel deployment completion & domain verification check.
+- **AUD-02 Status:** Excluded from launch scope as an `"Opening Soon"` waitlist ($5 USD/member) with server-side `503` gate in `POST /api/auth/register-with-payment` until payment gateway integration is configured.
+- **AUD-05 Status:** Removed `DEFAULT_MONGO_URI`, fallback admin bcrypt hashes, and dev plaintext passwords; enforced production `JWT_SECRET` fail-closed guard; removed `'unsafe-eval'` from public CSP; created placeholder `.env.example`. **Operator Action Required:** rotate MongoDB Atlas password & historical keys exposed in git history and verify Render/Vercel production env vars before launch.
+- **AUD-07 Status:** Direct `mongoose` advisory resolved (`9.13.1`); `tar` updated to `7.5.24` (`sqlite3@6.0.1 -> node-gyp@12.4.0` build-time only transitive dep risk-accepted until upstream `tar@8` support).
+- **Files Changed:** `.gitignore`, `.env.example`, `package.json`, `package-lock.json`, `vercel.json`, `backend/server.js`, `frontend/` and `public/` HTML/SEO files, audit docs.
+- **Tests Executed & Passed:** Backend fail-closed startup check (`NODE_ENV=production` without `JWT_SECRET`), backend API security/validation suite (`/api/health`, `pricing-config`, `captcha-challenge`, `503` intl gate, `403` OTP guard, `401` admin/attendance/portal), and 12-page Chromium regression (`1440×900`, `1024×768`, `375×812`).
+- **Tests Blocked / Not Run:** Live DB registration submission with payment screenshot in production; live SMTP/SMS OTP sending; JS PaintTiming API metrics (`page.evaluate` disabled in sandbox).
+- **Remaining Risks:** Historical git credential exposure (rotate DB/API passwords); unconfigured production env vars causing fail-closed `503`/`401` until populated on host; `sqlite3 -> tar@7.x` install-time advisory.
+- **Final Release Verdict:** **CONDITIONAL GO**

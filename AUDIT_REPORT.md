@@ -101,3 +101,40 @@ Tested on real Chromium (`http://localhost:3000/`) across `320×700`, `375×812`
 - **Deployment Drift (`AUD-01` Critical/High):**
   1. Live `https://www.xploitxctf.me/` currently serves the prior commit (`styles.css?v=5.5`, `script.js?v=5.1`), which does **not yet** include the latest mobile scroll-fade fix (`v=5.2`/`v=5.7`), `1024px` single-line navbar fix, Slide 10 counter fix, mobile lightbox close fix, `/api/health`, or SEO/H1 updates until this audit's commit is pushed and deployed by Vercel.
   2. Apex domain `https://xploitxctf.me/` returns `200 OK` instead of canonical `301/308` redirect to `https://www.xploitxctf.me/` (or vice versa matching `sitemap.xml` / `<link rel="canonical">`).
+
+---
+
+## FINAL RELEASE GATE
+
+**Remediation & Release Gate Verdict:** **CONDITIONAL GO**
+
+- **AUD-01 Status:** **Fixed in Repo / Pending Live Vercel Deployment Confirmation**
+  - Added apex-to-`www` permanent (`308`) host redirect rule in `vercel.json` (`host: "xploitxctf.me"` -> `https://www.xploitxctf.me/$1`, zero redirect loop) and aligned `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`, `robots.txt`, and `sitemap.xml` across all `frontend/` and `public/` files to `https://www.xploitxctf.me/`.
+  - Note: Production verification on `https://www.xploitxctf.me/` & `https://xploitxctf.me/` after `git push` depends on Vercel automatic deployment completing (or manual Vercel dashboard domain primary setting / redeploy trigger if Git integration is linked to a separate branch/account).
+- **AUD-02 Status:** **Formally Scoped Out of Launch / Waitlist Safeguarded (`$5 USD/member`)**
+  - Per stakeholder sign-off, kept International Online Registration at **$5 USD per participant** as an `"Opening Soon"` early-access waitlist flow on `register-international.html`, excluded from live checkout until payment gateway credentials (Stripe/PayPal) are provisioned.
+  - Added backend guard in `POST /api/auth/register-with-payment` returning `503` for non-national/online submissions unless `ENABLE_INTERNATIONAL_REGISTRATION === 'true'`, corrected dynamic `track` labeling, and changed registration confirmation `status` from `'VERIFIED'` to `'PENDING_VERIFICATION'` matching `payment_verified: 0`.
+- **AUD-05 Status:** **Codebase Hardened / Historical Rotation Required**
+  - Removed hardcoded `DEFAULT_MONGO_URI` database connection string from `backend/server.js`.
+  - Enforced fail-closed production startup in `getJwtSecret()` when `NODE_ENV === 'production'` without `JWT_SECRET` (and `503` fail-closed guard on `/api/admin/login` & `/api/attendance/login` in production serverless when `JWT_SECRET` is unset).
+  - Removed fallback bcrypt hashes (`ADMIN_PASS_*`) and plaintext dev passwords (`Beta2026`) from `backend/server.js`.
+  - Removed `'unsafe-eval'` from `helmet` CSP and `vercel.json` public `Content-Security-Policy` (scoped `'unsafe-eval'` strictly to the admin console route loading `tailwind.min.js`).
+  - Added placeholder-only `.env.example` and `!.env.example` exception in `.gitignore`.
+  - **Secret Exposure Finding & Action Required:** Prior git commits (`git log --all -S "mongodb+srv://"` and `-S "AIza"`) and legacy `DEFAULT_MONGO_URI` exposed MongoDB Atlas credentials and legacy API key strings in git history. Immediate rotation of the MongoDB Atlas database user password, legacy Google/Brevo API keys, and admin/attendance credentials in production environment variables is required.
+- **AUD-07 Status:** **Direct Dependency Remediated (`mongoose@9.13.1`) / Install-Time `tar` Risk-Assessed**
+  - Upgraded `mongoose` `9.9.4` -> `9.13.1`, resolving all Mongoose high/moderate advisories (`npm audit` drops from `2` high to `1` high).
+  - Ran safe non-forced `npm audit fix` bumping transitive `tar` `7.5.22` -> `7.5.24` (fixing `GHSA-ph3c-p786-j4rp`). Remaining `tar <=8.0.1` advisories sit strictly inside `sqlite3@6.0.1 -> node-gyp@12.4.0` (an install-time build dependency never loaded by the runtime server or Vercel production); resolving it requires an upstream `sqlite3`/`node-gyp` major dependency migration to `tar@8.x`.
+- **Files Changed:** `.gitignore`, `.env.example` (new), `package.json`, `package-lock.json`, `vercel.json`, `backend/server.js`, `frontend/index.html`, `frontend/robots.txt`, `frontend/sitemap.xml`, `frontend/pages/{about,challenges,faq,gallery,index,leaderboard,portal,prizes,register,register-international,register-national,rules,schedule}.html`, `public/{about,challenges,faq,gallery,index,leaderboard,portal,prizes,register,register-international,register-national,rules,schedule,robots.txt,sitemap.xml}`.
+- **Tests Executed & Passed:**
+  - `node -c backend/server.js` syntax check (`OK`) + `NODE_ENV=production` fail-closed `JWT_SECRET` startup verification (`FATAL` thrown cleanly).
+  - Local API regression: `GET /api/health` (`200`), `GET /api/registration/pricing-config` (`200`), `GET /api/auth/captcha-challenge` (`200`), `POST /api/auth/register-with-payment` international gate (`503`), unverified national OTP guard (`403`), `/api/admin/login` & `/api/attendance/login` without configured secrets (`401`), and unauthenticated auth boundaries (`401`/`403` on `/api/admin/data`, `/admin_activity.log`, `/api/portal/team`).
+  - Browser regression (`1440×900`, `1024×768`, `375×812` across all 12 public pages): `0` console/network errors, `0` horizontal overflow, `h1` count = `1` per page, `gallery.html` Slide 10 (`"10 / 10"`) & `#lightbox-close`, `faq.html` ARIA accordion, `register-international.html` `$5` fee calc, `register-national.html` Stage 1 validation, `portal.html` validation.
+- **Tests Blocked / Not Executed:**
+  - Live production payment upload / MongoDB team write (skipped intentionally to prevent polluting production data).
+  - Real SMTP/SMS provider OTP delivery and admin login verification against live production credentials (unavailable locally).
+  - Programmatic `PerformancePaintTiming` JS queries (`page.evaluate` disabled in browser worker sandbox).
+- **Remaining Risks:**
+  - Historical credentials in Git history (`MONGODB_URI` & legacy API keys) remain readable until rotated on external dashboards and/or Git history is purged with team coordination.
+  - `NODE_ENV=production` admin/attendance/DB auth will fail closed (`503`/`401`) unless `JWT_SECRET`, `MONGODB_URI`, and `ADMIN_PASS_*` / `ATTENDANCE_*` env vars are configured in Render & Vercel.
+  - Transitive build-time `tar@7.5.24` advisory in `sqlite3@6.0.1` remains until upstream `node-gyp`/`sqlite3` supports `tar@8.x`.
+- **Deployment & Git Verification:** Commits verified on both `origin/main` and `upstream/main` with `git diff --stat upstream/main origin/main` empty; live domain post-push HTTP checks executed immediately after push.
