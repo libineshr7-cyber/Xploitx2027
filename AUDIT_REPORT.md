@@ -108,9 +108,10 @@ Tested on real Chromium (`http://localhost:3000/`) across `320×700`, `375×812`
 
 **Remediation & Release Gate Verdict:** **CONDITIONAL GO**
 
-- **AUD-01 Status:** **Fixed in Repo / Pending Live Vercel Deployment Confirmation**
+- **AUD-01 Status:** **Verified Live Deployment on `www` / External Vercel Dashboard Action Required for Apex `308` Redirect**
   - Added apex-to-`www` permanent (`308`) host redirect rule in `vercel.json` (`host: "xploitxctf.me"` -> `https://www.xploitxctf.me/$1`, zero redirect loop) and aligned `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`, `robots.txt`, and `sitemap.xml` across all `frontend/` and `public/` files to `https://www.xploitxctf.me/`.
-  - Note: Production verification on `https://www.xploitxctf.me/` & `https://xploitxctf.me/` after `git push` depends on Vercel automatic deployment completing (or manual Vercel dashboard domain primary setting / redeploy trigger if Git integration is linked to a separate branch/account).
+  - **Live Post-Push Verification (`https://www.xploitxctf.me/`):** Confirmed live deployment updated (`styles.css?v=5.7`, `script.js?v=5.2`, `rel="canonical" href="https://www.xploitxctf.me/"`, `'unsafe-eval'` absent from CSP header, all 12 public URLs HTTP `200`, `GET /api/health` -> `200`, `http://www.xploitxctf.me/` -> `308 https://www.xploitxctf.me/`, `http://xploitxctf.me/` -> `308 https://xploitxctf.me/`).
+  - **Observed Remaining Gap:** `https://xploitxctf.me/` still returns HTTP `200` directly at Vercel Edge. **Exact Manual Action Required:** In **Vercel Dashboard -> Project Settings -> Domains**, set `www.xploitxctf.me` as the Production branch target and configure `xploitxctf.me` -> **Redirect to `https://www.xploitxctf.me` (`308 Permanent Redirect`)** (and remove the `vercel.json` host redirect rule afterward if Vercel warns of duplicate config).
 - **AUD-02 Status:** **Formally Scoped Out of Launch / Waitlist Safeguarded (`$5 USD/member`)**
   - Per stakeholder sign-off, kept International Online Registration at **$5 USD per participant** as an `"Opening Soon"` early-access waitlist flow on `register-international.html`, excluded from live checkout until payment gateway credentials (Stripe/PayPal) are provisioned.
   - Added backend guard in `POST /api/auth/register-with-payment` returning `503` for non-national/online submissions unless `ENABLE_INTERNATIONAL_REGISTRATION === 'true'`, corrected dynamic `track` labeling, and changed registration confirmation `status` from `'VERIFIED'` to `'PENDING_VERIFICATION'` matching `payment_verified: 0`.
