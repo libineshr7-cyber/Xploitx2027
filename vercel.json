@@ -383,6 +383,22 @@
       "destination": "/frontend/assets/brand/feature_trophy.jpg"
     },
     {
+      "source": "/feature_gallery.webp",
+      "destination": "/frontend/assets/brand/feature_gallery.webp"
+    },
+    {
+      "source": "/feature_gallery.jpg",
+      "destination": "/frontend/assets/brand/feature_gallery.jpg"
+    },
+    {
+      "source": "/feature_rulebook.webp",
+      "destination": "/frontend/assets/brand/feature_rulebook.webp"
+    },
+    {
+      "source": "/feature_rulebook.jpg",
+      "destination": "/frontend/assets/brand/feature_rulebook.jpg"
+    },
+    {
       "source": "/Poster.jpeg",
       "destination": "/frontend/assets/brand/Poster.jpeg"
     },
