@@ -54,7 +54,7 @@ function ensureIntroOverlay() {
             <div class="intro-stage" id="intro-stage">
                 <div class="intro-logo-wrap" id="intro-logo-wrap">
                     <div class="intro-logo-box">
-                        <img src="xploitx_logo.webp" alt="XPLOITX 2.0" class="intro-logo-img" id="intro-logo-img" width="560" height="204" />
+                        <img src="xploitx_logo.png" alt="XPLOITX 2.0" class="intro-logo-img" id="intro-logo-img" />
                         <div class="intro-light-sweep" id="intro-light-sweep"></div>
                     </div>
                 </div>
@@ -113,9 +113,8 @@ function initDeterministicIntro(forceReplay = false) {
     }
     const isHomePage = (pageName === 'index.html');
 
-    // Only auto-play intro overlay when explicitly requested (?intro=1, session force flag, or logo click),
-    // so cold initial loads render the Hero/LCP immediately without a full-screen splash delay.
-    if (!isHomePage || !isForced || prefersReducedMotion) {
+    // If subpage, or (already seen and not forced), or reduced motion:
+    if (!isHomePage || (!isForced && hasSeenIntro) || prefersReducedMotion) {
         const existingOverlay = document.getElementById('xploitx-intro-overlay');
         if (existingOverlay && existingOverlay.parentNode) {
             existingOverlay.remove();
@@ -1805,28 +1804,27 @@ function scheduleThreeLazyLoad() {
         return;
     }
     if (isLowBandwidthOrReducedMotion() || document.querySelector('script[data-three-lazy]')) return;
-    if (window.innerWidth < 768) return;
-
-    let triggered = false;
     const inject = () => {
-        if (triggered || typeof THREE !== 'undefined' || document.querySelector('script[data-three-lazy]')) return;
-        triggered = true;
-        cleanup();
+        if (typeof THREE !== 'undefined' || document.querySelector('script[data-three-lazy]')) return;
         const s = document.createElement('script');
         s.src = 'three.min.js';
         s.async = true;
         s.dataset.threeLazy = '1';
-        s.onload = () => {
-            requestAnimationFrame(() => initThreeMotionBackdrop());
-        };
+        s.onload = () => initThreeMotionBackdrop();
         document.body.appendChild(s);
     };
-
-    const events = ['pointerdown', 'pointermove', 'scroll', 'keydown', 'touchstart'];
-    const cleanup = () => {
-        events.forEach(evt => window.removeEventListener(evt, inject));
+    const startIdle = () => {
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(inject, { timeout: 2500 });
+        } else {
+            setTimeout(inject, 900);
+        }
     };
-    events.forEach(evt => window.addEventListener(evt, inject, { once: true, passive: true }));
+    if (document.readyState === 'complete') {
+        startIdle();
+    } else {
+        window.addEventListener('load', startIdle, { once: true });
+    }
 }
 
 function initThreeMotionBackdrop() {
@@ -1922,7 +1920,9 @@ function initScrollMotionGraphics() {
     if (isLowBandwidthOrReducedMotion()) return;
 
     const selectors = [
+        '#about .bg-white\\/95',
         '.swiss-card-white',
+        '.tilt-card',
         '.swiss-track-card',
         '.swiss-podium-card',
         '.swiss-accordion-item',
@@ -1937,24 +1937,55 @@ function initScrollMotionGraphics() {
     const targets = Array.from(document.querySelectorAll(selectors.join(',')))
         .filter((el, idx, arr) => arr.indexOf(el) === idx && !el.closest('#mobile-nav-drawer') && !el.closest('#xploitx-intro-overlay'));
 
-    if (!targets.length || !('IntersectionObserver' in window)) return;
+    if (!targets.length) return;
 
-    // Batch layout reads before mutating classes to prevent forced reflow & initial-viewport CLS
-    const vh = window.innerHeight || 900;
-    const belowFold = targets.filter(el => el.getBoundingClientRect().top > vh * 0.96);
-    if (!belowFold.length) return;
-
-    belowFold.forEach(el => el.classList.add('swiss-motion-fade', 'is-out'));
-    const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('is-in');
-                entry.target.classList.remove('is-out');
-                io.unobserve(entry.target);
-            }
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        targets.forEach((el) => {
+            const isCard3D = el.hasAttribute('data-3d-flip-card');
+            gsap.fromTo(
+                el,
+                {
+                    autoAlpha: 0,
+                    y: isCard3D ? 28 : 20,
+                    rotateX: isCard3D ? 10 : 3,
+                    rotateY: isCard3D ? -5 : 0,
+                    scale: 0.98
+                },
+                {
+                    autoAlpha: 1,
+                    y: 0,
+                    rotateX: 0,
+                    rotateY: 0,
+                    scale: 1,
+                    duration: 0.5,
+                    ease: 'power3.out',
+                    overwrite: 'auto',
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 93%',
+                        end: 'bottom 7%',
+                        toggleActions: 'play reverse play reverse'
+                    }
+                }
+            );
         });
-    }, { threshold: 0.06, rootMargin: '0px 0px -3% 0px' });
-    belowFold.forEach(el => io.observe(el));
+        window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+    } else if ('IntersectionObserver' in window) {
+        targets.forEach(el => el.classList.add('swiss-motion-fade', 'is-out'));
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-in');
+                    entry.target.classList.remove('is-out');
+                } else {
+                    entry.target.classList.remove('is-in');
+                    entry.target.classList.add('is-out');
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+        targets.forEach(el => io.observe(el));
+    }
 }
 
 function init3DProfileCards() {

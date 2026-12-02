@@ -99,7 +99,8 @@ a[aria-label="XPLOITX Home"] img {
 }
 
 
-/* Fonts loaded non-blocking via <link> in HTML head */
+/* === INJECTED TAILWIND PRECOMPILED SYSTEM === */
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
     /* ==========================================================================
@@ -144,8 +145,8 @@ a[aria-label="XPLOITX Home"] img {
     --text-main: #080A0D;
     --text-primary: #080A0D;
     --text-secondary: #334155;
-    --text-muted: #475569;
-    --text-dim: #475569;
+    --text-muted: #64748B;
+    --text-dim: #94A3B8;
 
     /* Subtle Cool Grey Borders */
     --border-light: #E2E8F0;
@@ -249,54 +250,6 @@ body {
 }
 .tilt-art-pop {
     transform: translateZ(34px);
-}
-
-/* Home Feature Cards (Gallery & Rulebook) Artwork Container */
-.feature-card-row {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    min-height: 210px;
-}
-.feature-card-copy {
-    position: relative;
-    z-index: 10;
-    flex: 1 1 auto;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-self: stretch;
-    gap: 24px;
-}
-.feature-card-art {
-    position: relative;
-    z-index: 5;
-    flex: 0 0 auto;
-    width: 124px;
-    height: 124px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-    transform: translateZ(28px);
-}
-@media (min-width: 640px) {
-    .feature-card-art {
-        width: 172px;
-        height: 172px;
-    }
-}
-.feature-card-art img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    border-radius: 16px;
-    mix-blend-mode: lighten;
-    -webkit-mask-image: radial-gradient(circle at center, #000 62%, transparent 98%);
-    mask-image: radial-gradient(circle at center, #000 62%, transparent 98%);
 }
 
 /* Angled Cyber Window on Right Side of Challenge Track Cards */
@@ -4930,7 +4883,7 @@ body.intro-locked {
     font-family: var(--font-heading, 'Space Grotesk', -apple-system, sans-serif);
     font-size: clamp(0.92rem, 1.6vw, 1.2rem);
     font-weight: 800;
-    color: #B45309; /* Rich golden amber (WCAG AA compliant) */
+    color: #D97706; /* Rich golden amber */
     letter-spacing: clamp(2.5px, 0.5vw, 4.2px);
     text-transform: uppercase;
     margin-top: 5px;
@@ -4947,7 +4900,7 @@ body.intro-locked {
     font-family: var(--font-body, 'Inter', -apple-system, sans-serif);
     font-size: clamp(0.56rem, 0.65vw, 0.68rem);
     font-weight: 500;
-    color: #0369A1; /* Vivid cyan-blue affiliation & accreditation text (WCAG AA compliant) */
+    color: #0284C7; /* Vivid cyan-blue affiliation & accreditation text */
     letter-spacing: 0.2px;
     margin-top: 4px;
     line-height: 1.35;
@@ -4961,7 +4914,7 @@ body.intro-locked {
 }
 
 .accred-line-sep {
-    color: #475569;
+    color: #94A3B8;
     font-size: 0.60rem;
     line-height: 1;
     margin: 0 1px;
@@ -5231,9 +5184,7 @@ body.intro-locked {
 .swiss-nav-pill,
 #desktop-navbar-links a {
     position: relative;
-    padding: 6px 6px;
-    min-height: 32px;
-    min-width: 32px;
+    padding: 5px 2px;
     font-size: 13.5px;
     font-weight: 600;
     color: #334155 !important; /* Dark-grey for inactive items */
@@ -5241,7 +5192,6 @@ body.intro-locked {
     transition: color 0.2s ease, text-shadow 0.2s ease;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     cursor: pointer;
     line-height: 1.2;
 }
@@ -6088,7 +6038,7 @@ body.intro-locked {
 .swiss-track-desc {
     font-family: var(--font-body);
     font-size: 0.82rem;
-    color: #475569;
+    color: #64748B;
     line-height: 1.45;
     margin: 0;
 }
@@ -6189,11 +6139,11 @@ body.intro-locked {
 .phase-title-wrap .p-sub {
     font-family: var(--font-body);
     font-size: 0.75rem;
-    color: #475569;
+    color: #64748B;
 }
 
 .phase-arrow {
-    color: #475569;
+    color: #94A3B8;
     font-size: 0.85rem;
     padding: 0 4px;
     flex-shrink: 0;
@@ -6261,7 +6211,7 @@ body.intro-locked {
 .swiss-feature-desc {
     font-family: var(--font-body);
     font-size: 0.88rem;
-    color: #CBD5E1;
+    color: #94A3B8;
     margin: 0;
 }
 
@@ -6337,7 +6287,6 @@ body.intro-locked {
     height: 56px;
     max-height: 64px;
     width: auto;
-    aspect-ratio: 560 / 204;
     object-fit: contain;
     align-self: flex-start;
 }
@@ -6345,7 +6294,7 @@ body.intro-locked {
 .swiss-footer-tagline {
     font-family: var(--font-body);
     font-size: 0.9rem;
-    color: #475569;
+    color: #64748B;
     line-height: 1.5;
     max-width: 320px;
     margin: 0;
@@ -6358,16 +6307,16 @@ body.intro-locked {
 }
 
 .swiss-social-icons a {
-    width: 40px;
-    height: 40px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     border: 1px solid var(--border-light);
     background: #FFFFFF;
-    color: #334155;
+    color: #475569;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.95rem;
+    font-size: 0.88rem;
     text-decoration: none;
     transition: all 0.15s ease;
 }
@@ -6386,7 +6335,7 @@ body.intro-locked {
     font-weight: 800;
     color: #080A0D;
     letter-spacing: 0.5px;
-    margin: 0 0 12px 0;
+    margin: 0 0 16px 0;
 }
 
 .swiss-footer-links-col ul {
@@ -6395,18 +6344,14 @@ body.intro-locked {
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 10px;
 }
 
 .swiss-footer-links-col ul li a {
     font-family: var(--font-body);
     font-size: 0.88rem;
-    color: #475569;
+    color: #64748B;
     text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    min-height: 28px;
-    padding: 2px 4px;
     transition: color 0.15s ease;
 }
 
@@ -6422,7 +6367,7 @@ body.intro-locked {
 
 .swiss-org-logo {
     height: 64px;
-    width: 64px;
+    width: auto;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -6430,7 +6375,7 @@ body.intro-locked {
 .swiss-org-text {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
 }
 
 .swiss-org-text strong {
@@ -6443,7 +6388,7 @@ body.intro-locked {
 .swiss-org-text span {
     font-family: var(--font-body);
     font-size: 0.8rem;
-    color: #475569;
+    color: #64748B;
 }
 
 .swiss-footer-bottom {
@@ -6456,22 +6401,18 @@ body.intro-locked {
     gap: 15px;
     font-family: var(--font-body);
     font-size: 0.82rem;
-    color: #475569;
+    color: #94A3B8;
 }
 
 .swiss-footer-bottom-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 18px;
+    gap: 12px 20px;
 }
 
 .swiss-footer-bottom-links a {
-    color: #475569;
+    color: #64748B;
     text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    min-height: 28px;
-    padding: 2px 4px;
     transition: color 0.15s ease;
 }
 
@@ -7673,7 +7614,7 @@ footer {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #475569;
+  color: #64748B;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -7778,13 +7719,16 @@ footer {
   line-height: 1.18;
 }
 
-/* Defer layout/paint strictly for well-below-the-fold sections */
+/* Defer layout/paint strictly for below-the-fold sections on low-end devices */
 @supports (content-visibility: auto) {
+  section#challenges,
+  section#about,
   section#gallery,
   section#cta,
+  main.swiss-page-content > .container > div:nth-child(n+2),
   footer {
     content-visibility: auto;
-    contain-intrinsic-size: auto 420px;
+    contain-intrinsic-size: auto 340px;
   }
 }
 

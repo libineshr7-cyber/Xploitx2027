@@ -27,12 +27,8 @@
           "value": "camera=(self), microphone=(), geolocation=()"
         },
         {
-          "key": "Cross-Origin-Opener-Policy",
-          "value": "same-origin"
-        },
-        {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://use.fontawesome.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com https://use.fontawesome.com; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://xploitx-backend.onrender.com https://quickchart.io https://*.google.com https://*.googleapis.com; frame-src 'self' https://www.google.com https://maps.google.com https://*.google.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://cdn.tailwindcss.com; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://use.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://use.fontawesome.com; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://xploitx-backend.onrender.com https://quickchart.io https://*.google.com https://*.googleapis.com; frame-src 'self' https://www.google.com https://maps.google.com https://*.google.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
         }
       ]
     },
@@ -67,20 +63,11 @@
       ]
     },
     {
-      "source": "/vendor/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
       "source": "/(.*)\\.(css|js|webp|png|jpg|jpeg|JPG|svg|ico|woff2)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=31536000, stale-while-revalidate=86400"
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
     }
@@ -263,14 +250,6 @@
       "destination": "/frontend/css/styles.css"
     },
     {
-      "source": "/styles.min.css",
-      "destination": "/frontend/css/styles.min.css"
-    },
-    {
-      "source": "/vendor/(.*)",
-      "destination": "/frontend/vendor/$1"
-    },
-    {
       "source": "/register.css",
       "destination": "/frontend/css/register.css"
     },
@@ -315,18 +294,6 @@
       "destination": "/frontend/assets/brand/cyber_globe_art.webp"
     },
     {
-      "source": "/cyber_globe_art-480.webp",
-      "destination": "/frontend/assets/brand/cyber_globe_art-480.webp"
-    },
-    {
-      "source": "/cyber_globe_art-680.webp",
-      "destination": "/frontend/assets/brand/cyber_globe_art-680.webp"
-    },
-    {
-      "source": "/cyber_globe_art-860.webp",
-      "destination": "/frontend/assets/brand/cyber_globe_art-860.webp"
-    },
-    {
       "source": "/cyber_globe_art.png",
       "destination": "/frontend/assets/brand/cyber_globe_art.png"
     },
@@ -339,24 +306,8 @@
       "destination": "/frontend/assets/brand/earth_globe.glb"
     },
     {
-      "source": "/xploitx_logo.webp",
-      "destination": "/frontend/assets/brand/xploitx_logo.webp"
-    },
-    {
-      "source": "/xploitx_logo-240.webp",
-      "destination": "/frontend/assets/brand/xploitx_logo-240.webp"
-    },
-    {
-      "source": "/xploitx_logo-360.webp",
-      "destination": "/frontend/assets/brand/xploitx_logo-360.webp"
-    },
-    {
       "source": "/xploitx_logo.png",
       "destination": "/frontend/assets/brand/xploitx_logo.png"
-    },
-    {
-      "source": "/PEC Logo.webp",
-      "destination": "/frontend/assets/brand/PEC Logo.webp"
     },
     {
       "source": "/PEC Logo.png",
@@ -367,22 +318,6 @@
       "destination": "/frontend/assets/brand/Favicon.jpeg"
     },
     {
-      "source": "/favicon.ico",
-      "destination": "/frontend/assets/brand/favicon.ico"
-    },
-    {
-      "source": "/favicon-48x48.png",
-      "destination": "/frontend/assets/brand/favicon-48x48.png"
-    },
-    {
-      "source": "/favicon-96x96.png",
-      "destination": "/frontend/assets/brand/favicon-96x96.png"
-    },
-    {
-      "source": "/favicon-192x192.png",
-      "destination": "/frontend/assets/brand/favicon-192x192.png"
-    },
-    {
       "source": "/tag.png",
       "destination": "/frontend/assets/brand/tag.png"
     },
@@ -391,32 +326,12 @@
       "destination": "/frontend/assets/brand/feature_trophy.jpg"
     },
     {
-      "source": "/feature_gallery.webp",
-      "destination": "/frontend/assets/brand/feature_gallery.webp"
-    },
-    {
-      "source": "/feature_gallery.jpg",
-      "destination": "/frontend/assets/brand/feature_gallery.jpg"
-    },
-    {
-      "source": "/feature_rulebook.webp",
-      "destination": "/frontend/assets/brand/feature_rulebook.webp"
-    },
-    {
-      "source": "/feature_rulebook.jpg",
-      "destination": "/frontend/assets/brand/feature_rulebook.jpg"
-    },
-    {
       "source": "/Poster.jpeg",
       "destination": "/frontend/assets/brand/Poster.jpeg"
     },
     {
       "source": "/Header(1st).jpeg",
       "destination": "/frontend/assets/brand/Header(1st).jpeg"
-    },
-    {
-      "source": "/Header(2nd).webp",
-      "destination": "/frontend/assets/brand/Header(2nd).webp"
     },
     {
       "source": "/Header(2nd).jpeg",

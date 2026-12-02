@@ -12,16 +12,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" /></noscript>
-    <link rel="preload" as="style" href="vendor/fontawesome/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" /></noscript>
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
 
-  <link rel="stylesheet" href="tailwind.css?v=5.4" />
-    <link rel="stylesheet" href="styles.min.css?v=5.4">
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
-  <link rel="apple-touch-icon" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="stylesheet" href="tailwind.css?v=5.3" />
+    <link rel="stylesheet" href="styles.css?v=5.3">
+    <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
+    <link rel="apple-touch-icon" href="Favicon.jpeg">
 
   
   
@@ -451,38 +448,6 @@
         </picture>
     </div>
 
-
-    <!-- FLOATING REGISTER CTA (03 ESPORTS GRADIENT EDITION) -->
-    <a href="register.html" class="register-floating-btn" id="floating-reg-btn" title="Join The CTF - Register Now">
-        <div class="esports-btn-inner">
-            <div class="esports-main-body">
-                <!-- Glowing Shield Icon with X -->
-                <div class="esports-shield-wrap" aria-hidden="true">
-                    <svg class="esports-shield-svg" viewBox="0 0 34 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17 1.5L31 6.5V17C31 25.5 24.8 32.8 17 35.5C9.2 32.8 3 25.5 3 17V6.5L17 1.5Z" stroke="#00F0FF" stroke-width="2.6" fill="rgba(0, 240, 255, 0.16)" stroke-linejoin="round"/>
-                        <path d="M11 12.5L23 24.5M23 12.5L11 24.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
-                    </svg>
-                </div>
-
-                <!-- Slanted Cyan Divider -->
-                <div class="esports-divider" aria-hidden="true"></div>
-
-                <!-- Text Stack -->
-                <div class="esports-content">
-                    <span class="esports-title">JOIN THE CTF</span>
-                    <span class="esports-subtitle">REGISTER NOW</span>
-                </div>
-            </div>
-
-            <!-- Right Green Arrow Chevron Plate -->
-            <div class="esports-arrow-plate" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4 12H18M18 12L12 6M18 12L12 18" stroke="#032313" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </div>
-        </div>
-    </a>
-
             <!-- TOP INSTITUTIONAL COLLEGE HEADER (CLEAN SWISS LIGHT 3-TIER ARCHITECTURE) -->
   <header class="swiss-institutional-header" role="banner">
     <!-- Tier 1: College Branding Strip -->
@@ -652,11 +617,11 @@
             <div class="gallery-metrics-strip" role="region" aria-label="Gallery Highlights">
                 <div class="gallery-metric-pill">
                     <i class="fas fa-images text-blue-600"></i>
-                    <span><strong>33</strong> Curated Captures</span>
+                    <span><strong>23</strong> Curated Captures</span>
                 </div>
                 <div class="gallery-metric-pill">
                     <i class="fas fa-layer-group text-emerald-600"></i>
-                    <span><strong>2</strong> Event Editions (1.0 & 2.0 Beta)</span>
+                    <span><strong>2</strong> Event Editions (1.0 &amp; 2.0 Beta)</span>
                 </div>
                 <div class="gallery-metric-pill">
                     <i class="fas fa-university text-amber-600"></i>
@@ -664,306 +629,312 @@
                 </div>
                 <div class="gallery-metric-pill">
                     <i class="fas fa-trophy text-purple-600"></i>
-                    <span><strong>Podium</strong> Awards & Honors</span>
+                    <span><strong>Podium</strong> Awards &amp; Honors</span>
                 </div>
             </div>
         </div>
     </header>
 
+    <style>
+      /* =====================================================================
+         WIDESCREEN SLIDING GALLERY SHOWCASE
+         ===================================================================== */
+      .gallery-screen-shell {
+        background: #070B14;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(7, 11, 20, 0.22);
+      }
+
+      .gallery-screen-stage {
+        position: relative;
+        background: radial-gradient(circle at 50% 45%, #0F172A 0%, #050811 100%);
+      }
+
+      .gallery-carousel-track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        touch-action: manipulation;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .gallery-carousel-track::-webkit-scrollbar {
+        display: none;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .gallery-carousel-track {
+          scroll-behavior: smooth;
+        }
+      }
+
+      .gallery-slide {
+        flex: 0 0 100%;
+        scroll-snap-align: center;
+        position: relative;
+        height: 250px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        cursor: zoom-in;
+        background: radial-gradient(circle at 50% 42%, #13251e 0%, #070d0a 72%);
+      }
+
+      @media (min-width: 420px) { .gallery-slide { height: 320px; } }
+      @media (min-width: 640px) { .gallery-slide { height: 420px; } }
+      @media (min-width: 1024px) { .gallery-slide { height: 520px; } }
+
+      .gallery-slide-img {
+        position: relative;
+        z-index: 2;
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: 100%;
+        object-fit: contain;
+        padding: 10px 14px;
+        filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.5));
+      }
+
+      .gallery-stage-controls {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 10px;
+        pointer-events: none;
+      }
+
+      @media (min-width: 640px) {
+        .gallery-stage-controls { padding: 0 18px; }
+      }
+
+      .gallery-nav-btn {
+        pointer-events: auto;
+        width: 44px;
+        height: 44px;
+        border-radius: 9999px;
+        background: rgba(7, 11, 20, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        color: #FFFFFF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+        touch-action: manipulation;
+      }
+
+      .gallery-nav-btn:hover {
+        background: #00E676;
+        border-color: #00E676;
+        color: #050B09;
+        transform: scale(1.06);
+      }
+
+      .gallery-nav-btn:focus-visible {
+        outline: 2px solid #00E676;
+        outline-offset: 2px;
+      }
+
+      .gallery-filmstrip {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding: 14px 16px;
+        background: #0B1120;
+        border-top: 1px solid rgba(148, 163, 184, 0.16);
+        scrollbar-width: thin;
+        scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+      }
+
+      .gallery-thumb-btn {
+        position: relative;
+        flex: 0 0 auto;
+        width: 78px;
+        height: 52px;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 2px solid rgba(148, 163, 184, 0.25);
+        background: #070B14;
+        opacity: 0.72;
+        transition: opacity 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+        touch-action: manipulation;
+      }
+
+      @media (min-width: 640px) {
+        .gallery-thumb-btn { width: 92px; height: 60px; }
+      }
+
+      .gallery-thumb-btn:hover {
+        opacity: 0.95;
+        border-color: rgba(255, 255, 255, 0.65);
+      }
+
+      .gallery-thumb-btn[aria-current="true"] {
+        opacity: 1;
+        border-color: #00E676;
+        box-shadow: 0 0 0 2px rgba(0, 230, 118, 0.28);
+        transform: translateY(-2px);
+      }
+
+      .gallery-thumb-btn[aria-current="true"]::after {
+        content: "";
+        position: absolute;
+        left: 6px;
+        right: 6px;
+        bottom: 3px;
+        height: 3px;
+        border-radius: 9999px;
+        background: #00E676;
+      }
+
+      .gallery-thumb-btn img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .gallery-view-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        min-height: 40px;
+        border-radius: 10px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        border: 1px solid #CBD5E1;
+        background: #FFFFFF;
+        color: #334155;
+        transition: all 0.15s ease;
+      }
+
+      .gallery-view-btn.is-active {
+        background: #0F172A;
+        color: #FFFFFF;
+        border-color: #0F172A;
+      }
+    </style>
+
     <!-- MAIN CONTENT -->
     <main class="swiss-page-content">
         <div class="container">
 
-            <!-- EDITION SWITCHER / TABS -->
-            <div class="gallery-edition-nav-wrap">
-                <div class="gallery-edition-tabs" role="tablist" aria-label="XPLOITX Event Editions">
-                    <button class="gallery-edition-tab active" data-edition="v2" role="tab" aria-selected="true" onclick="switchEdition('v2', this)">
-                        <span class="edition-tab-pill">LATEST</span>
-                        <span class="edition-tab-title">XPLOITX 2.0 (Beta)</span>
-                        <span class="edition-tab-count">10 Captures</span>
+            <!-- EDITION SWITCHER & VIEW MODE BAR -->
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+                <div class="gallery-edition-nav-wrap" style="margin-bottom: 0;">
+                    <div class="gallery-edition-tabs" role="tablist" aria-label="XPLOITX Event Editions">
+                        <button class="gallery-edition-tab active" data-edition="v2" role="tab" aria-selected="true" onclick="switchEdition('v2', this)">
+                            <span class="edition-tab-pill">LATEST</span>
+                            <span class="edition-tab-title">XPLOITX 2.0 (Beta)</span>
+                            <span class="edition-tab-count">10 Captures</span>
+                        </button>
+                        <button class="gallery-edition-tab" data-edition="v1" role="tab" aria-selected="false" onclick="switchEdition('v1', this)">
+                            <span class="edition-tab-pill edition-tab-pill-origins">ORIGINS</span>
+                            <span class="edition-tab-title">XPLOITX 1.0</span>
+                            <span class="edition-tab-count">13 Captures</span>
+                        </button>
+                        <button class="gallery-edition-tab" data-edition="all" role="tab" aria-selected="false" onclick="switchEdition('all', this)">
+                            <span class="edition-tab-title">All Editions</span>
+                            <span class="edition-tab-count">23 Captures</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 self-start lg:self-auto" role="group" aria-label="Gallery View Mode">
+                    <button type="button" id="view-btn-screen" class="gallery-view-btn is-active" onclick="setGalleryViewMode('screen')" aria-pressed="true">
+                        <i class="fas fa-desktop" aria-hidden="true"></i> Screen Slider
                     </button>
-                    <button class="gallery-edition-tab" data-edition="v1" role="tab" aria-selected="false" onclick="switchEdition('v1', this)">
-                        <span class="edition-tab-pill edition-tab-pill-origins">ORIGINS</span>
-                        <span class="edition-tab-title">XPLOITX 1.0</span>
-                        <span class="edition-tab-count">13 Captures</span>
-                    </button>
-                    <button class="gallery-edition-tab" data-edition="all" role="tab" aria-selected="false" onclick="switchEdition('all', this)">
-                        <span class="edition-tab-title">All Editions</span>
-                        <span class="edition-tab-count">23 Captures</span>
+                    <button type="button" id="view-btn-grid" class="gallery-view-btn" onclick="setGalleryViewMode('grid')" aria-pressed="false">
+                        <i class="fas fa-th-large" aria-hidden="true"></i> Archive Grid
                     </button>
                 </div>
             </div>
 
-                        <!-- PART 1: XPLOITX 2.0 BETA SECTION -->
-            <section class="gallery-edition-section" id="edition-v2-section">
-                <div class="gallery-edition-header">
-                    <div>
-                        <div class="gallery-edition-tagline">// FLAGSHIP HYBRID CTF EDITION</div>
-                        <h2 class="gallery-edition-title">XPLOITX 2.0 <span class="cyber-text-green">BETA</span> ARCHIVE</h2>
-                        <p class="gallery-edition-desc">High-intensity incursion arena, automated flag telemetry, and hybrid team competition captures from the latest October 2026 edition.</p>
+            <!-- WIDESCREEN SLIDING PRESENTATION VIEW -->
+            <section id="gallery-screen-showcase" class="gallery-screen-shell mb-12" role="region" aria-roledescription="carousel" aria-label="XPLOITX Event Photo Screen Showcase">
+                <!-- Screen Top Telemetry Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-[#0B1120] border-b border-white/10">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-xGreen animate-pulse"></span>
+                        <span id="screen-edition-label" class="font-mono text-xs font-bold tracking-wider uppercase text-emerald-300">
+                            ARCHIVE SCREEN // XPLOITX 2.0 (BETA)
+                        </span>
                     </div>
-                    <span class="cyber-badge cyber-badge-green">10 CAPTURES</span>
+
+                    <div class="flex items-center gap-2">
+                        <span id="screen-slide-counter" class="px-2.5 py-1 rounded-md bg-white/10 font-mono text-xs font-bold text-white">
+                            01 / 10
+                        </span>
+                        <button type="button" id="screen-autoplay-btn" aria-pressed="false" onclick="toggleScreenAutoplay()"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-mono text-xs font-semibold transition">
+                            <i class="fas fa-play text-[10px]" aria-hidden="true"></i>
+                            <span>Auto-Slide</span>
+                        </button>
+                        <button type="button" id="screen-expand-btn" onclick="openCurrentScreenLightbox()"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-mono text-xs font-bold transition"
+                            aria-label="View active capture fullscreen">
+                            <i class="fas fa-expand text-[10px]" aria-hidden="true"></i>
+                            <span class="hidden sm:inline">Fullscreen</span>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- 2.0 Pure Photo Grid -->
-                <div class="swiss-gallery-grid" id="gallery-grid-v2">
-                    <div class="swiss-gallery-item" onclick="openLightbox(0)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_2953.JPG" alt="Participant Check-in & Registration" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
+                <!-- Main Sliding Viewport -->
+                <div class="gallery-screen-stage">
+                    <div class="gallery-stage-controls">
+                        <button type="button" id="screen-prev-btn" class="gallery-nav-btn" aria-label="Previous slide" onclick="stepScreenSlide(-1)">
+                            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" id="screen-next-btn" class="gallery-nav-btn" aria-label="Next slide" onclick="stepScreenSlide(1)">
+                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        </button>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(1)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_2956.JPG" alt="Organizers and Tech Volunteers" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(2)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_2980.JPG" alt="Security Desk Verification" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(3)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_2987.JPG" alt="Traditional Lamp Lighting Inauguration" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(4)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_3004.JPG" alt="Problem Statements Announcement" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(5)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_3007.JPG" alt="Teams at Workstations" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(6)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_3011.JPG" alt="Mentorship Session" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(7)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_3018.JPG" alt="Faculty Evaluators Panel" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(8)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_3024.JPG" alt="Jury Evaluation" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(9)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/xploitx_2_beta/IMG_3030.JPG" alt="Awards and Trophy" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+
+                    <div id="gallery-carousel-track" class="gallery-carousel-track" tabindex="0" role="group" aria-label="Gallery slides"></div>
                 </div>
+
+                <!-- Screen Caption Bar -->
+                <div class="px-4 sm:px-6 py-4 bg-[#070B14] border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <h2 id="screen-caption-title" class="font-display text-lg sm:text-xl font-bold text-white leading-snug">
+                            Participant Onboarding &amp; Badging
+                        </h2>
+                        <p id="screen-caption-sub" class="text-slate-300 text-xs sm:text-sm mt-0.5">
+                            Credential Check &amp; Welcome Desk • Reception Hall
+                        </p>
+                    </div>
+                    <span class="font-mono text-[11px] text-slate-400 whitespace-nowrap">
+                        Swipe, click arrows, or pick thumbnail below
+                    </span>
+                </div>
+
+                <!-- Visually Hidden Polite Status Region -->
+                <p id="gallery-slide-status" class="sr-only" role="status" aria-live="polite"></p>
+
+                <!-- Interactive Filmstrip Marker Rail -->
+                <nav id="gallery-filmstrip" class="gallery-filmstrip" aria-label="Choose a slide"></nav>
             </section>
 
-            <!-- PART 2: XPLOITX 1.0 ORIGINS SECTION -->
-            <section class="gallery-edition-section" id="edition-v1-section">
+            <!-- SECONDARY ARCHIVE GRID VIEW (TOGGLEABLE) -->
+            <section id="gallery-grid-view" class="hidden mb-12" aria-label="Gallery Archive Grid">
                 <div class="gallery-edition-header">
                     <div>
-                        <div class="gallery-edition-tagline">// INAUGURAL HACKATHON EDITION</div>
-                        <h2 class="gallery-edition-title">XPLOITX 1.0 <span class="cyber-text-blue">ORIGINS</span> ARCHIVE</h2>
-                        <p class="gallery-edition-desc">Founding memories, keynote inaugurations, physical cybersecurity laboratory sprints, and pioneer felicitations from the first edition.</p>
+                        <div class="gallery-edition-tagline" id="grid-tagline">// FLAGSHIP HYBRID CTF EDITION</div>
+                        <h2 class="gallery-edition-title" id="grid-title">XPLOITX 2.0 <span class="cyber-text-green">BETA</span> ARCHIVE</h2>
+                        <p class="gallery-edition-desc" id="grid-desc">Click any capture to inspect in full-screen high resolution.</p>
                     </div>
-                    <span class="cyber-badge cyber-badge-blue">13 CAPTURES</span>
+                    <span class="cyber-badge cyber-badge-green" id="grid-count-badge">10 CAPTURES</span>
                 </div>
-
-                <!-- 1.0 Pure Photo Grid -->
-                <div class="swiss-gallery-grid" id="gallery-grid-v1">
-                    <div class="swiss-gallery-item" onclick="openLightbox(10)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/0D4A0741.JPG" alt="Inauguration Ceremony & Keynote" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(11)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/0D4A0770.JPG" alt="Dignitaries & Chief Guests" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(12)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/0D4A0788.JPG" alt="Auditorium Gathering" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(13)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/0D4A0793.JPG" alt="Faculty Leadership & Organizers" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(14)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/0D4A0798.JPG" alt="Participant Registration Desk" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(15)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/0D4A0818.JPG" alt="Technical Arena In Action" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(16)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/0D4A0824.JPG" alt="Squad Collaboration & Exploitation" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(17)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/0D4A0839.JPG" alt="Lab Workstations & Mentorship" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(18)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/0D4A0865.JPG" alt="Security Researchers In Discussion" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(19)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/0D4A0981.JPG" alt="Late Night Hacking Sprint" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(20)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/0D4A1005.JPG" alt="Jury Evaluation & Write-Up Audit" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(21)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/0D4A1034.JPG" alt="Trophy Presentation & Honors" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(22)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="gallery/0D4A1045.JPG" alt="Group Valedictory & Closing" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <div class="swiss-gallery-grid" id="gallery-dynamic-grid"></div>
             </section>
         </div>
     </main>
@@ -1080,7 +1051,7 @@
     
     
     
-    <script src="script.js?v=5.4"></script>
+    <script src="script.js?v=5.0"></script>
         <script>
         const allGalleryItems = [
     {
@@ -1251,6 +1222,173 @@
         let currentActiveIndex = 0;
         let currentEditionMode = 'v2'; // 'v2', 'v1', 'all'
         let currentActiveIndices = Array.from({ length: v2Count }, (_, i) => i);
+        let screenSlidePos = 0;
+        let lastSettledPos = 0;
+        let userInitiatedSlide = false;
+        let autoplayTimer = null;
+        let scrollRaf = 0;
+        let settleDebounce = 0;
+
+        function pad2(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function renderScreenAndGrid() {
+            const track = document.getElementById('gallery-carousel-track');
+            const strip = document.getElementById('gallery-filmstrip');
+            const grid = document.getElementById('gallery-dynamic-grid');
+            const edLabel = document.getElementById('screen-edition-label');
+            const gridTag = document.getElementById('grid-tagline');
+            const gridTitle = document.getElementById('grid-title');
+            const gridBadge = document.getElementById('grid-count-badge');
+
+            if (currentEditionMode === 'v2') {
+                if (edLabel) edLabel.textContent = 'ARCHIVE SCREEN // XPLOITX 2.0 (BETA)';
+                if (gridTag) gridTag.textContent = '// FLAGSHIP HYBRID CTF EDITION';
+                if (gridTitle) gridTitle.innerHTML = 'XPLOITX 2.0 <span class="cyber-text-green">BETA</span> ARCHIVE';
+                if (gridBadge) gridBadge.textContent = v2Count + ' CAPTURES';
+            } else if (currentEditionMode === 'v1') {
+                if (edLabel) edLabel.textContent = 'ARCHIVE SCREEN // XPLOITX 1.0 ORIGINS';
+                if (gridTag) gridTag.textContent = '// INAUGURAL CYBERSECURITY CTF EDITION';
+                if (gridTitle) gridTitle.innerHTML = 'XPLOITX 1.0 <span class="cyber-text-blue">ORIGINS</span> ARCHIVE';
+                if (gridBadge) gridBadge.textContent = v1Count + ' CAPTURES';
+            } else {
+                if (edLabel) edLabel.textContent = 'ARCHIVE SCREEN // ALL EDITIONS (1.0 & 2.0 BETA)';
+                if (gridTag) gridTag.textContent = '// COMPLETE ARCHIVE';
+                if (gridTitle) gridTitle.innerHTML = 'ALL XPLOITX <span class="cyber-text-green">CAPTURES</span>';
+                if (gridBadge) gridBadge.textContent = allGalleryItems.length + ' CAPTURES';
+            }
+
+            if (track) {
+                track.innerHTML = currentActiveIndices.map((realIdx, pos) => {
+                    const item = allGalleryItems[realIdx];
+                    const eagerAttr = pos < 2 ? 'loading="eager"' : 'loading="lazy"';
+                    return `<div class="gallery-slide" role="group" aria-roledescription="slide" aria-label="${pos + 1} of ${currentActiveIndices.length}" data-pos="${pos}" onclick="openLightbox(${realIdx})">
+                        <img src="${item.file}" alt="${item.alt}" class="gallery-slide-img" ${eagerAttr} decoding="async" />
+                    </div>`;
+                }).join('');
+                track.scrollTo({ left: 0, behavior: 'instant' });
+            }
+
+            if (strip) {
+                strip.innerHTML = currentActiveIndices.map((realIdx, pos) => {
+                    const item = allGalleryItems[realIdx];
+                    return `<button type="button" class="gallery-thumb-btn" data-pos="${pos}" aria-label="Go to slide ${pos + 1}: ${item.title}" aria-current="${pos === 0 ? 'true' : 'false'}" onclick="goToScreenSlide(${pos})">
+                        <img src="${item.file}" alt="${item.title}" loading="lazy" decoding="async" />
+                    </button>`;
+                }).join('');
+            }
+
+            if (grid) {
+                grid.innerHTML = currentActiveIndices.map((realIdx) => {
+                    const item = allGalleryItems[realIdx];
+                    return `<div class="swiss-gallery-item" onclick="openLightbox(${realIdx})">
+                        <div class="swiss-gallery-thumb">
+                            <img src="${item.file}" alt="${item.alt}" loading="lazy" decoding="async" />
+                            <div class="gallery-thumb-overlay">
+                                <div class="gallery-zoom-badge" title="View Fullscreen">
+                                    <i class="fas fa-expand"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            screenSlidePos = 0;
+            lastSettledPos = 0;
+            syncScreenUI(0, false);
+        }
+
+        function syncScreenUI(pos, announce) {
+            const total = currentActiveIndices.length;
+            if (!total) return;
+            const safePos = Math.max(0, Math.min(total - 1, pos));
+            screenSlidePos = safePos;
+            const realIdx = currentActiveIndices[safePos];
+            const item = allGalleryItems[realIdx];
+
+            const counter = document.getElementById('screen-slide-counter');
+            const titleEl = document.getElementById('screen-caption-title');
+            const subEl = document.getElementById('screen-caption-sub');
+            const statusEl = document.getElementById('gallery-slide-status');
+
+            if (counter) counter.textContent = `${pad2(safePos + 1)} / ${pad2(total)}`;
+            if (titleEl && item) titleEl.textContent = item.title;
+            if (subEl && item) subEl.textContent = item.sub;
+
+            document.querySelectorAll('#gallery-filmstrip .gallery-thumb-btn').forEach((btn, idx) => {
+                const isCur = idx === safePos;
+                btn.setAttribute('aria-current', isCur ? 'true' : 'false');
+                if (isCur && btn.scrollIntoView) {
+                    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+            });
+
+            if (announce && safePos !== lastSettledPos && statusEl && item) {
+                lastSettledPos = safePos;
+                statusEl.textContent = `Slide ${safePos + 1} of ${total}: ${item.title}`;
+            }
+        }
+
+        function goToScreenSlide(pos) {
+            const track = document.getElementById('gallery-carousel-track');
+            if (!track || !currentActiveIndices.length) return;
+            const total = currentActiveIndices.length;
+            const targetPos = ((pos % total) + total) % total;
+            userInitiatedSlide = true;
+            syncScreenUI(targetPos, false);
+            const targetSlide = track.children[targetPos];
+            if (targetSlide) {
+                track.scrollTo({ left: targetSlide.offsetLeft, behavior: 'smooth' });
+            }
+        }
+
+        function stepScreenSlide(delta) {
+            goToScreenSlide(screenSlidePos + delta);
+        }
+
+        function openCurrentScreenLightbox() {
+            const realIdx = currentActiveIndices[screenSlidePos];
+            if (realIdx !== undefined) openLightbox(realIdx);
+        }
+
+        function toggleScreenAutoplay() {
+            const btn = document.getElementById('screen-autoplay-btn');
+            if (!btn) return;
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (autoplayTimer) {
+                clearInterval(autoplayTimer);
+                autoplayTimer = null;
+                btn.setAttribute('aria-pressed', 'false');
+                btn.innerHTML = '<i class="fas fa-play text-[10px]" aria-hidden="true"></i><span>Auto-Slide</span>';
+            } else {
+                if (reduceMotion) return;
+                autoplayTimer = setInterval(() => stepScreenSlide(1), 4200);
+                btn.setAttribute('aria-pressed', 'true');
+                btn.innerHTML = '<i class="fas fa-pause text-[10px]" aria-hidden="true"></i><span>Pause</span>';
+            }
+        }
+
+        function setGalleryViewMode(mode) {
+            const screenEl = document.getElementById('gallery-screen-showcase');
+            const gridEl = document.getElementById('gallery-grid-view');
+            const btnScreen = document.getElementById('view-btn-screen');
+            const btnGrid = document.getElementById('view-btn-grid');
+            const isGrid = mode === 'grid';
+
+            if (screenEl) screenEl.classList.toggle('hidden', isGrid);
+            if (gridEl) gridEl.classList.toggle('hidden', !isGrid);
+            if (btnScreen) {
+                btnScreen.classList.toggle('is-active', !isGrid);
+                btnScreen.setAttribute('aria-pressed', !isGrid ? 'true' : 'false');
+            }
+            if (btnGrid) {
+                btnGrid.classList.toggle('is-active', isGrid);
+                btnGrid.setAttribute('aria-pressed', isGrid ? 'true' : 'false');
+            }
+            if (isGrid && autoplayTimer) toggleScreenAutoplay();
+        }
 
         // Switch Edition Tab Logic
         function switchEdition(edition, btn) {
@@ -1263,48 +1401,61 @@
             btn.classList.add('active');
             btn.setAttribute('aria-selected', 'true');
 
-            const secV2 = document.getElementById('edition-v2-section');
-            const secV1 = document.getElementById('edition-v1-section');
-
             if (edition === 'v2') {
-                secV2.style.display = 'block';
-                secV1.style.display = 'none';
                 currentActiveIndices = Array.from({ length: v2Count }, (_, i) => i);
             } else if (edition === 'v1') {
-                secV2.style.display = 'none';
-                secV1.style.display = 'block';
                 currentActiveIndices = Array.from({ length: v1Count }, (_, i) => v2Count + i);
             } else {
-                secV2.style.display = 'block';
-                secV1.style.display = 'block';
                 currentActiveIndices = Array.from({ length: allGalleryItems.length }, (_, i) => i);
             }
 
-            requestAnimationFrame(() => {
-                if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
-                document.querySelectorAll('.gallery-edition-section').forEach(sec => {
-                    if (sec.style.display === 'none') return;
-                    sec.querySelectorAll('.swiss-gallery-item, .gallery-edition-header').forEach(el => {
-                        const rect = el.getBoundingClientRect();
-                        if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
-                            if (typeof gsap !== 'undefined') {
-                                gsap.to(el, { autoAlpha: 1, y: 0, rotateX: 0, scale: 1, duration: 0.4, overwrite: 'auto' });
-                            } else {
-                                el.style.opacity = '1';
-                                el.style.visibility = 'visible';
-                                el.classList.add('is-in');
-                                el.classList.remove('is-out');
-                            }
-                        }
-                    });
-                });
-            });
+            userInitiatedSlide = false;
+            renderScreenAndGrid();
+            if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
         }
 
-        // Initialize display to XPLOITX 2.0 by default
+        // Initialize Screen Showcase & Scroll Listeners
         document.addEventListener('DOMContentLoaded', () => {
-            const secV1 = document.getElementById('edition-v1-section');
-            if (secV1) secV1.style.display = 'none';
+            renderScreenAndGrid();
+            const track = document.getElementById('gallery-carousel-track');
+            if (!track) return;
+
+            const computeNearestIndex = () => {
+                const w = track.clientWidth || 1;
+                return Math.round(track.scrollLeft / w);
+            };
+
+            track.addEventListener('scroll', () => {
+                userInitiatedSlide = true;
+                if (scrollRaf) return;
+                scrollRaf = requestAnimationFrame(() => {
+                    scrollRaf = 0;
+                    const nearest = computeNearestIndex();
+                    if (nearest !== screenSlidePos) syncScreenUI(nearest, false);
+                });
+                if (!('onscrollend' in window)) {
+                    clearTimeout(settleDebounce);
+                    settleDebounce = setTimeout(() => {
+                        syncScreenUI(computeNearestIndex(), userInitiatedSlide);
+                    }, 120);
+                }
+            }, { passive: true });
+
+            if ('onscrollend' in window) {
+                track.addEventListener('scrollend', () => {
+                    syncScreenUI(computeNearestIndex(), userInitiatedSlide);
+                }, { passive: true });
+            }
+
+            track.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    stepScreenSlide(1);
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    stepScreenSlide(-1);
+                }
+            });
         });
 
         // Lightbox Functionality

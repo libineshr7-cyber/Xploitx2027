@@ -1038,7 +1038,7 @@ app.use(helmet({
     contentSecurityPolicy: isProduction ? {
         directives: {
             defaultSrc: ["'self'"],
-            scriptSrc: ["'self'", "'unsafe-inline'", "blob:", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net", "https://unpkg.com"],
+            scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "blob:", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net", "https://unpkg.com", "https://cdn.tailwindcss.com"],
             scriptSrcAttr: ["'unsafe-inline'"],
             styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com", "https://use.fontawesome.com"],
             styleSrcElem: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com", "https://use.fontawesome.com"],
@@ -1057,7 +1057,7 @@ app.use(helmet({
     crossOriginResourcePolicy: false,
     frameguard: { action: 'deny' },
     hsts: {
-        maxAge: isProduction ? 63072000 : 100,
+        maxAge: isProduction ? 31536000 : 100,
         includeSubDomains: true,
         preload: true
     },
@@ -1066,9 +1066,8 @@ app.use(helmet({
 }));
 
 app.use((req, res, next) => {
-    res.setHeader('Strict-Transport-Security', (process.env.NODE_ENV === 'production' || process.env.VERCEL) ? 'max-age=63072000; includeSubDomains; preload' : 'max-age=100');
+    res.setHeader('Strict-Transport-Security', (process.env.NODE_ENV === 'production' || process.env.VERCEL) ? 'max-age=31536000; includeSubDomains; preload' : 'max-age=100');
     res.setHeader('X-Frame-Options', 'DENY');
-    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
     res.setHeader('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()');
     res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -1516,10 +1515,8 @@ const staticCacheOpts = {
     setHeaders: (res, filePath) => {
         if (/\.html?$/i.test(filePath)) {
             res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
-        } else if (/[\\/]vendor[\\/]/i.test(filePath)) {
-            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
         } else {
-            res.setHeader('Cache-Control', 'public, max-age=31536000, stale-while-revalidate=86400');
+            res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
         }
     }
 };
@@ -1532,7 +1529,6 @@ if (fs.existsSync(frontendDir)) {
     app.use('/css', express.static(path.join(frontendDir, 'css'), staticCacheOpts));
     app.use('/js', express.static(path.join(frontendDir, 'js'), staticCacheOpts));
     app.use('/assets', express.static(path.join(frontendDir, 'assets'), staticCacheOpts));
-    app.use('/vendor', express.static(path.join(frontendDir, 'vendor'), staticCacheOpts));
 
     // 2. Direct root mounting for backward compatibility with existing relative URLs
     app.use(express.static(frontendDir, staticHtmlCacheOpts));
@@ -1589,77 +1585,6 @@ app.use('/uploads', verifyAdmin, express.static(path.join(os.tmpdir(), 'uploads'
 }));
 
 
-function sendTeamPaymentProofResponse(res, team) {
-    if (!team) return false;
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('Content-Security-Policy', "default-src 'none'");
-    res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate, max-age=0');
-    res.setHeader('Pragma', 'no-cache');
-    res.setHeader('Expires', '0');
-
-    // 1. Prefer persistent DB base64 image (survives serverless ephemeral storage)
-    const rawData = team.payment_proof_data || (team.payment_proof && team.payment_proof.startsWith('data:') ? team.payment_proof : null);
-    if (rawData && typeof rawData === 'string') {
-        const trimmed = rawData.trim();
-        const matches = trimmed.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/s);
-        if (matches) {
-            const mimeType = matches[1] === 'image/jpg' ? 'image/jpeg' : matches[1];
-            const imgBuffer = Buffer.from(matches[2].replace(/\s+/g, ''), 'base64');
-            res.set('Content-Type', mimeType);
-            res.send(imgBuffer);
-            return true;
-        }
-        // Fallback if stored as raw base64 without data URI prefix
-        if (!trimmed.startsWith('/') && !trimmed.startsWith('http') && trimmed.length > 64) {
-            const imgBuffer = Buffer.from(trimmed.replace(/\s+/g, ''), 'base64');
-            res.set('Content-Type', 'image/jpeg');
-            res.send(imgBuffer);
-            return true;
-        }
-    }
-
-    // 2. Fallback to disk file path if present
-    if (team.payment_proof && team.payment_proof !== 'NOT_PROVIDED' && !team.payment_proof.startsWith('data:') && !team.payment_proof.startsWith('/api/')) {
-        const proofFile = path.basename(team.payment_proof);
-        const dirs = [path.resolve(__dirname, 'uploads'), path.resolve(os.tmpdir(), 'uploads')];
-        for (const dir of dirs) {
-            const candidate = path.resolve(dir, proofFile);
-            if (candidate.startsWith(dir) && fs.existsSync(candidate)) {
-                res.sendFile(candidate, { maxAge: 0 });
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-app.get('/api/admin/payment-proof/:teamId', verifyAdmin, async (req, res) => {
-    try {
-        const rawId = String(req.params.teamId || '').trim();
-        if (!rawId) return res.status(400).json({ error: 'Missing teamId parameter.' });
-
-        let team = null;
-        if (isDbMongo()) {
-            const escapedId = rawId.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-            team = await Team.findOne({
-                $or: [
-                    { team_id: rawId },
-                    { team_id: { $regex: `^${escapedId}$`, $options: 'i' } }
-                ]
-            }).lean();
-        } else if (db) {
-            team = await db.get(`SELECT * FROM teams WHERE UPPER(team_id) = UPPER(?)`, [rawId]);
-        }
-
-        if (!team) return res.status(404).send('Team not found');
-        if (sendTeamPaymentProofResponse(res, team)) return;
-        return res.status(404).send('Payment proof not uploaded or unavailable');
-    } catch (e) {
-        console.error('[Admin Payment Proof] Lookup error:', e.message);
-        return res.status(500).send('Failed to retrieve payment proof');
-    }
-});
-
 app.get('/uploads/:filename', verifyAdmin, async (req, res) => {
     const rawFilename = req.params.filename;
     if (!rawFilename || typeof rawFilename !== 'string' || !/^[a-zA-Z0-9_\-\.]+$/.test(rawFilename)) {
@@ -1690,10 +1615,9 @@ app.get('/uploads/:filename', verifyAdmin, async (req, res) => {
         return res.sendFile(tmpPath, { maxAge: 0 });
     }
 
+
     try {
-        const baseNameNoExt = path.basename(filename, ext);
-        const fullMatch = baseNameNoExt.replace(/[^a-zA-Z0-9_-]/g, '');
-        const splitTeamId = baseNameNoExt.split('_')[0].replace(/[^a-zA-Z0-9_-]/g, '');
+        const teamIdMatch = path.basename(filename).split('.')[0].replace(/[^a-zA-Z0-9_-]/g, '');
         const escapedFilename = filename.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
         let team = null;
 
@@ -1702,18 +1626,32 @@ app.get('/uploads/:filename', verifyAdmin, async (req, res) => {
                 $or: [
                     { payment_proof: filename },
                     { payment_proof: { $regex: escapedFilename, $options: 'i' } },
-                    { team_id: fullMatch },
-                    { team_id: splitTeamId }
+                    { team_id: teamIdMatch }
                 ]
             }).lean();
         } else if (db) {
             team = await db.get(
-                `SELECT * FROM teams WHERE payment_proof LIKE ? OR team_id IN (?, ?)`,
-                [`%${filename}%`, fullMatch, splitTeamId]
+                `SELECT * FROM teams WHERE payment_proof LIKE ? OR team_id = ?`,
+                [`%${filename}%`, teamIdMatch]
             );
         }
 
-        if (sendTeamPaymentProofResponse(res, team)) return;
+        if (team) {
+            const rawData = team.payment_proof_data || (team.payment_proof && team.payment_proof.startsWith('data:') ? team.payment_proof : null);
+            if (rawData) {
+                const matches = rawData.match(/^data:(image\/[a-zA-Z+]+);base64,(.+)$/);
+                if (matches) {
+                    const mimeType = matches[1];
+                    const base64Data = matches[2];
+                    const imgBuffer = Buffer.from(base64Data, 'base64');
+                    res.set('Content-Type', mimeType);
+                    res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate, max-age=0');
+                    res.setHeader('Pragma', 'no-cache');
+                    res.setHeader('Expires', '0');
+                    return res.send(imgBuffer);
+                }
+            }
+        }
     } catch (dbErr) {
         console.error('[Upload Serve] DB Fallback lookup error:', dbErr.message);
     }
@@ -1791,7 +1729,7 @@ const fileFilter = (req, file, cb) => {
 const upload = multer({
     storage: storage,
     fileFilter: fileFilter,
-    limits: {
+    limits: { 
         fileSize: 5 * 1024 * 1024, // 5MB limit
         files: 1,
         fields: 30
@@ -2228,7 +2166,7 @@ async function initDb() {
         CREATE INDEX IF NOT EXISTS idx_announcement_reads_lookup ON announcement_reads(team_id, announcement_id);
         CREATE INDEX IF NOT EXISTS idx_team_notifications_lookup ON team_notifications(team_id, is_read, created_at DESC);
     `);
-    try { await db.run(`CREATE INDEX IF NOT EXISTS idx_team_messages_team ON team_messages(team_id)`); } catch (e) { }
+    try { await db.run(`CREATE INDEX IF NOT EXISTS idx_team_messages_team ON team_messages(team_id)`); } catch (e) {}
 
     await db.run(`CREATE TABLE IF NOT EXISTS revoked_tokens (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -2677,41 +2615,33 @@ async function getRegistrationDraftRecord(draftToken) {
 async function deleteRegistrationDraftRecord(draftToken) {
     if (!draftToken) return;
     if (isDbMongo()) {
-        try { await RegistrationDraft.deleteOne({ draft_token: draftToken }); } catch (e) { }
+        try { await RegistrationDraft.deleteOne({ draft_token: draftToken }); } catch (e) {}
     }
     if (db) {
-        try { await db.run('DELETE FROM registration_drafts WHERE draft_token = ?', [draftToken]); } catch (e) { }
+        try { await db.run('DELETE FROM registration_drafts WHERE draft_token = ?', [draftToken]); } catch (e) {}
     }
 }
 
 async function getAllTeamsData() {
     if (isDbMongo()) {
-        const [teams, allMembers, teamsWithProof] = await Promise.all([
+        const [teams, allMembers] = await Promise.all([
             Team.find({}, { payment_proof_data: 0 }).lean(),
-            Member.find().lean(),
-            Team.find({ payment_proof_data: { $exists: true, $nin: ["", null] } }, { team_id: 1, _id: 0 }).lean()
+            Member.find().lean()
         ]);
-        const proofDataSet = new Set(teamsWithProof.map(x => x.team_id));
         const memberMap = new Map();
         for (const m of allMembers) {
             if (!memberMap.has(m.team_id)) memberMap.set(m.team_id, []);
             memberMap.get(m.team_id).push(m);
         }
-        return teams.map(t => {
-            const hasDiskOrPath = Boolean(t.payment_proof && t.payment_proof !== 'NOT_PROVIDED' && String(t.payment_proof).trim() !== '');
-            const hasDbBlob = proofDataSet.has(t.team_id);
-            return {
-                ...t,
-                id: t._id.toString(),
-                has_payment_proof: hasDiskOrPath || hasDbBlob,
-                payment_proof: hasDiskOrPath ? t.payment_proof : (hasDbBlob ? `/api/admin/payment-proof/${t.team_id}` : 'NOT_PROVIDED'),
-                members: memberMap.get(t.team_id) || []
-            };
-        });
+        return teams.map(t => ({
+            ...t,
+            id: t._id.toString(),
+            members: memberMap.get(t.team_id) || []
+        }));
     }
     if (db) {
         const [teams, allMembers] = await Promise.all([
-            db.all(`SELECT id, team_id, name, email, event, transaction_id, created_at, payment_proof, payment_verified, day, (CASE WHEN payment_proof_data IS NOT NULL AND payment_proof_data != '' THEN 1 ELSE 0 END) AS has_db_proof FROM teams`),
+            db.all(`SELECT id, team_id, name, email, event, transaction_id, created_at, payment_proof, payment_verified, day FROM teams`),
             db.all(`SELECT * FROM members`)
         ]);
         const memberMap = new Map();
@@ -2719,16 +2649,10 @@ async function getAllTeamsData() {
             if (!memberMap.has(m.team_db_id)) memberMap.set(m.team_db_id, []);
             memberMap.get(m.team_db_id).push(m);
         }
-        return teams.map(team => {
-            const hasDiskOrPath = Boolean(team.payment_proof && team.payment_proof !== 'NOT_PROVIDED' && String(team.payment_proof).trim() !== '');
-            const hasDbBlob = Boolean(team.has_db_proof);
-            return {
-                ...team,
-                has_payment_proof: hasDiskOrPath || hasDbBlob,
-                payment_proof: hasDiskOrPath ? team.payment_proof : (hasDbBlob ? `/api/admin/payment-proof/${team.team_id}` : 'NOT_PROVIDED'),
-                members: memberMap.get(team.id) || []
-            };
-        });
+        return teams.map(team => ({
+            ...team,
+            members: memberMap.get(team.id) || []
+        }));
     }
     return [];
 }
@@ -2959,17 +2883,17 @@ async function updateTeamAndMembers(teamId, name, event, members) {
                     await db.run(
                         `INSERT INTO members (team_db_id, name, age, email, phone, whatsapp, college, district, department, year, country, role) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
                         [
-                            team.id,
-                            sanitizeCleanText(m.name, 60),
-                            parsedAge,
-                            (m.email || '').trim().toLowerCase().substring(0, 100),
-                            String(m.phone || '').replace(/[^0-9]/g, '').slice(-10),
-                            String(m.whatsapp || m.phone || '').replace(/[^0-9]/g, '').slice(-10),
-                            sanitizeCleanText(m.college, 120),
-                            sanitizeCleanText(m.district || m.department || '', 100),
-                            sanitizeCleanText(m.department || m.district || '', 100),
-                            sanitizeCleanText(m.year || '3rd Year', 40),
-                            sanitizeCleanText(m.country || 'India', 60),
+                            team.id, 
+                            sanitizeCleanText(m.name, 60), 
+                            parsedAge, 
+                            (m.email || '').trim().toLowerCase().substring(0, 100), 
+                            String(m.phone || '').replace(/[^0-9]/g, '').slice(-10), 
+                            String(m.whatsapp || m.phone || '').replace(/[^0-9]/g, '').slice(-10), 
+                            sanitizeCleanText(m.college, 120), 
+                            sanitizeCleanText(m.district || m.department || '', 100), 
+                            sanitizeCleanText(m.department || m.district || '', 100), 
+                            sanitizeCleanText(m.year || '3rd Year', 40), 
+                            sanitizeCleanText(m.country || 'India', 60), 
                             role
                         ]
                     );
@@ -3005,9 +2929,9 @@ async function deleteTeamRecord(teamId) {
                 await db.run('DELETE FROM members WHERE team_db_id = ?', [team.id]);
                 await db.run('DELETE FROM teams WHERE id = ?', [team.id]);
                 await db.run('DELETE FROM attendance WHERE team_id = ?', [teamId]);
-                await db.run('DELETE FROM technical_acknowledgements WHERE team_id = ?', [teamId]).catch(() => { });
-                await db.run('DELETE FROM od_letters WHERE team_id = ?', [teamId]).catch(() => { });
-                await db.run('DELETE FROM team_notifications WHERE team_id = ?', [teamId]).catch(() => { });
+                await db.run('DELETE FROM technical_acknowledgements WHERE team_id = ?', [teamId]).catch(() => {});
+                await db.run('DELETE FROM od_letters WHERE team_id = ?', [teamId]).catch(() => {});
+                await db.run('DELETE FROM team_notifications WHERE team_id = ?', [teamId]).catch(() => {});
             }
         } catch (e) {
             console.error('[SQLite Delete Team Error]:', e.message);
@@ -3231,7 +3155,7 @@ app.post('/api/admin/logout', async (req, res) => {
     }
     await logActivity('ADMIN LOGOUT', `Operative "${user}" logged out of Admin Console`);
     res.clearCookie('admin_token', { path: '/' });
-
+    
     if (token && db) {
         try {
             const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
@@ -3654,7 +3578,7 @@ function getEmailHeaderHtml(subtitle = 'DEPARTMENT OF CYBER SECURITY') {
             <tr>
                 <!-- PEC Logo on Left Side -->
                 <td align="left" valign="middle" style="width: 75px; min-width: 70px; padding-right: 8px;">
-                    <img src="https://www.xploitxctf.me/PEC%20Logo.png" alt="Prathyusha Engineering College Logo" width="75" style="width: 75px; max-width: 75px; height: auto; display: block; border: 0; outline: none;" />
+                    <img src="https://raw.githubusercontent.com/ashish1207kh/XploitX-2026-beta-/main/public/PEC%20Logo.png" alt="Prathyusha Engineering College Logo" width="75" style="width: 75px; max-width: 75px; height: auto; display: block; border: 0; outline: none;" />
                 </td>
                 <!-- Center: First Prathyusha Engineering College, then Department of Cyber Security (All in White) -->
                 <td align="center" valign="middle" style="padding: 0 6px; text-align: center;">
@@ -3663,9 +3587,9 @@ function getEmailHeaderHtml(subtitle = 'DEPARTMENT OF CYBER SECURITY') {
                     <div style="color: #ffffff; font-size: 12.5px; font-weight: bold; letter-spacing: 0.8px; text-transform: uppercase; margin: 0 0 4px 0;">${deptText}</div>
                     <div style="color: #00ff66; font-size: 18px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin: 4px 0 0 0;">XPLOITX 2027</div>
                 </td>
-                <!-- XploitX 2.0 Logo on Right Side (Larger & Clearer) -->
+                <!-- XploitX Beta Logo on Right Side (Larger & Clearer) -->
                 <td align="right" valign="middle" style="width: 150px; min-width: 135px; padding-left: 8px;">
-                    <img src="https://www.xploitxctf.me/xploitx_logo.png" alt="XPLOITX 2.0 Logo" width="150" style="width: 150px; max-width: 155px; height: auto; display: block; border: 0; outline: none;" />
+                    <img src="https://raw.githubusercontent.com/ashish1207kh/XploitX-2026-beta-/main/public/xploitx_logo.png" alt="XPLOITX 2027 Logo" width="150" style="width: 150px; max-width: 155px; height: auto; display: block; border: 0; outline: none;" />
                 </td>
             </tr>
         </table>
@@ -3676,10 +3600,10 @@ function getEmailHeaderHtml(subtitle = 'DEPARTMENT OF CYBER SECURITY') {
             <!-- Row 1: College & Event Logos side-by-side with balanced alignment -->
             <tr>
                 <td align="left" valign="middle" style="padding-bottom: 12px; width: 45%;">
-                    <img src="https://www.xploitxctf.me/PEC%20Logo.png" alt="Prathyusha Engineering College Logo" width="58" style="width: 58px; max-width: 58px; height: auto; display: block; border: 0; outline: none;" />
+                    <img src="https://raw.githubusercontent.com/ashish1207kh/XploitX-2026-beta-/main/public/PEC%20Logo.png" alt="Prathyusha Engineering College Logo" width="58" style="width: 58px; max-width: 58px; height: auto; display: block; border: 0; outline: none;" />
                 </td>
                 <td align="right" valign="middle" style="padding-bottom: 12px; width: 55%;">
-                    <img src="https://www.xploitxctf.me/xploitx_logo.png" alt="XPLOITX 2.0 Logo" width="112" style="width: 112px; max-width: 115px; height: auto; display: block; border: 0; outline: none;" />
+                    <img src="https://raw.githubusercontent.com/ashish1207kh/XploitX-2026-beta-/main/public/xploitx_logo.png" alt="XPLOITX 2027 Logo" width="112" style="width: 112px; max-width: 115px; height: auto; display: block; border: 0; outline: none;" />
                 </td>
             </tr>
             <!-- Row 2: College & Event Details centered across 100% width -->
@@ -4476,7 +4400,7 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
         // Server-Side Email OTP Verification Guard (Cryptographically Enforced)
         const leaderEmail = (validEmail || members[0]?.email || '').trim().toLowerCase();
         const clientToken = req.body.emailVerificationToken || req.headers['x-email-verification-token'];
-
+        
         let isEmailVerified = false;
         if (clientToken) {
             try {
@@ -4706,8 +4630,6 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             }
 
             await updatePaymentProof(teamIdStr, newDbPath, utrNumber, proofBase64);
-        } else if (proofBase64) {
-            await updatePaymentProof(teamIdStr, `/api/admin/payment-proof/${teamIdStr}`, utrNumber, proofBase64);
         }
 
 
@@ -4818,7 +4740,7 @@ app.post('/api/admin/verify_payment', verifyAdmin, async (req, res) => {
 
 
 
-            const logoUrl = 'https://www.xploitxctf.me/xploitx_logo.png';
+            const logoUrl = 'https://raw.githubusercontent.com/ashish1207kh/XploitX-2026-beta-/main/public/xploitx_logo.png';
             let publicQrUrl = `https://quickchart.io/qr?text=${encodeURIComponent(qrData)}&centerImageUrl=${encodeURIComponent(logoUrl)}&ecLevel=H&size=350&centerImageSizeRatio=0.32`;
             const hostUrl = process.env.APP_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : null);
             if (hostUrl && hostUrl.startsWith('http') && !hostUrl.includes('localhost')) {
@@ -5037,8 +4959,8 @@ async function generateODPdfInternal(teamObj, options = {}) {
 
             const brandDir = path.join(__dirname, '../frontend/assets/brand');
             const publicDir = path.join(__dirname, '../public');
-            const pecLogoPath = fs.existsSync(path.join(brandDir, 'PEC Logo.png'))
-                ? path.join(brandDir, 'PEC Logo.png')
+            const pecLogoPath = fs.existsSync(path.join(brandDir, 'PEC Logo.png')) 
+                ? path.join(brandDir, 'PEC Logo.png') 
                 : path.join(publicDir, 'PEC Logo.png');
 
             // 1. Institutional Header
@@ -5316,7 +5238,7 @@ app.post('/api/attendance/login', attendanceLoginLimiter, (req, res) => {
         if (isValid) {
             const canonicalUser = matchedKey ? (canonicalMap[matchedKey] || matchedKey) : cleanUsername;
             logActivity('ATTENDANCE LOGIN', `Operative "${canonicalUser}" authenticated into Attendance Terminal`);
-
+            
             const adminUsers = ["Administrator", "Admin", "Jesin Milesh", "Jesin", "Ashish", "Madhu", "Jeshwanth", "Jeswanth"];
             const assignedRole = adminUsers.includes(canonicalUser) ? 'admin' : 'attendance_operative';
 
@@ -5762,8 +5684,8 @@ app.get('/api/portal/team', verifyTeamAuth, async (req, res) => {
             changeRequests: changeRequests.map(r => {
                 let parsedReq = {};
                 let parsedCur = {};
-                try { parsedReq = JSON.parse(r.requested_data); } catch (e) { }
-                try { parsedCur = JSON.parse(r.current_data); } catch (e) { }
+                try { parsedReq = JSON.parse(r.requested_data); } catch(e) {}
+                try { parsedCur = JSON.parse(r.current_data); } catch(e) {}
                 return { ...r, requested_data: parsedReq, current_data: parsedCur };
             }),
             notifications,
@@ -6072,8 +5994,8 @@ app.get('/api/admin/change-requests', verifyAdmin, async (req, res) => {
         const parsedRows = rows.map(r => {
             let requested = {};
             let current = {};
-            try { requested = JSON.parse(r.requested_data); } catch (e) { }
-            try { current = JSON.parse(r.current_data); } catch (e) { }
+            try { requested = JSON.parse(r.requested_data); } catch(e) {}
+            try { current = JSON.parse(r.current_data); } catch(e) {}
             return {
                 ...r,
                 requested_data: requested,
@@ -7024,8 +6946,7 @@ app.delete('/api/admin/communications/announcement/:id', verifyAdmin, async (req
     }
 });
 
-
-
+
 
 // ==========================================
 // OD LETTER WORKFLOW & SECURITY APIS
@@ -7237,7 +7158,7 @@ app.get('/api/portal/od-letter/download', verifyTeamAuth, async (req, res) => {
                     SET download_count = download_count + 1, last_downloaded_at = datetime('now')
                     WHERE id = ?
                 `, [approvedLetter.id]);
-            } catch (e) { }
+            } catch (e) {}
         }
 
         await logActivity(
@@ -7306,7 +7227,7 @@ app.get('/api/verify/od/:referenceId', async (req, res) => {
             issueDate: record.reviewed_at || record.created_at,
             isRevoked: record.status === 'REVOKED',
             revocationReason: record.status === 'REVOKED' ? record.revocation_reason : null,
-            message: record.status === 'APPROVED'
+            message: record.status === 'APPROVED' 
                 ? 'Official document authenticated and verified in the XPLOITX registry.'
                 : (record.status === 'REVOKED' ? 'Warning: This document has been officially REVOKED and is no longer valid.' : 'This document is currently pending administrative review.')
         });
@@ -7471,7 +7392,7 @@ app.post('/api/admin/od-letters/:id/approve', verifyAdmin, async (req, res) => {
                     verificationHash,
                     letter.id
                 ]);
-            } catch (e) { }
+            } catch (e) {}
         }
 
         await sendTeamNotification(team.team_id, 'On-Duty (OD) Letter Approved', 'Your official On-Duty (OD) letter has been approved and is now ready for download in Event Resources.', 'INFO');
@@ -7529,7 +7450,7 @@ app.post('/api/admin/od-letters/:id/reject', verifyAdmin, async (req, res) => {
                         rejection_reason = ?
                     WHERE id = ?
                 `, [req.user.username || 'Admin', reason, letter.id]);
-            } catch (e) { }
+            } catch (e) {}
         }
 
         await sendTeamNotification(letter.team_id, 'OD Letter Request Rejected', `Your OD letter request was rejected: ${reason}`, 'ALERT');
@@ -7581,7 +7502,7 @@ app.post('/api/admin/od-letters/:id/revoke', verifyAdmin, async (req, res) => {
                         revocation_reason = ?
                     WHERE id = ?
                 `, [reason, letter.id]);
-            } catch (e) { }
+            } catch (e) {}
         }
 
         await sendTeamNotification(letter.team_id, 'OD Letter Revoked', `Your issued OD letter (${letter.reference_id}) was revoked: ${reason}`, 'ALERT');
@@ -7609,12 +7530,12 @@ app.post('/api/portal/logout', verifyTeamAuth, async (req, res) => {
             if (isDbMongo()) {
                 try {
                     await new RevokedToken({ token_hash: tokenHash, expires_at: expiresAt }).save();
-                } catch (e) { }
+                } catch (e) {}
             }
             if (db) {
                 try {
                     await db.run(`INSERT OR IGNORE INTO revoked_tokens (token_hash, expires_at) VALUES (?, datetime('now', '+24 hours'))`, [tokenHash]);
-                } catch (e) { }
+                } catch (e) {}
             }
         }
         res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate');
