@@ -37,7 +37,7 @@
 
 ## FINAL RELEASE GATE
 
-- **AUD-01 Status:** Configured in [vercel.json](file:///o:/Xploitx%202027/vercel.json) (`xploitxctf.me` -> `https://www.xploitxctf.me/$1` permanent `308`) and synchronized canonical/OG/Twitter/`robots.txt`/`sitemap.xml` to `https://www.xploitxctf.me/`. Requires Vercel deployment completion & domain verification check.
+- **AUD-01 Status:** Live code on `https://www.xploitxctf.me/` verified deployed (`styles.css?v=5.7`, `script.js?v=5.2`, `rel="canonical" href="https://www.xploitxctf.me/"`, `'unsafe-eval'` removed from CSP, `/api/health` `200`, all 12 public pages `200`). `http://www.xploitxctf.me/` (`308`) and `http://xploitxctf.me/` (`308`) redirect to HTTPS, while `https://xploitxctf.me/` still returns `200` instead of `308 -> https://www.xploitxctf.me/` — requires setting `xploitxctf.me` -> Redirect to `www.xploitxctf.me` in **Vercel Dashboard -> Project Settings -> Domains**.
 - **AUD-02 Status:** Excluded from launch scope as an `"Opening Soon"` waitlist ($5 USD/member) with server-side `503` gate in `POST /api/auth/register-with-payment` until payment gateway integration is configured.
 - **AUD-05 Status:** Removed `DEFAULT_MONGO_URI`, fallback admin bcrypt hashes, and dev plaintext passwords; enforced production `JWT_SECRET` fail-closed guard; removed `'unsafe-eval'` from public CSP; created placeholder `.env.example`. **Operator Action Required:** rotate MongoDB Atlas password & historical keys exposed in git history and verify Render/Vercel production env vars before launch.
 - **AUD-07 Status:** Direct `mongoose` advisory resolved (`9.13.1`); `tar` updated to `7.5.24` (`sqlite3@6.0.1 -> node-gyp@12.4.0` build-time only transitive dep risk-accepted until upstream `tar@8` support).
