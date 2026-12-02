@@ -63,3 +63,14 @@ All modifications made during the mobile scroll-fade fix and Final Independent P
 - **AUD-05:** Code hardened; rotate historical exposed MongoDB/API credentials in external dashboards.
 - **AUD-07:** `mongoose@9.13.1` clean; `tar@7.5.24` install-time risk documented.
 - **Verdict:** **CONDITIONAL GO**
+
+---
+
+## FINAL RELEASE SIGN-OFF
+
+- **Completed:** Final sign-off verification across domain endpoints, repo credential hygiene, `.env.example` variable checklist, international registration gating (`$5 USD/member`), `mongoose@9.13.1` / `tar@7.5.24` dependency state, and 12-page regression suite.
+- **Verified:** Zero code regressions; `12/12` pages `200 OK` with `0` console/network errors and `0` overflow across `1440×900` & `375×812`.
+- **Awaiting External Action:** Rotate historical exposed DB/API credentials and confirm Vercel/Render production environment variables.
+- **Accepted Residual Risk:** Build-time `tar@7.5.24` advisory (`sqlite3@6.0.1 -> node-gyp@12.4.0`, zero runtime execution).
+- **Blocked:** **AUD-01** — `https://xploitxctf.me/` returns `200` instead of `308 -> https://www.xploitxctf.me/` until set in Vercel Dashboard -> Project Settings -> Domains.
+- **Final Verdict:** **CONDITIONAL GO**
