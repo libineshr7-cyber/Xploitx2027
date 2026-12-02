@@ -1,2 +1,7 @@
-const app = require('../backend/server.js');
+'use strict';
+
+const { createApp } = require('../backend/src/app');
+
+const app = createApp();
+
 module.exports = app;

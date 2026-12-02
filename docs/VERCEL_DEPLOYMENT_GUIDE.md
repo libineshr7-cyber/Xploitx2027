@@ -1,48 +1,56 @@
-# 🚀 Vercel Deployment & Configuration Guide
+# XPLOITX INTERNATIONAL 2027 — Vercel Deployment Guide
 
-This guide ensures your **XPLOITX 2027** project deploys reliably to Vercel and serves the latest Clean Swiss Light design.
+## 1. Platform & Routing Architecture on Vercel
+
+XPLOITX 2027 is structured for zero-friction deployment on **Vercel** using Edge Static Hosting for `frontend/` paired with a Node.js Serverless Function entry at [api/index.js](../api/index.js).
+
+- **Root Manifests:** Only the root `package.json` and root `vercel.json` are used.
+- **API & Dynamic Routes Rewritten to `/api/index.js`:**
+  - `/api/(.*)` -> REST API & health/auth endpoints
+  - `/uploads/(.*)` -> Access-controlled private payment proof streaming (reads `PaymentProofBlob` from MongoDB when local `/tmp` storage does not hold an older lambda instance's upload)
+  - `/verify-od/(.*)` -> Public server-rendered HTML QR verification landing page for issued On-Duty letters
+- **Static & Clean HTML Rewrites:** Configured in [vercel.json](../vercel.json) (`cleanUrls: true`, mapping `/`, `/register`, `/register-national`, `/register-international`, `/portal`, `/attendance`, `/about`, `/challenges`, `/schedule`, `/rules`, `/rulebook`, `/leaderboard`, `/gallery`, `/prizes`, `/faq`, and the obfuscated admin console path to `frontend/pages/...`).
 
 ---
 
-## ⚙️ Recommended Vercel Project Settings
+## 2. Recommended Vercel Project Settings
 
-In the **Vercel Project Dashboard** (`Settings` -> `General`):
+In the Vercel Project Dashboard (`Settings` -> `General`):
 
-| Setting | Value | Why |
+| Setting | Recommended Value | Rationale |
 | :--- | :--- | :--- |
-| **Root Directory** | `.` (Leave empty / root) | The root `vercel.json` and `api/` directory route all static files and serverless endpoints. |
-| **Framework Preset** | `Other` | Standard Node.js / Express + Static frontend (no Vite/Next.js build step needed). |
-| **Build Command** | *Leave empty* | Pure Vanilla HTML5/CSS/JS frontend requires no build bundling. |
-| **Output Directory** | *Leave empty* | Vercel serves static files directly based on `vercel.json` rewrites. |
-| **Install Command** | `npm install` | Installs root Express dependencies for `/api/index.js`. |
-
-> [!TIP]
-> If your Vercel project previously had **Root Directory** set to `frontend`, you can either leave it as `frontend` or set it to `.`.
-> Because `frontend/index.html` exists at the root of `frontend/`, and `vercel.json` handles rewrites at the root, both configurations are fully supported!
+| **Framework Preset** | `Other` | Static HTML/CSS/JS frontend + Express serverless API |
+| **Root Directory** | `.` (Project Root) | Required so `vercel.json`, `api/index.js`, `backend/src/`, `shared/`, and `frontend/` resolve together |
+| **Build Command** | `npm run build` | Validates JS syntax, JSON manifests, 15 HTML asset links, secret leak scan, and serverless module load |
+| **Install Command** | `npm ci` (or `npm install`) | Installs single root dependency tree |
+| **Output Directory** | *(Leave empty)* | Vercel serves static routes per `vercel.json` rewrites |
 
 ---
 
-## 🔑 Environment Variables
+## 3. Mandatory External Prerequisites Before Deployment
 
-Make sure the following environment variables are set in **Vercel** (`Settings` -> `Environment Variables`):
+Because Vercel serverless functions have ephemeral `/tmp` filesystems and production enforces fail-closed security (`isProduction()` is true when `VERCEL=1` or `NODE_ENV=production`):
 
-| Variable | Description |
-| :--- | :--- |
-| `NODE_ENV` | Set to `production` |
-| `JWT_SECRET` | Strong cryptographic secret for admin session tokens |
-| `ADMIN_USERNAME` | Administrator login username |
-| `ADMIN_PASSWORD` | Administrator login password (or bcrypt hash) |
-| `MONGODB_URI` | MongoDB Atlas connection string (for cloud persistence across serverless invocations) |
-| `EMAIL_USER` | SMTP email address for team confirmation and OTP emails |
-| `EMAIL_PASS` | SMTP email app password |
+1. **MongoDB Atlas Cluster:** Set `MONGODB_URI`. SQLite is **intentionally disabled in production** to guarantee data persistence across cold starts; if MongoDB is unreachable, API routes return `503`. Whitelist Vercel outbound access (`0.0.0.0/0` or Atlas Private Endpoint) with a rotated dedicated DB user.
+2. **Cryptographic Secrets:** Configure unique 64-character hex strings for `JWT_SECRET`, `OTP_SALT`, `CAPTCHA_SECRET`, and `MESSAGE_ENCRYPTION_KEY`.
+3. **Admin & Attendance Operators:** Configure `ADMIN_BOOTSTRAP_USERS_JSON` (with pre-computed `$2b$12$...` bcrypt hashes and TOTP secrets) or `ADMIN_USERNAME` + `ADMIN_PASSWORD_HASH` and `ATTENDANCE_USERNAME` + `ATTENDANCE_PASSWORD_HASH`.
+4. **Transactional Email Provider:** Set `BREVO_API_KEY` + verified `BREVO_SENDER_EMAIL` (recommended for HTTP delivery in serverless) or SMTP credentials (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM_EMAIL`).
+5. **Domain & CORS Alignment:** Set `APP_URL`, `FRONTEND_URL`, and `ALLOWED_ORIGINS` to your exact Vercel/custom domains (including `https://xploitx-2027-sepia.vercel.app`) so QR verification URLs, email links, and cookie CSRF origin checks pass cleanly.
 
 ---
 
-## 🧪 Deployment Verification Checklist
+## 4. Pre-Deploy Local Gate & Post-Deploy Smoke Checks
 
-After deploying to Vercel:
-1. Visit `https://<your-project>.vercel.app/` — verify the Clean Swiss Light design with the cyber globe renders.
-2. Visit `https://<your-project>.vercel.app/register` — verify the team registration form loads and accepts inputs.
-3. Visit `https://<your-project>.vercel.app/about` — verify the about page loads.
-4. Visit `https://<your-project>.vercel.app/challenges` — verify challenge tracks are displayed.
-5. Visit `https://<your-project>.vercel.app/rules` — verify the rulebook renders.
+Before merging to `main` or deploying to Vercel:
+```bash
+npm run build
+npm test
+npm run test:e2e
+npm audit --omit=dev --audit-level=high
+```
+
+After deploying to Vercel (`https://<deployment-domain>`):
+1. `GET /api/health` -> Confirm `200 OK`, `"database": "mongodb"`, `"emailOtpEnabled": true`.
+2. `GET /` & `/register-national` -> Confirm homepage renders and pricing tiers / CAPTCHA load from server.
+3. Verify Admin Console sign-in prompts MFA cleanly and `/verify-od/INVALID-REF` returns clean validation UI without leaking server stack traces.
+4. Confirm direct access to `/uploads/<filename>` without an Admin or owning Team session returns HTTP `401`.

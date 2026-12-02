@@ -1,4 +1,4 @@
-name: XPLOITX 2027 International CI/CD Pipeline
+name: XPLOITX 2027 CI/CD Pipeline
 
 on:
   push:
@@ -7,20 +7,24 @@ on:
     branches: [ "main", "master" ]
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/master' }}
+
+permissions:
+  contents: read
+
 jobs:
-  # ==========================================
-  # 1. CONTINUOUS INTEGRATION (BUILD & TEST)
-  # ==========================================
-  continuous-integration:
-    name: Build & Codebase Verification
+  build-and-security:
+    name: Build, Security Audit & Integrity (${{ matrix.node-version }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        node-version: ["20.x", "22.x"]
+        node-version: [20.x, 22.x, 24.x]
 
     steps:
-      - name: Checkout Repository Code
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Set up Node.js ${{ matrix.node-version }}
@@ -29,87 +33,163 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
 
-      - name: Install Root Dependencies
-        run: npm ci || npm install --no-audit --no-fund
+      - name: Install Dependencies
+        run: npm ci
 
-      - name: Install Backend Server Dependencies
+      - name: Verify Syntax, Vercel Routes, Assets, Secret Scan & App Entry
+        run: npm run build
+
+      - name: Security Vulnerability Audit (High/Critical Gate)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Verify Tracked Secret Hygiene & Required Artifacts
+        shell: bash
         run: |
-          cd backend
-          npm ci || npm install --no-audit --no-fund
+          set -euo pipefail
+          # Ensure no environment secret or runtime database files are tracked in Git
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '\.env\.example$'; then
+            echo "ERROR: Environment file tracked in Git!"
+            exit 1
+          fi
+          if git ls-files | grep -E '\.(db|sqlite|sqlite3)(-wal|-shm)?$'; then
+            echo "ERROR: Local database file tracked in Git!"
+            exit 1
+          fi
 
-      - name: Verify Backend Syntax & Server Module
-        run: |
-          node -c backend/server.js
-          node -c api/index.js
-          node -e "console.log('Server and API syntax validated successfully')"
+          # Verify core entrypoints, routes, and templates
+          required_files=(
+            "api/index.js"
+            "backend/server.js"
+            "backend/src/app.js"
+            "frontend/index.html"
+            "frontend/pages/register.html"
+            "frontend/pages/portal.html"
+            "frontend/pages/register-national.html"
+            "frontend/pages/register-international.html"
+            "frontend/pages/attendance.html"
+            "frontend/pages/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html"
+            "vercel.json"
+            "config/.env.example"
+            "backend/.env.example"
+          )
+          for f in "${required_files[@]}"; do
+            test -f "$f" || { echo "Missing required file: $f"; exit 1; }
+          done
 
-      - name: Validate Core Frontend Assets & Pages
-        run: |
-          test -f public/index.html && echo "index.html verified"
-          test -f public/about.html && echo "about.html verified"
-          test -f public/challenges.html && echo "challenges.html verified"
-          test -f public/schedule.html && echo "schedule.html verified"
-          test -f public/rules.html && echo "rules.html verified"
-          test -f public/leaderboard.html && echo "leaderboard.html verified"
-          test -f public/gallery.html && echo "gallery.html verified"
-          test -f public/prizes.html && echo "prizes.html verified"
-          test -f public/faq.html && echo "faq.html verified"
-          test -f public/register.html && echo "register.html verified"
-          test -f public/register-national.html && echo "register-national.html verified"
-          test -f public/register-international.html && echo "register-international.html verified"
-          test -f public/attendance.html && echo "attendance.html verified"
-          test -f public/portal.html && echo "portal.html verified"
-          test -f public/styles.css && echo "styles.css verified"
-          test -f public/tailwind.css && echo "tailwind.css verified"
-          test -f public/register.css && echo "register.css verified"
-          test -f "public/PEC Logo.png" && echo "PEC Logo.png verified"
-          test -f "public/Header(2nd).jpeg" && echo "Header(2nd).jpeg verified"
-          test -f public/xploitx_logo.png && echo "xploitx_logo.png verified"
-          test -f vercel.json && echo "vercel.json verified"
-
-  # ==========================================
-  # 2. CONTINUOUS DEPLOYMENT (VERCEL DEPLOY)
-  # ==========================================
-  continuous-deployment:
-    name: Vercel Production Deployment
-    needs: continuous-integration
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+  unit-integration-and-e2e:
+    name: Unit, Integration, E2E & Responsive Tests
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository Code
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Set up Node.js 22.x
         uses: actions/setup-node@v4
         with:
-          node-version: "20.x"
+          node-version: 22.x
+          cache: 'npm'
 
-      - name: Deploy to Vercel (When Secrets Configured)
-        env:
-          HAS_VERCEL: ${{ secrets.VERCEL_TOKEN != '' && secrets.VERCEL_ORG_ID != '' && secrets.VERCEL_PROJECT_ID != '' }}
-        if: env.HAS_VERCEL == 'true'
-        uses: amondnet/vercel-action@v25
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Unit & API Integration Tests
+        run: npm test
+
+      - name: Ensure Headless Chromium for Playwright
+        shell: bash
+        run: |
+          if [ -x /usr/bin/google-chrome ]; then
+            echo "PLAYWRIGHT_EXECUTABLE_PATH=/usr/bin/google-chrome" >> "$GITHUB_ENV"
+          elif [ -x /usr/bin/chromium ]; then
+            echo "PLAYWRIGHT_EXECUTABLE_PATH=/usr/bin/chromium" >> "$GITHUB_ENV"
+          elif [ -x /usr/bin/chromium-browser ]; then
+            echo "PLAYWRIGHT_EXECUTABLE_PATH=/usr/bin/chromium-browser" >> "$GITHUB_ENV"
+          else
+            npx playwright-core install chromium --with-deps
+          fi
+
+      - name: Run Full-Stack Browser E2E Lifecycle Suite
+        run: npm run test:e2e
+
+      - name: Run 37-Case Functional & 12-Viewport Responsive Matrix
+        run: npm run test:functional
+
+      - name: Upload Playwright Failure Artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
         with:
-          vercel-token: ${{ secrets.VERCEL_TOKEN }}
-          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
-          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
-          vercel-args: '--prod'
+          name: playwright-failure-artifacts
+          path: test-results/
+          if-no-files-found: ignore
 
-      - name: Vercel Secrets Notice
+  vercel-preview:
+    name: Vercel Preview Deployment (PR)
+    needs: [build-and-security, unit-integration-and-e2e]
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: 'npm'
+
+      - name: Build & Deploy Preview to Vercel
+        shell: bash
         env:
-          VERCEL_CONFIGURED: ${{ secrets.VERCEL_TOKEN != '' && secrets.VERCEL_ORG_ID != '' && secrets.VERCEL_PROJECT_ID != '' }}
-        if: env.VERCEL_CONFIGURED != 'true'
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
-          echo "Vercel secrets (VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID) not defined in GitHub Secrets."
-          echo "Vercel auto-deploy directly hooks into repository commits."
+          set -euo pipefail
+          if [ -z "${VERCEL_TOKEN:-}" ] || [ -z "${VERCEL_ORG_ID:-}" ] || [ -z "${VERCEL_PROJECT_ID:-}" ]; then
+            echo "GitHub Actions Vercel secrets (VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID) are not set."
+            echo "If your repository is linked in Vercel Dashboard, Vercel Git Integration deploys PR previews automatically."
+            exit 0
+          fi
+          npx --yes vercel@latest pull --yes --environment=preview --token="$VERCEL_TOKEN"
+          npx --yes vercel@latest build --token="$VERCEL_TOKEN"
+          PREVIEW_URL=$(npx --yes vercel@latest deploy --prebuilt --token="$VERCEL_TOKEN" | grep -Eo 'https://[^[:space:]]+' | tail -n 1)
+          echo "Deployed Vercel Preview: $PREVIEW_URL"
+          curl --retry 5 --retry-delay 2 --retry-all-errors -fsSL "$PREVIEW_URL/api/health"
 
-      - name: Deployment Notification & Verification
+  vercel-production:
+    name: Vercel Production Auto-Deploy
+    needs: [build-and-security, unit-integration-and-e2e]
+    if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: 'npm'
+
+      - name: Pull Production Env, Build Prebuilt Bundle & Deploy to Vercel
+        shell: bash
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
-          echo "=========================================="
-          echo "XPLOITX 2027 CI/CD PIPELINE"
-          echo "Target: Production Environment"
-          echo "Commit: ${{ github.sha }}"
-          echo "Branch: ${{ github.ref_name }}"
-          echo "Status: ALL TESTS PASSED - PIPELINE GREEN"
-          echo "=========================================="
+          set -euo pipefail
+          if [ -z "${VERCEL_TOKEN:-}" ] || [ -z "${VERCEL_ORG_ID:-}" ] || [ -z "${VERCEL_PROJECT_ID:-}" ]; then
+            echo "GitHub Actions Vercel secrets (VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID) are not configured."
+            echo "Vercel Git Integration handles auto-deploy when the GitHub repo is linked in Vercel."
+            echo "Add VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_PROJECT_ID in GitHub Settings -> Secrets and variables -> Actions to enable CI-gated Vercel CLI deployments + live /api/health checks."
+            exit 0
+          fi
+          npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
+          npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
+          DEPLOY_URL=$(npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN" | grep -Eo 'https://[^[:space:]]+' | tail -n 1)
+          echo "Deployed Vercel Production URL: $DEPLOY_URL"
+          curl --retry 5 --retry-delay 2 --retry-all-errors -fsSL "$DEPLOY_URL/api/health"
