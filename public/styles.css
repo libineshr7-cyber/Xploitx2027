@@ -99,8 +99,7 @@ a[aria-label="XPLOITX Home"] img {
 }
 
 
-/* === INJECTED TAILWIND PRECOMPILED SYSTEM === */
-@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+/* Fonts loaded non-blocking via <link> in HTML head */
 
 :root {
     /* ==========================================================================
@@ -145,8 +144,8 @@ a[aria-label="XPLOITX Home"] img {
     --text-main: #080A0D;
     --text-primary: #080A0D;
     --text-secondary: #334155;
-    --text-muted: #64748B;
-    --text-dim: #94A3B8;
+    --text-muted: #475569;
+    --text-dim: #475569;
 
     /* Subtle Cool Grey Borders */
     --border-light: #E2E8F0;
@@ -4883,7 +4882,7 @@ body.intro-locked {
     font-family: var(--font-heading, 'Space Grotesk', -apple-system, sans-serif);
     font-size: clamp(0.92rem, 1.6vw, 1.2rem);
     font-weight: 800;
-    color: #D97706; /* Rich golden amber */
+    color: #B45309; /* Rich golden amber (WCAG AA compliant) */
     letter-spacing: clamp(2.5px, 0.5vw, 4.2px);
     text-transform: uppercase;
     margin-top: 5px;
@@ -4900,7 +4899,7 @@ body.intro-locked {
     font-family: var(--font-body, 'Inter', -apple-system, sans-serif);
     font-size: clamp(0.56rem, 0.65vw, 0.68rem);
     font-weight: 500;
-    color: #0284C7; /* Vivid cyan-blue affiliation & accreditation text */
+    color: #0369A1; /* Vivid cyan-blue affiliation & accreditation text (WCAG AA compliant) */
     letter-spacing: 0.2px;
     margin-top: 4px;
     line-height: 1.35;
@@ -4914,7 +4913,7 @@ body.intro-locked {
 }
 
 .accred-line-sep {
-    color: #94A3B8;
+    color: #475569;
     font-size: 0.60rem;
     line-height: 1;
     margin: 0 1px;
@@ -5184,7 +5183,9 @@ body.intro-locked {
 .swiss-nav-pill,
 #desktop-navbar-links a {
     position: relative;
-    padding: 5px 2px;
+    padding: 6px 6px;
+    min-height: 32px;
+    min-width: 32px;
     font-size: 13.5px;
     font-weight: 600;
     color: #334155 !important; /* Dark-grey for inactive items */
@@ -5192,6 +5193,7 @@ body.intro-locked {
     transition: color 0.2s ease, text-shadow 0.2s ease;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     cursor: pointer;
     line-height: 1.2;
 }
@@ -6038,7 +6040,7 @@ body.intro-locked {
 .swiss-track-desc {
     font-family: var(--font-body);
     font-size: 0.82rem;
-    color: #64748B;
+    color: #475569;
     line-height: 1.45;
     margin: 0;
 }
@@ -6139,11 +6141,11 @@ body.intro-locked {
 .phase-title-wrap .p-sub {
     font-family: var(--font-body);
     font-size: 0.75rem;
-    color: #64748B;
+    color: #475569;
 }
 
 .phase-arrow {
-    color: #94A3B8;
+    color: #475569;
     font-size: 0.85rem;
     padding: 0 4px;
     flex-shrink: 0;
@@ -6211,7 +6213,7 @@ body.intro-locked {
 .swiss-feature-desc {
     font-family: var(--font-body);
     font-size: 0.88rem;
-    color: #94A3B8;
+    color: #CBD5E1;
     margin: 0;
 }
 
@@ -6287,6 +6289,7 @@ body.intro-locked {
     height: 56px;
     max-height: 64px;
     width: auto;
+    aspect-ratio: 560 / 204;
     object-fit: contain;
     align-self: flex-start;
 }
@@ -6294,7 +6297,7 @@ body.intro-locked {
 .swiss-footer-tagline {
     font-family: var(--font-body);
     font-size: 0.9rem;
-    color: #64748B;
+    color: #475569;
     line-height: 1.5;
     max-width: 320px;
     margin: 0;
@@ -6307,16 +6310,16 @@ body.intro-locked {
 }
 
 .swiss-social-icons a {
-    width: 34px;
-    height: 34px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     border: 1px solid var(--border-light);
     background: #FFFFFF;
-    color: #475569;
+    color: #334155;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     text-decoration: none;
     transition: all 0.15s ease;
 }
@@ -6335,7 +6338,7 @@ body.intro-locked {
     font-weight: 800;
     color: #080A0D;
     letter-spacing: 0.5px;
-    margin: 0 0 16px 0;
+    margin: 0 0 12px 0;
 }
 
 .swiss-footer-links-col ul {
@@ -6344,14 +6347,18 @@ body.intro-locked {
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 4px;
 }
 
 .swiss-footer-links-col ul li a {
     font-family: var(--font-body);
     font-size: 0.88rem;
-    color: #64748B;
+    color: #475569;
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 2px 4px;
     transition: color 0.15s ease;
 }
 
@@ -6367,7 +6374,7 @@ body.intro-locked {
 
 .swiss-org-logo {
     height: 64px;
-    width: auto;
+    width: 64px;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -6375,7 +6382,7 @@ body.intro-locked {
 .swiss-org-text {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
 }
 
 .swiss-org-text strong {
@@ -6388,7 +6395,7 @@ body.intro-locked {
 .swiss-org-text span {
     font-family: var(--font-body);
     font-size: 0.8rem;
-    color: #64748B;
+    color: #475569;
 }
 
 .swiss-footer-bottom {
@@ -6401,18 +6408,22 @@ body.intro-locked {
     gap: 15px;
     font-family: var(--font-body);
     font-size: 0.82rem;
-    color: #94A3B8;
+    color: #475569;
 }
 
 .swiss-footer-bottom-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 20px;
+    gap: 8px 18px;
 }
 
 .swiss-footer-bottom-links a {
-    color: #64748B;
+    color: #475569;
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 2px 4px;
     transition: color 0.15s ease;
 }
 
@@ -7614,7 +7625,7 @@ footer {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #64748B;
+  color: #475569;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -7719,16 +7730,13 @@ footer {
   line-height: 1.18;
 }
 
-/* Defer layout/paint strictly for below-the-fold sections on low-end devices */
+/* Defer layout/paint strictly for well-below-the-fold sections */
 @supports (content-visibility: auto) {
-  section#challenges,
-  section#about,
   section#gallery,
   section#cta,
-  main.swiss-page-content > .container > div:nth-child(n+2),
   footer {
     content-visibility: auto;
-    contain-intrinsic-size: auto 340px;
+    contain-intrinsic-size: auto 420px;
   }
 }
 

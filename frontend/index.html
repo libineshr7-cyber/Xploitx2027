@@ -84,9 +84,12 @@
   }
   </script>
 
-  <!-- FontAwesome -->
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
+  <!-- FontAwesome (Self-hosted with font-display: swap) -->
+  <link rel="preload" as="style" href="vendor/fontawesome/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" /></noscript>
+
+  <!-- Preload Hero LCP Globe -->
+  <link rel="preload" as="image" href="cyber_globe_art-480.webp" imagesrcset="cyber_globe_art-480.webp 480w, cyber_globe_art-860.webp 860w" imagesizes="(max-width: 639px) 290px, (max-width: 767px) 340px, (max-width: 1023px) 390px, 440px" fetchpriority="high" />
 
   <!-- Google Fonts: Space Grotesk, Orbitron, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -94,8 +97,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap" /></noscript>
 
-  <link rel="stylesheet" href="tailwind.css?v=5.3" />
-  <link rel="stylesheet" href="styles.css?v=5.3" />
+  <link rel="stylesheet" href="tailwind.css?v=5.4" />
+  <link rel="stylesheet" href="styles.min.css?v=5.4" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
@@ -333,58 +336,7 @@
 
 <body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
 
-  <!-- ==================== XPLOITX DETERMINISTIC 4-SECOND INTRO TRANSITION ==================== -->
-  <div id="xploitx-intro-overlay" class="xploitx-intro-overlay" role="dialog" aria-label="XPLOITX Intro" aria-modal="true">
-    <canvas id="intro-canvas" class="intro-canvas"></canvas>
-
-    <!-- Subtle X-shaped Light Effect -->
-    <div class="intro-x-light" id="intro-x-light">
-      <div class="intro-x-beam intro-x-beam-1"></div>
-      <div class="intro-x-beam intro-x-beam-2"></div>
-      <div class="intro-x-glow"></div>
-    </div>
-
-    <!-- Central Stage: Logo, Title, Event -->
-    <div class="intro-stage" id="intro-stage">
-      <div class="intro-logo-wrap" id="intro-logo-wrap">
-        <div class="intro-logo-box">
-          <img src="xploitx_logo.png" alt="XPLOITX 2027" class="intro-logo-img" id="intro-logo-img" width="280" height="90" />
-          <div class="intro-light-sweep" id="intro-light-sweep"></div>
-        </div>
-      </div>
-
-      <div class="intro-event-wrap" id="intro-event-wrap">
-        <div class="intro-event-hybrid" id="intro-event-hybrid">INTERNATIONAL HYBRID</div>
-        <div class="intro-event-ctf" id="intro-event-ctf">CAPTURE THE FLAG</div>
-      </div>
-    </div>
-
-    <!-- Skip Button (Visible at 0ms) -->
-    <button type="button" class="intro-skip-btn" id="intro-skip-btn" aria-label="Skip Intro Animation">
-      <span>SKIP INTRO</span>
-      <span class="intro-skip-arrow">→</span>
-    </button>
-  </div>
-  <script>
-    (function() {
-      try {
-        var forceIntro = sessionStorage.getItem('xploitx_force_intro') === 'true' || 
-                         (window.location.search && window.location.search.indexOf('intro=1') !== -1);
-        if (!forceIntro) {
-          var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-          var slowNet = conn && (conn.saveData || /^(slow-2g|2g|3g)$/i.test(conn.effectiveType || ''));
-          if (slowNet || sessionStorage.getItem('xploitx_intro_seen') === 'true' || 
-              (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-            var intro = document.getElementById('xploitx-intro-overlay');
-            if (intro) {
-              intro.style.display = 'none';
-              intro.remove();
-            }
-          }
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <!-- On-demand intro overlay is injected lazily by script.js when clicking any XPLOITX logo or ?intro=1 -->
 
   <!-- DECORATIVE SWISS GRID CROSSHAIRS (+) -->
   <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
@@ -433,7 +385,10 @@
     <div class="swiss-college-branding">
       <div class="swiss-branding-container">
         <a href="https://prathyusha.edu.in" target="_blank" rel="noopener noreferrer" class="swiss-college-seal-link" title="Prathyusha Engineering College - Estd. 2001">
-          <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="105" height="105" />
+          <picture>
+            <source srcset="PEC Logo.webp" type="image/webp" />
+            <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="105" height="105" />
+          </picture>
         </a>
         <div class="swiss-college-details">
           <h1 class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</h1>
@@ -450,7 +405,10 @@
     <!-- Tier 2: Institutional & Partner Logo Strip -->
     <div class="swiss-partner-strip">
       <div class="swiss-partner-container">
-        <img src="Header(2nd).jpeg" alt="Institutional Accreditations &amp; Recognitions: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" width="1528" height="60" />
+        <picture class="w-full flex justify-center">
+          <source srcset="Header(2nd).webp" type="image/webp" />
+          <img src="Header(2nd).jpeg" alt="Institutional Accreditations &amp; Recognitions: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" width="1020" height="40" />
+        </picture>
       </div>
     </div>
 
@@ -490,7 +448,10 @@
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       <!-- Left: XPLOITX Logo -->
       <a href="index.html" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
-        <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="h-8 xs:h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" width="220" height="64" />
+        <picture>
+          <source srcset="xploitx_logo-360.webp 360w, xploitx_logo.webp 560w" sizes="(max-width: 639px) 160px, 220px" type="image/webp" />
+          <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="h-8 xs:h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" width="560" height="204" />
+        </picture>
       </a>
 
             <!-- Center: Navigation Links to Separate Pages (Desktop) -->
@@ -531,7 +492,10 @@
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
           <div class="flex items-center">
-            <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="h-10 sm:h-12 w-auto object-contain" width="160" height="48" />
+            <picture>
+              <source srcset="xploitx_logo-360.webp 360w, xploitx_logo.webp 560w" sizes="160px" type="image/webp" />
+              <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="h-10 sm:h-12 w-auto object-contain" width="560" height="204" />
+            </picture>
           </div>
           <button id="mobile-nav-close" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition" aria-label="Close navigation menu">✕</button>
         </div>
@@ -542,7 +506,7 @@
             <span class="w-2 h-2 rounded-full bg-xGreen"></span>
           </a>
           <a href="about.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
-            <i class="fas fa-info-circle text-slate-400 text-xs"></i> About Us
+            <i class="fas fa-info-circle text-slate-600 text-xs"></i> About Us
           </a>
           <a href="challenges.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
             <i class="fas fa-flag text-emerald-500 text-xs"></i> Challenges & Tracks
@@ -591,7 +555,10 @@
       <div class="md:col-span-7 z-10 pt-2 text-center md:text-left">
         <!-- Event Brand Logo Hero Replacement -->
         <div class="flex justify-center md:justify-start mb-2 sm:mb-3">
-          <img src="xploitx_logo.png" alt="XPLOITX 2.0 (2027)" fetchpriority="high" decoding="async" class="h-20 xs:h-24 sm:h-28 md:h-32 lg:h-36 w-auto object-contain drop-shadow-[0_12px_30px_rgba(0,230,118,0.22)] select-none" width="320" height="110" />
+          <picture>
+            <source srcset="xploitx_logo-360.webp 360w, xploitx_logo.webp 560w" sizes="(max-width: 639px) 260px, 473px" type="image/webp" />
+            <img src="xploitx_logo.png" alt="XPLOITX 2.0 (2027)" fetchpriority="high" decoding="async" class="h-20 xs:h-24 sm:h-28 md:h-32 lg:h-36 w-auto object-contain drop-shadow-[0_12px_30px_rgba(0,230,118,0.22)] select-none" width="560" height="204" />
+          </picture>
           <h1 class="sr-only">XPLOITX 2.0 — XPLOITX 2027 National &amp; International Cyber Security Capture The Flag Competition</h1>
         </div>
 
@@ -616,21 +583,21 @@
         <div class="mt-6 grid grid-cols-1 xs:grid-cols-3 gap-2.5 sm:gap-3.5 max-w-xl mx-auto md:mx-0 font-mono">
           <!-- 24 HRS -->
           <div class="stat-capsule stat-capsule-amber p-3.5 sm:p-4 text-left bg-white min-w-0">
-            <div class="flex items-center justify-start gap-1.5 mb-1.5 text-amber-500">
+            <div class="flex items-center justify-start gap-1.5 mb-1.5 text-amber-700">
               <i class="fas fa-bolt text-[11px]" aria-hidden="true"></i>
-              <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-600">DURATION</span>
+              <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-700">DURATION</span>
             </div>
             <div class="text-lg xs:text-base sm:text-xl md:text-2xl font-black text-slate-950 font-display tracking-tight leading-none">24 HRS</div>
-            <div class="text-[9px] xs:text-[10px] text-slate-500 uppercase tracking-wider font-bold mt-1.5">NON-STOP ARENA</div>
+            <div class="text-[9px] xs:text-[10px] text-slate-700 uppercase tracking-wider font-bold mt-1.5">NON-STOP ARENA</div>
           </div>
 
           <!-- PRIZE POOL -->
           <div class="stat-capsule stat-capsule-green p-3.5 sm:p-4 text-left bg-white min-w-0">
-            <div class="flex items-center justify-start gap-1.5 mb-1.5 text-emerald-600">
+            <div class="flex items-center justify-start gap-1.5 mb-1.5 text-emerald-700">
               <i class="fas fa-trophy text-[11px]" aria-hidden="true"></i>
-              <span class="text-[9.5px] font-bold uppercase tracking-wider text-emerald-700">REWARDS</span>
+              <span class="text-[9.5px] font-bold uppercase tracking-wider text-emerald-800">REWARDS</span>
             </div>
-            <div class="text-lg xs:text-base sm:text-xl md:text-2xl font-black text-emerald-600 font-display tracking-tight leading-none whitespace-nowrap">₹5,00,000+</div>
+            <div class="text-lg xs:text-base sm:text-xl md:text-2xl font-black text-emerald-700 font-display tracking-tight leading-none whitespace-nowrap">₹5,00,000+</div>
             <div class="text-[9px] xs:text-[10px] text-emerald-800 uppercase tracking-wider font-bold mt-1.5">PRIZE POOL</div>
           </div>
 
@@ -670,10 +637,10 @@
           <div class="pointer-events-none absolute inset-2 rounded-full border border-slate-300/80 shadow-[inset_0_0_25px_rgba(0,230,118,0.12)]"></div>
           <div class="pointer-events-none absolute -inset-1 rounded-full border border-dashed border-slate-300/70 animate-[spin_55s_linear_infinite]"></div>
           
-          <!-- Cyber Globe Artwork (WebP + PNG Fallback) -->
+          <!-- Cyber Globe Artwork (Responsive WebP + PNG Fallback) -->
           <picture class="relative z-10 w-full h-full flex items-center justify-center">
-            <source srcset="cyber_globe_art.webp" type="image/webp" />
-            <img src="cyber_globe_art.png" alt="XPLOITX 2027 Global Cyber CTF Network" fetchpriority="high" decoding="async" class="w-full h-full object-contain filter drop-shadow-[0_12px_32px_rgba(0,230,118,0.22)] transition-transform duration-500 group-hover:scale-105 animate-float-globe" width="400" height="400" />
+            <source srcset="cyber_globe_art-480.webp 480w, cyber_globe_art-860.webp 860w" sizes="(max-width: 639px) 290px, (max-width: 767px) 340px, (max-width: 1023px) 390px, 440px" type="image/webp" />
+            <img src="cyber_globe_art.png" alt="XPLOITX 2027 Global Cyber CTF Network" fetchpriority="high" decoding="async" class="w-full h-full object-contain filter drop-shadow-[0_12px_32px_rgba(0,230,118,0.22)] transition-transform duration-500 group-hover:scale-105 animate-float-globe" width="480" height="480" />
           </picture>
         </div>
       </div>
@@ -999,7 +966,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v9m6.364-6.364a9 9 0 11-12.728 0"></path>
             </svg>
           </span>
-          <span class="font-display font-extrabold text-xl text-emerald-500">01</span>
+          <span class="font-display font-extrabold text-xl text-emerald-700">01</span>
         </div>
         <div class="mt-4">
           <h3 class="font-display font-bold text-slate-950 text-base">Phase 1</h3>
@@ -1078,7 +1045,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
             </svg>
           </span>
-          <span class="font-display font-extrabold text-xl text-red-500">05</span>
+          <span class="font-display font-extrabold text-xl text-red-600">05</span>
         </div>
         <div class="mt-4">
           <h3 class="font-display font-bold text-slate-950 text-base">Final Release</h3>
@@ -1159,16 +1126,19 @@
         <!-- Brand & Actions -->
         <div class="swiss-footer-brand">
           <a href="index.html" class="inline-block" aria-label="XPLOITX Home">
-            <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="swiss-footer-logo" loading="lazy" decoding="async" />
+            <picture>
+              <source srcset="xploitx_logo-360.webp 360w, xploitx_logo.webp 560w" sizes="180px" type="image/webp" />
+              <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="swiss-footer-logo" width="560" height="204" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <p class="swiss-footer-tagline">
             A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
           </p>
           <div class="swiss-social-icons">
-            <a href="https://instagram.com/xploitxctf" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram @xploitxctf"><i class="fab fa-instagram"></i></a>
-            <a href="about.html" aria-label="About Us" title="About XPLOITX 2.0"><i class="fas fa-info-circle"></i></a>
-            <a href="rules.html" aria-label="Rules" title="Official Rulebook"><i class="fas fa-gavel"></i></a>
-            <a href="register.html" aria-label="Register" title="Register Team"><i class="fas fa-user-plus"></i></a>
+            <a href="https://instagram.com/xploitxctf" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram @xploitxctf"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="about.html" aria-label="About Us" title="About XPLOITX 2.0"><i class="fas fa-info-circle" aria-hidden="true"></i></a>
+            <a href="rules.html" aria-label="Rules" title="Official Rulebook"><i class="fas fa-gavel" aria-hidden="true"></i></a>
+            <a href="register.html" aria-label="Register" title="Register Team"><i class="fas fa-user-plus" aria-hidden="true"></i></a>
           </div>
         </div>
 
@@ -1201,18 +1171,21 @@
           <h4>Organized By</h4>
           <div class="swiss-org-card" style="align-items: flex-start;">
             <a href="https://prathyusha.edu.in/rt-department/cybersecurity/" target="_blank" rel="noopener noreferrer" class="flex-shrink-0" title="Department of Cyber Security — Prathyusha Engineering College">
-              <img src="PEC Logo.png" alt="Prathyusha Engineering College" class="swiss-org-logo" loading="lazy" decoding="async" />
+              <picture>
+                <source srcset="PEC Logo.webp" type="image/webp" />
+                <img src="PEC Logo.png" alt="Prathyusha Engineering College" class="swiss-org-logo" width="64" height="64" loading="lazy" decoding="async" />
+              </picture>
             </a>
             <div class="swiss-org-text">
-              <a href="https://prathyusha.edu.in/rt-department/cybersecurity/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+              <a href="https://prathyusha.edu.in/rt-department/cybersecurity/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; min-height: 28px; display: inline-block; padding: 2px 0;">
                 <strong style="display: block;">Prathyusha Engineering College</strong>
-                <span style="display: block; font-weight: 600; color: #475569;">Department of Cyber Security</span>
+                <span style="display: block; font-weight: 600; color: #334155;">Department of Cyber Security</span>
               </a>
-              <a href="https://maps.google.com/?q=Prathyusha+Engineering+College,+Poonamallee+-+Thiruvallur+High+Road,+Aranvoyalkuppam,+Tamil+Nadu+602025" target="_blank" rel="noopener noreferrer" style="font-size: 0.75rem; color: #2563EB; text-decoration: none; margin-top: 3px; display: inline-flex; align-items: center; gap: 4px;">
-                <i class="fas fa-map-marker-alt" style="color: #EF4444; font-size: 0.7rem;"></i> Chennai, India
+              <a href="https://maps.google.com/?q=Prathyusha+Engineering+College,+Poonamallee+-+Thiruvallur+High+Road,+Aranvoyalkuppam,+Tamil+Nadu+602025" target="_blank" rel="noopener noreferrer" style="font-size: 0.78rem; color: #1D4ED8; font-weight: 600; text-decoration: none; margin-top: 2px; min-height: 28px; padding: 3px 0; display: inline-flex; align-items: center; gap: 5px;">
+                <i class="fas fa-map-marker-alt" style="color: #DC2626; font-size: 0.72rem;" aria-hidden="true"></i> Chennai, India
               </a>
-              <a href="mailto:xploitx@prathyusha.edu.in" style="font-size: 0.75rem; color: #047857; font-weight: 600; text-decoration: none; margin-top: 2px; display: inline-flex; align-items: center; gap: 5px;">
-                <i class="fas fa-envelope" style="color: #059669; font-size: 0.7rem;"></i> xploitx@prathyusha.edu.in
+              <a href="mailto:xploitx@prathyusha.edu.in" style="font-size: 0.78rem; color: #047857; font-weight: 600; text-decoration: none; margin-top: 2px; min-height: 28px; padding: 3px 0; display: inline-flex; align-items: center; gap: 5px;">
+                <i class="fas fa-envelope" style="color: #047857; font-size: 0.72rem;" aria-hidden="true"></i> xploitx@prathyusha.edu.in
               </a>
             </div>
           </div>
@@ -1442,9 +1415,6 @@
       init3DTiltCards();
     });
   </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-
-  <script src="script.js?v=5.0"></script>
+  <script src="script.js?v=5.4" defer></script>
 </body>
 </html>

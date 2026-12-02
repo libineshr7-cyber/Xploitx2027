@@ -1038,7 +1038,7 @@ app.use(helmet({
     contentSecurityPolicy: isProduction ? {
         directives: {
             defaultSrc: ["'self'"],
-            scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "blob:", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net", "https://unpkg.com", "https://cdn.tailwindcss.com"],
+            scriptSrc: ["'self'", "'unsafe-inline'", "blob:", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net", "https://unpkg.com"],
             scriptSrcAttr: ["'unsafe-inline'"],
             styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com", "https://use.fontawesome.com"],
             styleSrcElem: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com", "https://use.fontawesome.com"],
@@ -1057,7 +1057,7 @@ app.use(helmet({
     crossOriginResourcePolicy: false,
     frameguard: { action: 'deny' },
     hsts: {
-        maxAge: isProduction ? 31536000 : 100,
+        maxAge: isProduction ? 63072000 : 100,
         includeSubDomains: true,
         preload: true
     },
@@ -1066,8 +1066,9 @@ app.use(helmet({
 }));
 
 app.use((req, res, next) => {
-    res.setHeader('Strict-Transport-Security', (process.env.NODE_ENV === 'production' || process.env.VERCEL) ? 'max-age=31536000; includeSubDomains; preload' : 'max-age=100');
+    res.setHeader('Strict-Transport-Security', (process.env.NODE_ENV === 'production' || process.env.VERCEL) ? 'max-age=63072000; includeSubDomains; preload' : 'max-age=100');
     res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
     res.setHeader('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()');
     res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -1515,8 +1516,10 @@ const staticCacheOpts = {
     setHeaders: (res, filePath) => {
         if (/\.html?$/i.test(filePath)) {
             res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+        } else if (/[\\/]vendor[\\/]/i.test(filePath)) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
         } else {
-            res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+            res.setHeader('Cache-Control', 'public, max-age=31536000, stale-while-revalidate=86400');
         }
     }
 };
@@ -1529,6 +1532,7 @@ if (fs.existsSync(frontendDir)) {
     app.use('/css', express.static(path.join(frontendDir, 'css'), staticCacheOpts));
     app.use('/js', express.static(path.join(frontendDir, 'js'), staticCacheOpts));
     app.use('/assets', express.static(path.join(frontendDir, 'assets'), staticCacheOpts));
+    app.use('/vendor', express.static(path.join(frontendDir, 'vendor'), staticCacheOpts));
 
     // 2. Direct root mounting for backward compatibility with existing relative URLs
     app.use(express.static(frontendDir, staticHtmlCacheOpts));
@@ -1787,7 +1791,7 @@ const fileFilter = (req, file, cb) => {
 const upload = multer({
     storage: storage,
     fileFilter: fileFilter,
-    limits: { 
+    limits: {
         fileSize: 5 * 1024 * 1024, // 5MB limit
         files: 1,
         fields: 30
@@ -2224,7 +2228,7 @@ async function initDb() {
         CREATE INDEX IF NOT EXISTS idx_announcement_reads_lookup ON announcement_reads(team_id, announcement_id);
         CREATE INDEX IF NOT EXISTS idx_team_notifications_lookup ON team_notifications(team_id, is_read, created_at DESC);
     `);
-    try { await db.run(`CREATE INDEX IF NOT EXISTS idx_team_messages_team ON team_messages(team_id)`); } catch (e) {}
+    try { await db.run(`CREATE INDEX IF NOT EXISTS idx_team_messages_team ON team_messages(team_id)`); } catch (e) { }
 
     await db.run(`CREATE TABLE IF NOT EXISTS revoked_tokens (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -2673,10 +2677,10 @@ async function getRegistrationDraftRecord(draftToken) {
 async function deleteRegistrationDraftRecord(draftToken) {
     if (!draftToken) return;
     if (isDbMongo()) {
-        try { await RegistrationDraft.deleteOne({ draft_token: draftToken }); } catch (e) {}
+        try { await RegistrationDraft.deleteOne({ draft_token: draftToken }); } catch (e) { }
     }
     if (db) {
-        try { await db.run('DELETE FROM registration_drafts WHERE draft_token = ?', [draftToken]); } catch (e) {}
+        try { await db.run('DELETE FROM registration_drafts WHERE draft_token = ?', [draftToken]); } catch (e) { }
     }
 }
 
@@ -2955,17 +2959,17 @@ async function updateTeamAndMembers(teamId, name, event, members) {
                     await db.run(
                         `INSERT INTO members (team_db_id, name, age, email, phone, whatsapp, college, district, department, year, country, role) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
                         [
-                            team.id, 
-                            sanitizeCleanText(m.name, 60), 
-                            parsedAge, 
-                            (m.email || '').trim().toLowerCase().substring(0, 100), 
-                            String(m.phone || '').replace(/[^0-9]/g, '').slice(-10), 
-                            String(m.whatsapp || m.phone || '').replace(/[^0-9]/g, '').slice(-10), 
-                            sanitizeCleanText(m.college, 120), 
-                            sanitizeCleanText(m.district || m.department || '', 100), 
-                            sanitizeCleanText(m.department || m.district || '', 100), 
-                            sanitizeCleanText(m.year || '3rd Year', 40), 
-                            sanitizeCleanText(m.country || 'India', 60), 
+                            team.id,
+                            sanitizeCleanText(m.name, 60),
+                            parsedAge,
+                            (m.email || '').trim().toLowerCase().substring(0, 100),
+                            String(m.phone || '').replace(/[^0-9]/g, '').slice(-10),
+                            String(m.whatsapp || m.phone || '').replace(/[^0-9]/g, '').slice(-10),
+                            sanitizeCleanText(m.college, 120),
+                            sanitizeCleanText(m.district || m.department || '', 100),
+                            sanitizeCleanText(m.department || m.district || '', 100),
+                            sanitizeCleanText(m.year || '3rd Year', 40),
+                            sanitizeCleanText(m.country || 'India', 60),
                             role
                         ]
                     );
@@ -3001,9 +3005,9 @@ async function deleteTeamRecord(teamId) {
                 await db.run('DELETE FROM members WHERE team_db_id = ?', [team.id]);
                 await db.run('DELETE FROM teams WHERE id = ?', [team.id]);
                 await db.run('DELETE FROM attendance WHERE team_id = ?', [teamId]);
-                await db.run('DELETE FROM technical_acknowledgements WHERE team_id = ?', [teamId]).catch(() => {});
-                await db.run('DELETE FROM od_letters WHERE team_id = ?', [teamId]).catch(() => {});
-                await db.run('DELETE FROM team_notifications WHERE team_id = ?', [teamId]).catch(() => {});
+                await db.run('DELETE FROM technical_acknowledgements WHERE team_id = ?', [teamId]).catch(() => { });
+                await db.run('DELETE FROM od_letters WHERE team_id = ?', [teamId]).catch(() => { });
+                await db.run('DELETE FROM team_notifications WHERE team_id = ?', [teamId]).catch(() => { });
             }
         } catch (e) {
             console.error('[SQLite Delete Team Error]:', e.message);
@@ -3227,7 +3231,7 @@ app.post('/api/admin/logout', async (req, res) => {
     }
     await logActivity('ADMIN LOGOUT', `Operative "${user}" logged out of Admin Console`);
     res.clearCookie('admin_token', { path: '/' });
-    
+
     if (token && db) {
         try {
             const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
@@ -4472,7 +4476,7 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
         // Server-Side Email OTP Verification Guard (Cryptographically Enforced)
         const leaderEmail = (validEmail || members[0]?.email || '').trim().toLowerCase();
         const clientToken = req.body.emailVerificationToken || req.headers['x-email-verification-token'];
-        
+
         let isEmailVerified = false;
         if (clientToken) {
             try {
@@ -5033,8 +5037,8 @@ async function generateODPdfInternal(teamObj, options = {}) {
 
             const brandDir = path.join(__dirname, '../frontend/assets/brand');
             const publicDir = path.join(__dirname, '../public');
-            const pecLogoPath = fs.existsSync(path.join(brandDir, 'PEC Logo.png')) 
-                ? path.join(brandDir, 'PEC Logo.png') 
+            const pecLogoPath = fs.existsSync(path.join(brandDir, 'PEC Logo.png'))
+                ? path.join(brandDir, 'PEC Logo.png')
                 : path.join(publicDir, 'PEC Logo.png');
 
             // 1. Institutional Header
@@ -5312,7 +5316,7 @@ app.post('/api/attendance/login', attendanceLoginLimiter, (req, res) => {
         if (isValid) {
             const canonicalUser = matchedKey ? (canonicalMap[matchedKey] || matchedKey) : cleanUsername;
             logActivity('ATTENDANCE LOGIN', `Operative "${canonicalUser}" authenticated into Attendance Terminal`);
-            
+
             const adminUsers = ["Administrator", "Admin", "Jesin Milesh", "Jesin", "Ashish", "Madhu", "Jeshwanth", "Jeswanth"];
             const assignedRole = adminUsers.includes(canonicalUser) ? 'admin' : 'attendance_operative';
 
@@ -5758,8 +5762,8 @@ app.get('/api/portal/team', verifyTeamAuth, async (req, res) => {
             changeRequests: changeRequests.map(r => {
                 let parsedReq = {};
                 let parsedCur = {};
-                try { parsedReq = JSON.parse(r.requested_data); } catch(e) {}
-                try { parsedCur = JSON.parse(r.current_data); } catch(e) {}
+                try { parsedReq = JSON.parse(r.requested_data); } catch (e) { }
+                try { parsedCur = JSON.parse(r.current_data); } catch (e) { }
                 return { ...r, requested_data: parsedReq, current_data: parsedCur };
             }),
             notifications,
@@ -6068,8 +6072,8 @@ app.get('/api/admin/change-requests', verifyAdmin, async (req, res) => {
         const parsedRows = rows.map(r => {
             let requested = {};
             let current = {};
-            try { requested = JSON.parse(r.requested_data); } catch(e) {}
-            try { current = JSON.parse(r.current_data); } catch(e) {}
+            try { requested = JSON.parse(r.requested_data); } catch (e) { }
+            try { current = JSON.parse(r.current_data); } catch (e) { }
             return {
                 ...r,
                 requested_data: requested,
@@ -7020,7 +7024,8 @@ app.delete('/api/admin/communications/announcement/:id', verifyAdmin, async (req
     }
 });
 
-
+
+
 
 // ==========================================
 // OD LETTER WORKFLOW & SECURITY APIS
@@ -7232,7 +7237,7 @@ app.get('/api/portal/od-letter/download', verifyTeamAuth, async (req, res) => {
                     SET download_count = download_count + 1, last_downloaded_at = datetime('now')
                     WHERE id = ?
                 `, [approvedLetter.id]);
-            } catch (e) {}
+            } catch (e) { }
         }
 
         await logActivity(
@@ -7301,7 +7306,7 @@ app.get('/api/verify/od/:referenceId', async (req, res) => {
             issueDate: record.reviewed_at || record.created_at,
             isRevoked: record.status === 'REVOKED',
             revocationReason: record.status === 'REVOKED' ? record.revocation_reason : null,
-            message: record.status === 'APPROVED' 
+            message: record.status === 'APPROVED'
                 ? 'Official document authenticated and verified in the XPLOITX registry.'
                 : (record.status === 'REVOKED' ? 'Warning: This document has been officially REVOKED and is no longer valid.' : 'This document is currently pending administrative review.')
         });
@@ -7466,7 +7471,7 @@ app.post('/api/admin/od-letters/:id/approve', verifyAdmin, async (req, res) => {
                     verificationHash,
                     letter.id
                 ]);
-            } catch (e) {}
+            } catch (e) { }
         }
 
         await sendTeamNotification(team.team_id, 'On-Duty (OD) Letter Approved', 'Your official On-Duty (OD) letter has been approved and is now ready for download in Event Resources.', 'INFO');
@@ -7524,7 +7529,7 @@ app.post('/api/admin/od-letters/:id/reject', verifyAdmin, async (req, res) => {
                         rejection_reason = ?
                     WHERE id = ?
                 `, [req.user.username || 'Admin', reason, letter.id]);
-            } catch (e) {}
+            } catch (e) { }
         }
 
         await sendTeamNotification(letter.team_id, 'OD Letter Request Rejected', `Your OD letter request was rejected: ${reason}`, 'ALERT');
@@ -7576,7 +7581,7 @@ app.post('/api/admin/od-letters/:id/revoke', verifyAdmin, async (req, res) => {
                         revocation_reason = ?
                     WHERE id = ?
                 `, [reason, letter.id]);
-            } catch (e) {}
+            } catch (e) { }
         }
 
         await sendTeamNotification(letter.team_id, 'OD Letter Revoked', `Your issued OD letter (${letter.reference_id}) was revoked: ${reason}`, 'ALERT');
@@ -7604,12 +7609,12 @@ app.post('/api/portal/logout', verifyTeamAuth, async (req, res) => {
             if (isDbMongo()) {
                 try {
                     await new RevokedToken({ token_hash: tokenHash, expires_at: expiresAt }).save();
-                } catch (e) {}
+                } catch (e) { }
             }
             if (db) {
                 try {
                     await db.run(`INSERT OR IGNORE INTO revoked_tokens (token_hash, expires_at) VALUES (?, datetime('now', '+24 hours'))`, [tokenHash]);
-                } catch (e) {}
+                } catch (e) { }
             }
         }
         res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate');
