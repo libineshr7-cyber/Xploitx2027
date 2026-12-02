@@ -1,150 +1,61 @@
-# ⚡ XPLOITX 2027 — 24-Hour International Cybersecurity CTF & Hackathon
+# XPLOITX INTERNATIONAL 2027 — Cybersecurity CTF & Hackathon Platform
 
-> **Official Cyberpunk HUD Platform for XPLOITX 2027**  
-> Organized by the **Department of Cyber Security & CSE**, **Prathyusha Engineering College (Autonomous)**, Chennai, Tamil Nadu.
-
----
-
-## 📑 Overview
-
-**XPLOITX 2027** is a full-stack, cyberpunk-themed web platform built to power a premier, high-stakes 24-hour international cybersecurity Capture The Flag (CTF) competition and national hackathon in February 2027.
-
-The platform provides a complete end-to-end event management experience—from cinematic user onboarding and squad registration with OTP verification, to automated **On-Duty (OD) permission letter issuance**, real-time payment verification, dynamic CAPTCHA validation, and live attendance tracking for coordinators.
+> **Official Event Platform for XPLOITX INTERNATIONAL 2027** (`15 - 16 February 2027`)  
+> Hosted by the **Department of Cyber Security**, **Prathyusha Engineering College (Autonomous)**, Tiruvallur, Tamil Nadu, India.
 
 ---
 
-## ⭐ Key Features
+## Architecture Overview
 
-### 1. 🛡️ Hardened & State-Aware Registration Flow
-- **Squad & Leader Management**: Dynamic team leader and multi-member registration supporting custom squad sizing.
-- **"Same as Leader" Synchronizer**: Instant one-click syncing of institution name and district from team leader to squad members.
-- **Dual OTP Verification**: Secure verification delivery for emails and phone numbers with anti-spam cooldown protection.
-- **Payment Dropzone**: Custom HUD drag-and-drop proof uploader with client-side mime-type filtering, file size constraints, and ellipsis truncation for long filenames on mobile viewports.
-- **Dynamic Security Gate & CAPTCHA**: Section-level dynamic gating that automatically triggers automated challenge checks only after form completeness and proof upload.
+XPLOITX 2027 combines a static Swiss Light cybersecurity frontend (`frontend/`) with a modular Express 5 backend (`backend/src/`) designed for **Vercel Serverless Functions** (`api/index.js`) and local development (`backend/server.js`).
 
-### 2. 📄 Official On-Duty (OD) Letter Engine
-- **Automated OD Generation**: Generates institutional On-Duty Permission Letters in PDF format with official PEC letterhead and styling.
-- **Cryptographic QR Pass & Reference**: Each OD document embeds a tamper-evident reference identifier and verification QR code.
-- **Administrative Lifecycle**: Team leaders can request OD letters directly from the portal; organizers can review, approve, reject, or revoke letters in real time.
-- **Auto-Revocation Safeguard**: Automatically revokes previously issued OD letters if a verified team's official squad roster is altered, requiring updated review.
-
-### 3. 📊 Live Administrative & Attendance Verification
-- Real-time team arrival marking with precise timestamp recording.
-- Instant search and filtering by Team ID, Leader Name, or Institution.
-- Payment proof inspection modal with verification state toggles (`VERIFIED` / `PENDING`).
-- Real-time audit log monitor capturing administrative actions with Kolkata (IST) timestamps.
-
-### 4. 🔒 Enterprise Data Persistence & Safety Gate
-- **Cloud Database Engine**: Primary cloud persistence via **MongoDB Atlas** for registrations, squad rosters, OD letters, OTP codes, and attendance records.
-- **Zero-Divergence Persistence**: Non-destructive database initialization with zero data loss on deployment or restart.
-- **Production Guard (`checkProductionSafety`)**: High-risk operations (e.g., clearing audit logs) are blocked in `NODE_ENV=production` unless explicit approval flags are passed.
-
-### 5. 🎨 High-Fidelity Cyberpunk Design System
-- Custom CSS design system with glassmorphism, glowing HUD borders, neon accents (`#00ff66`, `#ffd700`, `#00f0ff`), and smooth micro-animations.
-- Full viewport mobile drawer with 100vw backdrop-blur effects and safe touch targets.
-- Responsive across all device breakpoints from **320px to 4K displays**.
+### Core Modules
+- **`frontend/`**: Landing site, challenge tracks, schedule, rules, leaderboard, gallery, FAQ, National Offline 5-stage registration wizard (`register-national.html`), International Online waitlist (`register-international.html`), Participant Team Portal (`portal.html`), Attendance Terminal (`attendance.html`), and Administrative Overwatch Console.
+- **`backend/src/`**: Separated into `config/`, `controllers/`, `middleware/`, `models/` (MongoDB + SQLite parity), `routes/`, `security/` (TOTP MFA, RBAC, AES-256-GCM, NoSQL/HTML/Regex sanitization, CSPRNG CAPTCHA, magic-byte upload inspection, JWT revocation), `services/`, `utils/`, and `validators/` (Zod).
+- **`shared/`**: Single source of truth for pricing (`INR 150`–`600`), squad limits (`1`–`4`), roles, permissions, and file/phone validators.
+- **`config/`**: Canonical `.env.example` template and environment bootstrapper (`runtime.js`).
+- **`scripts/` & `tests/`**: Syntax checks, asset link verification, secret leak scanning, unit/integration test suite (`node --test`), and headless Chromium browser E2E verification (`playwright-core`).
 
 ---
 
-## 🛠️ Technology Stack
+## Quick Start (Local Development)
 
-| Layer | Technology | Description |
-| :--- | :--- | :--- |
-| **Frontend** | HTML5, Modern CSS3, JavaScript (ES6+), Three.js 3D WebGL | High-performance Cyberpunk interface with 3D interactive core |
-| **Backend** | Node.js, Express.js | Hardened REST APIs, authentication guards, and file handlers |
-| **Database** | **MongoDB Atlas** | Primary high-availability cloud database for all event records |
-| **Document Generation** | PDFKit & QRCode Engine | Dynamic high-resolution On-Duty (OD) letters and event entry passes |
-| **Security & Auth** | JWT (HS256), Bcrypt, Helmet, Rate-Limiting | Role-based token security, session revocation, and security headers |
-| **Deployment** | Vercel Platform & Serverless Functions | Automated edge CDN delivery and serverless API integration |
-
----
-
-## ⚡ Quick Start Guide (Local Development)
-
-### 1. Prerequisites
-- **Node.js**: v18.x or v20+ installed
-- **Git**: Installed on your system
-
-### 2. Installation & Running
-Clone the repository and install dependencies:
-
-```bash
-# Clone the repository
-git clone https://github.com/ashish1207kh/Xploitx-2027.git
-cd Xploitx-2027
-
-# Install dependencies
-npm install
-
-# Start development server
-npm start
-```
-
-### 3. Environment Configuration
-Create a `.env` file in the root directory (or inside `backend/`):
-
-```env
-PORT=3000
-NODE_ENV=development
-
-# Database Connection (MongoDB Atlas Cloud Cluster)
-MONGODB_URI=mongodb+srv://healthcare:Xploitx%402027@cluster0.fmufvxr.mongodb.net/xploitx_2027?retryWrites=true&w=majority&compressors=zlib
-
-# Security & Authentication
-JWT_SECRET=your_super_secret_jwt_key_2027
-API_KEY=your_private_secret_api_key_here
-OTP_SALT=your_otp_salt_key_here
-MESSAGE_ENCRYPTION_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
-
-# Email Delivery (Optional)
-BREVO_API_KEY=your_brevo_api_key_here
-BREVO_SENDER_EMAIL=your_verified_sender@domain.com
-BREVO_SENDER_NAME=XPLOITX 2027
-```
-
-### 4. Running the Application
-Start the Node.js server:
-
-```bash
-npm start
-```
-
-Access the application in your browser at:  
-`http://localhost:3000`
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+2. **Configure environment variables:**
+   Copy [`config/.env.example`](config/.env.example) (or [`backend/.env.example`](backend/.env.example)) to `backend/.env` and populate secrets & operator bootstrap credentials. Never commit `.env`.
+   *(When `MONGODB_URI` is omitted in non-production environments, SQLite initializes automatically under `backend/data/hackathon.db`.)*
+3. **Start server:**
+   ```bash
+   npm start
+   ```
+4. **Run verification & test suites:**
+   ```bash
+   npm run build      # JS syntax, JSON, HTML asset/page integrity & secret leak scan
+   npm test           # Unit & full API lifecycle security integration tests
+   npm run test:e2e   # Playwright Chromium browser E2E + responsive viewport check
+   ```
 
 ---
 
-## 🚀 Deployment
+## Documentation Suite (`docs/`)
 
-The project is pre-configured for automated deployment to **Vercel**:
-
-1. Push your code to the `main` branch on GitHub.
-2. Ensure environment variables (`MONGODB_URI`, `JWT_SECRET`, `API_KEY`) are set in your deployment dashboard under **Environment Variables**.
-3. All static frontend assets and serverless API endpoints will deploy automatically.
-
----
-
-## 👥 Organizing Committee & Coordinators
-
-### Patrons & HOD
-- **Mr. Jaganathan** — Chairman
-- **Mrs. Anithalakshmi** — Head of Department
-
-### Staff Coordinators
-- **Mrs. Devi** — Staff Coordinator 
-- **Mrs. Ramya** — Assistant Professor
-- **Mrs. Rama Mathrasi** — Assistant Professor
-- **Mrs. Aswini** — Assistant Professor
-
-### Student Lead Coordinators
-- **Ashish N**, **Madhumitha Narayanan** — Overall Coordinators
-- **Amuthini K** — Overall CTF Tech Head
-- **Niranjan M** — CTF Head
-- **Jesin Milesh S** — Registration & Technical Head
-- **Libinesh R U**, **Jeshwanth V** — Marketing Heads
-
----
-
-## 📝 License
-
-Developed for **XPLOITX 2027** — 24-Hour International Cybersecurity CTF & Hackathon @ Prathyusha Engineering College. All rights reserved.
+| Document | Scope |
+| :--- | :--- |
+| [Project Audit Report](docs/PROJECT_AUDIT_REPORT.md) | Full-stack repository findings, fixes & external actions |
+| [Security Audit Report](docs/SECURITY_AUDIT_REPORT.md) | OWASP remediation matrix & security verification |
+| [API Endpoint Inventory](docs/API_ENDPOINT_INVENTORY.md) | Complete REST, portal, admin, attendance & QR routes |
+| [Database Schema Documentation](docs/DATABASE_SCHEMA_DOCUMENTATION.md) | Dual-engine MongoDB & SQLite schema parity reference |
+| [Registration & E2E Test Report](docs/REGISTRATION_E2E_TEST_REPORT.md) | Static verification, `node --test`, and Playwright Chromium results |
+| [Authentication & Authorization Report](docs/AUTHENTICATION_AUTHORIZATION_REPORT.md) | RBAC matrix, TOTP/Email MFA, HttpOnly cookies, CSRF & token revocation |
+| [Repository Structure Report](docs/REPOSITORY_STRUCTURE_REPORT.md) | Deduplication summary & directory architecture |
+| [Vercel Deployment Guide](docs/VERCEL_DEPLOYMENT_GUIDE.md) | Serverless config, prerequisites & post-deploy smoke checks |
+| [Environment Variable Guide](docs/ENVIRONMENT_VARIABLE_GUIDE.md) | Detailed reference for every runtime, auth & provider variable |
+| [Production Readiness Checklist](docs/PRODUCTION_READINESS_CHECKLIST.md) | Verified engineering controls vs mandatory pre-go-live operator tasks |
+| [Rollback & Recovery Guide](docs/ROLLBACK_AND_RECOVERY_GUIDE.md) | Git/Vercel rollback, session invalidation, OD revocation & backups |
+| [Final Functional Audit](docs/functional-testing/FINAL_FUNCTIONAL_AUDIT.md) | Live Chromium UI, validation, E2E & accessibility audit suite (37 assertions) |
+| [Button Inventory](docs/functional-testing/BUTTON_INVENTORY.md) | Full 333-control interactive inventory across all 15 HTML pages |
+| [Final Backend Readiness Report](docs/backend-audit/FINAL_BACKEND_READINESS_REPORT.md) | Complete backend architecture, MongoDB Atlas, Brevo Email OTP & RBAC verification |
+| [Project Cleanup Report](docs/PROJECT_CLEANUP_REPORT.md) | Removed unused assets/dependencies, clean database verification & file retention log |

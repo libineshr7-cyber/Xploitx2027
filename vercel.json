@@ -304,36 +304,12 @@
       "destination": "/frontend/js/three.min.js"
     },
     {
-      "source": "/GLTFLoader.js",
-      "destination": "/frontend/js/GLTFLoader.js"
-    },
-    {
-      "source": "/world_land.js",
-      "destination": "/frontend/js/world_land.js"
-    },
-    {
-      "source": "/cyber_core_art.webp",
-      "destination": "/frontend/assets/brand/cyber_core_art.webp"
-    },
-    {
-      "source": "/cyber_core_art.png",
-      "destination": "/frontend/assets/brand/cyber_core_art.png"
-    },
-    {
       "source": "/cyber_globe_art.webp",
       "destination": "/frontend/assets/brand/cyber_globe_art.webp"
     },
     {
       "source": "/cyber_globe_art.png",
       "destination": "/frontend/assets/brand/cyber_globe_art.png"
-    },
-    {
-      "source": "/cyber_globe_art.jpg",
-      "destination": "/frontend/assets/brand/cyber_globe_art.jpg"
-    },
-    {
-      "source": "/earth_globe.glb",
-      "destination": "/frontend/assets/brand/earth_globe.glb"
     },
     {
       "source": "/xploitx_logo.png",
@@ -348,20 +324,12 @@
       "destination": "/frontend/assets/brand/Favicon.jpeg"
     },
     {
-      "source": "/tag.png",
-      "destination": "/frontend/assets/brand/tag.png"
-    },
-    {
       "source": "/feature_trophy.jpg",
       "destination": "/frontend/assets/brand/feature_trophy.jpg"
     },
     {
       "source": "/Poster.jpeg",
       "destination": "/frontend/assets/brand/Poster.jpeg"
-    },
-    {
-      "source": "/Header(1st).jpeg",
-      "destination": "/frontend/assets/brand/Header(1st).jpeg"
     },
     {
       "source": "/Header(2nd).jpeg",
