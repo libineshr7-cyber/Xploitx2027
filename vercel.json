@@ -250,6 +250,10 @@
       "destination": "/frontend/css/styles.css"
     },
     {
+      "source": "/tailwind.css",
+      "destination": "/frontend/css/tailwind.css"
+    },
+    {
       "source": "/register.css",
       "destination": "/frontend/css/register.css"
     },

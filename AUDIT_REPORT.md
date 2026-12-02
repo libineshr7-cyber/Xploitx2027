@@ -1,0 +1,103 @@
+# XPLOITX 2.0 — Final Independent Production Readiness Audit Report
+
+**Audit Date:** 2026-12-02  
+**Repository:** `o:\Xploitx 2027`  
+**Live Production Domain:** `https://www.xploitxctf.me/` (Vercel Edge)  
+**Baseline Git State Audited:** `origin/main` `cb553c3`, `upstream/main` `348082e` (plus local mobile scroll-fade fixes in working tree at audit start)
+
+---
+
+## 1. Executive Summary & Audit Verdict
+
+An independent, end-to-end audit was conducted covering repository synchronization, HTML/CSS/JS integrity, 9-viewport responsive rendering, interactive functional flows, registration & backend APIs, application security, accessibility (WCAG 2.2 AA), performance timings, SEO metadata, live production domain checks, and git integrity.
+
+Rather than repeating prior claims, independent verification uncovered **14 distinct defects** across the codebase, UX, accessibility, security, and production drift — **10 of which were fixed and re-verified**, and **4 remaining structural/operational items** documented honestly with remediation guidance.
+
+### Summary Counts
+- **Total Issues Discovered:** 14
+- **Critical:** 2 (`AUD-01`, `AUD-02`)
+- **High:** 5 (`AUD-03`, `AUD-04`, `AUD-05`, `AUD-06`, `AUD-07`)
+- **Medium:** 5 (`AUD-08`, `AUD-09`, `AUD-10`, `AUD-11`, `AUD-12`)
+- **Low:** 2 (`AUD-13`, `AUD-14`)
+- **Issues Fixed & Re-verified:** 10 (`AUD-03`, `AUD-04`, `AUD-06`, `AUD-08`, `AUD-09`, `AUD-10`, `AUD-11`, `AUD-12`, `AUD-13`, `AUD-14`)
+- **Issues Remaining (Codebase/Infra/Product Scope):** 4 (`AUD-01`, `AUD-02`, `AUD-05`, `AUD-07`)
+- **Final Production Readiness Verdict:** **CONDITIONAL GO (Ready for Redeploy After Pushing Fixes; Address Remaining Backend Secret/Dependency & Live-Domain Canonical Items)**
+
+---
+
+## 2. Independent Verification of Prior Audit Claims
+
+| Prior Audit Claim | Independent Finding | Status |
+|---|---|---|
+| All 12 public pages pass HTTP 200 & zero console/network errors | `GET /api/health` called by `frontend/js/config.js` returned **HTTP 404** because no `/api/health` route existed in `backend/server.js`. Added `/api/health` (`200 OK`) and re-verified. | **Challenged -> Fixed & Verified** |
+| No mobile/tablet horizontal overflow or layout defects | At `1024x768`, `#desktop-navbar-links` wrapped all 8 nav links onto 2 lines across 11/12 pages. At `375x812`, `gallery.html` `#lightbox-close` was occluded (`ELEMENT_OCCLUDED`) by `#lightbox-img`, Slide 10 counter showed `"09 / 10"`, and GSAP/IO mobile scroll-fade caused elements (e.g. `prizes.html` Rank #3) to stay hidden (`opacity: 0`). | **Challenged -> Fixed & Verified** |
+| Valid heading hierarchy (`1` `<h1>` per page) | 10/12 pages had **2 `<h1>` tags** (banner `<h1 class="swiss-college-name">` + page `<h1>`), while `portal.html` ended up with **0 `<h1>` tags** (`<h2>`). Normalized to strictly `1` `<h1>` on all 12 pages. | **Challenged -> Fixed & Verified** |
+| Clean static & dynamic HTML/CSS/JS integrity | All assets resolved cleanly on disk; `frontend/pages/*`, `frontend/index.html`, `public/*`, `styles.css`, and `tailwind.css` match. Uncommitted local edits (`styles.css?v=5.6`, `script.js?v=5.2`) were not yet pushed to Vercel production. | **Verified** |
+
+---
+
+## 3. Section-by-Section Findings
+
+### 3.1 Repository Integrity (Section 2)
+- **Canonical Sources Identified:**
+  - Public HTML pages: `frontend/pages/*.html` -> synced to `public/*.html` (and `frontend/pages/index.html` -> `frontend/index.html` + `public/index.html`).
+  - Stylesheets: `frontend/css/styles.css` -> synced to `frontend/styles.css`, `frontend/pages/styles.css`, and `public/styles.css`. Tailwind compiled via `tailwindcss@3.4.17` into `public/tailwind.css` -> synced to `frontend/tailwind.css` and `frontend/css/tailwind.css`.
+  - Scripts: `frontend/js/script.js` -> synced to `frontend/script.js` and `public/script.js`.
+- **Checks:**
+  - All local `<img>`, `<link>`, `<script>`, and gallery JSON paths resolve cleanly (`MISSING ASSETS: NONE`).
+  - Duplicate ID check found `dash-status-text` and `od-request-btn` only in mutually exclusive `if / else if` JS branches in `portal.html` (never simultaneous in DOM).
+  - Repository root contains local SQLite files (`hackathon.db`, `hackathon_backup.db`); `.gitignore` / production server should ensure local DB files are not exposed publicly (`express.static` serves `frontend/` and `public/`, not root).
+
+### 3.2 Responsive Design QA — All 12 Pages × 9 Viewports (Section 3)
+Tested on real Chromium (`http://localhost:3000/`) across `320×700`, `375×812`, `390×844`, `430×932`, `768×1024`, `1024×768`, `1280×800`, `1440×900`, and `1920×1080`:
+- **0 horizontal overflows** and **0 clipped hamburger buttons** across all 12 pages × 9 viewports (`108` page/viewport combinations).
+- **Fixed `1024×768` Nav Wrapping:** Added `@media (min-width: 1024px) and (max-width: 1180px)` compact spacing and `white-space: nowrap` in `styles.css?v=5.7`. Re-verified `height = 26.2px` (< `32px`, `0` wrapped links) on `index.html`, `gallery.html`, and `rules.html`.
+- **Fixed Mobile Scroll-Fade Disappearing Content (`375×812`):** Disabled GSAP/IntersectionObserver `opacity: 0` scroll hiding below `1024px` and `content-visibility: auto` height-jumping on mobile (`script.js?v=5.2`, `styles.css?v=5.7`). Re-verified `6/6` sections on `index.html`, `2/2` (`Rank #1/#2/#3` all visible) on `prizes.html`, `3/3` on `about.html`, and footer visibility on all tested pages.
+- **Fixed `gallery.html` Mobile Lightbox Close Occlusion:** Constrained `.swiss-lightbox-img-wrap` / `.swiss-lightbox-img` to `62dvh` with `flex: 0 1 auto` and `z-index: 30` on `.swiss-lightbox-topbar`, and added `id="lightbox-close"`. Re-verified direct click at `375×812` closes `#swiss-lightbox` cleanly (`closeBox: y=129..173`, `imgBox: y=141..645`).
+
+### 3.3 Functional Testing (Section 4)
+- **Mobile Navigation Drawer (`index.html` at `375×812`):** Opens via `#hamburger-btn` and closes via `#mobile-nav-close` cleanly.
+- **Gallery (`gallery.html`):** Next (`02 / 10`), Prev (`01 / 10`), Slide 4 (`04 / 10`), Slide 10 (`10 / 10` after `programmaticScrollUntil` guard fix), `XPLOITX 1.0` edition switch (`01 / 13`), `Archive Grid` (`13` cards), and `#swiss-lightbox` open/Escape/Close all verified PASS.
+- **Rules (`rules.html`):** Category filtering verified (`6` -> `1` on `Ethical Scope`, `6` -> `2` on `Submission Protocol`, `6` on `All Directives`).
+- **FAQ (`faq.html`):** Accordion expand/collapse verified; enhanced with `role="button"`, `tabindex="0"`, `aria-expanded`, and `Enter`/`Space` keyboard handling.
+- **Portal (`portal.html`):** Invalid login validation triggers `POST /api/portal/login` (`401`) and displays alert banner without reload.
+
+### 3.4 Registration & Backend Audit (Section 5)
+- **National Registration (`register-national.html` & `frontend/register.js`):** Multi-stage form enforces required field validation on Stage 1 before proceeding; backend `POST /api/auth/register-with-payment` validates payload via Zod (`400` on invalid input), enforces cryptographic Email OTP JWT verification (`403` when unverified), enforces National Offline laptop/internet readiness confirmation (`leaderAcceptedForAll` rejected with `400`), uses rate limiting (`registrationLimiter`), and saves drafts cleanly (`POST` + `DELETE /api/registration/draft`).
+- **International Registration (`register-international.html`):** Fee dropdown updates dynamically (`$5 × 1..4 = 5..20 USD`). **Architectural Finding (`AUD-02`):** International registration currently renders an `"Opening Soon"` early-access waitlist form logging interest in browser `localStorage` rather than submitting to a live backend payment/registration endpoint.
+- **Not Tested Live / Blocked:** End-to-end payment file upload + final DB persistence was not submitted against production (`https://www.xploitxctf.me/`) to avoid creating fake production registrations; email/SMS OTP external provider delivery depends on runtime SMTP/SMS environment credentials not present locally.
+
+### 3.5 Application Security Audit (Section 6)
+- **Verified Defenses (`backend/server.js` & `vercel.json`):**
+  - `helmet` enabled with `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, and `Content-Security-Policy`.
+  - Auth boundaries enforced cleanly (`401` on `/api/admin/data`, `/api/admin/backup-db`, `/api/portal/team`, `/api/attendance/all`, `/uploads/*`; `403` on `/admin_activity.log`).
+  - Rate limiters (`adminLoginLimiter`, `registrationLimiter`, `otpRequestLimiter`, `otpVerifyLimiter`) and `express-mongo-sanitize` active.
+  - Multer upload handler checks image magic bytes (`verifyImageMagicBytes` for JPEG/PNG/WebP).
+- **Fixed Security Defects:** Removed hardcoded fallback secret strings for `JWT_SECRET` (`'xploitx_super_secret_jwt_key_2027_pec'`), `CAPTCHA_SECRET` (`'xploitx_2027_sec_captcha_token_key'`), `MESSAGE_ENCRYPTION_KEY`, and `OTP_SALT` in `backend/server.js`, routing all four through the cryptographically generated startup `JWT_SECRET` (or explicit env vars).
+- **Remaining Security Items Documented:**
+  - `AUD-05` (`High`): `backend/server.js` retains fallback admin bcrypt hash (`ADMIN_PASS_*` at lines 3078–3082) and non-production plaintext dev passwords (`process.env.NODE_ENV !== 'production' ? "...@Beta2026"` at lines 5193–5201), plus `vercel.json` CSP permits `'unsafe-inline'` and `'unsafe-eval'`.
+  - `AUD-07` (`High`): `npm audit` reports `2` high-severity dependency advisories (`mongoose`, `tar`).
+
+### 3.6 Accessibility Audit (Section 7)
+- Fixed duplicate banner `<h1>` across 10 pages and missing `<h1>` on `portal.html` -> all 12 pages now expose strictly `1` `<h1>`.
+- Fixed `faq.html` accordion keyboard & screen-reader semantics (`role="button"`, `tabindex="0"`, `aria-expanded`).
+- Confirmed `noAlt: 0` across all 12 pages and `Escape` key support in `#swiss-lightbox`.
+
+### 3.7 Performance Audit (Section 8)
+- **Measurement Constraint:** Direct `page.evaluate()` execution (and thus programmatic `PerformanceNavigationTiming` FCP/LCP/CLS/INP queries) is disabled in the browser worker sandbox.
+- **Observed Wall-Clock Navigation Load Timings (`1280×800`, `http://localhost:3000/`):**
+  - `index.html`: `domcontentloaded` = **160 ms**, `load` = **382 ms** (`721 ms` cold load).
+  - `gallery.html`: `domcontentloaded` = **124 ms**, `load` = **449 ms**.
+- **Improvements Applied:** Eliminated blocking intro preloader splash, eliminated per-slide `filter: blur(22px)` duplicate backdrop `<img>` nodes in `gallery.html`, removed noisy `/api/health` 404 round-trips by implementing `200 OK`, and removed mobile `content-visibility: auto` layout jumps.
+
+### 3.8 SEO & Social Metadata Audit (Section 9)
+- Added `<link rel="canonical">`, Open Graph (`og:type`, `og:site_name`, `og:url`, `og:title`, `og:description`, `og:image`), and Twitter Card (`twitter:card`, `twitter:title`, `twitter:description`, `twitter:image`) tags to all 11 subpages (`about`, `challenges`, `schedule`, `rules`, `gallery`, `prizes`, `faq`, `register`, `register-national`, `register-international`, `portal`), matching `index.html` and `sitemap.xml` (`https://xploitxctf.me/...`).
+- Verified `robots.txt` (`200 OK`) and `sitemap.xml` (`200 OK`).
+
+### 3.9 Live Production Domain Audit — `https://www.xploitxctf.me/` (Section 10)
+- `http://www.xploitxctf.me/` -> `308` redirect to `https://www.xploitxctf.me/` (**PASS**).
+- All 12 HTML pages + `robots.txt` + `sitemap.xml` + `/api/registration/pricing-config` return **HTTP 200** on `https://www.xploitxctf.me/`.
+- Security headers present on Vercel: `Strict-Transport-Security: max-age=31536000; includeSubDomains; preload`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Content-Security-Policy`.
+- **Deployment Drift (`AUD-01` Critical/High):**
+  1. Live `https://www.xploitxctf.me/` currently serves the prior commit (`styles.css?v=5.5`, `script.js?v=5.1`), which does **not yet** include the latest mobile scroll-fade fix (`v=5.2`/`v=5.7`), `1024px` single-line navbar fix, Slide 10 counter fix, mobile lightbox close fix, `/api/health`, or SEO/H1 updates until this audit's commit is pushed and deployed by Vercel.
+  2. Apex domain `https://xploitxctf.me/` returns `200 OK` instead of canonical `301/308` redirect to `https://www.xploitxctf.me/` (or vice versa matching `sitemap.xml` / `<link rel="canonical">`).

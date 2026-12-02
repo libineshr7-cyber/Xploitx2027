@@ -1905,6 +1905,8 @@ function initThreeMotionBackdrop() {
 
 function initScrollMotionGraphics() {
     if (isLowBandwidthOrReducedMotion()) return;
+    // Keep mobile/tablet content immediately visible without scroll-fade disappearing bugs
+    if (window.innerWidth < 1024) return;
 
     const selectors = [
         '#about .bg-white\\/95',
@@ -1934,25 +1936,21 @@ function initScrollMotionGraphics() {
                 el,
                 {
                     autoAlpha: 0,
-                    y: isCard3D ? 28 : 20,
-                    rotateX: isCard3D ? 10 : 3,
-                    rotateY: isCard3D ? -5 : 0,
-                    scale: 0.98
+                    y: isCard3D ? 22 : 16,
+                    scale: 0.99
                 },
                 {
                     autoAlpha: 1,
                     y: 0,
-                    rotateX: 0,
-                    rotateY: 0,
                     scale: 1,
-                    duration: 0.5,
-                    ease: 'power3.out',
+                    duration: 0.42,
+                    ease: 'power2.out',
                     overwrite: 'auto',
+                    clearProps: 'opacity,visibility,transform',
                     scrollTrigger: {
                         trigger: el,
-                        start: 'top 93%',
-                        end: 'bottom 7%',
-                        toggleActions: 'play reverse play reverse'
+                        start: 'top 95%',
+                        once: true
                     }
                 }
             );
@@ -1965,12 +1963,10 @@ function initScrollMotionGraphics() {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('is-in');
                     entry.target.classList.remove('is-out');
-                } else {
-                    entry.target.classList.remove('is-in');
-                    entry.target.classList.add('is-out');
+                    io.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+        }, { threshold: 0.05 });
         targets.forEach(el => io.observe(el));
     }
 }
