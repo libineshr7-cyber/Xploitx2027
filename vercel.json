@@ -288,6 +288,10 @@
       "destination": "/frontend/js/register.js"
     },
     {
+      "source": "/register-international.js",
+      "destination": "/frontend/js/register-international.js"
+    },
+    {
       "source": "/config.js",
       "destination": "/frontend/js/config.js"
     },
