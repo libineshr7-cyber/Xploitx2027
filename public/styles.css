@@ -7732,31 +7732,47 @@ footer {
   }
 }
 
-/* Micro-screen (320px-374px) sticky navbar guarantee: unclipped hamburger + CTAs */
-@media (max-width: 374px) {
+/* Mobile (320px-480px) sticky navbar & viewport guarantee: unclipped hamburger + CTAs */
+@media (max-width: 480px) {
+  html, body {
+    overflow-x: clip !important;
+    max-width: 100% !important;
+  }
   header.sticky {
-    padding-left: 8px !important;
-    padding-right: 8px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    max-width: 100% !important;
+    overflow-x: clip !important;
   }
   header.sticky > div {
-    gap: 4px !important;
+    gap: 6px !important;
+  }
+  header.sticky > div > div:last-child {
+    gap: 5px !important;
+    flex-shrink: 0 !important;
+  }
+  header.sticky > div > div:last-child > * + * {
+    margin-left: 0 !important;
   }
   header.sticky a[aria-label="XPLOITX Home"] img,
   header.sticky img[src*="xploitx_logo"] {
-    height: 26px !important;
+    height: 28px !important;
     max-height: 28px !important;
-    max-width: 76px !important;
+    max-width: 82px !important;
   }
   header.sticky a[href="portal.html"],
   header.sticky a[href="register.html"] {
-    padding: 4px 7px !important;
-    font-size: 10px !important;
+    padding: 5px 8px !important;
+    font-size: 11px !important;
     min-height: 36px !important;
   }
   header.sticky #hamburger-btn {
-    min-width: 36px !important;
-    width: 36px !important;
-    min-height: 36px !important;
+    min-width: 40px !important;
+    min-inline-size: 40px !important;
+    width: 40px !important;
+    min-height: 40px !important;
+    min-block-size: 40px !important;
+    height: 40px !important;
     padding: 4px !important;
   }
 }
