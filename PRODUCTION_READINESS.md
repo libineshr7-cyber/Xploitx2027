@@ -46,3 +46,18 @@
 - **Tests Blocked / Not Run:** Live DB registration submission with payment screenshot in production; live SMTP/SMS OTP sending; JS PaintTiming API metrics (`page.evaluate` disabled in sandbox).
 - **Remaining Risks:** Historical git credential exposure (rotate DB/API passwords); unconfigured production env vars causing fail-closed `503`/`401` until populated on host; `sqlite3 -> tar@7.x` install-time advisory.
 - **Final Release Verdict:** **CONDITIONAL GO**
+
+---
+
+## FINAL RELEASE SIGN-OFF
+
+- **Completed:** All repo-level remediations for `AUD-01`, `AUD-02`, `AUD-05`, and `AUD-07` plus full regression verification.
+- **Verified:**
+  - `https://www.xploitxctf.me/` & `http://www.xploitxctf.me/` (`308 -> https://www.xploitxctf.me/`) serving latest code (`v=5.7`/`v=5.2`).
+  - `backend/server.js` clean of hardcoded DB URIs, admin fallback hashes, dev passwords, and JWT literals; fail-closed `NODE_ENV=production` startup verified.
+  - International `$5 USD/member` waitlist UI & `503` backend gate + `PENDING_VERIFICATION` default verified.
+  - All 12 public pages × `1440×900` & `375×812` + key interactions (`gallery`, `faq`, `rules`, `portal`, `register-*`) + `/api/health` verified **PASS**.
+- **Awaiting External Action:** Rotate historically exposed MongoDB/API credentials; confirm Vercel & Render required env vars (`JWT_SECRET`, `CAPTCHA_SECRET`, `MESSAGE_ENCRYPTION_KEY`, `OTP_SALT`, `MONGODB_URI`, `ADMIN_PASS_*`, `ATTENDANCE_*`, mail provider keys).
+- **Accepted Residual Risk:** Install-time `tar@7.5.24` advisory (`sqlite3@6.0.1 -> node-gyp@12.4.0`, non-runtime).
+- **Blocked:** **AUD-01** (`https://xploitxctf.me/` returns `200` instead of `308 -> https://www.xploitxctf.me/`, requiring Vercel Dashboard Domain redirect setup).
+- **Final Verdict:** **CONDITIONAL GO**

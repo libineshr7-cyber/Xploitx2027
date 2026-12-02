@@ -139,3 +139,57 @@ Tested on real Chromium (`http://localhost:3000/`) across `320×700`, `375×812`
   - `NODE_ENV=production` admin/attendance/DB auth will fail closed (`503`/`401`) unless `JWT_SECRET`, `MONGODB_URI`, and `ADMIN_PASS_*` / `ATTENDANCE_*` env vars are configured in Render & Vercel.
   - Transitive build-time `tar@7.5.24` advisory in `sqlite3@6.0.1` remains until upstream `node-gyp`/`sqlite3` supports `tar@8.x`.
 - **Deployment & Git Verification:** Commits verified on both `origin/main` and `upstream/main` with `git diff --stat upstream/main origin/main` empty; live domain post-push HTTP checks executed immediately after push.
+
+---
+
+## FINAL RELEASE SIGN-OFF
+
+**Final Verdict:** **CONDITIONAL GO** (Repository & local/live `www` verification complete; **AUD-01 apex redirect** remains **BLOCKED** on Vercel Dashboard domain configuration and **AUD-05 historical credential rotation** remains **Awaiting external action**).
+
+### 1. Live Domain Verification (`AUD-01` — **BLOCKED**)
+- `http://xploitxctf.me/` -> `308` -> `https://xploitxctf.me/`
+- `https://xploitxctf.me/` -> **`200`** (Does NOT redirect to `https://www.xploitxctf.me/`)
+- `http://www.xploitxctf.me/` -> `308` -> `https://www.xploitxctf.me/`
+- `https://www.xploitxctf.me/` -> `200` (Canonical `www` serves updated `styles.css?v=5.7`, `script.js?v=5.2`, `rel="canonical" href="https://www.xploitxctf.me/"`)
+- **Status:** **BLOCKED** until **Vercel Dashboard -> Project Settings -> Domains** configures `xploitxctf.me` to redirect (`308`) to `https://www.xploitxctf.me`.
+
+### 2. Credential Security Verification (`AUD-05`)
+- **Current Repo Verified Clean:**
+  - `has DEFAULT_MONGO_URI`: `false`
+  - `has Beta2026 fallback`: `false`
+  - `has hardcoded jwt literal`: `false`
+  - `has fallback admin hash in adminAccounts`: `false`
+  - Fail-closed startup verified: `NODE_ENV=production` with empty `JWT_SECRET` throws `FATAL: JWT_SECRET environment variable is mandatory in production.`
+- **Historical Exposure:** Prior git commits (`mongodb+srv://`, `AIza`, legacy commits) remain in repository history. **Historical credential rotation is NOT complete until rotated on MongoDB Atlas, email/API dashboards, and admin accounts.**
+
+### 3. Environment Variable Checklist (Names Only — Vercel & Render)
+- **Required (Vercel & Render):**
+  - `NODE_ENV`, `JWT_SECRET`, `CAPTCHA_SECRET`, `MESSAGE_ENCRYPTION_KEY`, `OTP_SALT`, `MONGODB_URI`, `FRONTEND_URL`, `APP_URL`
+  - `ADMIN_PASS_ADMINISTRATOR`, `ADMIN_PASS_JESIN`, `ADMIN_PASS_ASHISH`, `ADMIN_PASS_MADHU`, `ADMIN_PASS_JESHWANTH`
+  - `ATTENDANCE_PASS_RUBIKA`, `ATTENDANCE_PASS_SUBASHINI`, `ATTENDANCE_PASS_THARUN`, `ATTENDANCE_SECURITY_KEY`
+  - At least one mail provider: `BREVO_API_KEY` (+ `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME`), `RESEND_API_KEY`, `SENDGRID_API_KEY`, `EMAIL_API_KEY`, or `SMTP_HOST`/`SMTP_PORT`/`SMTP_SECURE`/`SMTP_USER`/`SMTP_PASS`/`EMAIL_USER`/`EMAIL_PASS`/`EMAIL_FROM`
+- **Optional (Feature / SMS / Internal):**
+  - `ENABLE_INTERNATIONAL_REGISTRATION` (default/unset = disabled `503`), `ALLOW_DESTRUCTIVE_PRODUCTION_OPERATIONS` (keep unset/`false`)
+  - `FAST2SMS_API_KEY`, `MSG91_AUTH_KEY`, `MSG91_TEMPLATE_ID`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`, `TWILIO_PHONE_NUMBER`
+  - `API_KEY`, `XPLOITX_API_KEY`, `ATTENDANCE_KEY`
+- **Platform-Specific (Auto-provided or Host-specific):**
+  - Render: `PORT`
+  - Vercel: `VERCEL`, `VERCEL_ENV`, `VERCEL_PROJECT_PRODUCTION_URL`, `AWS_LAMBDA_FUNCTION_NAME`
+- **Awaiting External Confirmation on Production Dashboards:**
+  - Confirm `JWT_SECRET`, `CAPTCHA_SECRET`, `MONGODB_URI` (with newly rotated password), `ADMIN_PASS_*`, `ATTENDANCE_*`, and mail provider keys are set in both Vercel and Render production environments.
+
+### 4. International Registration (`AUD-02`)
+- `register-international.html` Opening Soon waitlist + `$5 USD × 1..4` calculator verified functional.
+- `POST /api/auth/register-with-payment` returns `503` for non-national submissions when `ENABLE_INTERNATIONAL_REGISTRATION !== 'true'`.
+- National registration remains unaffected (`403` without OTP verification); initial registration `status` defaults to `'PENDING_VERIFICATION'`.
+
+### 5. Dependency Verification (`AUD-07`)
+- `mongoose@9.13.1` verified clean (`0` advisories).
+- Remaining `npm audit` finding: `1` `high` advisory on `tar@7.5.24` (`isDirect: false`, path: `sqlite3@6.0.1 -> node-gyp@12.4.0 -> tar@7.5.24`). Build/install-time only; zero runtime exposure in Express/Vercel; requires upstream `sqlite3`/`node-gyp` `tar@8.x` support.
+
+### 6. Sign-Off Matrix
+- **Completed:** Codebase hardening, `mongoose@9.13.1` & `tar@7.5.24` updates, `.env.example`, international `503` gate & `PENDING_VERIFICATION` status, canonical/SEO/A11y/responsive/scroll-fade fixes, git sync (`origin/main` & `upstream/main`).
+- **Verified:** All 12 public pages (`1440×900` & `375×812`, `0` console/network errors, `0` horizontal overflow, `1` `<h1>`/page), `/api/health` (`200`), fail-closed startup, credential-free repo scan, gallery/rules/faq/portal/national/intl interactions, live `https://www.xploitxctf.me/` asset sync.
+- **Awaiting External Action:** Rotate MongoDB Atlas password & historical API keys; confirm all required env vars are populated in Vercel/Render.
+- **Accepted Residual Risk:** Build-time `tar@7.5.24` advisory inside `sqlite3@6.0.1 -> node-gyp@12.4.0` (non-runtime).
+- **Blocked:** **AUD-01** (`https://xploitxctf.me/` returns `200` instead of `308 -> https://www.xploitxctf.me/` pending Vercel Dashboard Domains configuration).

@@ -29,3 +29,14 @@
 | **AUD-07** (`mongoose` & `tar` Dependencies) | **MONGOOSE FIXED (`9.13.1`) / TAR SCOPED** | `mongoose` upgraded to `9.13.1` (0 advisories); `tar` updated via `npm audit fix` to `7.5.24`. Remaining `tar <=8.0.1` advisory is build-time only inside `sqlite3@6.0.1 -> node-gyp@12.4.0`. |
 | **Files Changed** | **40+ Synchronized Files** | Backend (`server.js`), config (`vercel.json`, `.gitignore`, `.env.example`, `package.json`, `package-lock.json`), all 12 HTML pages + `robots.txt` + `sitemap.xml` across `frontend/` and `public/`, plus audit reports. |
 | **Verdict** | **CONDITIONAL GO** | Ready once Vercel completes deployment, live apex->www redirect & production env vars are confirmed, and historical exposed MongoDB/API credentials are rotated. |
+
+---
+
+## FINAL RELEASE SIGN-OFF
+
+- **Completed:** `AUD-02` server `503` gate & `PENDING_VERIFICATION` status, `AUD-05` secret removal & CSP hardening, `AUD-07` `mongoose@9.13.1` + `tar@7.5.24`, all responsive/A11y/SEO fixes.
+- **Verified:** All 12 public pages (`1440×900` & `375×812`), interactive flows (`gallery`, `faq`, `rules`, `portal`, `register-national`, `register-international`), `/api/health`, fail-closed `JWT_SECRET` startup, repo secret hygiene, and live `https://www.xploitxctf.me/` asset deployment.
+- **Awaiting External Action:** Rotate historical MongoDB/API credentials exposed in git history; confirm required env vars (`JWT_SECRET`, `CAPTCHA_SECRET`, `MONGODB_URI`, `ADMIN_PASS_*`, `ATTENDANCE_*`, mail provider keys) in Vercel & Render.
+- **Accepted Residual Risk:** Transitive build-time `tar@7.5.24` (`sqlite3@6.0.1 -> node-gyp@12.4.0`) — zero runtime exposure.
+- **Blocked:** **AUD-01** remains **BLOCKED** because `https://xploitxctf.me/` currently returns `200` instead of `308 -> https://www.xploitxctf.me/` until configured in Vercel Dashboard -> Project Settings -> Domains.
+- **Final Verdict:** **CONDITIONAL GO**
