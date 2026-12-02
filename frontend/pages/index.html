@@ -97,7 +97,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700;800&display=optional" />
 
   <link rel="stylesheet" href="tailwind.css?v=5.4" />
-  <link rel="stylesheet" href="styles.min.css?v=5.4" />
+  <link rel="stylesheet" href="styles.min.css?v=5.5" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
@@ -1060,52 +1060,54 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
       <!-- Dark Card 1: GALLERY -->
-      <a href="gallery.html" data-tilt class="tilt-card cursor-pointer group relative rounded-2xl bg-[#070B14] border border-slate-800 p-6 sm:p-7 overflow-hidden min-h-[210px] flex flex-col justify-between shadow-[0_18px_40px_rgba(7,11,20,0.28)]">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_55%,rgba(168,85,247,0.32),rgba(56,189,248,0.22),transparent_68%)] pointer-events-none"></div>
+      <a href="gallery.html" data-tilt class="tilt-card feature-card-row cursor-pointer group relative rounded-2xl bg-[#070B14] border border-slate-800 p-6 sm:p-7 overflow-hidden shadow-[0_18px_40px_rgba(7,11,20,0.28)]">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_50%,rgba(168,85,247,0.32),rgba(56,189,248,0.22),transparent_68%)] pointer-events-none"></div>
+
+        <div class="tilt-card-inner feature-card-copy">
+          <div>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide uppercase">GALLERY</h3>
+            <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">Moments that define XPLOITX.</p>
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/90 border border-xGreen/70 text-xGreen font-mono font-semibold text-xs group-hover:bg-xGreen group-hover:text-slate-950 transition shadow-[0_0_16px_rgba(0,230,118,0.25)]">
+              <span>Explore Gallery</span>
+              <span>→</span>
+            </span>
+          </div>
+        </div>
 
         <!-- 3D Cyber Holographic Lens & Frames Visual -->
-        <div class="tilt-art-pop absolute right-1 sm:right-2 bottom-1 sm:bottom-2 w-32 xs:w-40 sm:w-48 h-32 xs:h-40 sm:h-48 opacity-95 sm:opacity-100 pointer-events-none flex items-center justify-center">
+        <div class="feature-card-art">
           <picture class="w-full h-full flex items-center justify-center">
             <source srcset="feature_gallery.webp" type="image/webp" />
-            <img src="feature_gallery.jpg" alt="" aria-hidden="true" width="192" height="192" loading="lazy" decoding="async" class="w-full h-full object-contain rounded-2xl mix-blend-lighten group-hover:scale-105 transition-transform duration-500" style="-webkit-mask-image: radial-gradient(circle at center, #000 58%, transparent 96%); mask-image: radial-gradient(circle at center, #000 58%, transparent 96%);" />
+            <img src="feature_gallery.jpg" alt="" aria-hidden="true" width="172" height="172" loading="lazy" decoding="async" class="group-hover:scale-105 transition-transform duration-500" />
           </picture>
-        </div>
-
-        <div class="tilt-card-inner relative z-10 max-w-[58%]">
-          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide uppercase">GALLERY</h3>
-          <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">Moments that define XPLOITX.</p>
-        </div>
-
-        <div class="tilt-card-inner relative z-10 mt-6">
-          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/90 border border-xGreen/70 text-xGreen font-mono font-semibold text-xs group-hover:bg-xGreen group-hover:text-slate-950 transition shadow-[0_0_16px_rgba(0,230,118,0.25)]">
-            <span>Explore Gallery</span>
-            <span>→</span>
-          </span>
         </div>
       </a>
 
       <!-- Dark Card 2: RULEBOOK -->
-      <a href="rules.html" data-tilt class="tilt-card cursor-pointer group relative rounded-2xl bg-[#070B14] border border-slate-800 p-6 sm:p-7 overflow-hidden min-h-[210px] flex flex-col justify-between shadow-[0_18px_40px_rgba(7,11,20,0.28)]">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_82%_55%,rgba(239,68,68,0.28),rgba(0,230,118,0.22),transparent_68%)] pointer-events-none"></div>
+      <a href="rules.html" data-tilt class="tilt-card feature-card-row cursor-pointer group relative rounded-2xl bg-[#070B14] border border-slate-800 p-6 sm:p-7 overflow-hidden shadow-[0_18px_40px_rgba(7,11,20,0.28)]">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_50%,rgba(239,68,68,0.28),rgba(0,230,118,0.22),transparent_68%)] pointer-events-none"></div>
+
+        <div class="tilt-card-inner feature-card-copy">
+          <div>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide uppercase">RULEBOOK</h3>
+            <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">Fair play. Real challenges.</p>
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/90 border border-xGreen/70 text-xGreen font-mono font-semibold text-xs group-hover:bg-xGreen group-hover:text-slate-950 transition shadow-[0_0_16px_rgba(0,230,118,0.25)]">
+              <span>Read Rulebook</span>
+              <span>→</span>
+            </span>
+          </div>
+        </div>
 
         <!-- 3D Cyber Codex & Security Shield Visual -->
-        <div class="tilt-art-pop absolute right-1 sm:right-2 bottom-1 sm:bottom-2 w-32 xs:w-40 sm:w-48 h-32 xs:h-40 sm:h-48 opacity-95 sm:opacity-100 pointer-events-none flex items-center justify-center">
+        <div class="feature-card-art">
           <picture class="w-full h-full flex items-center justify-center">
             <source srcset="feature_rulebook.webp" type="image/webp" />
-            <img src="feature_rulebook.jpg" alt="" aria-hidden="true" width="192" height="192" loading="lazy" decoding="async" class="w-full h-full object-contain rounded-2xl mix-blend-lighten group-hover:scale-105 transition-transform duration-500" style="-webkit-mask-image: radial-gradient(circle at center, #000 58%, transparent 96%); mask-image: radial-gradient(circle at center, #000 58%, transparent 96%);" />
+            <img src="feature_rulebook.jpg" alt="" aria-hidden="true" width="172" height="172" loading="lazy" decoding="async" class="group-hover:scale-105 transition-transform duration-500" />
           </picture>
-        </div>
-
-        <div class="tilt-card-inner relative z-10 max-w-[58%]">
-          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide uppercase">RULEBOOK</h3>
-          <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">Fair play. Real challenges.</p>
-        </div>
-
-        <div class="tilt-card-inner relative z-10 mt-6">
-          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/90 border border-xGreen/70 text-xGreen font-mono font-semibold text-xs group-hover:bg-xGreen group-hover:text-slate-950 transition shadow-[0_0_16px_rgba(0,230,118,0.25)]">
-            <span>Read Rulebook</span>
-            <span>→</span>
-          </span>
         </div>
       </a>
 
