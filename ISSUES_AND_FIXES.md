@@ -16,3 +16,16 @@
 | **AUD-12** | 11 subpages (`about`, `challenges`, `schedule`, `rules`, `gallery`, `prizes`, `faq`, `register`, `register-national`, `register-international`, `portal`) | Missing `<link rel="canonical">`, Open Graph (`og:*`), and Twitter Card (`twitter:*`) tags. | **Medium** | Social & canonical metadata was only authored on `index.html`. | Generated page-specific canonical URLs, `og:title/description/url/image/type`, and `twitter:card/title/description/image` tags across all subpages and synced to `public/`. | **Fixed & Verified (static & head check `canon:true`, `og:true`, `tw:true` on 12/12 pages)** |
 | **AUD-13** | `frontend/pages/faq.html`, `public/faq.html` | FAQ accordion headers used clickable `<div>` elements without `button` role, `tabindex`, `aria-expanded`, or keyboard `Enter`/`Space` handling. | **Low** | Missing ARIA/keyboard wiring in `toggleFaq()`. | Added `role="button"`, `tabindex="0"`, synchronized `aria-expanded`, and `Enter`/`Space` keydown listener. | **Fixed & Verified (12 headers expose `role="button"`, `aria-expanded` toggles `"false" -> "true" -> "false"`)** |
 | **AUD-14** | `vercel.json` | Explicit `/tailwind.css` rewrite rule missing alongside `/styles.css` rewrite. | **Low** | Rewrites listed `/styles.css` and `/register.css` without `/tailwind.css`. | Added `{ "source": "/tailwind.css", "destination": "/frontend/css/tailwind.css" }` rewrite in `vercel.json`. | **Fixed & Verified (`tailwind.css` synced across `public/`, `frontend/`, `frontend/css/`)** |
+
+---
+
+## FINAL RELEASE GATE
+
+| Gate Item | Final Status | Summary |
+|---|---|---|
+| **AUD-01** (Vercel & Canonicalization) | **FIXED IN REPO / CHECK LIVE DEPLOY** | `vercel.json` updated with non-looping `308` apex (`xploitxctf.me`) -> `https://www.xploitxctf.me/$1` redirect; all canonical tags, OG URLs, `robots.txt`, and `sitemap.xml` aligned to `https://www.xploitxctf.me`. |
+| **AUD-02** (International Registration) | **SCOPED OUT / SERVER-GATED** | Retained `$5 USD/member` pricing and Opening Soon waitlist UI per owner directive; server enforces `503` gate on online checkout unless `ENABLE_INTERNATIONAL_REGISTRATION=true` and returns `status: 'PENDING_VERIFICATION'` (never pre-`VERIFIED`). |
+| **AUD-05** (Production Security Hardening) | **HARDENED IN CODE / ROTATE HISTORY** | Removed `DEFAULT_MONGO_URI`, fallback `ADMIN_PASS_*` bcrypt hashes, and plaintext `Beta2026` strings; enforced production `JWT_SECRET` fail-closed behavior; removed `'unsafe-eval'` from public CSP; added `.env.example`; flagged historical secret rotation. |
+| **AUD-07** (`mongoose` & `tar` Dependencies) | **MONGOOSE FIXED (`9.13.1`) / TAR SCOPED** | `mongoose` upgraded to `9.13.1` (0 advisories); `tar` updated via `npm audit fix` to `7.5.24`. Remaining `tar <=8.0.1` advisory is build-time only inside `sqlite3@6.0.1 -> node-gyp@12.4.0`. |
+| **Files Changed** | **40+ Synchronized Files** | Backend (`server.js`), config (`vercel.json`, `.gitignore`, `.env.example`, `package.json`, `package-lock.json`), all 12 HTML pages + `robots.txt` + `sitemap.xml` across `frontend/` and `public/`, plus audit reports. |
+| **Verdict** | **CONDITIONAL GO** | Ready once Vercel completes deployment, live apex->www redirect & production env vars are confirmed, and historical exposed MongoDB/API credentials are rotated. |

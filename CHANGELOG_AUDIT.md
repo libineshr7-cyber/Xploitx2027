@@ -34,3 +34,32 @@ All modifications made during the mobile scroll-fade fix and Final Independent P
 - **[ISSUES_AND_FIXES.md](file:///o:/Xploitx%202027/ISSUES_AND_FIXES.md)**
 - **[PRODUCTION_READINESS.md](file:///o:/Xploitx%202027/PRODUCTION_READINESS.md)**
 - **[CHANGELOG_AUDIT.md](file:///o:/Xploitx%202027/CHANGELOG_AUDIT.md)**
+
+---
+
+## FINAL RELEASE GATE
+
+### Phase 2 Security, Dependency & Canonicalization Changes
+- **[package.json](file:///o:/Xploitx%202027/package.json) / [package-lock.json](file:///o:/Xploitx%202027/package-lock.json)**:
+  - Upgraded `mongoose` `^9.9.4` -> `^9.13.1` (resolved all Mongoose advisories).
+  - Updated transitive `tar` `7.5.22` -> `7.5.24` via safe `npm audit fix` (`node-gyp` build-time only).
+- **[backend/server.js](file:///o:/Xploitx%202027/backend/server.js)**:
+  - Removed hardcoded `DEFAULT_MONGO_URI`; production now requires `process.env.MONGODB_URI`.
+  - Updated `getJwtSecret()` to fail startup in standalone `NODE_ENV=production` when `JWT_SECRET` is missing, and added `503` fail-closed guards in `/api/admin/login` and `/api/attendance/login` for unconfigured production environments.
+  - Removed hardcoded admin fallback bcrypt hashes (`ADMIN_PASS_*`) and plaintext `Beta2026` dev password fallbacks.
+  - Removed `'unsafe-eval'` and `https://cdn.tailwindcss.com` from `helmet` CSP `scriptSrc`.
+  - Gated international checkout in `POST /api/auth/register-with-payment` (`503` unless `ENABLE_INTERNATIONAL_REGISTRATION=true`), fixed dynamic `track` field, and returned `status: 'PENDING_VERIFICATION'`.
+- **[vercel.json](file:///o:/Xploitx%202027/vercel.json)**:
+  - Added apex `xploitxctf.me` -> `https://www.xploitxctf.me/$1` `permanent: true` (`308`) host redirect.
+  - Removed `'unsafe-eval'` from `"/(.*)"` public CSP and scoped it strictly to `/a1109a6e...` admin console route.
+- **[.gitignore](file:///o:/Xploitx%202027/.gitignore) / [.env.example](file:///o:/Xploitx%202027/.env.example)**:
+  - Added `!.env.example` exclusion exception and created placeholder-only `.env.example`.
+- **Canonical / Sitemap / Robots Sync** (`frontend/` & `public/`):
+  - Aligned `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`, `robots.txt`, and `sitemap.xml` across all public pages to `https://www.xploitxctf.me/`.
+
+### Gate Status Summary
+- **AUD-01:** Fixed in repo & pushed; verify live Vercel redeploy & apex redirect.
+- **AUD-02:** Scoped out as `$5 USD/member` waitlist + `503` backend gate until gateway creds exist.
+- **AUD-05:** Code hardened; rotate historical exposed MongoDB/API credentials in external dashboards.
+- **AUD-07:** `mongoose@9.13.1` clean; `tar@7.5.24` install-time risk documented.
+- **Verdict:** **CONDITIONAL GO**
