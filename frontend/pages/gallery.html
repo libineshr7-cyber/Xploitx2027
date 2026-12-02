@@ -12,11 +12,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" /></noscript>
-    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
-  <link rel="stylesheet" href="tailwind.css?v=5.3" />
-    <link rel="stylesheet" href="styles.css?v=5.4">
+  <link rel="stylesheet" href="tailwind.css?v=5.5" />
+    <link rel="stylesheet" href="styles.css?v=5.5">
     <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
     <link rel="apple-touch-icon" href="Favicon.jpeg">
 
@@ -604,13 +603,13 @@
     <header class="swiss-page-header">
         <div class="container">
             <div class="swiss-page-tag text-blue">
-                <i class="fas fa-camera"></i> // VISUAL ARCHIVE & MEMORIES
+                <i class="fas fa-camera"></i> EVENT PHOTO ARCHIVE
             </div>
             <h1 class="swiss-page-title">
                 EVENT <span class="cyber-text-black">GALLERY</span> & <span class="cyber-text-green">CAMPUS LIFE</span>
             </h1>
             <p class="swiss-page-subtitle">
-                Explore memories from previous XPLOITX editions, cutting-edge cyber research centers, student presentations, and award ceremonies at Prathyusha Engineering College.
+                Explore memories from previous XPLOITX editions, hands-on cyber research centers, student presentations, and award ceremonies at Prathyusha Engineering College.
             </p>
 
             <!-- Quick Highlights Strip (Swiss Light Theme) -->
@@ -891,9 +890,9 @@
                 <!-- Screen Top Telemetry Bar -->
                 <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-[#0B1120] border-b border-white/10">
                     <div class="flex items-center gap-2.5">
-                        <span class="w-2.5 h-2.5 rounded-full bg-xGreen animate-pulse"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-xGreen  shrink-0"></span>
                         <span id="screen-edition-label" class="font-mono text-xs font-bold tracking-wider uppercase text-emerald-300">
-                            ARCHIVE SCREEN // XPLOITX 2.0 (BETA)
+                            XPLOITX 2.0 (BETA)
                         </span>
                     </div>
 
@@ -940,7 +939,7 @@
                         </p>
                     </div>
                     <span class="font-mono text-[11px] text-slate-400 whitespace-nowrap">
-                        Swipe, click arrows, or pick thumbnail below
+                        Use arrows or select any frame below
                     </span>
                 </div>
 
@@ -955,7 +954,7 @@
             <section id="gallery-grid-view" class="hidden mb-12" aria-label="Gallery Archive Grid">
                 <div class="gallery-edition-header">
                     <div>
-                        <div class="gallery-edition-tagline" id="grid-tagline">// FLAGSHIP HYBRID CTF EDITION</div>
+                        <div class="gallery-edition-tagline" id="grid-tagline">FLAGSHIP HYBRID EDITION</div>
                         <h2 class="gallery-edition-title" id="grid-title">XPLOITX 2.0 <span class="cyber-text-green">BETA</span> ARCHIVE</h2>
                         <p class="gallery-edition-desc" id="grid-desc">Click any capture to inspect in full-screen high resolution.</p>
                     </div>
@@ -1270,18 +1269,18 @@
             const gridBadge = document.getElementById('grid-count-badge');
 
             if (currentEditionMode === 'v2') {
-                if (edLabel) edLabel.textContent = 'ARCHIVE SCREEN // XPLOITX 2.0 (BETA)';
-                if (gridTag) gridTag.textContent = '// FLAGSHIP HYBRID CTF EDITION';
+                if (edLabel) edLabel.textContent = 'XPLOITX 2.0 (BETA)';
+                if (gridTag) gridTag.textContent = 'FLAGSHIP HYBRID EDITION';
                 if (gridTitle) gridTitle.innerHTML = 'XPLOITX 2.0 <span class="cyber-text-green">BETA</span> ARCHIVE';
                 if (gridBadge) gridBadge.textContent = v2Count + ' CAPTURES';
             } else if (currentEditionMode === 'v1') {
-                if (edLabel) edLabel.textContent = 'ARCHIVE SCREEN // XPLOITX 1.0 ORIGINS';
-                if (gridTag) gridTag.textContent = '// INAUGURAL CYBERSECURITY CTF EDITION';
+                if (edLabel) edLabel.textContent = 'XPLOITX 1.0 ORIGINS';
+                if (gridTag) gridTag.textContent = 'INAUGURAL EDITION';
                 if (gridTitle) gridTitle.innerHTML = 'XPLOITX 1.0 <span class="cyber-text-blue">ORIGINS</span> ARCHIVE';
                 if (gridBadge) gridBadge.textContent = v1Count + ' CAPTURES';
             } else {
-                if (edLabel) edLabel.textContent = 'ARCHIVE SCREEN // ALL EDITIONS (1.0 & 2.0 BETA)';
-                if (gridTag) gridTag.textContent = '// COMPLETE ARCHIVE';
+                if (edLabel) edLabel.textContent = 'ALL EDITIONS (1.0 & 2.0 BETA)';
+                if (gridTag) gridTag.textContent = 'COMPLETE ARCHIVE';
                 if (gridTitle) gridTitle.innerHTML = 'ALL XPLOITX <span class="cyber-text-green">CAPTURES</span>';
                 if (gridBadge) gridBadge.textContent = allGalleryItems.length + ' CAPTURES';
             }
@@ -1301,7 +1300,7 @@
                 strip.innerHTML = currentActiveIndices.map((realIdx, pos) => {
                     const item = allGalleryItems[realIdx];
                     return `<button type="button" class="gallery-thumb-btn" data-pos="${pos}" aria-label="Go to slide ${pos + 1}: ${item.title}" aria-current="${pos === 0 ? 'true' : 'false'}" onclick="goToScreenSlide(${pos})">
-                        <img src="${item.file}" alt="${item.title}" loading="lazy" decoding="async" />
+                        <img src="${item.file}" alt="${item.title}" ${pos < 6 ? 'loading="eager" decoding="sync"' : 'loading="lazy" decoding="async"'} />
                     </button>`;
                 }).join('');
             }

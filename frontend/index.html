@@ -85,8 +85,7 @@
   </script>
 
   <!-- FontAwesome -->
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
   <!-- Google Fonts: Space Grotesk, Orbitron, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -94,8 +93,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap" /></noscript>
 
-  <link rel="stylesheet" href="tailwind.css?v=5.3" />
-  <link rel="stylesheet" href="styles.css?v=5.3" />
+  <link rel="stylesheet" href="tailwind.css?v=5.5" />
+  <link rel="stylesheet" href="styles.css?v=5.5" />
   <link rel="icon" type="image/jpeg" href="Favicon.jpeg" />
   <link rel="apple-touch-icon" href="Favicon.jpeg" />
 
@@ -330,100 +329,6 @@
 
 <body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
 
-  <!-- ==================== XPLOITX DETERMINISTIC 4-SECOND INTRO TRANSITION ==================== -->
-  <div id="xploitx-intro-overlay" class="xploitx-intro-overlay" role="dialog" aria-label="XPLOITX Intro" aria-modal="true">
-    <canvas id="intro-canvas" class="intro-canvas"></canvas>
-
-    <!-- Subtle X-shaped Light Effect -->
-    <div class="intro-x-light" id="intro-x-light">
-      <div class="intro-x-beam intro-x-beam-1"></div>
-      <div class="intro-x-beam intro-x-beam-2"></div>
-      <div class="intro-x-glow"></div>
-    </div>
-
-    <!-- Central Stage: Logo, Title, Event -->
-    <div class="intro-stage" id="intro-stage">
-      <div class="intro-logo-wrap" id="intro-logo-wrap">
-        <div class="intro-logo-box">
-          <img src="xploitx_logo.png" alt="XPLOITX 2027" class="intro-logo-img" id="intro-logo-img" width="280" height="90" />
-          <div class="intro-light-sweep" id="intro-light-sweep"></div>
-        </div>
-      </div>
-
-      <div class="intro-event-wrap" id="intro-event-wrap">
-        <div class="intro-event-hybrid" id="intro-event-hybrid">INTERNATIONAL HYBRID</div>
-        <div class="intro-event-ctf" id="intro-event-ctf">CAPTURE THE FLAG</div>
-      </div>
-    </div>
-
-    <!-- Skip Button (Visible at 0ms) -->
-    <button type="button" class="intro-skip-btn" id="intro-skip-btn" aria-label="Skip Intro Animation">
-      <span>SKIP INTRO</span>
-      <span class="intro-skip-arrow">→</span>
-    </button>
-  </div>
-  <script>
-    (function() {
-      try {
-        var forceIntro = sessionStorage.getItem('xploitx_force_intro') === 'true' || 
-                         (window.location.search && window.location.search.indexOf('intro=1') !== -1);
-        if (!forceIntro) {
-          var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-          var slowNet = conn && (conn.saveData || /^(slow-2g|2g|3g)$/i.test(conn.effectiveType || ''));
-          if (slowNet || sessionStorage.getItem('xploitx_intro_seen') === 'true' || 
-              (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-            var intro = document.getElementById('xploitx-intro-overlay');
-            if (intro) {
-              intro.style.display = 'none';
-              intro.remove();
-            }
-          }
-        }
-      } catch (e) {}
-    })();
-  </script>
-
-  <!-- DECORATIVE SWISS GRID CROSSHAIRS (+) -->
-  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-    <span class="absolute top-28 left-6 sm:left-10 text-slate-300 font-mono text-sm select-none">+</span>
-    <span class="absolute top-28 right-6 sm:right-10 text-slate-300 font-mono text-sm select-none">+</span>
-    <span class="absolute top-[480px] left-8 sm:left-12 text-blue-400/60 font-mono text-base select-none">+</span>
-    <span class="absolute top-[880px] right-8 sm:right-12 text-slate-300 font-mono text-sm select-none">+</span>
-    <span class="absolute bottom-72 left-6 sm:left-10 text-blue-500/60 font-mono text-base select-none">+</span>
-    <span class="absolute bottom-72 right-6 sm:right-10 text-blue-500/60 font-mono text-base select-none">+</span>
-  </div>
-
-  <!-- FLOATING REGISTER CTA (03 ESPORTS GRADIENT EDITION) -->
-  <a href="register.html" class="register-floating-btn" id="floating-reg-btn" title="Join The CTF - Register Now">
-    <div class="esports-btn-inner">
-      <div class="esports-main-body">
-        <!-- Glowing Shield Icon with X -->
-        <div class="esports-shield-wrap" aria-hidden="true">
-          <svg class="esports-shield-svg" viewBox="0 0 34 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M17 1.5L31 6.5V17C31 25.5 24.8 32.8 17 35.5C9.2 32.8 3 25.5 3 17V6.5L17 1.5Z" stroke="#00F0FF" stroke-width="2.6" fill="rgba(0, 240, 255, 0.16)" stroke-linejoin="round"/>
-            <path d="M11 12.5L23 24.5M23 12.5L11 24.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <!-- Slanted Cyan Divider -->
-        <div class="esports-divider" aria-hidden="true"></div>
-
-        <!-- Text Stack -->
-        <div class="esports-content">
-          <span class="esports-title">JOIN THE CTF</span>
-          <span class="esports-subtitle">REGISTER NOW</span>
-        </div>
-      </div>
-
-      <!-- Right Green Arrow Chevron Plate -->
-      <div class="esports-arrow-plate" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 12H18M18 12L12 6M18 12L12 18" stroke="#032313" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-    </div>
-  </a>
-
   <!-- TOP INSTITUTIONAL COLLEGE HEADER (CLEAN SWISS LIGHT 3-TIER ARCHITECTURE) -->
   <header class="swiss-institutional-header" role="banner">
     <!-- Tier 1: College Branding Strip -->
@@ -586,23 +491,16 @@
     <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-center">
       <!-- Left Column: Typography & CTAs -->
       <div class="md:col-span-7 z-10 pt-2 text-center md:text-left">
-        <!-- Event Brand Logo Hero Replacement -->
-        <div class="flex justify-center md:justify-start mb-2 sm:mb-3">
-          <img src="xploitx_logo.png" alt="XPLOITX 2.0 (2027)" fetchpriority="high" decoding="async" class="h-20 xs:h-24 sm:h-28 md:h-32 lg:h-36 w-auto object-contain drop-shadow-[0_12px_30px_rgba(0,230,118,0.22)] select-none" width="320" height="110" />
-          <h1 class="sr-only">XPLOITX 2.0 — XPLOITX 2027 National &amp; International Cyber Security Capture The Flag Competition</h1>
-        </div>
 
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50/80 border border-emerald-200 text-[11px] sm:text-xs font-mono font-bold text-emerald-900 mb-2 shadow-xs">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>EDITION: XPLOITX 2.0 // 2027 ARENA</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-500  shrink-0"></span>
+          <span>XPLOITX 2027 • INTERNATIONAL HYBRID CTF</span>
         </div>
 
-        <h2 class="font-display font-extrabold text-xl xs:text-2xl sm:text-4xl xl:text-[40px] tracking-tight text-blue-700 uppercase mt-2 sm:mt-3 leading-[1.12]">
-          INTERNATIONAL HYBRID
-        </h2>
-        <h2 class="font-display font-extrabold text-2xl xs:text-3xl sm:text-4xl xl:text-[44px] tracking-tight ctf-green-glow uppercase leading-[1.08]">
-          CAPTURE THE FLAG
-        </h2>
+        <h1 class="font-display font-extrabold text-xl xs:text-2xl sm:text-4xl xl:text-[40px] tracking-tight text-blue-700 uppercase mt-2 sm:mt-3 leading-[1.12]">
+          INTERNATIONAL HYBRID<br />
+          <span class="ctf-green-glow text-2xl xs:text-3xl sm:text-4xl xl:text-[44px]">CAPTURE THE FLAG</span>
+        </h1>
 
         <p class="mt-3 sm:mt-4 text-slate-600 text-sm xs:text-base sm:text-lg max-w-xl mx-auto md:mx-0 font-medium leading-relaxed">
           A global cybersecurity competition engineered for students.<br />
@@ -631,13 +529,13 @@
             <div class="text-[9px] xs:text-[10px] text-emerald-800 uppercase tracking-wider font-bold mt-1.5">PRIZE POOL</div>
           </div>
 
-          <!-- 6 DOMAINS -->
+          <!-- 8 DOMAINS -->
           <div class="stat-capsule stat-capsule-blue p-3.5 sm:p-4 text-left bg-white min-w-0">
             <div class="flex items-center justify-start gap-1.5 mb-1.5 text-blue-600">
               <i class="fas fa-shield-virus text-[11px]" aria-hidden="true"></i>
               <span class="text-[9.5px] font-bold uppercase tracking-wider text-blue-700">CHALLENGES</span>
             </div>
-            <div class="text-lg xs:text-base sm:text-xl md:text-2xl font-black text-blue-600 font-display tracking-tight leading-none">6 DOMAINS</div>
+            <div class="text-lg xs:text-base sm:text-xl md:text-2xl font-black text-blue-600 font-display tracking-tight leading-none">8 DOMAINS</div>
             <div class="text-[9px] xs:text-[10px] text-blue-800 uppercase tracking-wider font-bold mt-1.5">ATTACK VECTORS</div>
           </div>
         </div>
@@ -661,7 +559,7 @@
       <!-- Right Column: Interactive Cyber Globe (Visible on Desktop, Tablet & Mobile) -->
       <div class="flex col-span-1 md:col-span-5 relative items-center justify-center min-h-[270px] xs:min-h-[320px] sm:min-h-[360px] md:min-h-[420px] max-w-full overflow-hidden py-4 mt-4 md:mt-0">
         <!-- Floating Globe Showcase Wrapper with 3D Tilt -->
-        <div class="relative flex items-center justify-center w-[min(78vw,290px)] sm:w-[340px] md:w-full md:max-w-[390px] lg:max-w-[440px] aspect-square select-none group" data-tilt title="XPLOITX 2.0 Global Cyber CTF Network">
+        <div class="relative flex items-center justify-center w-[min(78vw,290px)] sm:w-full sm:max-w-[340px] md:w-full md:max-w-[390px] lg:max-w-[440px] aspect-square select-none group" data-tilt title="XPLOITX 2.0 Global Cyber CTF Network">
           
           <!-- Outer Pulsing HUD Rings -->
           <div class="pointer-events-none absolute inset-2 rounded-full border border-slate-300/80 shadow-[inset_0_0_25px_rgba(0,230,118,0.12)]"></div>
@@ -761,8 +659,7 @@
   <section id="challenges" class="max-w-7xl mx-auto px-4 sm:px-8 pt-12 sm:pt-14 pb-8">
     <!-- Section Label -->
     <div class="flex items-center gap-2 mb-2">
-      <span class="w-3.5 h-3.5 rounded-[3px] bg-red-500 flex items-center justify-center text-white text-[9px] font-bold shadow-sm">+</span>
-      <span class="font-mono font-bold text-[11px] tracking-widest uppercase text-blue-700">EXPLORE 8 CATEGORIES</span>
+            <span class="font-mono font-bold text-[11px] tracking-widest uppercase text-blue-700">EXPLORE 8 CATEGORIES</span>
     </div>
 
     <!-- Heading + Link Row -->
@@ -974,8 +871,7 @@
   <section id="schedule" class="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-10">
     <!-- Section Label -->
     <div class="flex items-center gap-2 mb-2">
-      <span class="w-3.5 h-3.5 rounded-[3px] bg-red-500 flex items-center justify-center text-white text-[9px] font-bold shadow-sm">+</span>
-      <span class="font-mono font-bold text-[11px] tracking-widest uppercase text-blue-700">EVENT FORMAT</span>
+            <span class="font-mono font-bold text-[11px] tracking-widest uppercase text-blue-700">EVENT FORMAT</span>
     </div>
 
     <h2 class="font-display font-extrabold text-2xl xs:text-3xl sm:text-4xl text-slate-950 tracking-tight uppercase">
@@ -1236,14 +1132,14 @@
     <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[92dvh] overflow-y-auto p-5 xs:p-6 sm:p-8 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
       <button onclick="closeModal('registerModal')" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold" aria-label="Close registration modal">✕</button>
       
-      <div class="font-mono text-[11px] font-bold text-emerald-600 uppercase tracking-widest">// TEAM ENLISTMENT PORTAL</div>
+      <div class="font-mono text-[11px] font-bold text-emerald-600 uppercase tracking-widest">TEAM REGISTRATION</div>
       <h3 class="font-display font-extrabold text-2xl text-slate-950 mt-1">Register for XPLOITX 2.0</h3>
       <p class="text-xs text-slate-600 mt-1">Select your participation division (Up to 4 members per team).</p>
 
       <!-- Division Switcher -->
       <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl mt-5">
         <button id="regTabIntl" onclick="switchRegDivision('international')" class="py-2.5 px-3 rounded-lg font-display font-bold text-xs transition bg-white text-slate-950 shadow-sm">
-          🌐 International (Online)
+          International (Online)
         </button>
         <button id="regTabNatl" onclick="switchRegDivision('national')" class="py-2.5 px-3 rounded-lg font-display font-bold text-xs transition text-slate-600 hover:text-slate-950">
           🇮🇳 National (Offline - PEC)
@@ -1288,7 +1184,7 @@
   <div id="trackModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 xs:p-4">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[92dvh] overflow-y-auto p-5 xs:p-6 sm:p-8 shadow-2xl relative">
       <button onclick="closeModal('trackModal')" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold" aria-label="Close track preview modal">✕</button>
-      <span class="font-mono text-[11px] font-bold text-blue-600 uppercase tracking-widest">// CHALLENGE DOMAIN BRIEFING</span>
+      <span class="font-mono text-[11px] font-bold text-blue-600 uppercase tracking-widest">CHALLENGE CATEGORIES</span>
       <h3 id="trackModalTitle" class="font-display font-extrabold text-2xl text-slate-950 mt-1">Web Exploitation</h3>
       <p id="trackModalDesc" class="text-sm text-slate-600 mt-2">
         Test your skills against real-world containerized targets across all 5 progressive waves.
@@ -1316,7 +1212,7 @@
 
   <!-- NOTIFICATION TOAST -->
   <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden bg-slate-950 text-white border border-xGreen/60 px-5 py-3 rounded-xl shadow-2xl font-mono text-xs flex items-center gap-2.5">
-    <span class="w-2.5 h-2.5 rounded-full bg-xGreen animate-ping"></span>
+    <span class="w-2.5 h-2.5 rounded-full bg-xGreen  shrink-0"></span>
     <span id="toastText">Action completed</span>
   </div>
 
@@ -1399,7 +1295,7 @@
         if (extraInput) extraInput.placeholder = 'e.g., Prathyusha Engineering College, Chennai';
         if (badge) {
           badge.className = 'p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900 font-medium';
-          badge.innerHTML = '📍 <strong>National Offline Track:</strong> Physical 24-Hour Arena at Prathyusha Engineering College, Chennai. College ID card is mandatory.';
+          badge.innerHTML = '<strong>National Offline Track:</strong> Physical 24-Hour Arena at Prathyusha Engineering College, Chennai. College ID card is mandatory.';
         }
       } else {
         if (tabIntl) tabIntl.className = 'py-2.5 px-3 rounded-lg font-display font-bold text-xs transition bg-white text-slate-950 shadow-sm';
@@ -1408,7 +1304,7 @@
         if (extraInput) extraInput.placeholder = 'e.g., TU Munich, Germany / CTFtime #18492';
         if (badge) {
           badge.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-medium';
-          badge.innerHTML = '🌐 <strong>Global Online Track:</strong> Cloud instances & VPN credentials will be unlocked 1 hour before Phase 1 kickoff.';
+          badge.innerHTML = '<strong>Global Online Track:</strong> Cloud instances & VPN credentials will be unlocked 1 hour before Phase 1 kickoff.';
         }
       }
     }
