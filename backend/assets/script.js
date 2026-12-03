@@ -8,7 +8,7 @@ const EVENT_CONFIG = {
     eventEdition: "INTERNATIONAL HYBRID CTF",
     eventFormat: "24-HOUR INTERNATIONAL HYBRID CYBERSECURITY CTF & HACKATHON",
 
-    eventDate: "2027-02-10T08:00:00+05:30",
+    eventDate: "2027-02-10T10:00:00+05:30",
     registrationDeadline: "TBA / February 2027",
     venue: "Online Worldwide (International) + PEC Chennai (National)",
     registrationLink: "register.html",
@@ -152,13 +152,13 @@ function initDeterministicIntro(forceReplay = false) {
     const ctfText = document.getElementById('intro-event-ctf');
     const skipBtn = document.getElementById('intro-skip-btn');
 
-    // Reset initial element states
-    if (xLight) xLight.style.opacity = '0';
-    if (logoWrap) { logoWrap.style.opacity = '0'; logoWrap.style.transform = 'scale(0.96)'; }
-    if (title) title.style.opacity = '0';
+    // Reset initial element states (logo visible immediately)
+    if (xLight) xLight.style.opacity = '0.4';
+    if (logoWrap) { logoWrap.style.opacity = '1'; logoWrap.style.transform = 'scale(1)'; }
+    if (title) title.style.opacity = '1';
     if (lightSweep) { lightSweep.style.left = '-120%'; lightSweep.style.opacity = '0'; }
-    if (hybridText) { hybridText.style.opacity = '0'; hybridText.style.transform = 'translateY(8px)'; }
-    if (ctfText) { ctfText.style.opacity = '0'; ctfText.style.transform = 'translateY(8px)'; }
+    if (hybridText) { hybridText.style.opacity = '1'; hybridText.style.transform = 'translateY(0px)'; }
+    if (ctfText) { ctfText.style.opacity = '1'; ctfText.style.transform = 'translateY(0px)'; }
 
     let animationFrameId = null;
     let isFinished = false;
@@ -324,53 +324,34 @@ function initDeterministicIntro(forceReplay = false) {
             xLight.style.opacity = xAlpha.toFixed(3);
         }
 
-        // 450–1450ms: Logo Reveal with Horizontal Light Sweep & Title
-        if (elapsed >= 450) {
-            const logoProg = Math.min(1, (elapsed - 450) / 800);
-            const easeLogo = 1 - Math.pow(1 - logoProg, 2);
-            const logoScale = 0.96 + 0.04 * easeLogo;
-            const logoAlpha = Math.min(1, (elapsed - 450) / 450);
-
-            if (logoWrap) {
-                logoWrap.style.opacity = logoAlpha.toFixed(3);
-                logoWrap.style.transform = `scale(${logoScale.toFixed(4)})`;
-            }
-
-            if (title) {
-                const titleAlpha = Math.min(1, Math.max(0, (elapsed - 550) / 450));
-                title.style.opacity = titleAlpha.toFixed(3);
-            }
-
-            // Horizontal Specular Light Sweep (700ms–1650ms)
-            if (lightSweep) {
-                if (elapsed >= 700 && elapsed <= 1650) {
-                    const sweepT = (elapsed - 700) / 950;
-                    const sweepPos = -120 + sweepT * 320;
-                    lightSweep.style.left = `${sweepPos.toFixed(1)}%`;
-                    lightSweep.style.opacity = '1';
-                } else if (elapsed > 1650) {
-                    lightSweep.style.left = '200%';
-                    lightSweep.style.opacity = '0';
-                }
-            }
-
-            // Globe transitions to subtle cyber background
-            globeAlpha = Math.max(0.28, 1 - ((elapsed - 450) / 1200) * 0.72);
+        // Logo Reveal with Horizontal Light Sweep & Title (visible from 0ms)
+        if (logoWrap) {
+            logoWrap.style.opacity = '1';
+            logoWrap.style.transform = 'scale(1)';
         }
-
-        // 1000–1700ms: Event Title (INTERNATIONAL HYBRID & Emerald CAPTURE THE FLAG)
-        if (elapsed >= 1000) {
-            if (hybridText) {
-                const hybProg = Math.min(1, (elapsed - 1000) / 450);
-                hybridText.style.opacity = hybProg.toFixed(3);
-                hybridText.style.transform = `translateY(${(8 * (1 - hybProg)).toFixed(1)}px)`;
+        if (title) {
+            title.style.opacity = '1';
+        }
+        if (lightSweep) {
+            if (elapsed >= 300 && elapsed <= 1500) {
+                const sweepT = (elapsed - 300) / 1200;
+                const sweepPos = -120 + sweepT * 320;
+                lightSweep.style.left = `${sweepPos.toFixed(1)}%`;
+                lightSweep.style.opacity = '1';
+            } else if (elapsed > 1500) {
+                lightSweep.style.left = '200%';
+                lightSweep.style.opacity = '0';
             }
+        }
+        globeAlpha = Math.max(0.28, 1 - (elapsed / 1400) * 0.72);
 
-            if (ctfText && elapsed >= 1150) {
-                const ctfProg = Math.min(1, (elapsed - 1150) / 450);
-                ctfText.style.opacity = ctfProg.toFixed(3);
-                ctfText.style.transform = `translateY(${(8 * (1 - ctfProg)).toFixed(1)}px)`;
-            }
+        if (hybridText) {
+            hybridText.style.opacity = '1';
+            hybridText.style.transform = 'translateY(0px)';
+        }
+        if (ctfText) {
+            ctfText.style.opacity = '1';
+            ctfText.style.transform = 'translateY(0px)';
         }
 
         // Canvas Painting Routine (White Theme)
