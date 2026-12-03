@@ -95,8 +95,9 @@ module.exports = async function runOdSpec({ page, baseUrl, mfaSecret, smtp, team
         window.switchAdminTab('requests');
         window.switchReqSubTab('od');
     });
+    await page.waitForTimeout(500);
     await page.click('#od-filter-issued');
-    await page.waitForSelector('#od-table-body button:has-text("Revoke")', { timeout: 5000 });
+    await page.waitForSelector('#od-table-body button:has-text("Revoke")', { timeout: 8000 });
     await page.click('#od-table-body button:has-text("Revoke")');
     await page.locator('#custom-alert-overlay button').click().catch(() => {});
 

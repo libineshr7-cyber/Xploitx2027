@@ -13,10 +13,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
-  <link rel="stylesheet" href="/css/styles.css?v=3.7">
-  <link rel="icon" type="image/jpeg" href="/assets/brand/Favicon.jpeg">
-  <link rel="apple-touch-icon" href="/assets/brand/Favicon.jpeg">
-  <script src="/js/tailwind.min.js"></script>
+  <link rel="stylesheet" href="styles.css?v=3.7">
+  <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
+  <link rel="apple-touch-icon" href="Favicon.jpeg">
+  <script src="tailwind.min.js"></script>
 
   <style>
     :root {
@@ -262,7 +262,7 @@
       <!-- Logo & Header -->
       <div class="text-center space-y-3">
         <div class="inline-flex items-center justify-center p-2 rounded-2xl bg-slate-50 border border-slate-100 shadow-xs mb-1">
-          <img src="/assets/brand/PEC Logo.png" alt="Prathyusha Engineering College Seal" class="h-14 w-auto object-contain" />
+          <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="h-14 w-auto object-contain" />
         </div>
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold uppercase tracking-wider">
@@ -283,7 +283,7 @@
           <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Admin Operative Username</label>
           <div class="relative">
             <i class="fas fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input aria-label="e.g. Administrator, Ashish, Jesin Milesh" 
+            <input 
               type="text" 
               id="admin-user" 
               placeholder="e.g. Administrator, Ashish, Jesin Milesh" 
@@ -298,7 +298,7 @@
           <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Access Passcode</label>
           <div class="relative">
             <i class="fas fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input aria-label="Enter administrator passcode" 
+            <input 
               type="password" 
               id="admin-pass" 
               placeholder="Enter administrator passcode" 
@@ -309,15 +309,10 @@
           </div>
         </div>
 
-        <div id="admin-mfa-box" class="hidden space-y-2 pt-2 border-t border-slate-100">
-          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">2-Factor Verification Code (TOTP / Email OTP)</label>
-          <div class="relative">
-            <i class="fas fa-key absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input aria-label="Enter 6-digit MFA code" type="text" id="admin-mfa-code" maxlength="6" placeholder="Enter 6-digit MFA code"
-              class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-slate-900 text-sm focus:outline-none focus:border-[#00D979] focus:ring-2 focus:ring-[#00D979]/20 transition"
-              autocomplete="one-time-code" />
-          </div>
-          <input type="hidden" id="admin-mfa-challenge-token" value="" />
+        <div id="admin-mfa-box" class="hidden space-y-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+          <label class="block text-xs font-bold text-emerald-900 uppercase tracking-wider" for="admin-mfa-code">Authenticator 6-Digit MFA Code</label>
+          <input type="text" id="admin-mfa-code" maxlength="6" placeholder="000000"
+            class="w-full px-3.5 py-2 rounded-xl border border-emerald-300 text-slate-900 font-mono text-sm tracking-widest focus:outline-none focus:border-[#00D979]" />
         </div>
 
         <div id="admin-login-feedback" class="hidden p-3 rounded-xl text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200"></div>
@@ -337,7 +332,7 @@
         <span class="flex items-center gap-1.5">
           <i class="fas fa-shield-check text-emerald-500"></i> Zero-Knowledge Session
         </span>
-        <a href="/index.html" class="hover:text-slate-600 font-semibold transition">Back to Main Website →</a>
+        <a href="index.html" class="hover:text-slate-600 font-semibold transition">Back to Main Website →</a>
       </div>
 
     </div>
@@ -352,7 +347,7 @@
       <div class="swiss-college-branding">
         <div class="swiss-branding-container">
           <a href="https://prathyusha.edu.in" target="_blank" rel="noopener noreferrer" class="swiss-college-seal-link" title="Prathyusha Engineering College - Estd. 2001">
-            <img src="/assets/brand/PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="90" height="90" />
+            <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="90" height="90" />
           </a>
           <div class="swiss-college-details">
             <h1 class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</h1>
@@ -369,7 +364,7 @@
       <!-- Tier 2: Institutional & Partner Logo Strip -->
       <div class="swiss-partner-strip">
         <div class="swiss-partner-container">
-          <img src="/assets/brand/Header(2nd).jpeg" alt="Institutional Accreditations & Partners" class="swiss-partner-logos-img" />
+          <img src="Header(2nd).jpeg" alt="Institutional Accreditations & Partners" class="swiss-partner-logos-img" />
         </div>
       </div>
     </header>
@@ -389,8 +384,8 @@
             <i class="fas fa-bars text-sm"></i>
           </button>
           
-          <a href="/index.html" class="flex items-center gap-2.5 focus:outline-none">
-            <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 2027 Logo" class="h-8 sm:h-9 w-auto object-contain" />
+          <a href="index.html" class="flex items-center gap-2.5 focus:outline-none">
+            <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="h-8 sm:h-9 w-auto object-contain" />
             <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-900 text-white font-mono font-bold text-[11px] tracking-wider">
               <i class="fas fa-shield-alt text-[#00D979]"></i> ADMIN CONSOLE
             </span>
@@ -434,7 +429,7 @@
         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-800 text-xs font-bold uppercase tracking-wider">
           <i class="fas fa-shield-halved text-[#00D979]"></i> XPLOITX ADMIN
         </span>
-        <button onclick="toggleMobileDrawer(false)" type="button" aria-label="Close navigation menu" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 flex items-center justify-center transition">
+        <button onclick="toggleMobileDrawer(false)" type="button" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 flex items-center justify-center transition">
           <i class="fas fa-times text-sm"></i>
         </button>
       </div>
@@ -447,126 +442,6 @@
           <span class="flex items-center gap-2.5"><i class="fas fa-users text-sm w-4 text-center"></i><span>Participants / Teams</span></span>
           <span id="mob-badge-teams" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-mono font-bold">0</span>
         </button>
-        <button onclick="switchAdminTab('announcements')" id="mob-nav-announcements" type="button" class="sb-nav-item">
-          <span class="flex items-center gap-2.5"><i class="fas fa-bullhorn text-sm w-4 text-center"></i><span>Announcements</span></span>
-        </button>
-        <button onclick="switchAdminTab('messages')" id="mob-nav-messages" type="button" class="sb-nav-item">
-          <span class="flex items-center gap-2.5"><i class="fas fa-comments text-sm w-4 text-center"></i><span>Message History</span></span>
-          <span id="mob-badge-messages" class="hidden px-2 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-mono font-bold">0</span>
-        </button>
-        <button onclick="switchAdminTab('requests')" id="mob-nav-requests" type="button" class="sb-nav-item">
-          <span class="flex items-center gap-2.5"><i class="fas fa-clipboard-check text-sm w-4 text-center"></i><span>Registration Requests</span></span>
-          <span id="mob-badge-requests" class="hidden px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-mono font-bold">0</span>
-        </button>
-        <button onclick="switchAdminTab('audit')" id="mob-nav-audit" type="button" class="sb-nav-item">
-          <span class="flex items-center gap-2.5"><i class="fas fa-shield-halved text-sm w-4 text-center"></i><span>Audit Logs</span></span>
-        </button>
-      </nav>
-
-      <div class="pt-4 border-t border-slate-100">
-        <button onclick="logoutAdmin()" type="button" class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-rose-700 bg-rose-50 text-xs font-bold transition">
-          <i class="fas fa-sign-out-alt"></i> Sign Out
-        </button>
-      </div>
-    </aside>
-
-    <!-- ==================== MAIN 2-PART DASHBOARD LAYOUT ==================== -->
-    <div class="flex-1 flex flex-col lg:flex-row items-start gap-6 p-4 sm:p-6 lg:p-8 max-w-[1600px] mx-auto w-full">
-
-      <!-- ==================== 1. FIXED/STICKY LEFT SIDEBAR (DESKTOP) ==================== -->
-      <aside id="portal-sidebar" class="hidden lg:flex flex-col w-64 xl:w-72 flex-shrink-0 sticky top-24 bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 space-y-4" aria-label="Admin Navigation Sidebar">
-        
-        <!-- Sidebar Top Header -->
-        <div class="pb-3 border-b border-slate-100 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wider">
-              <i class="fas fa-shield-halved text-[#00D979]"></i>
-              <span>High Command</span>
-            </span>
-            <button onclick="refreshAllTelemetry()" type="button" title="Refresh all data" class="p-1.5 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition text-xs cursor-pointer">
-              <i class="fas fa-sync-alt"></i>
-            </button>
-          </div>
-          <h2 class="font-display font-extrabold text-slate-950 text-base leading-snug">
-            Operations Console
-          </h2>
-          <p class="text-[11px] text-slate-500 font-medium">
-            24-Hour Cybersecurity CTF 2027
-          </p>
-        </div>
-
-        <!-- Sidebar Navigation List (6 Destinations) -->
-        <nav class="space-y-1 flex-1" aria-label="Admin destinations">
-          <!-- 1. Dashboard -->
-          <button onclick="switchAdminTab('dashboard')" id="nav-tab-dashboard" type="button" class="sb-nav-item active">
-            <span class="flex items-center gap-2.5">
-              <i class="fas fa-gauge-high text-sm w-4 text-center"></i>
-              <span>Dashboard</span>
-            </span>
-          </button>
-
-          <!-- 2. Participants / Teams -->
-          <button onclick="switchAdminTab('teams')" id="nav-tab-teams" type="button" class="sb-nav-item">
-            <span class="flex items-center gap-2.5">
-              <i class="fas fa-users text-sm w-4 text-center"></i>
-              <span>Participants / Teams</span>
-            </span>
-            <span id="sb-badge-teams" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-mono font-bold border border-slate-200">0</span>
-          </button>
-
-          <!-- 5. Registration Requests -->
-          <button onclick="switchAdminTab('requests')" id="nav-tab-requests" type="button" class="sb-nav-item">
-            <span class="flex items-center gap-2.5">
-              <i class="fas fa-clipboard-check text-sm w-4 text-center"></i>
-              <span>Roster &amp; OD Requests</span>
-            </span>
-            <span id="sb-badge-requests" class="hidden px-2 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-mono font-bold">0</span>
-          </button>
-
-          <!-- 6. Audit Logs -->
-          <button onclick="switchAdminTab('audit')" id="nav-tab-audit" type="button" class="sb-nav-item">
-            <span class="flex items-center gap-2.5">
-              <i class="fas fa-shield-halved text-sm w-4 text-center"></i>
-              <span>Audit Logs</span>
-            </span>
-          </button>
-        </nav>
-
-        <!-- Sidebar Bottom: Sign Out -->
-        <div class="pt-3 border-t border-slate-100">
-          <button onclick="logoutAdmin()" type="button" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-rose-700 hover:bg-rose-50 text-xs font-bold transition cursor-pointer">
-            <span class="flex items-center gap-2">
-              <i class="fas fa-sign-out-alt"></i>
-              <span>Sign Out</span>
-            </span>
-            <i class="fas fa-arrow-right text-[10px] text-rose-400"></i>
-          </button>
-        </div>
-
-      </aside>
-
-      <!-- ==================== 2. RESPONSIVE MAIN CONTENT WORKSPACE ==================== -->
-      <main id="admin-main-content" class="flex-1 min-w-0 w-full space-y-6">
-
-        <!-- ==================== TAB 1: DASHBOARD LANDING PAGE ==================== -->
-        <section id="view-dashboard" class="space-y-6">
-          
-          <!-- Welcome Strip -->
-          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Live Event Operations
-                </span>
-              </div>
-              <h2 class="text-xl sm:text-2xl font-display font-extrabold text-slate-950 tracking-tight">
-                Administrative Overwatch Dashboard
-              </h2>
-              <p class="text-xs sm:text-sm text-slate-600">
-                Welcome back, Operative! Review live participant rosters and verify team registrations.
-              </p>
-            </div>
-            <div class="flex items-center gap-2.5 flex-wrap">
               <button onclick="refreshAllTelemetry()" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer">
                 <i class="fas fa-sync-alt text-xs text-slate-400"></i>
                 <span>Refresh</span>
@@ -759,10 +634,10 @@
               <!-- Search box -->
               <div class="relative w-full">
                 <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                <input aria-label="Search by Team ID (e.g. XCTF-27-0001), Team Name, Leader Name, or College..." 
+                <input 
                   type="text" 
                   id="admin-search-input" 
-                  placeholder="Search by Team ID (e.g. XCTF-27-0001), Team Name, Leader Name, or College..." 
+                  placeholder="Search by Team ID (e.g. XCTF-26-0001), Team Name, Leader Name, or College..." 
                   oninput="performSearch()"
                   class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-[#00D979] focus:ring-2 focus:ring-[#00D979]/20 transition"
                 />
@@ -974,7 +849,7 @@
                   </label>
                   <span id="ann-title-char-counter" class="text-[11px] font-mono text-slate-400">0 / 120</span>
                 </div>
-                <input aria-label="e.g. Phase 01 First Drop Live / Important Rule Clarification" 
+                <input 
                   type="text" 
                   id="admin-ann-title" 
                   maxlength="120"
@@ -993,12 +868,12 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   
                   <!-- Both -->
-                  <div class="aud-card selected" id="aud-card-both" role="button" tabindex="0" onclick="selectAudienceCard('BOTH')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAudienceCard('BOTH');}">
+                  <div class="aud-card selected" id="aud-card-both" onclick="selectAudienceCard('BOTH')">
                     <div class="flex items-center justify-between mb-1.5">
                       <span class="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
                         <i class="fas fa-globe text-blue-600"></i> Both Divisions
                       </span>
-                      <input type="radio" name="aud_choice" value="BOTH" aria-label="Target both divisions" checked class="accent-[#00D979]">
+                      <input type="radio" name="aud_choice" value="BOTH" checked class="accent-[#00D979]">
                     </div>
                     <p class="text-[11px] text-slate-500 leading-relaxed">
                       Broadcast to <strong>all eligible participants</strong> across both National (Offline) and International (Online) divisions.
@@ -1006,12 +881,12 @@
                   </div>
 
                   <!-- National -->
-                  <div class="aud-card" id="aud-card-national" role="button" tabindex="0" onclick="selectAudienceCard('NATIONAL')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAudienceCard('NATIONAL');}">
+                  <div class="aud-card" id="aud-card-national" onclick="selectAudienceCard('NATIONAL')">
                     <div class="flex items-center justify-between mb-1.5">
                       <span class="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
                         <i class="fas fa-location-dot text-emerald-600"></i> National (Offline)
                       </span>
-                      <input type="radio" name="aud_choice" value="NATIONAL" aria-label="Target National Offline division" class="accent-[#00D979]">
+                      <input type="radio" name="aud_choice" value="NATIONAL" class="accent-[#00D979]">
                     </div>
                     <p class="text-[11px] text-slate-500 leading-relaxed">
                       Restricted to on-site National participants attending at <strong>Prathyusha Engineering College, Chennai</strong>.
@@ -1019,12 +894,12 @@
                   </div>
 
                   <!-- International -->
-                  <div class="aud-card" id="aud-card-international" role="button" tabindex="0" onclick="selectAudienceCard('INTERNATIONAL')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAudienceCard('INTERNATIONAL');}">
+                  <div class="aud-card" id="aud-card-international" onclick="selectAudienceCard('INTERNATIONAL')">
                     <div class="flex items-center justify-between mb-1.5">
                       <span class="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
                         <i class="fas fa-laptop-code text-purple-600"></i> International (Online)
                       </span>
-                      <input type="radio" name="aud_choice" value="INTERNATIONAL" aria-label="Target International Online division" class="accent-[#00D979]">
+                      <input type="radio" name="aud_choice" value="INTERNATIONAL" class="accent-[#00D979]">
                     </div>
                     <p class="text-[11px] text-slate-500 leading-relaxed">
                       Restricted to remote International participants competing online via the portal.
@@ -1034,7 +909,7 @@
                 </div>
 
                 <!-- Hidden Audience Select to preserve existing backend binding -->
-                <select aria-label="admin ann audience" id="admin-ann-audience" class="hidden">
+                <select id="admin-ann-audience" class="hidden">
                   <option value="BOTH" selected>BOTH</option>
                   <option value="NATIONAL">NATIONAL</option>
                   <option value="INTERNATIONAL">INTERNATIONAL</option>
@@ -1045,7 +920,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Category</label>
-                  <select aria-label="admin ann category" id="admin-ann-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-[#00D979] focus:ring-2 focus:ring-[#00D979]/20 transition bg-white">
+                  <select id="admin-ann-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-[#00D979] focus:ring-2 focus:ring-[#00D979]/20 transition bg-white">
                     <option value="General">General Announcement</option>
                     <option value="Schedule">Schedule Update</option>
                     <option value="Challenge Release">Challenge Release</option>
@@ -1057,7 +932,7 @@
 
                 <div class="flex items-center pt-6">
                   <label class="flex items-center gap-2 cursor-pointer p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 w-full transition">
-                    <input aria-label="admin ann urgent" type="checkbox" id="admin-ann-urgent" class="w-4 h-4 text-rose-600 rounded focus:ring-rose-500 cursor-pointer">
+                    <input type="checkbox" id="admin-ann-urgent" class="w-4 h-4 text-rose-600 rounded focus:ring-rose-500 cursor-pointer">
                     <span class="text-xs font-bold text-rose-700">Mark as URGENT (Displays priority alert banner in team portals)</span>
                   </label>
                 </div>
@@ -1071,7 +946,7 @@
                   </label>
                   <span id="ann-content-char-counter" class="text-[11px] font-mono text-slate-400">0 / 3000</span>
                 </div>
-                <textarea aria-label="Compose official broadcast message. Avoid unnecessary jargon; keep instructions clear and actionable." 
+                <textarea 
                   id="admin-ann-content" 
                   rows="5" 
                   maxlength="3000"
@@ -1143,7 +1018,7 @@
               <!-- Search Input (5 cols) -->
               <div class="lg:col-span-5 relative">
                 <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                <input aria-label="Search by title, content, or author..." 
+                <input 
                   type="text" 
                   id="admin-ann-search" 
                   placeholder="Search by title, content, or author..." 
@@ -1154,7 +1029,7 @@
 
               <!-- Audience Filter (3 cols) -->
               <div class="lg:col-span-3">
-                <select aria-label="admin ann filter aud" 
+                <select 
                   id="admin-ann-filter-aud" 
                   onchange="loadAdminAnnouncements(true)"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 bg-white focus:outline-none focus:border-[#00D979] transition"
@@ -1168,7 +1043,7 @@
 
               <!-- Category Filter (2 cols) -->
               <div class="lg:col-span-2">
-                <select aria-label="admin ann filter cat" 
+                <select 
                   id="admin-ann-filter-cat" 
                   onchange="loadAdminAnnouncements(true)"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 bg-white focus:outline-none focus:border-[#00D979] transition"
@@ -1185,7 +1060,7 @@
 
               <!-- Date Filter (2 cols) -->
               <div class="lg:col-span-2">
-                <select aria-label="admin ann filter date" 
+                <select 
                   id="admin-ann-filter-date" 
                   onchange="loadAdminAnnouncements(true)"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 bg-white focus:outline-none focus:border-[#00D979] transition"
@@ -1236,7 +1111,7 @@
             <div id="admin-ann-pagination-bar" class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-100 text-xs text-slate-600">
               <div class="flex items-center gap-2">
                 <span>Show</span>
-                <select aria-label="admin ann limit select" id="admin-ann-limit-select" onchange="changeAnnouncementPageSize(this.value)" class="px-2 py-1 rounded-lg border border-slate-300 text-xs bg-white">
+                <select id="admin-ann-limit-select" onchange="changeAnnouncementPageSize(this.value)" class="px-2 py-1 rounded-lg border border-slate-300 text-xs bg-white">
                   <option value="10">10</option>
                   <option value="20" selected>20</option>
                   <option value="50">50</option>
@@ -1296,7 +1171,7 @@
               <div class="lg:col-span-4 flex flex-col bg-slate-50 border border-slate-200/90 rounded-xl p-3 space-y-2.5 overflow-hidden">
                 <div class="relative w-full">
                   <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                  <input aria-label="Search Team ID, leader, or name..." 
+                  <input 
                     type="text" 
                     id="comms-team-search" 
                     placeholder="Search Team ID, leader, or name..." 
@@ -1372,7 +1247,7 @@
                     <div class="flex items-center justify-between text-xs">
                       <div class="flex items-center gap-2">
                         <span class="font-bold text-slate-600">Category:</span>
-                        <select aria-label="admin msg category" id="admin-msg-category" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs bg-white text-slate-800 font-semibold focus:outline-none focus:border-blue-500">
+                        <select id="admin-msg-category" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs bg-white text-slate-800 font-semibold focus:outline-none focus:border-blue-500">
                           <option value="General">General</option>
                           <option value="Registration">Registration</option>
                           <option value="Schedule">Schedule</option>
@@ -1385,7 +1260,7 @@
                     </div>
 
                     <div class="flex gap-2.5 items-end">
-                      <textarea aria-label="Type direct message to squad leader... (Press Enter to send, Shift+Enter for new line)" 
+                      <textarea 
                         id="admin-msg-text" 
                         rows="2" 
                         maxlength="1000"
@@ -1437,7 +1312,7 @@
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="relative flex-1">
                   <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                  <input aria-label="Search by Team ID, Member, or Details..." type="text" id="requests-search-input" placeholder="Search by Team ID, Member, or Details..." oninput="filterAdminRequests()" class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 text-xs">
+                  <input type="text" id="requests-search-input" placeholder="Search by Team ID, Member, or Details..." oninput="filterAdminRequests()" class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 text-xs">
                 </div>
                 <div class="flex items-center gap-1.5">
                   <button id="req-filter-pending" onclick="setAdminReqFilter('PENDING')" class="filter-btn active-gold">Pending Only</button>
@@ -1458,13 +1333,13 @@
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="relative flex-1">
                   <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                  <input aria-label="Search by Team ID, Ref ID, or College..." type="text" id="od-search-input" placeholder="Search by Team ID, Ref ID, or College..." oninput="filterODLettersTable()" class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 text-xs">
+                  <input type="text" id="od-search-input" placeholder="Search by Team ID, Ref ID, or College..." oninput="filterODLettersTable()" class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 text-xs">
                 </div>
                 <div class="flex items-center gap-1.5">
                   <button id="od-filter-pending" onclick="setODFilter('PENDING')" class="filter-btn active-gold">Pending Only</button>
                   <button id="od-filter-all" onclick="setODFilter('ALL')" class="filter-btn">Show All</button>
-                  <button id="od-filter-issued" onclick="setODFilter('APPROVED')" class="filter-btn">Approved / Issued</button>
-                  <button id="od-filter-rejected" onclick="setODFilter('REJECTED')" class="filter-btn">Rejected / Revoked</button>
+                  <button id="od-filter-issued" onclick="setODFilter('ISSUED')" class="filter-btn">Issued</button>
+                  <button id="od-filter-rejected" onclick="setODFilter('REJECTED')" class="filter-btn">Rejected</button>
                 </div>
               </div>
 
@@ -1530,7 +1405,7 @@
             <!-- Search input -->
             <div class="relative w-full">
               <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-              <input aria-label="Search audit records by operative, team ID, action, or diff details..." 
+              <input 
                 type="text" 
                 id="admin-log-search-input" 
                 placeholder="Search audit records by operative, team ID, action, or diff details..." 
@@ -1601,17 +1476,17 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
         <div>
           <label class="block font-bold text-slate-700 mb-1">Team ID</label>
-          <input aria-label="edit team id" type="text" id="edit-team-id" readonly class="w-full p-2 rounded-lg border border-slate-200 bg-slate-100 font-mono">
+          <input type="text" id="edit-team-id" readonly class="w-full p-2 rounded-lg border border-slate-200 bg-slate-100 font-mono">
         </div>
         <div>
           <label class="block font-bold text-slate-700 mb-1">Team Name</label>
-          <input aria-label="edit name" type="text" id="edit-name" class="w-full p-2 rounded-lg border border-slate-300">
+          <input type="text" id="edit-name" class="w-full p-2 rounded-lg border border-slate-300">
         </div>
       </div>
 
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Competition Event</label>
-        <input aria-label="edit event" type="text" id="edit-event" class="w-full p-2 rounded-lg border border-slate-300 text-xs">
+        <input type="text" id="edit-event" class="w-full p-2 rounded-lg border border-slate-300 text-xs">
       </div>
 
       <div class="pt-2 border-t border-slate-100">
@@ -1669,7 +1544,7 @@
 
   <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
   <script>
-    // 1. API Base URL resolution (same-origin when served by Express/Vercel; fallback :3000 only for file:// or static Live Server)
+    // 1. API Base URL resolution
     let API_BASE_URL = '';
     const currentHostname = window.location.hostname;
     const currentProtocol = window.location.protocol;
@@ -1677,8 +1552,6 @@
 
     if (currentProtocol === 'file:') {
       API_BASE_URL = 'http://localhost:3000';
-    } else if (currentPort === '5500' || currentPort === '5501') {
-      API_BASE_URL = `http://${currentHostname || 'localhost'}:3000`;
     } else {
       API_BASE_URL = '';
     }
@@ -1833,15 +1706,13 @@
       const btn = document.getElementById('admin-login-btn');
       const u = userEl ? userEl.value.trim() : '';
       const p = passEl ? passEl.value.trim() : '';
-      const challengeToken = document.getElementById('admin-mfa-challenge-token')?.value.trim() || '';
-      const mfaCode = document.getElementById('admin-mfa-code')?.value.trim() || '';
 
       if (feedbackEl) {
         feedbackEl.classList.add('hidden');
         feedbackEl.innerText = '';
       }
 
-      if (!challengeToken && (!u || !p)) {
+      if (!u || !p) {
         const msg = 'Please enter both username and passcode.';
         if (feedbackEl) {
           feedbackEl.classList.remove('hidden');
@@ -1850,56 +1721,42 @@
         return;
       }
 
-      if (challengeToken && !/^\d{6}$/.test(mfaCode)) {
-        const msg = 'Please enter your valid 6-digit MFA verification code.';
-        if (feedbackEl) {
-          feedbackEl.classList.remove('hidden');
-          feedbackEl.innerText = msg;
-        }
-        document.getElementById('admin-mfa-code')?.focus();
-        return;
-      }
-
       const originalHtml = btn.innerHTML;
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
       btn.disabled = true;
 
       try {
-        const endpoint = challengeToken
-          ? `${API_BASE_URL}/api/admin/mfa/verify`
-          : `${API_BASE_URL}/api/admin/login`;
-        const payloadBody = challengeToken
-          ? { challengeToken, code: mfaCode }
-          : { username: u, password: p, ...(mfaCode ? { totpCode: mfaCode } : {}) };
-
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify(payloadBody)
-        });
+        const mfaBox = document.getElementById('admin-mfa-box');
+        const mfaCode = (document.getElementById('admin-mfa-code')?.value || '').trim();
+        let res;
+        if (window.__adminMfaChallengeToken && mfaBox && !mfaBox.classList.contains('hidden')) {
+          res = await fetch(`${API_BASE_URL}/api/admin/mfa/verify`, {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ challengeToken: window.__adminMfaChallengeToken, code: mfaCode })
+          });
+        } else {
+          res = await fetch(`${API_BASE_URL}/api/admin/login`, {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: u, password: p })
+          });
+        }
         const data = await res.json().catch(() => ({}));
 
-        if (res.status === 202 || data.mfaRequired) {
-          document.getElementById('admin-mfa-box')?.classList.remove('hidden');
-          const tokEl = document.getElementById('admin-mfa-challenge-token');
-          if (tokEl) tokEl.value = data.challengeToken || '';
-          if (feedbackEl) {
-            feedbackEl.classList.remove('hidden');
-            feedbackEl.innerText = data.message || 'Enter your 6-digit MFA code to finish signing in.';
-          }
+        if (res.ok && data.mfaRequired && data.challengeToken) {
+          window.__adminMfaChallengeToken = data.challengeToken;
+          if (mfaBox) mfaBox.classList.remove('hidden');
           document.getElementById('admin-mfa-code')?.focus();
           return;
         }
 
         if (res.ok && data.success) {
+          window.__adminMfaChallengeToken = null;
           inMemoryAdminToken = data.token;
           inMemoryAdminUser = data.user || u;
-          document.getElementById('admin-mfa-box')?.classList.add('hidden');
-          const tokEl = document.getElementById('admin-mfa-challenge-token');
-          if (tokEl) tokEl.value = '';
-          const codeEl = document.getElementById('admin-mfa-code');
-          if (codeEl) codeEl.value = '';
 
           document.body.classList.add('admin-authenticated');
           const authRoot = document.getElementById('admin-authenticated-root');
@@ -1928,7 +1785,7 @@
             feedbackEl.classList.remove('hidden');
             feedbackEl.innerText = err;
           }
-          if (!challengeToken && passEl) passEl.value = '';
+          if (passEl && !window.__adminMfaChallengeToken) passEl.value = '';
         }
       } catch (err) {
         console.error('Login error:', err);
@@ -1999,8 +1856,8 @@
           headers: { 'Authorization': 'Bearer ' + inMemoryAdminToken }
         });
         if (res.ok) {
-          const payload = await res.json();
-          window.teamsData = Array.isArray(payload) ? payload : (payload.teams || []);
+          const rawTeamsPayload = await res.json();
+          window.teamsData = Array.isArray(rawTeamsPayload) ? rawTeamsPayload : (rawTeamsPayload.teams || []);
           updateStatsCards();
           applyFilters();
           renderDashboardOverview();
@@ -2277,10 +2134,11 @@
       if (team.payment_proof_data) {
         proofUrl = team.payment_proof_data;
       } else if (team.payment_proof && team.payment_proof !== 'NOT_PROVIDED') {
+        const tokenParam = inMemoryAdminToken ? `?token=${encodeURIComponent(inMemoryAdminToken)}` : '';
         if (team.payment_proof.startsWith('data:')) proofUrl = team.payment_proof;
-        else if (team.payment_proof.startsWith('/uploads/')) proofUrl = `${API_BASE_URL}${team.payment_proof}`;
-        else if (team.payment_proof.startsWith('/')) proofUrl = `${API_BASE_URL}${team.payment_proof}`;
-        else proofUrl = `${API_BASE_URL}/uploads/${team.payment_proof}`;
+        else if (team.payment_proof.startsWith('/uploads/')) proofUrl = `${API_BASE_URL}${team.payment_proof}${tokenParam}`;
+        else if (team.payment_proof.startsWith('/')) proofUrl = `${API_BASE_URL}${team.payment_proof}${tokenParam}`;
+        else proofUrl = `${API_BASE_URL}/uploads/${team.payment_proof}${tokenParam}`;
       }
 
       document.getElementById('verify-team-id').innerText = team.team_id;
@@ -2288,38 +2146,14 @@
 
       const imgContainer = document.getElementById('verify-img-container');
       imgContainer.innerHTML = '';
-      if (proofUrl && proofUrl.startsWith('data:')) {
+      if (proofUrl) {
         const img = document.createElement('img');
         img.src = proofUrl;
         img.className = "max-w-full max-h-[400px] object-contain rounded-lg border border-slate-300 shadow-xs";
+        img.onerror = () => {
+          imgContainer.innerHTML = '<span class="text-rose-600 font-mono font-bold text-xs"><i class="fas fa-exclamation-triangle"></i> FILE EXPIRED / NOT FOUND ON DISK</span>';
+        };
         imgContainer.appendChild(img);
-      } else if (proofUrl) {
-        imgContainer.innerHTML = '<span class="text-xs text-slate-500 font-mono"><i class="fas fa-spinner fa-spin mr-1"></i> Loading secure receipt...</span>';
-        fetch(proofUrl, {
-          headers: inMemoryAdminToken ? { 'Authorization': 'Bearer ' + inMemoryAdminToken } : {},
-          credentials: 'include'
-        }).then(async (r) => {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          const blob = await r.blob();
-          const objUrl = URL.createObjectURL(blob);
-          imgContainer.innerHTML = '';
-          if (blob.type === 'application/pdf') {
-            const link = document.createElement('a');
-            link.href = objUrl;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
-            link.className = 'px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold inline-flex items-center gap-2';
-            link.innerHTML = '<i class="fas fa-file-pdf"></i> Open Verified PDF Proof';
-            imgContainer.appendChild(link);
-          } else {
-            const img = document.createElement('img');
-            img.src = objUrl;
-            img.className = "max-w-full max-h-[400px] object-contain rounded-lg border border-slate-300 shadow-xs";
-            imgContainer.appendChild(img);
-          }
-        }).catch(() => {
-          imgContainer.innerHTML = '<span class="text-rose-600 font-mono font-bold text-xs"><i class="fas fa-exclamation-triangle"></i> UNABLE TO LOAD PROTECTED PROOF FILE</span>';
-        });
       } else {
         imgContainer.innerHTML = '<span class="text-slate-500 font-bold text-xs">NO PAYMENT PROOF UPLOADED YET</span>';
       }
@@ -2399,28 +2233,7 @@
     }
 
     async function downloadODLetter(teamId) {
-      try {
-        const res = await fetch(`${API_BASE_URL}/api/admin/od_letter/${encodeURIComponent(teamId)}`, {
-          headers: inMemoryAdminToken ? { 'Authorization': 'Bearer ' + inMemoryAdminToken } : {},
-          credentials: 'include'
-        });
-        if (!res.ok) {
-          const d = await res.json().catch(() => ({}));
-          showCustomAlert(d.error || 'No approved OD letter available for download.');
-          return;
-        }
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `OD_Letter_${teamId}.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        URL.revokeObjectURL(url);
-        a.remove();
-      } catch (e) {
-        showCustomAlert('Failed to download OD Letter PDF.');
-      }
+      window.open(`${API_BASE_URL}/api/admin/od_letter/${encodeURIComponent(teamId)}?token=${encodeURIComponent(inMemoryAdminToken)}`, '_blank');
     }
 
     async function resendPaymentVerification(teamId) {
@@ -2488,11 +2301,7 @@
     function addMemberRow(m = {}) {
       const container = document.getElementById('edit-members-container');
       const div = document.createElement('div');
-      const existingMemberId = m._id || m.id || '';
       div.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-xs member-edit-row';
-      if (existingMemberId) {
-        div.dataset.memberId = String(existingMemberId);
-      }
       div.innerHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <input type="text" placeholder="Member Name" class="mem-name p-1.5 rounded border border-slate-300 bg-white" value="${escapeHtml(m.name || '')}">
@@ -2512,11 +2321,6 @@
     }
 
     function addNewMember() {
-      const count = document.querySelectorAll('#edit-members-container .member-edit-row').length;
-      if (count >= 4) {
-        showCustomAlert('Maximum 4 squad members allowed per team.');
-        return;
-      }
       addMemberRow({ role: 'MEMBER' });
     }
 
@@ -2524,44 +2328,18 @@
       const teamId = document.getElementById('edit-team-id').value;
       const name = document.getElementById('edit-name').value.trim();
       const eventVal = document.getElementById('edit-event').value.trim();
-      if (!name) {
-        showCustomAlert('Team name is required.');
-        return;
-      }
 
       const memberRows = document.querySelectorAll('#edit-members-container .member-edit-row');
-      if (memberRows.length === 0) {
-        showCustomAlert('Team must have at least 1 member.');
-        return;
-      }
-
       const members = [];
-      for (const row of memberRows) {
-        const memName = row.querySelector('.mem-name').value.trim();
-        if (!memName) {
-          showCustomAlert('Every squad member row must have a name.');
-          return;
-        }
-        const memberId = (row.dataset.memberId || '').trim();
-        const entry = {
-          name: memName,
+      memberRows.forEach(row => {
+        members.push({
+          name: row.querySelector('.mem-name').value.trim(),
           email: row.querySelector('.mem-email').value.trim(),
           phone: row.querySelector('.mem-phone').value.trim(),
           college: row.querySelector('.mem-college').value.trim(),
           role: row.querySelector('.mem-role').value
-        };
-        if (memberId) {
-          entry.id = memberId;
-          entry._id = memberId;
-        }
-        members.push(entry);
-      }
-
-      const saveBtn = document.getElementById('save-changes-btn');
-      if (saveBtn) {
-        saveBtn.disabled = true;
-        saveBtn.textContent = 'Saving...';
-      }
+        });
+      });
 
       try {
         const res = await fetch(`${API_BASE_URL}/api/admin/update_team`, {
@@ -2573,20 +2351,15 @@
           body: JSON.stringify({ teamId: teamId, team_id: teamId, name, event: eventVal, members })
         });
         const data = await res.json();
-        if (res.ok && data.success) {
-          closeEditModal();
-          await loadData();
+        if (data.success) {
           showCustomAlert('Team details updated successfully.');
+          closeEditModal();
+          loadData();
         } else {
           showCustomAlert(data.error || 'Failed to update team.');
         }
       } catch (e) {
         showCustomAlert('Network error saving changes.');
-      } finally {
-        if (saveBtn) {
-          saveBtn.disabled = false;
-          saveBtn.textContent = 'Save Changes';
-        }
       }
     }
 
@@ -2888,7 +2661,7 @@
             <td class="py-3 px-4 text-right whitespace-nowrap">
               <div class="inline-flex items-center gap-1.5">
                 <button 
-                  onclick="openAnnouncementDetail('${escapeHtml(String(a.id))}')" 
+                  onclick="openAnnouncementDetail(${a.id})" 
                   type="button" 
                   class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition cursor-pointer"
                   title="View full broadcast body and team read status"
@@ -2896,9 +2669,8 @@
                   <i class="fas fa-expand text-[10px] mr-1 text-slate-400"></i> Details
                 </button>
                 <button 
-                  onclick="deleteAdminAnnouncement('${escapeHtml(String(a.id))}')" 
+                  onclick="deleteAdminAnnouncement(${a.id})" 
                   type="button" 
-                  aria-label="Delete Announcement"
                   class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 transition cursor-pointer" 
                   title="Delete Announcement"
                 >
@@ -2932,10 +2704,10 @@
             <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
               <span>By ${escapeHtml(a.author_name || 'Admin')} • ${a.created_at || ''}</span>
               <div class="flex items-center gap-2">
-                <button onclick="openAnnouncementDetail('${escapeHtml(String(a.id))}')" type="button" class="text-xs font-bold text-[#00D979] hover:underline">
+                <button onclick="openAnnouncementDetail(${a.id})" class="text-xs font-bold text-[#00D979] hover:underline">
                   Details
                 </button>
-                <button onclick="deleteAdminAnnouncement('${escapeHtml(String(a.id))}')" type="button" aria-label="Delete Announcement" class="text-rose-600 hover:text-rose-800">
+                <button onclick="deleteAdminAnnouncement(${a.id})" class="text-rose-600 hover:text-rose-800">
                   <i class="fas fa-trash text-xs"></i>
                 </button>
               </div>
@@ -3567,8 +3339,8 @@
               <span class="text-slate-500">Requested by: <strong>${escapeHtml(r.requested_by_name || 'Member')}</strong></span>
               ${isPend ? `
                 <div class="flex gap-2">
-                  <button onclick="adminRejectRequest('${escapeHtml(String(r.id))}')" class="px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 font-bold transition">Reject</button>
-                  <button onclick="adminApproveRequest('${escapeHtml(String(r.id))}')" class="px-3 py-1.5 rounded-lg bg-[#00D979] hover:bg-[#00c84d] text-slate-950 font-extrabold transition shadow-xs">Approve Request</button>
+                  <button onclick="adminRejectRequest(${r.id})" class="px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 font-bold transition">Reject</button>
+                  <button onclick="adminApproveRequest(${r.id})" class="px-3 py-1.5 rounded-lg bg-[#00D979] hover:bg-[#00c84d] text-slate-950 font-extrabold transition shadow-xs">Approve Request</button>
                 </div>
               ` : ''}
             </div>
@@ -3633,8 +3405,7 @@
         const btn = document.getElementById(`od-filter-${s}`);
         if (btn) btn.classList.remove('active-gold', 'active');
       });
-      const domKey = status === 'APPROVED' ? 'issued' : status.toLowerCase();
-      const activeBtn = document.getElementById(`od-filter-${domKey}`);
+      const activeBtn = document.getElementById(`od-filter-${status.toLowerCase()}`);
       if (activeBtn) activeBtn.classList.add('active-gold');
       filterODLettersTable();
     }
@@ -3642,10 +3413,8 @@
     function filterODLettersTable() {
       let list = window.odLettersData || [];
       if (window.currentODFilter !== 'ALL') {
-        if (window.currentODFilter === 'APPROVED' || window.currentODFilter === 'ISSUED') {
-          list = list.filter(l => l.status === 'APPROVED' || l.status === 'ISSUED');
-        } else if (window.currentODFilter === 'REJECTED') {
-          list = list.filter(l => l.status === 'REJECTED' || l.status === 'REVOKED');
+        if (window.currentODFilter === 'ISSUED') {
+          list = list.filter(l => l.status === 'ISSUED' || l.status === 'APPROVED');
         } else {
           list = list.filter(l => l.status === window.currentODFilter);
         }
@@ -3667,31 +3436,28 @@
       }
       letters.forEach(l => {
         const isPend = l.status === 'PENDING';
-        const isIssued = l.status === 'APPROVED' || l.status === 'ISSUED';
-        const isNegative = l.status === 'REJECTED' || l.status === 'REVOKED';
-        const safeId = escapeHtml(String(l.id));
-        const safeTeamId = escapeHtml(String(l.team_id || ''));
+        const isIssued = l.status === 'ISSUED' || l.status === 'APPROVED';
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td class="font-mono text-xs font-bold text-slate-900">${escapeHtml(l.reference_id || 'PENDING')}</td>
-          <td class="font-mono text-xs text-emerald-700 font-bold">${safeTeamId}</td>
+          <td class="font-mono text-xs font-bold text-slate-900">${l.reference_id || 'PENDING'}</td>
+          <td class="font-mono text-xs text-emerald-700 font-bold">${l.team_id}</td>
           <td class="font-bold text-xs">${escapeHtml(l.team_name || '')}</td>
           <td class="text-xs text-slate-600 truncate max-w-[150px]">${escapeHtml(l.institution_name || '')}</td>
           <td class="text-xs">${escapeHtml(l.requested_by_name || 'Leader')}</td>
           <td>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isIssued ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : (isNegative?'bg-rose-50 text-rose-800 border border-rose-200':'bg-amber-50 text-amber-800 border border-amber-200')}">${escapeHtml(l.status)}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isIssued ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : (l.status==='REJECTED'?'bg-rose-50 text-rose-800 border border-rose-200':'bg-amber-50 text-amber-800 border border-amber-200')}">${l.status}</span>
           </td>
-          <td class="text-xs text-slate-400">${escapeHtml(String(l.created_at || ''))}</td>
+          <td class="text-xs text-slate-400">${l.created_at || ''}</td>
           <td style="text-align: center;">
             ${isPend ? `
               <div class="flex items-center justify-center gap-1">
-                <button onclick="approveODLetter('${safeId}')" class="filter-btn text-[10px] py-1 text-emerald-700"><i class="fas fa-check"></i> Approve</button>
-                <button onclick="rejectODLetter('${safeId}')" class="filter-btn text-[10px] py-1 text-rose-700"><i class="fas fa-times"></i> Reject</button>
+                <button onclick="approveODLetter(${l.id})" class="filter-btn text-[10px] py-1 text-emerald-700"><i class="fas fa-check"></i> Approve</button>
+                <button onclick="rejectODLetter(${l.id})" class="filter-btn text-[10px] py-1 text-rose-700"><i class="fas fa-times"></i> Reject</button>
               </div>
             ` : (isIssued ? `
               <div class="flex items-center justify-center gap-1">
-                <button onclick="downloadODLetter('${safeTeamId}')" class="filter-btn text-[10px] py-1 text-emerald-700"><i class="fas fa-download"></i> PDF</button>
-                <button onclick="revokeODLetter('${safeId}')" class="filter-btn text-[10px] py-1 text-rose-700"><i class="fas fa-ban"></i> Revoke</button>
+                <button onclick="downloadODLetter('${l.team_id}')" class="filter-btn text-[10px] py-1 text-emerald-700"><i class="fas fa-download"></i> PDF</button>
+                <button onclick="revokeODLetter(${l.id})" class="filter-btn text-[10px] py-1 text-rose-700"><i class="fas fa-ban"></i> Revoke</button>
               </div>
             ` : '<span class="text-slate-400 text-xs">Closed</span>')}
           </td>
@@ -3761,15 +3527,11 @@
         });
         if (res.ok) {
           const data = await res.json();
-          if (data && Array.isArray(data.logs)) {
-            rawActivityLogs = data.logs.map(r => r.formatted || `[${r.timestamp || r.created_at || ''}] ${r.action || 'LOG'}: ${r.details || ''}`).filter(Boolean);
-          } else if (data && typeof data.log === 'string') {
+          if (data && data.log) {
             rawActivityLogs = data.log.split('\n').map(l => l.trim()).filter(Boolean);
-          } else {
-            rawActivityLogs = [];
+            renderActivityLogFeed();
+            renderDashboardOverview();
           }
-          renderActivityLogFeed();
-          renderDashboardOverview();
         }
       } catch (e) {
         console.warn('Error loading logs:', e);
@@ -3870,7 +3632,7 @@
             <p class="text-[11px] text-slate-500">Confirm audience reach and formatting before publishing.</p>
           </div>
         </div>
-        <button onclick="closeAnnouncementPreviewModal()" type="button" aria-label="Close Broadcast Preview modal" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">
+        <button onclick="closeAnnouncementPreviewModal()" type="button" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">
           <i class="fas fa-times text-sm"></i>
         </button>
       </div>
@@ -3930,7 +3692,7 @@
             <p class="text-[11px] text-slate-500" id="detail-modal-subheading">ID: #0 • Published by Admin</p>
           </div>
         </div>
-        <button onclick="closeAnnouncementDetailModal()" type="button" aria-label="Close Announcement Details modal" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">
+        <button onclick="closeAnnouncementDetailModal()" type="button" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">
           <i class="fas fa-times text-sm"></i>
         </button>
       </div>
