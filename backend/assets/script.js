@@ -164,8 +164,8 @@ function initDeterministicIntro(forceReplay = false) {
     let isFinished = false;
     let startTime = null;
 
-    const DURATION_TOTAL = 6000;
-    const FADE_START = 5200;
+    const DURATION_TOTAL = 3400;
+    const FADE_START = 2800;
 
     // Cleanup and completion handler
     function finishIntro(isFastSkip = false) {
@@ -205,7 +205,7 @@ function initDeterministicIntro(forceReplay = false) {
         if (!isFinished) {
             finishIntro(false);
         }
-    }, 6050);
+    }, 3450);
 
     // Skip Button (Visible at 0ms)
     if (skipBtn) {
@@ -311,34 +311,25 @@ function initDeterministicIntro(forceReplay = false) {
             overlay.style.opacity = Math.max(0, 1 - fadeProg);
         }
 
-        // 900–2400ms: Globe Reveal & X-Shaped Light Effect
-        let globeProg = 0;
-        let globeScale = 0.7;
-        let globeAlpha = 0;
-        if (elapsed >= 900) {
-            globeProg = Math.min(1, (elapsed - 900) / 1500);
-            const easeGlobe = 1 - Math.pow(1 - globeProg, 3);
-            globeScale = 0.7 + 0.3 * easeGlobe;
-            globeAlpha = Math.min(1, (elapsed - 900) / 600);
+        // 0–900ms: Globe Reveal & X-Shaped Light Effect
+        let globeProg = Math.min(1, elapsed / 900);
+        const easeGlobe = 1 - Math.pow(1 - globeProg, 3);
+        let globeScale = 0.78 + 0.22 * easeGlobe;
+        let globeAlpha = Math.min(1, elapsed / 350);
 
-            // Subtle X-shaped light effect
-            if (xLight) {
-                let xAlpha = 0;
-                if (elapsed < 2400) {
-                    xAlpha = Math.min(0.85, (elapsed - 900) / 1000 * 0.85);
-                } else {
-                    xAlpha = Math.max(0.2, 0.85 - (elapsed - 2400) / 1800 * 0.65);
-                }
-                xLight.style.opacity = xAlpha.toFixed(3);
-            }
+        if (xLight) {
+            let xAlpha = elapsed < 1200
+                ? Math.min(0.85, (elapsed / 600) * 0.85)
+                : Math.max(0.2, 0.85 - ((elapsed - 1200) / 1400) * 0.65);
+            xLight.style.opacity = xAlpha.toFixed(3);
         }
 
-        // 2400–4200ms: Logo Reveal with Horizontal Light Sweep & Title
-        if (elapsed >= 2400) {
-            const logoProg = Math.min(1, (elapsed - 2400) / 1800);
+        // 450–1450ms: Logo Reveal with Horizontal Light Sweep & Title
+        if (elapsed >= 450) {
+            const logoProg = Math.min(1, (elapsed - 450) / 800);
             const easeLogo = 1 - Math.pow(1 - logoProg, 2);
             const logoScale = 0.96 + 0.04 * easeLogo;
-            const logoAlpha = Math.min(1, (elapsed - 2400) / 750);
+            const logoAlpha = Math.min(1, (elapsed - 450) / 450);
 
             if (logoWrap) {
                 logoWrap.style.opacity = logoAlpha.toFixed(3);
@@ -346,37 +337,37 @@ function initDeterministicIntro(forceReplay = false) {
             }
 
             if (title) {
-                const titleAlpha = Math.min(1, Math.max(0, (elapsed - 2500) / 750));
+                const titleAlpha = Math.min(1, Math.max(0, (elapsed - 550) / 450));
                 title.style.opacity = titleAlpha.toFixed(3);
             }
 
-            // Horizontal Specular Light Sweep (2700ms–3950ms)
+            // Horizontal Specular Light Sweep (700ms–1650ms)
             if (lightSweep) {
-                if (elapsed >= 2700 && elapsed <= 3950) {
-                    const sweepT = (elapsed - 2700) / 1250;
+                if (elapsed >= 700 && elapsed <= 1650) {
+                    const sweepT = (elapsed - 700) / 950;
                     const sweepPos = -120 + sweepT * 320;
                     lightSweep.style.left = `${sweepPos.toFixed(1)}%`;
                     lightSweep.style.opacity = '1';
-                } else if (elapsed > 3950) {
+                } else if (elapsed > 1650) {
                     lightSweep.style.left = '200%';
                     lightSweep.style.opacity = '0';
                 }
             }
 
             // Globe transitions to subtle cyber background
-            globeAlpha = Math.max(0.28, 1 - (elapsed - 2400) / 1800 * 0.72);
+            globeAlpha = Math.max(0.28, 1 - ((elapsed - 450) / 1200) * 0.72);
         }
 
-        // 4200–5200ms: Event Title (INTERNATIONAL HYBRID & Emerald CAPTURE THE FLAG)
-        if (elapsed >= 4200) {
+        // 1000–1700ms: Event Title (INTERNATIONAL HYBRID & Emerald CAPTURE THE FLAG)
+        if (elapsed >= 1000) {
             if (hybridText) {
-                const hybProg = Math.min(1, (elapsed - 4200) / 600);
+                const hybProg = Math.min(1, (elapsed - 1000) / 450);
                 hybridText.style.opacity = hybProg.toFixed(3);
                 hybridText.style.transform = `translateY(${(8 * (1 - hybProg)).toFixed(1)}px)`;
             }
 
-            if (ctfText && elapsed >= 4400) {
-                const ctfProg = Math.min(1, (elapsed - 4400) / 650);
+            if (ctfText && elapsed >= 1150) {
+                const ctfProg = Math.min(1, (elapsed - 1150) / 450);
                 ctfText.style.opacity = ctfProg.toFixed(3);
                 ctfText.style.transform = `translateY(${(8 * (1 - ctfProg)).toFixed(1)}px)`;
             }
@@ -1672,22 +1663,9 @@ function initSwissCyberGlobe() {
 }
 
 /**
- * DECORATIVE SWISS GRID CROSSHAIRS (+)
+ * DECORATIVE SWISS GRID CROSSHAIRS (+) — disabled to avoid text overlap
  */
-function initSwissCrosshairs() {
-    if (document.querySelector('.swiss-crosshair-overlay') || document.querySelector('.pointer-events-none.fixed.inset-0.z-0')) return;
-    const overlay = document.createElement('div');
-    overlay.className = 'swiss-crosshair-overlay pointer-events-none fixed inset-0 z-0 overflow-hidden';
-    overlay.innerHTML = `
-        <span style="top: 112px; left: 40px;">+</span>
-        <span style="top: 112px; right: 40px;">+</span>
-        <span style="top: 480px; left: 48px; color: rgba(57, 133, 255, 0.6); font-size: 16px;">+</span>
-        <span style="top: 880px; right: 48px;">+</span>
-        <span style="bottom: 288px; left: 40px; color: rgba(57, 133, 255, 0.6); font-size: 16px;">+</span>
-        <span style="bottom: 288px; right: 40px; color: rgba(57, 133, 255, 0.6); font-size: 16px;">+</span>
-    `;
-    document.body.appendChild(overlay);
-}
+function initSwissCrosshairs() {}
 
 /**
  * 3D PERSPECTIVE TILT EFFECT ON CARDS ([data-tilt])
@@ -1785,10 +1763,253 @@ function initActiveNavbarRoute() {
     window.addEventListener('popstate', updateActiveNavbarLink);
 }
 
+/* ==========================================================================
+   THREE.JS AMBIENT MOTION + GSAP SCROLL FADE IN/OUT + 3D INTERACTIVE BOXES
+   ========================================================================== */
+function isLowBandwidthOrReducedMotion() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn) {
+        if (conn.saveData) return true;
+        if (/^(slow-2g|2g)$/i.test(conn.effectiveType || '')) return true;
+    }
+    return false;
+}
+
+function scheduleThreeLazyLoad() {
+    if (typeof THREE !== 'undefined') {
+        initThreeMotionBackdrop();
+        return;
+    }
+    if (isLowBandwidthOrReducedMotion() || document.querySelector('script[data-three-lazy]')) return;
+    const inject = () => {
+        if (typeof THREE !== 'undefined' || document.querySelector('script[data-three-lazy]')) return;
+        const s = document.createElement('script');
+        s.src = 'three.min.js';
+        s.async = true;
+        s.dataset.threeLazy = '1';
+        s.onload = () => initThreeMotionBackdrop();
+        document.body.appendChild(s);
+    };
+    const startIdle = () => {
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(inject, { timeout: 2500 });
+        } else {
+            setTimeout(inject, 900);
+        }
+    };
+    if (document.readyState === 'complete') {
+        startIdle();
+    } else {
+        window.addEventListener('load', startIdle, { once: true });
+    }
+}
+
+function initThreeMotionBackdrop() {
+    if (isLowBandwidthOrReducedMotion()) return;
+    if (typeof THREE === 'undefined') {
+        scheduleThreeLazyLoad();
+        return;
+    }
+    if (document.getElementById('xploitx-three-bg')) return;
+
+    try {
+        const canvas = document.createElement('canvas');
+        canvas.id = 'xploitx-three-bg';
+        canvas.setAttribute('aria-hidden', 'true');
+        document.body.prepend(canvas);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 12;
+
+        const group = new THREE.Group();
+        scene.add(group);
+
+        // Wireframe cyber polyhedron + accent ring
+        const icoGeo = new THREE.IcosahedronGeometry(3.2, 1);
+        const icoWire = new THREE.WireframeGeometry(icoGeo);
+        const icoMat = new THREE.LineBasicMaterial({ color: 0x00D96B, transparent: true, opacity: 0.16 });
+        const icoLines = new THREE.LineSegments(icoWire, icoMat);
+        icoLines.position.set(4.5, 1.2, -3);
+        group.add(icoLines);
+
+        const torusGeo = new THREE.TorusGeometry(2.1, 0.03, 10, 48);
+        const torusMat = new THREE.MeshBasicMaterial({ color: 0x2563EB, transparent: true, opacity: 0.16 });
+        const torus = new THREE.Mesh(torusGeo, torusMat);
+        torus.position.set(-4.8, -1.5, -2.5);
+        group.add(torus);
+
+        // Ambient 3D cyber particle constellation
+        const count = window.innerWidth < 768 ? 40 : 90;
+        const positions = new Float32Array(count * 3);
+        for (let i = 0; i < count; i++) {
+            positions[i * 3] = (Math.random() - 0.5) * 20;
+            positions[i * 3 + 1] = (Math.random() - 0.5) * 14;
+            positions[i * 3 + 2] = (Math.random() - 0.5) * 8 - 2;
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const pMat = new THREE.PointsMaterial({ color: 0x10B981, size: 0.09, transparent: true, opacity: 0.4 });
+        const points = new THREE.Points(pGeo, pMat);
+        group.add(points);
+
+        let targetX = 0, targetY = 0;
+        let rafId = 0;
+        window.addEventListener('pointermove', (e) => {
+            targetX = ((e.clientX / window.innerWidth) - 0.5) * 0.45;
+            targetY = ((e.clientY / window.innerHeight) - 0.5) * 0.45;
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }, { passive: true });
+
+        function animate() {
+            if (document.hidden) {
+                rafId = 0;
+                return;
+            }
+            rafId = requestAnimationFrame(animate);
+            const scrollFactor = (window.scrollY || 0) * 0.0014;
+            icoLines.rotation.x += 0.0022;
+            icoLines.rotation.y += 0.003;
+            torus.rotation.x += 0.003;
+            torus.rotation.y -= 0.002;
+            points.rotation.y = scrollFactor * 0.45 + targetX * 0.6;
+            group.rotation.x += (targetY * 0.25 + scrollFactor * 0.2 - group.rotation.x) * 0.06;
+            group.rotation.y += (targetX * 0.35 - group.rotation.y) * 0.06;
+            renderer.render(scene, camera);
+        }
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !rafId) animate();
+        });
+        animate();
+    } catch (e) {}
+}
+
+function initScrollMotionGraphics() {
+    if (isLowBandwidthOrReducedMotion()) return;
+    // Keep mobile/tablet content immediately visible without scroll-fade disappearing bugs
+    if (window.innerWidth < 1024) return;
+
+    const selectors = [
+        '#about .bg-white\\/95',
+        '.swiss-card-white',
+        '.tilt-card',
+        '.swiss-track-card',
+        '.swiss-podium-card',
+        '.swiss-accordion-item',
+        '.swiss-gallery-item',
+        '.about-patron-card',
+        '.about-alliance-card',
+        '.swiss-section-header-split',
+        '.swiss-table-responsive',
+        '.swiss-phases-chain',
+        '.swiss-footer, footer'
+    ];
+    const targets = Array.from(document.querySelectorAll(selectors.join(',')))
+        .filter((el, idx, arr) => arr.indexOf(el) === idx && !el.closest('#mobile-nav-drawer') && !el.closest('#xploitx-intro-overlay'));
+
+    if (!targets.length) return;
+
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        targets.forEach((el) => {
+            const isCard3D = el.hasAttribute('data-3d-flip-card');
+            gsap.fromTo(
+                el,
+                {
+                    autoAlpha: 0,
+                    y: isCard3D ? 22 : 16,
+                    scale: 0.99
+                },
+                {
+                    autoAlpha: 1,
+                    y: 0,
+                    scale: 1,
+                    duration: 0.42,
+                    ease: 'power2.out',
+                    overwrite: 'auto',
+                    clearProps: 'opacity,visibility,transform',
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 95%',
+                        once: true
+                    }
+                }
+            );
+        });
+        window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+    } else if ('IntersectionObserver' in window) {
+        targets.forEach(el => el.classList.add('swiss-motion-fade', 'is-out'));
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-in');
+                    entry.target.classList.remove('is-out');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.05 });
+        targets.forEach(el => io.observe(el));
+    }
+}
+
+function init3DProfileCards() {
+    const cards = document.querySelectorAll('[data-3d-flip-card]');
+    if (!cards.length) return;
+
+    cards.forEach((card) => {
+        // Click / Tap to 3D-flip while preserving links (like tel:)
+        card.addEventListener('click', (e) => {
+            if (e.target.closest('a, button')) return;
+            card.classList.toggle('is-flipped');
+            const expanded = card.classList.contains('is-flipped');
+            card.setAttribute('aria-pressed', expanded ? 'true' : 'false');
+        });
+        card.addEventListener('keydown', (e) => {
+            if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a, button')) {
+                e.preventDefault();
+                card.click();
+            }
+        });
+
+        // Smooth 3D tilt on pointer move
+        if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const rx = (((e.clientY - rect.top) / rect.height) - 0.5) * -12;
+                const ry = (((e.clientX - rect.left) / rect.width) - 0.5) * 12;
+                card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        }
+    });
+}
+
+function initXploitxMotionSuite() {
+    initThreeMotionBackdrop();
+    init3DProfileCards();
+    initScrollMotionGraphics();
+}
+
 if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initActiveNavbarRoute);
+        document.addEventListener('DOMContentLoaded', () => {
+            initActiveNavbarRoute();
+            initXploitxMotionSuite();
+        });
     } else {
         initActiveNavbarRoute();
+        initXploitxMotionSuite();
     }
 }
