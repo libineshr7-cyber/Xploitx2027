@@ -53,13 +53,16 @@ function ensureIntroOverlay() {
             <span class="intro-corner intro-corner-tr"></span>
             <span class="intro-corner intro-corner-bl"></span>
             <span class="intro-corner intro-corner-br"></span>
+            <span class="intro-hud-coord">SECTOR // PEC.CHENNAI.NET [13.06&deg;N]</span>
+            <span class="intro-hud-coord-bottom">PROTOCOL // TLS_1.3 • XPLOITX_2027</span>
         </div>
         <div class="intro-stage" id="intro-stage">
-            <div class="intro-telemetry-pill">
+            <div class="intro-telemetry-pill" id="intro-telemetry-pill">
                 <span class="intro-telemetry-dot"></span>
-                <span>SYS.BOOT // ARENA ONLINE</span>
+                <span id="intro-telemetry-status">SYS.BREACH // CALIBRATING ARENA</span>
             </div>
             <div class="intro-emblem-shell">
+                <div class="intro-radar-pulse" aria-hidden="true"></div>
                 <div class="intro-orbit-ring intro-orbit-ring-outer" aria-hidden="true"></div>
                 <div class="intro-orbit-ring intro-orbit-ring-inner" aria-hidden="true"></div>
                 <div class="intro-logo-wrap" id="intro-logo-wrap">
@@ -73,14 +76,30 @@ function ensureIntroOverlay() {
                 <div class="intro-org-eyebrow">PRATHYUSHA ENGINEERING COLLEGE &bull; CYBER SECURITY</div>
                 <div class="intro-event-hybrid" id="intro-event-hybrid">INTERNATIONAL HYBRID</div>
                 <div class="intro-event-ctf" id="intro-event-ctf">CAPTURE THE FLAG</div>
-                <div class="intro-date-chip">FEB 10 &ndash; 11, 2027 &bull; 24-HOUR ARENA</div>
+                <div class="intro-date-chip">FEB 10 &ndash; 11, 2027 &bull; 24-HOUR CYBER ARENA</div>
+            </div>
+            <div class="intro-terminal-card" aria-hidden="true">
+                <div class="intro-terminal-head">
+                    <div class="intro-terminal-dots">
+                        <span style="background:#EF4444;"></span>
+                        <span style="background:#F59E0B;"></span>
+                        <span style="background:#00E676;"></span>
+                    </div>
+                    <span class="intro-terminal-title">root@xploitx-core:~# ./init_arena --verify</span>
+                </div>
+                <div class="intro-terminal-body">
+                    <div class="intro-term-line" id="intro-term-1"><span class="intro-term-tag">[00:01]</span> BOOTING <span class="intro-term-accent">XPLOITX_2027</span> CRYPTO-GRID KERNEL...</div>
+                    <div class="intro-term-line" id="intro-term-2"><span class="intro-term-tag">[00:02]</span> MOUNTING 8 DOMAINS: WEB &bull; PWN &bull; CRYPTO &bull; FORENSICS &bull; OSINT</div>
+                    <div class="intro-term-line" id="intro-term-3"><span class="intro-term-tag">[00:03]</span> MESH SYNC: <span class="intro-term-accent">PEC CHENNAI</span> &harr; GLOBAL ENCRYPTED VPN</div>
+                    <div class="intro-term-line" id="intro-term-4"><span class="intro-term-tag">[00:04]</span> CIPHER UNLOCKED &mdash; CLEARANCE GRANTED FOR ALL SQUADS</div>
+                </div>
             </div>
             <div class="intro-progress-wrap" aria-hidden="true">
                 <div class="intro-progress-track">
                     <div class="intro-progress-fill"></div>
                 </div>
                 <div class="intro-progress-meta">
-                    <span id="intro-progress-label">INITIALIZING NODE...</span>
+                    <span id="intro-progress-label">INITIALIZING SECURITY MATRIX...</span>
                     <span id="intro-progress-pct">0%</span>
                 </div>
             </div>
@@ -155,19 +174,22 @@ function initDeterministicIntro(forceReplay = false) {
     const skipBtn = document.getElementById('intro-skip-btn');
     const pctEl = document.getElementById('intro-progress-pct');
     const labelEl = document.getElementById('intro-progress-label');
+    const pillEl = document.getElementById('intro-telemetry-pill');
+    const pillTextEl = document.getElementById('intro-telemetry-status');
+    const ctfEl = document.getElementById('intro-event-ctf');
 
     let isFinished = false;
-    let exitTimer = null;
-    let cleanupTimer = null;
+    const timers = [];
     let pctInterval = null;
+    let cipherInterval = null;
 
     function finishIntro(isFastSkip = false) {
         if (isFinished) return;
         isFinished = true;
 
-        clearTimeout(exitTimer);
-        clearTimeout(cleanupTimer);
+        timers.forEach((t) => clearTimeout(t));
         clearInterval(pctInterval);
+        clearInterval(cipherInterval);
         document.removeEventListener('keydown', handleKeyDown);
 
         try {
@@ -175,7 +197,7 @@ function initDeterministicIntro(forceReplay = false) {
         } catch (e) {}
 
         if (pctEl) pctEl.textContent = '100%';
-        if (labelEl) labelEl.textContent = 'ARENA READY';
+        if (labelEl) labelEl.textContent = 'ACCESS GRANTED — ENTERING ARENA';
 
         overlay.classList.add(isFastSkip ? 'intro-fade-out-fast' : 'intro-curtain-exit');
         setTimeout(() => {
@@ -183,26 +205,73 @@ function initDeterministicIntro(forceReplay = false) {
             document.documentElement.classList.remove('intro-locked');
             document.body.classList.remove('intro-locked');
             window.dispatchEvent(new CustomEvent('xploitx:entered_index'));
-        }, isFastSkip ? 200 : 350);
+        }, isFastSkip ? 220 : 520);
     }
 
-    // Smooth GPU progress readout (no canvas frame blocking)
+    // Staggered dark-terminal telemetry log sequence (6.0s hacker narrative)
+    const termSteps = [
+        [450, 'intro-term-1'],
+        [1350, 'intro-term-2'],
+        [2450, 'intro-term-3'],
+        [3650, 'intro-term-4']
+    ];
+    termSteps.forEach(([delay, id]) => {
+        timers.push(setTimeout(() => {
+            if (isFinished) return;
+            const line = document.getElementById(id);
+            if (line) line.classList.add('is-visible');
+        }, delay));
+    });
+
+    // Cryptographic character-scramble decode effect on CAPTURE THE FLAG
+    timers.push(setTimeout(() => {
+        if (isFinished || !ctfEl) return;
+        const target = 'CAPTURE THE FLAG';
+        const glyphs = '01X#/$%@&*+=-';
+        let iteration = 0;
+        cipherInterval = setInterval(() => {
+            if (isFinished) { clearInterval(cipherInterval); return; }
+            ctfEl.textContent = target
+                .split('')
+                .map((ch, idx) => {
+                    if (ch === ' ') return ' ';
+                    if (idx < iteration) return target[idx];
+                    return glyphs[Math.floor(Math.random() * glyphs.length)];
+                })
+                .join('');
+            iteration += 0.65;
+            if (iteration >= target.length) {
+                ctfEl.textContent = target;
+                clearInterval(cipherInterval);
+            }
+        }, 40);
+    }, 1900));
+
+    // Flip badge to granted state in phase 4
+    timers.push(setTimeout(() => {
+        if (isFinished) return;
+        if (pillEl) pillEl.classList.add('is-granted');
+        if (pillTextEl) pillTextEl.textContent = 'ACCESS GRANTED // ENTERING ARENA';
+    }, 4200));
+
+    // Real-time progress readout over 5.3s
     const startMs = performance.now();
     pctInterval = setInterval(() => {
         if (isFinished) return;
-        const p = Math.min(100, Math.round(((performance.now() - startMs) / 1700) * 100));
+        const p = Math.min(100, Math.round(((performance.now() - startMs) / 5250) * 100));
         if (pctEl) pctEl.textContent = `${p}%`;
         if (labelEl) {
-            if (p < 40) labelEl.textContent = 'VERIFYING TELEMETRY...';
-            else if (p < 85) labelEl.textContent = 'LOADING CTF ARENA...';
-            else labelEl.textContent = 'ARENA READY';
+            if (p < 25) labelEl.textContent = 'SCANNING PERIMETER & GRID...';
+            else if (p < 55) labelEl.textContent = 'DECRYPTING 8 CTF DOMAINS...';
+            else if (p < 85) labelEl.textContent = 'ESTABLISHING ENCRYPTED TUNNEL...';
+            else labelEl.textContent = 'ACCESS GRANTED — ENTERING ARENA';
         }
         if (p >= 100) clearInterval(pctInterval);
-    }, 60);
+    }, 65);
 
-    // Sleek 1.85s hold -> 350ms curtain exit (2.2s total) + fail-safe watchdog
-    exitTimer = setTimeout(() => finishIntro(false), 1850);
-    cleanupTimer = setTimeout(() => finishIntro(true), 2350);
+    // 5.48s showcase -> 520ms curtain exit = 6.0s total (min 5-7s) + fail-safe watchdog
+    timers.push(setTimeout(() => finishIntro(false), 5480));
+    timers.push(setTimeout(() => finishIntro(true), 6150));
 
     if (skipBtn) {
         skipBtn.onclick = (e) => {
