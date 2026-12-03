@@ -5,7 +5,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const path = require('path');
 
-const { getAllowedOrigins, normalizeOriginValue, isProduction } = require('./config/env');
+const { getAllowedOrigins, normalizeOriginValue, isProduction, isServerless } = require('./config/env');
 const { initialiseDatabase, isDbMongo, getSqliteDb } = require('./config/database');
 const { requestSanitizerMiddleware } = require('./security/sanitize');
 const { apiGeneralLimiter, honeypotAndSystemFileGuard } = require('./middleware/rateLimiters');
@@ -124,19 +124,21 @@ function createApp() {
     // Mount structured routes first
     app.use('/', createRouter());
 
-    // Canonical structured frontend asset routes
-    app.use('/css', express.static(path.join(FRONTEND_DIR, 'css'), { maxAge: prod ? '1d' : 0 }));
-    app.use('/js', express.static(path.join(FRONTEND_DIR, 'js'), { maxAge: prod ? '1d' : 0 }));
-    app.use('/assets', express.static(path.join(FRONTEND_DIR, 'assets'), { maxAge: prod ? '7d' : 0 }));
-    app.use('/pages', express.static(path.join(FRONTEND_DIR, 'pages'), { index: false }));
+    if (!isServerless()) {
+        // Canonical structured frontend asset routes (local/Node server only; Vercel CDN serves static files)
+        app.use('/css', express.static(path.join(FRONTEND_DIR, 'css'), { maxAge: prod ? '1d' : 0 }));
+        app.use('/js', express.static(path.join(FRONTEND_DIR, 'js'), { maxAge: prod ? '1d' : 0 }));
+        app.use('/assets', express.static(path.join(FRONTEND_DIR, 'assets'), { maxAge: prod ? '7d' : 0 }));
+        app.use('/pages', express.static(path.join(FRONTEND_DIR, 'pages'), { index: false }));
 
-    // Compatibility static fallback folders (non-executable assets only)
-    app.use('/tracks', express.static(path.join(FRONTEND_DIR, 'assets/tracks'), { maxAge: prod ? '7d' : 0 }));
-    app.use('/gallery', express.static(path.join(FRONTEND_DIR, 'assets/gallery'), { maxAge: prod ? '7d' : 0 }));
-    app.use(express.static(path.join(FRONTEND_DIR, 'assets/brand'), { index: false }));
-    app.use(express.static(path.join(FRONTEND_DIR, 'assets/team'), { index: false }));
-    app.use(express.static(path.join(FRONTEND_DIR, 'assets/sponsors'), { index: false }));
-    app.use(express.static(path.join(FRONTEND_DIR, 'assets/docs'), { index: false }));
+        // Compatibility static fallback folders (non-executable assets only)
+        app.use('/tracks', express.static(path.join(FRONTEND_DIR, 'assets/tracks'), { maxAge: prod ? '7d' : 0 }));
+        app.use('/gallery', express.static(path.join(FRONTEND_DIR, 'assets/gallery'), { maxAge: prod ? '7d' : 0 }));
+        app.use(express.static(path.join(FRONTEND_DIR, 'assets/brand'), { index: false }));
+        app.use(express.static(path.join(FRONTEND_DIR, 'assets/team'), { index: false }));
+        app.use(express.static(path.join(FRONTEND_DIR, 'assets/sponsors'), { index: false }));
+        app.use(express.static(path.join(FRONTEND_DIR, 'assets/docs'), { index: false }));
+    }
 
     app.use('/api', notFoundApiHandler);
     app.use(globalErrorHandler);

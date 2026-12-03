@@ -188,6 +188,152 @@ async function registerInternationalInterest(req, res) {
     });
 }
 
+async function registerInternationalHandler(req, res) {
+    if (!isDbMongo() && !getSqliteDb()) return res.status(503).json({ error: 'Database unavailable.' });
+
+    const body = req.body || {};
+    const teamName = String(body.teamName || '').trim().slice(0, 60);
+    const leaderName = String(body.leaderName || '').trim().slice(0, 80);
+    const country = String(body.country || '').trim().slice(0, 60);
+    const email = String(body.email || '').trim().toLowerCase();
+    const institution = String(body.institution || 'International Online Squad').trim().slice(0, 120);
+    const discord = String(body.discord || 'International Online').trim().slice(0, 80);
+    const paymentReference = String(body.paymentReference || '').trim().slice(0, 60);
+    const teamSize = Math.min(Math.max(parseInt(body.teamSize, 10) || 1, 1), 4);
+    const captchaToken = String(body.captchaToken || '').trim();
+    const captchaAnswer = String(body.captchaAnswer || '').trim();
+
+    if (!teamName || teamName.length < 2 || !leaderName || !country || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return res.status(400).json({ error: 'Please provide valid Team Name, Leader Name, Country, and Email.' });
+    }
+    if (!verifyCaptchaChallenge(captchaToken, captchaAnswer)) {
+        return res.status(400).json({ error: 'Anti-bot verification failed. Please refresh and solve the security question.' });
+    }
+    if (country.toLowerCase() === 'india') {
+        return res.status(400).json({ error: 'Indian student squads must register through the National Offline Track.' });
+    }
+    if (await findTeamByName(teamName)) {
+        return res.status(409).json({ error: 'Team Name is already taken. Please choose another name.' });
+    }
+    if (await findRegistrationByEmail(email)) {
+        return res.status(409).json({ error: 'This email address is already registered with an existing team.' });
+    }
+    if (paymentReference && !/^INTL_PENDING/i.test(paymentReference) && paymentReference !== 'NOT_PROVIDED') {
+        if (await findTeamByUTR(paymentReference)) {
+            return res.status(409).json({ error: 'This payment reference ID has already been submitted.' });
+        }
+    }
+
+    let proofDataUrl = '';
+    const decoded = decodeBase64ProofIfProvided(body);
+    if (decoded) {
+        const verified = await validateVerifiedPaymentProof({
+            buffer: decoded.buffer,
+            originalname: `intl-proof.${decoded.ext}`,
+            mimetype: decoded.mime
+        });
+        proofDataUrl = `data:${verified.mime};base64,${decoded.buffer.toString('base64')}`;
+    }
+
+    const feeUsd = teamSize * 5;
+    const teamId = await getNextTeamId();
+    const txRecord = paymentReference || `INTL_${teamId}`;
+    const regStatus = paymentReference ? PAYMENT_STATUS.PENDING_VERIFICATION : 'REGISTERED_PENDING_CHECKOUT';
+    const eventLabel = `XPLOITX 2027 International Online (${teamSize} Members - $${feeUsd} USD)`;
+    const eventDay = '10 & 11 FEBRUARY 2027';
+
+    if (isDbMongo()) {
+        const createdTeam = await models.Team.create({
+            team_id: teamId,
+            team_name: teamName,
+            email,
+            event: eventLabel,
+            participation_type: 'online',
+            day: eventDay,
+            transaction_id: txRecord,
+            payment_proof: proofDataUrl ? 'INLINE_BASE64' : 'NOT_PROVIDED',
+            payment_proof_data: proofDataUrl,
+            payment_status: regStatus,
+            verified: 0,
+            total_fee: feeUsd,
+            team_size: teamSize,
+            terms_accepted: true,
+            terms_version: 'v2027.1',
+            terms_accepted_at: new Date(),
+            terms_accepted_ip: extractClientIp(req),
+            email_verified: false,
+            phone_verified: false
+        });
+        await models.Member.create({
+            team_id: teamId,
+            team_db_id: createdTeam._id,
+            name: leaderName,
+            email,
+            phone: '',
+            college: institution,
+            department: discord,
+            year: 'International',
+            country,
+            role: 'LEADER'
+        });
+    } else {
+        const db = getSqliteDb();
+        await db.run('BEGIN TRANSACTION');
+        try {
+            const ins = await db.run(
+                `INSERT INTO teams (
+                    team_id, team_name, email, event, participation_type, day,
+                    transaction_id, payment_proof, payment_proof_data, payment_status,
+                    verified, total_fee, team_size, terms_accepted, terms_version,
+                    terms_accepted_at, terms_accepted_ip, email_verified, phone_verified
+                ) VALUES (?, ?, ?, ?, 'online', ?, ?, ?, ?, ?, 0, ?, ?, 1, 'v2027.1', ?, ?, 0, 0)`,
+                [
+                    teamId, teamName, email, eventLabel, eventDay,
+                    txRecord, proofDataUrl ? 'INLINE_BASE64' : 'NOT_PROVIDED', proofDataUrl,
+                    regStatus, feeUsd, teamSize, new Date().toISOString(), extractClientIp(req)
+                ]
+            );
+            await db.run(
+                `INSERT INTO members (team_db_id, name, email, phone, college, department, year, country, role)
+                 VALUES (?, ?, ?, '', ?, ?, 'International', ?, 'LEADER')`,
+                [ins.lastID, leaderName, email, institution, discord, country]
+            );
+            await db.run('COMMIT');
+        } catch (err) {
+            await db.run('ROLLBACK').catch(() => {});
+            throw err;
+        }
+    }
+
+    let emailDispatched = false;
+    if (isEmailConfigured()) {
+        try {
+            await sendEmail({
+                to: email,
+                subject: `XPLOITX 2027 International Registration Received — ${teamId}`,
+                html: wrapEmailHtml(
+                    `<h2 style="margin:0 0 12px;color:#0f172a;">International Squad Registered</h2>
+                     <p>Team <strong>${escapeHtml(teamName)}</strong> (${escapeHtml(teamId)}) from <strong>${escapeHtml(country)}</strong> has been recorded for ${teamSize} member(s) ($${feeUsd} USD).</p>
+                     <p>Status: <strong>${escapeHtml(regStatus)}</strong></p>`
+                )
+            });
+            emailDispatched = true;
+        } catch {}
+    }
+
+    await logActivity('INTERNATIONAL REGISTRATION', `Team ${teamId} ("${teamName}", ${country}) registered for $${feeUsd} USD`, { ip: extractClientIp(req) });
+    return res.status(201).json({
+        success: true,
+        teamId,
+        teamName,
+        country,
+        teamSize,
+        feeUsd,
+        status: regStatus,
+        emailDispatched
+    });
+}
+
 function decodeBase64ProofIfProvided(body) {
     const rawData = body.paymentProofData || body.payment_proof_data;
     if (!rawData || typeof rawData !== 'string') return null;
@@ -703,6 +849,7 @@ module.exports = {
     getDraftHandler,
     deleteDraftHandler,
     registerInternationalInterest,
+    registerInternationalHandler,
     registerWithPayment,
     uploadTeamPaymentProof
 };

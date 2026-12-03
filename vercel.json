@@ -2,6 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "cleanUrls": true,
+  "functions": {
+    "api/index.js": {
+      "excludeFiles": "{frontend/**,public/**,docs/**,tests/**,scripts/**,*.md}"
+    }
+  },
   "redirects": [
     {
       "source": "/(.*)",
@@ -101,6 +106,10 @@
     },
     {
       "source": "/uploads/(.*)",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/verify-od/(.*)",
       "destination": "/api/index.js"
     },
     {
