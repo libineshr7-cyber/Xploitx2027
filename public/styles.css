@@ -3251,9 +3251,7 @@ body.loader-locked .register-floating-btn {
 }
 
 /* ==========================================================================
-   XPLOITX 2027 — ADVANCED HACKER SWISS-LIGHT INTRO TRANSITION (6.0 SECONDS)
-   Matches website format: #FFFFFF 64px blueprint grid, #0F172A Swiss borders,
-   dark #0B1120 clipped telemetry modules, #00E676 emerald & #2563EB cobalt
+   XPLOITX 2.0 — DETERMINISTIC 4-SECOND INTRO TRANSITION (4000 MS TIMELINE)
    ========================================================================== */
 
 #loader-overlay {
@@ -3268,17 +3266,18 @@ body.intro-locked {
 
 #xploitx-intro-overlay {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
     width: 100vw;
     width: 100dvw;
     height: 100vh;
     height: 100dvh;
     background-color: #FFFFFF;
-    background-image:
-        radial-gradient(ellipse 68% 52% at 50% 42%, rgba(0, 230, 118, 0.09) 0%, rgba(37, 99, 235, 0.06) 48%, transparent 78%),
-        linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-    background-size: 100% 100%, 64px 64px, 64px 64px;
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(0, 200, 100, 0.05) 0%, rgba(37, 99, 235, 0.04) 45%, transparent 75%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+    background-size: 100% 100%, 56px 56px, 56px 56px;
     z-index: 99999999 !important;
     display: flex;
     flex-direction: column;
@@ -3288,87 +3287,74 @@ body.intro-locked {
     user-select: none;
     pointer-events: auto;
     opacity: 1;
-    transform: scale(1);
-    will-change: opacity, transform;
-    transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-#xploitx-intro-overlay.intro-curtain-exit {
-    opacity: 0 !important;
-    transform: scale(1.025) !important;
-    pointer-events: none !important;
+    will-change: opacity;
 }
 
 #xploitx-intro-overlay.intro-fade-out-fast {
-    transition: opacity 220ms cubic-bezier(0.4, 0, 0.2, 1), transform 220ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1) !important;
     opacity: 0 !important;
-    transform: scale(1.012) !important;
     pointer-events: none !important;
 }
 
-/* Precision emerald + cobalt dual laser scanlines */
-.intro-scanline {
+#intro-canvas {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent 4%, rgba(0, 200, 100, 0.9) 35%, rgba(37, 99, 235, 0.95) 65%, transparent 96%);
-    box-shadow: 0 0 18px rgba(0, 230, 118, 0.55), 0 0 32px rgba(37, 99, 235, 0.35);
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Subtle X-shaped Light Effect */
+.intro-x-light {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(85vw, 600px);
+    height: min(85vw, 600px);
+    pointer-events: none;
+    z-index: 2;
     opacity: 0;
+    will-change: opacity;
+}
+
+.intro-x-beam {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 140%;
+    height: 2.5px;
+    transform-origin: center;
     pointer-events: none;
-    z-index: 2;
-    will-change: transform, opacity;
-    animation: introScanSweep 2.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 80ms 2;
 }
 
-/* Swiss Engineering Corner Reticles + Top Technical Coordinates */
-.intro-hud-corners {
+.intro-x-beam-1 {
+    transform: translate(-50%, -50%) rotate(38deg);
+    background: linear-gradient(90deg, transparent 0%, rgba(0, 200, 100, 0.1) 20%, rgba(0, 200, 100, 0.85) 50%, rgba(0, 200, 100, 0.1) 80%, transparent 100%);
+    box-shadow: 0 0 16px rgba(0, 200, 100, 0.65);
+}
+
+.intro-x-beam-2 {
+    transform: translate(-50%, -50%) rotate(-38deg);
+    background: linear-gradient(90deg, transparent 0%, rgba(37, 99, 235, 0.1) 20%, rgba(37, 99, 235, 0.85) 50%, rgba(37, 99, 235, 0.1) 80%, transparent 100%);
+    box-shadow: 0 0 16px rgba(37, 99, 235, 0.65);
+}
+
+.intro-x-glow {
     position: absolute;
-    inset: clamp(14px, 3vw, 32px);
-    pointer-events: none;
-    z-index: 2;
-    animation: introHudSnap 550ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 200, 100, 0.18) 0%, rgba(37, 99, 235, 0.12) 40%, transparent 70%);
+    filter: blur(12px);
 }
 
-.intro-corner {
-    position: absolute;
-    width: 24px;
-    height: 24px;
-    border-color: rgba(15, 23, 42, 0.35);
-    border-style: solid;
-}
-
-.intro-corner-tl { top: 0; left: 0; border-width: 2px 0 0 2px; border-color: #00C853; }
-.intro-corner-tr { top: 0; right: 0; border-width: 2px 2px 0 0; border-color: #2563EB; }
-.intro-corner-bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; border-color: #2563EB; }
-.intro-corner-br { bottom: 0; right: 0; border-width: 0 2px 2px 0; border-color: #00C853; }
-
-.intro-hud-coord {
-    position: absolute;
-    top: 4px;
-    left: 34px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: #64748B;
-    text-transform: uppercase;
-}
-
-.intro-hud-coord-bottom {
-    position: absolute;
-    bottom: 4px;
-    right: 34px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: #64748B;
-    text-transform: uppercase;
-}
-
-/* Central Swiss-Tech Stage */
+/* Central Stage */
 .intro-stage {
     position: relative;
     z-index: 3;
@@ -3377,476 +3363,151 @@ body.intro-locked {
     align-items: center;
     justify-content: center;
     text-align: center;
-    width: min(94vw, 720px);
-    padding: 16px;
+    width: 90vw;
+    max-width: 650px;
     pointer-events: none;
 }
 
-.intro-telemetry-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: #FFFFFF;
-    border: 1px solid rgba(15, 23, 42, 0.16);
-    color: #0F172A;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-    margin-bottom: 18px;
-    opacity: 0;
-    transform: translateY(-8px);
-    transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
-    animation: introFadeSlideDown 450ms cubic-bezier(0.16, 1, 0.3, 1) 80ms forwards;
-}
-
-.intro-telemetry-pill.is-granted {
-    background: #ECFDF5;
-    border-color: #00C853;
-    color: #065F46;
-}
-
-.intro-telemetry-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    background: #2563EB;
-    box-shadow: 0 0 8px rgba(37, 99, 235, 0.65);
-    animation: introPulseDot 900ms ease-in-out infinite;
-}
-
-.intro-telemetry-pill.is-granted .intro-telemetry-dot {
-    background: #00C853;
-    box-shadow: 0 0 10px rgba(0, 200, 83, 0.8);
-}
-
-/* Concentric Radar + Orbital Cyber Crest Shell */
-.intro-emblem-shell {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px 30px;
-    margin-bottom: 14px;
-}
-
-.intro-radar-pulse {
-    position: absolute;
-    width: clamp(190px, 34vw, 270px);
-    height: clamp(190px, 34vw, 270px);
-    border-radius: 999px;
-    border: 1px solid rgba(0, 200, 100, 0.38);
-    pointer-events: none;
-    animation: introRadarRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-.intro-orbit-ring {
-    position: absolute;
-    border-radius: 999px;
-    pointer-events: none;
-    will-change: transform;
-}
-
-.intro-orbit-ring-outer {
-    width: clamp(204px, 36vw, 286px);
-    height: clamp(204px, 36vw, 286px);
-    border: 1.5px dashed rgba(37, 99, 235, 0.36);
-    animation: introSpinSlow 16s linear infinite;
-}
-
-.intro-orbit-ring-inner {
-    width: clamp(166px, 29vw, 232px);
-    height: clamp(166px, 29vw, 232px);
-    border: 2px solid transparent;
-    border-top-color: #00C853;
-    border-right-color: #2563EB;
-    border-bottom-color: rgba(239, 68, 68, 0.55);
-    animation: introSpinReverse 5.5s linear infinite;
-}
-
-/* Logo Card Matching White Swiss Card Architecture */
+/* Logo & Brand Wrapper */
 .intro-logo-wrap {
     position: relative;
-    z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     opacity: 0;
-    transform: scale(0.86);
+    transform: scale(0.96);
     will-change: transform, opacity;
-    animation: introCrestPop 750ms cubic-bezier(0.16, 1, 0.3, 1) 450ms forwards;
 }
 
 .intro-logo-box {
     position: relative;
     display: inline-block;
     overflow: hidden;
-    padding: 12px 22px;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1.5px solid rgba(15, 23, 42, 0.14);
-    box-shadow:
-        0 18px 42px rgba(15, 23, 42, 0.12),
-        0 0 28px rgba(0, 230, 118, 0.22);
+    padding: 8px;
+    border-radius: 12px;
 }
 
 .intro-logo-img {
-    height: clamp(56px, 11vw, 92px);
+    height: clamp(80px, 15vw, 140px);
     width: auto;
     object-fit: contain;
+    filter: drop-shadow(0 14px 32px rgba(0, 200, 100, 0.38));
     display: block;
 }
 
-/* GPU Specular Horizontal Light Sweep */
+/* Specular Horizontal Light Sweep */
 .intro-light-sweep {
     position: absolute;
-    inset: -25% auto -25% 0;
-    width: 55%;
+    top: -20%;
+    left: -120%;
+    width: 80%;
+    height: 140%;
     background: linear-gradient(
         105deg,
         transparent 0%,
-        rgba(255, 255, 255, 0.35) 35%,
+        rgba(255, 255, 255, 0.3) 25%,
         rgba(255, 255, 255, 0.95) 50%,
-        rgba(0, 230, 118, 0.45) 65%,
+        rgba(0, 230, 118, 0.75) 65%,
         transparent 100%
     );
     pointer-events: none;
-    transform: translateX(-160%) skewX(-22deg);
-    will-change: transform;
-    animation: introSheenGlide 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1.5s 2;
+    transform: skewX(-24deg);
+    filter: drop-shadow(0 0 10px rgba(0, 200, 100, 0.7));
+    will-change: left;
 }
 
-/* Event Title & Cipher Decode Lockup */
+/* Event Subtitle Wrap */
 .intro-event-wrap {
-    margin-top: 2px;
+    margin-top: 18px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: 3px;
+    gap: 4px;
     pointer-events: none;
 }
 
-.intro-org-eyebrow {
+.intro-event-hybrid {
     font-family: 'JetBrains Mono', monospace;
-    font-size: clamp(0.64rem, 1.4vw, 0.76rem);
+    font-size: clamp(0.82rem, 2vw, 1.15rem);
     font-weight: 700;
-    letter-spacing: 0.15em;
+    letter-spacing: clamp(3px, 0.8vw, 6px);
     color: #475569;
     text-transform: uppercase;
     opacity: 0;
     transform: translateY(8px);
-    animation: introFadeSlideUp 500ms cubic-bezier(0.16, 1, 0.3, 1) 900ms forwards;
-}
-
-.intro-event-hybrid {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(0.95rem, 2.2vw, 1.25rem);
-    font-weight: 800;
-    letter-spacing: clamp(3px, 0.7vw, 6px);
-    color: #1D4ED8;
-    text-transform: uppercase;
-    opacity: 0;
-    transform: translateY(10px);
+    text-shadow: 0 2px 8px rgba(71, 85, 105, 0.15);
     will-change: opacity, transform;
-    animation: introFadeSlideUp 550ms cubic-bezier(0.16, 1, 0.3, 1) 1400ms forwards;
 }
 
 .intro-event-ctf {
     font-family: 'Space Grotesk', 'Orbitron', system-ui, -apple-system, sans-serif;
-    font-size: clamp(1.35rem, 4.1vw, 2.55rem);
+    font-size: clamp(1.2rem, 3.4vw, 2.3rem);
     font-weight: 800;
-    letter-spacing: clamp(2.5px, 0.8vw, 5px);
-    color: #00A854;
-    text-transform: uppercase;
-    opacity: 0;
-    transform: translateY(12px);
-    text-shadow: 0 2px 18px rgba(0, 200, 100, 0.25);
-    will-change: opacity, transform;
-    animation: introFadeSlideUp 580ms cubic-bezier(0.16, 1, 0.3, 1) 1900ms forwards;
-}
-
-.intro-date-chip {
-    margin-top: 4px;
-    padding: 4px 12px;
-    border-radius: 6px;
-    background: #F1F5F9;
-    border: 1px solid #E2E8F0;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: clamp(0.66rem, 1.4vw, 0.78rem);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: #0F172A;
+    letter-spacing: clamp(3px, 1vw, 6px);
+    color: #00B355;
     text-transform: uppercase;
     opacity: 0;
     transform: translateY(8px);
-    animation: introFadeSlideUp 500ms cubic-bezier(0.16, 1, 0.3, 1) 2500ms forwards;
+    text-shadow: 0 0 20px rgba(0, 200, 100, 0.45);
+    will-change: opacity, transform;
 }
 
-/* Clipped Dark-Slate Hacker Telemetry Terminal (Website Signature Style) */
-.intro-terminal-card {
-    margin-top: 16px;
-    width: min(90vw, 540px);
-    background: #0B1120;
-    border: 1px solid rgba(15, 23, 42, 0.85);
-    border-top: 2px solid #00E676;
-    border-radius: 12px;
-    box-shadow: 0 20px 44px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(0, 230, 118, 0.15);
-    overflow: hidden;
-    text-align: left;
-    opacity: 0;
-    transform: translateY(14px);
-    animation: introFadeSlideUp 550ms cubic-bezier(0.16, 1, 0.3, 1) 350ms forwards;
-}
-
-.intro-terminal-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 7px 12px;
-    background: rgba(15, 23, 42, 0.9);
-    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-}
-
-.intro-terminal-dots {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.intro-terminal-dots span {
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    display: inline-block;
-}
-
-.intro-terminal-title {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: #94A3B8;
-}
-
-.intro-terminal-body {
-    padding: 10px 14px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: clamp(0.64rem, 1.35vw, 0.74rem);
-    line-height: 1.55;
-    color: #CBD5E1;
-    min-height: 82px;
-}
-
-.intro-term-line {
-    opacity: 0;
-    transform: translateX(-6px);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    transition: opacity 260ms ease, transform 260ms ease;
-}
-
-.intro-term-line.is-visible {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-.intro-term-tag {
-    color: #00E676;
-    font-weight: 700;
-}
-
-.intro-term-accent {
-    color: #38BDF8;
-}
-
-/* Chromatic Progress Bar */
-.intro-progress-wrap {
-    margin-top: 14px;
-    width: min(90vw, 540px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    opacity: 0;
-    animation: introFadeOnly 400ms ease-out 250ms forwards;
-}
-
-.intro-progress-track {
-    width: 100%;
-    height: 4px;
-    border-radius: 999px;
-    background: #E2E8F0;
-    overflow: hidden;
-}
-
-.intro-progress-fill {
-    width: 100%;
-    height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #00C853, #2563EB, #00E676);
-    transform-origin: left center;
-    transform: scaleX(0);
-    will-change: transform;
-    animation: introProgressFill 5150ms cubic-bezier(0.22, 1, 0.36, 1) 250ms forwards;
-}
-
-.intro-progress-meta {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #475569;
-}
-
-/* Skip Intro Button (Clean Swiss Light-Slate Style) */
+/* Skip Intro Button (Clean Swiss Light Style) */
 .intro-skip-btn {
     position: absolute;
     top: 24px;
     right: 24px;
     z-index: 100;
-    background: #0F172A;
-    border: 1.5px solid #0F172A;
-    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(15, 23, 42, 0.15);
+    color: #0F172A;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 2px;
-    padding: 8px 16px;
-    border-radius: 999px;
+    padding: 8px 18px;
+    border-radius: 6px;
     cursor: pointer;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     display: inline-flex;
     align-items: center;
     gap: 8px;
     transition: all 0.2s ease;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08), 0 0 10px rgba(0, 200, 100, 0.12);
     pointer-events: auto;
 }
 
 .intro-skip-btn:hover,
 .intro-skip-btn:focus-visible {
-    background: #00E676;
-    border-color: #00C853;
-    color: #0F172A;
-    box-shadow: 0 0 22px rgba(0, 230, 118, 0.45);
+    background: #0F172A;
+    border-color: #00B355;
+    color: #FFFFFF;
+    box-shadow: 0 6px 20px rgba(0, 200, 100, 0.35);
     transform: translateY(-1px);
     outline: none;
 }
 
 .intro-skip-arrow {
     display: inline-block;
-    color: #00E676;
+    color: #00B355;
     transition: transform 0.2s ease;
 }
 
 .intro-skip-btn:hover .intro-skip-arrow {
     transform: translateX(3px);
-    color: #0F172A;
+    color: #00E676;
 }
 
-@keyframes introScanSweep {
-    0%   { transform: translateY(-10px); opacity: 0; }
-    12%  { opacity: 0.9; }
-    88%  { opacity: 0.7; }
-    100% { transform: translateY(100vh); opacity: 0; }
-}
-
-@keyframes introHudSnap {
-    from { opacity: 0; transform: scale(1.03); }
-    to   { opacity: 1; transform: scale(1); }
-}
-
-@keyframes introRadarRing {
-    0%   { transform: scale(0.75); opacity: 0.7; }
-    100% { transform: scale(1.38); opacity: 0; }
-}
-
-@keyframes introCrestPop {
-    from { opacity: 0; transform: scale(0.86); }
-    to   { opacity: 1; transform: scale(1); }
-}
-
-@keyframes introSheenGlide {
-    from { transform: translateX(-160%) skewX(-22deg); }
-    to   { transform: translateX(260%) skewX(-22deg); }
-}
-
-@keyframes introFadeSlideDown {
-    from { opacity: 0; transform: translateY(-8px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes introFadeSlideUp {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes introFadeOnly {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-
-@keyframes introProgressFill {
-    0%   { transform: scaleX(0); }
-    25%  { transform: scaleX(0.32); }
-    60%  { transform: scaleX(0.74); }
-    90%  { transform: scaleX(0.96); }
-    100% { transform: scaleX(1); }
-}
-
-@keyframes introSpinSlow {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
-}
-
-@keyframes introSpinReverse {
-    from { transform: rotate(360deg); }
-    to   { transform: rotate(0deg); }
-}
-
-@keyframes introPulseDot {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50%      { opacity: 0.45; transform: scale(0.8); }
-}
-
-@media (max-width: 640px), (max-height: 720px) {
+@media (max-width: 640px) {
     .intro-skip-btn {
-        top: 12px;
-        right: 12px;
-        padding: 6px 12px;
-        font-size: 0.72rem;
-    }
-    .intro-telemetry-pill {
-        margin-bottom: 10px;
-        font-size: 0.64rem;
-    }
-    .intro-emblem-shell {
-        padding: 12px 18px;
-        margin-bottom: 8px;
-    }
-    .intro-logo-box {
-        padding: 8px 14px;
-    }
-    .intro-terminal-card {
-        margin-top: 10px;
-    }
-    .intro-terminal-body {
-        padding: 8px 10px;
-        min-height: 68px;
-    }
-    .intro-hud-coord,
-    .intro-hud-coord-bottom {
-        display: none;
+        top: 16px;
+        right: 16px;
+        padding: 6px 14px;
+        font-size: 0.75rem;
     }
 }
 
