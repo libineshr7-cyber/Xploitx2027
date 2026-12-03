@@ -22,7 +22,6 @@ const {
     portalRequestLimiter,
     qrRateLimiter
 } = require('../middleware/rateLimiters');
-const { isServerless } = require('../config/env');
 const { ROLES } = require('../../../shared/constants');
 
 const healthController = require('../controllers/healthController');
@@ -48,42 +47,40 @@ function sendPageFile(res, relPath) {
 function createRouter() {
     const router = express.Router();
 
-    if (!isServerless()) {
-        // ==========================================
-        // FRONTEND CLEAN URLS (Local/Node server; Vercel CDN serves static files)
-        // ==========================================
-        router.get(['/', '/index', '/index.html', '/home'], (req, res) => sendPageFile(res, 'index.html'));
-        router.get(['/robots.txt'], (req, res) => sendPageFile(res, 'robots.txt'));
-        router.get(['/sitemap.xml'], (req, res) => sendPageFile(res, 'sitemap.xml'));
-        router.get(['/google055d25ee15558478', '/google055d25ee15558478.html'], (req, res) => sendPageFile(res, 'google055d25ee15558478.html'));
+    // ==========================================
+    // FRONTEND CLEAN URLS & DOCUMENT VERIFICATION
+    // ==========================================
+    router.get(['/', '/index', '/index.html', '/home'], (req, res) => sendPageFile(res, 'index.html'));
+    router.get(['/robots.txt'], (req, res) => sendPageFile(res, 'robots.txt'));
+    router.get(['/sitemap.xml'], (req, res) => sendPageFile(res, 'sitemap.xml'));
+    router.get(['/google055d25ee15558478', '/google055d25ee15558478.html'], (req, res) => sendPageFile(res, 'google055d25ee15558478.html'));
 
-        const pageMappings = [
-            [['/portal', '/portal.html'], 'pages/portal.html'],
-            [['/attendance', '/attendance.html'], 'pages/attendance.html'],
-            [['/register', '/register.html'], 'pages/register.html'],
-            [['/register-international', '/register-international.html'], 'pages/register-international.html'],
-            [['/register-national', '/register-national.html'], 'pages/register-national.html'],
-            [['/about', '/about.html'], 'pages/about.html'],
-            [['/challenges', '/challenges.html'], 'pages/challenges.html'],
-            [['/schedule', '/schedule.html'], 'pages/schedule.html'],
-            [['/rules', '/rules.html', '/rulebook'], 'pages/rules.html'],
-            [['/leaderboard', '/leaderboard.html'], 'pages/leaderboard.html'],
-            [['/gallery', '/gallery.html'], 'pages/gallery.html'],
-            [['/prizes', '/prizes.html'], 'pages/prizes.html'],
-            [['/faq', '/faq.html'], 'pages/faq.html'],
-            [['/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d', '/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html'], 'pages/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html']
-        ];
-        for (const [routes, relPath] of pageMappings) {
-            router.get(routes, (req, res) => sendPageFile(res, relPath));
-        }
-        router.get(['/attendance-login', '/attendance-login.html'], (req, res) => res.redirect('/attendance'));
-
-        // Legacy core script paths redirected safely to frontend canonical JS
-        router.get('/script.js', (req, res) => sendPageFile(res, 'js/script.js'));
-        router.get('/register-international.js', (req, res) => sendPageFile(res, 'js/register-international.js'));
-        router.get('/api/core/system.js', (req, res) => sendPageFile(res, 'js/script.js'));
-        router.get('/api/core/registration.js', (req, res) => sendPageFile(res, 'js/register.js'));
+    const pageMappings = [
+        [['/portal', '/portal.html'], 'pages/portal.html'],
+        [['/attendance', '/attendance.html'], 'pages/attendance.html'],
+        [['/register', '/register.html'], 'pages/register.html'],
+        [['/register-international', '/register-international.html'], 'pages/register-international.html'],
+        [['/register-national', '/register-national.html'], 'pages/register-national.html'],
+        [['/about', '/about.html'], 'pages/about.html'],
+        [['/challenges', '/challenges.html'], 'pages/challenges.html'],
+        [['/schedule', '/schedule.html'], 'pages/schedule.html'],
+        [['/rules', '/rules.html', '/rulebook'], 'pages/rules.html'],
+        [['/leaderboard', '/leaderboard.html'], 'pages/leaderboard.html'],
+        [['/gallery', '/gallery.html'], 'pages/gallery.html'],
+        [['/prizes', '/prizes.html'], 'pages/prizes.html'],
+        [['/faq', '/faq.html'], 'pages/faq.html'],
+        [['/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d', '/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html'], 'pages/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html']
+    ];
+    for (const [routes, relPath] of pageMappings) {
+        router.get(routes, (req, res) => sendPageFile(res, relPath));
     }
+    router.get(['/attendance-login', '/attendance-login.html'], (req, res) => res.redirect('/attendance'));
+
+    // Legacy core script paths redirected safely to frontend canonical JS
+    router.get('/script.js', (req, res) => sendPageFile(res, 'js/script.js'));
+    router.get('/register-international.js', (req, res) => sendPageFile(res, 'js/register-international.js'));
+    router.get('/api/core/system.js', (req, res) => sendPageFile(res, 'js/script.js'));
+    router.get('/api/core/registration.js', (req, res) => sendPageFile(res, 'js/register.js'));
 
     // Public OD verification view (QR scan target)
     router.get('/verify-od/:referenceId', odController.verifyOdHtmlPage);

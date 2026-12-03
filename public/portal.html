@@ -1201,7 +1201,7 @@
               <div class="text-left sm:text-right flex-shrink-0">
                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">EVENT CODE</span>
                 <span class="text-lg font-mono font-extrabold text-slate-950">XPLOITX 2027</span>
-                <span class="text-[10px] text-slate-500 block">15 - 16 FEB 2027</span>
+                <span class="text-[10px] text-slate-500 block">10 &amp; 11 FEB 2027</span>
               </div>
             </div>
 
@@ -3436,7 +3436,7 @@
         const refId = letter.reference_id || 'XCTF-27-OD';
         const rawDate = letter.reviewed_at || letter.created_at || new Date().toISOString();
         const d = new Date(rawDate);
-        const formattedDate = !isNaN(d.getTime()) ? d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '15 Feb 2027';
+        const formattedDate = !isNaN(d.getTime()) ? d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '10 & 11 Feb 2027';
 
         container.innerHTML = `
           <div class="space-y-4">
@@ -3641,7 +3641,7 @@
               </div>
               <div class="p-3 rounded-xl bg-white border border-slate-200">
                 <div class="text-[10px] uppercase font-mono text-slate-400">Event Dates</div>
-                <div class="font-bold text-slate-800 text-sm mt-0.5">15 - 16 Feb 2027</div>
+                <div class="font-bold text-slate-800 text-sm mt-0.5">10 &amp; 11 Feb 2027</div>
               </div>
             </div>
 
