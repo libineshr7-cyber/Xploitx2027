@@ -18,8 +18,69 @@
     let currentStep = 1;
     let maxStepReached = 1;
     let selectedTeamSize = 2; // Default: 2 members (Leader + 1)
+    const EMAIL_TOKEN_STORAGE_KEY = 'xploitx_email_token_data';
     let isEmailVerified = false;
     let emailVerificationToken = sessionStorage.getItem('xploitx_email_token') || '';
+
+    function saveEmailVerificationToken(email, token) {
+        const cleanEmail = String(email || '').trim().toLowerCase();
+        const cleanToken = String(token || '').trim();
+        emailVerificationToken = cleanToken;
+        if (cleanToken) {
+            try { sessionStorage.setItem('xploitx_email_token', cleanToken); } catch (e) { }
+            try {
+                localStorage.setItem(EMAIL_TOKEN_STORAGE_KEY, JSON.stringify({
+                    email: cleanEmail,
+                    token: cleanToken,
+                    verifiedAt: Date.now()
+                }));
+            } catch (e) { }
+        } else {
+            try { sessionStorage.removeItem('xploitx_email_token'); } catch (e) { }
+            try { localStorage.removeItem(EMAIL_TOKEN_STORAGE_KEY); } catch (e) { }
+        }
+    }
+
+    function getEmailVerificationToken(targetEmail) {
+        const cleanTarget = String(targetEmail || '').trim().toLowerCase();
+        try {
+            const raw = localStorage.getItem(EMAIL_TOKEN_STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.token && (!cleanTarget || !parsed.email || parsed.email === cleanTarget)) {
+                    return parsed.token;
+                }
+            }
+        } catch (e) { }
+        if (emailVerificationToken) return emailVerificationToken;
+        try {
+            return sessionStorage.getItem('xploitx_email_token') || '';
+        } catch (e) { }
+        return '';
+    }
+
+    window.handleResetVerifiedEmail = function (unlockInput = true) {
+        isEmailVerified = false;
+        saveEmailVerificationToken('', '');
+        const badge = document.getElementById('email-otp-verified-badge');
+        const sendBtn = document.getElementById('btn-send-email-otp');
+        const inputRow = document.getElementById('email-otp-input-row');
+        const emailEl = document.getElementById('leaderEmail');
+        const otpCodeEl = document.getElementById('emailOtpCode');
+        if (badge) badge.style.display = 'none';
+        if (sendBtn) {
+            sendBtn.style.display = 'inline-flex';
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = '<i class="fas fa-paper-plane text-xs"></i> Send Verification Code';
+        }
+        if (inputRow) inputRow.style.display = 'none';
+        if (otpCodeEl) otpCodeEl.value = '';
+        if (emailEl && unlockInput) {
+            emailEl.readOnly = false;
+            emailEl.focus();
+        }
+        saveRegistrationDraft(false);
+    };
     let isPhoneVerified = true; // Phone OTP removed; verified by 10-digit format
     let termsScrolledToBottom = false;
     let termsAccepted = false;
@@ -365,16 +426,14 @@
             const data = await res.json();
             if (res.ok && data.success) {
                 isEmailVerified = true;
-                emailVerificationToken = data.verificationToken || '';
-                if (emailVerificationToken) {
-                    sessionStorage.setItem('xploitx_email_token', emailVerificationToken);
-                }
+                saveEmailVerificationToken(email, data.verificationToken || '');
                 clearFieldError('leaderEmail');
                 clearFieldError('emailOtpCode');
                 document.getElementById('email-otp-input-row').style.display = 'none';
                 document.getElementById('btn-send-email-otp').style.display = 'none';
                 document.getElementById('email-otp-verified-badge').style.display = 'flex';
                 document.getElementById('leaderEmail').readOnly = true;
+                saveRegistrationDraft(false);
                 showAlertBanner('success', 'Email successfully verified via secure OTP!');
             } else {
                 setFieldError('emailOtpCode', data.error || 'Invalid verification code. Please check and re-enter.');
@@ -1154,6 +1213,8 @@
 
         const totalFee = NATIONAL_PACKAGE_PRICING[selectedTeamSize] || (selectedTeamSize * 150);
 
+        const activeEmailToken = getEmailVerificationToken(leaderEmail);
+
         const registrationPayload = {
             teamName: document.getElementById('teamName')?.value.trim(),
             email: leaderEmail,
@@ -1170,7 +1231,7 @@
             captchaToken: document.getElementById('captchaToken')?.value || '',
             captchaAnswer: document.getElementById('captchaAnswer')?.value.trim() || '',
             draftToken: draftToken || undefined,
-            emailVerificationToken: emailVerificationToken || sessionStorage.getItem('xploitx_email_token') || ''
+            emailVerificationToken: activeEmailToken
         };
 
         try {
@@ -1178,15 +1239,16 @@
                 method: 'POST',
                 headers: { 
                     'Content-Type': 'application/json',
-                    'x-email-verification-token': emailVerificationToken || sessionStorage.getItem('xploitx_email_token') || ''
+                    'x-email-verification-token': activeEmailToken
                 },
                 body: JSON.stringify(registrationPayload)
             });
 
             const data = await res.json();
             if (res.ok && data.success) {
-                // Clear local draft upon success
+                // Clear local draft and email verification token upon success
                 localStorage.removeItem('xploitx_reg_draft');
+                saveEmailVerificationToken('', '');
 
                 // Populate Confirmation Screen (Stage 5)
                 if (document.getElementById('conf-team-id')) document.getElementById('conf-team-id').textContent = data.teamId;
@@ -1200,7 +1262,13 @@
                 updateUIForStep(5);
                 window.scrollTo({ top: 100, behavior: 'smooth' });
             } else {
-                showAlertBanner('error', data.error || 'Registration submission failed. Please verify your details.');
+                const errMsg = data.error || 'Registration submission failed. Please verify your details.';
+                if (res.status === 403 && /verified with otp|email verification/i.test(errMsg)) {
+                    window.handleResetVerifiedEmail(true);
+                    updateUIForStep(1);
+                    setFieldError('leaderEmail', 'Email verification session expired. Please verify OTP once more.');
+                }
+                showAlertBanner('error', errMsg);
                 if (submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = '<i class="fas fa-shield-halved"></i> CONFIRM &amp; COMPLETE REGISTRATION';
@@ -1581,6 +1649,10 @@
             if (fd.leaderCity) document.getElementById('leaderCity').value = fd.leaderCity;
             if (fd.leaderEmail) {
                 document.getElementById('leaderEmail').value = fd.leaderEmail;
+                const restoredToken = fd.emailVerificationToken || getEmailVerificationToken(fd.leaderEmail);
+                if (restoredToken) {
+                    saveEmailVerificationToken(fd.leaderEmail, restoredToken);
+                }
                 if (fd.emailVerified) {
                     isEmailVerified = true;
                     document.getElementById('email-otp-verified-badge').style.display = 'flex';
@@ -1653,6 +1725,7 @@
             leaderEmail: document.getElementById('leaderEmail')?.value.trim().toLowerCase() || '',
             leaderPhone: document.getElementById('leaderPhone')?.value.trim() || '',
             emailVerified: isEmailVerified,
+            emailVerificationToken: getEmailVerificationToken(document.getElementById('leaderEmail')?.value.trim().toLowerCase() || ''),
             phoneVerified: isPhoneVerified,
             termsAccepted: termsAccepted,
             termsAcceptedAt: termsAcceptedAt,

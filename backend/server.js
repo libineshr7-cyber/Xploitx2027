@@ -57,7 +57,7 @@ if (!global.activityLogs) {
     global.activityLogs = [];
 }
 
-const serverVerifiedEmails = new Map(); // Store verified email records: email -> { timestamp, token }
+const serverVerifiedEmails = new Map(); // Store verified email records (L1 cache): email -> { timestamp, expiresAt, token }
 
 function getKolkataTimestamp() {
     const now = new Date();
@@ -461,6 +461,104 @@ async function deleteOtp(email, { isMongoConnected, OtpModel, db }) {
         try { await db.run('DELETE FROM otps WHERE email = ?', [email]); } catch (e) { }
     }
     inMemoryOtps.delete(email);
+}
+
+const EMAIL_VERIFICATION_VALIDITY_HOURS = 24;
+
+async function markEmailAsVerified(email, token, durationHours = EMAIL_VERIFICATION_VALIDITY_HOURS) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return;
+    const now = new Date();
+    const expiresAt = new Date(now.getTime() + durationHours * 60 * 60 * 1000);
+    serverVerifiedEmails.set(cleanEmail, {
+        token: token || '',
+        timestamp: now.getTime(),
+        expiresAt: expiresAt.getTime()
+    });
+
+    if (isDbMongo() && VerifiedEmail) {
+        try {
+            await VerifiedEmail.findOneAndUpdate(
+                { email: cleanEmail },
+                { $set: { email: cleanEmail, token: token || '', verified_at: now, expires_at: expiresAt } },
+                { upsert: true, new: true }
+            );
+        } catch (err) {
+            console.error('[Email Verify Storage] MongoDB save error:', err.message);
+        }
+    }
+
+    if (db) {
+        try {
+            await db.run(
+                'INSERT OR REPLACE INTO verified_emails (email, token, verified_at, expires_at) VALUES (?, ?, ?, ?)',
+                [cleanEmail, token || '', now.toISOString(), expiresAt.toISOString()]
+            );
+        } catch (err) {
+            console.error('[Email Verify Storage] SQLite save error:', err.message);
+        }
+    }
+}
+
+async function isEmailVerifiedPersistently(email) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return false;
+
+    const nowMs = Date.now();
+    if (serverVerifiedEmails.has(cleanEmail)) {
+        const entry = serverVerifiedEmails.get(cleanEmail);
+        const expiryMs = entry.expiresAt || (entry.timestamp + EMAIL_VERIFICATION_VALIDITY_HOURS * 60 * 60 * 1000);
+        if (nowMs < expiryMs) {
+            return true;
+        }
+        serverVerifiedEmails.delete(cleanEmail);
+    }
+
+    if (isDbMongo() && VerifiedEmail) {
+        try {
+            const doc = await VerifiedEmail.findOne({ email: cleanEmail }).lean();
+            if (doc && doc.expires_at && new Date(doc.expires_at).getTime() > nowMs) {
+                serverVerifiedEmails.set(cleanEmail, {
+                    token: doc.token || '',
+                    timestamp: new Date(doc.verified_at || nowMs).getTime(),
+                    expiresAt: new Date(doc.expires_at).getTime()
+                });
+                return true;
+            }
+        } catch (err) {
+            console.error('[Email Verify Lookup] MongoDB lookup error:', err.message);
+        }
+    }
+
+    if (db) {
+        try {
+            const row = await db.get('SELECT * FROM verified_emails WHERE email = ?', [cleanEmail]);
+            if (row && row.expires_at && new Date(row.expires_at).getTime() > nowMs) {
+                serverVerifiedEmails.set(cleanEmail, {
+                    token: row.token || '',
+                    timestamp: new Date(row.verified_at || nowMs).getTime(),
+                    expiresAt: new Date(row.expires_at).getTime()
+                });
+                return true;
+            }
+        } catch (err) {
+            console.error('[Email Verify Lookup] SQLite lookup error:', err.message);
+        }
+    }
+
+    return false;
+}
+
+async function clearVerifiedEmailRecord(email) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return;
+    serverVerifiedEmails.delete(cleanEmail);
+    if (isDbMongo() && VerifiedEmail) {
+        try { await VerifiedEmail.deleteMany({ email: cleanEmail }); } catch (e) { }
+    }
+    if (db) {
+        try { await db.run('DELETE FROM verified_emails WHERE email = ?', [cleanEmail]); } catch (e) { }
+    }
 }
 
 const inMemoryPhoneOtps = new Map();
@@ -1882,6 +1980,13 @@ const Team = mongoose.model('Team', teamSchema);
 const Member = mongoose.model('Member', memberSchema);
 const Attendance = mongoose.model('Attendance', attendanceSchema);
 const Otp = mongoose.model('Otp', otpSchema);
+const verifiedEmailSchema = new mongoose.Schema({
+    email: { type: String, required: true, unique: true, index: true },
+    token: { type: String, default: '' },
+    verified_at: { type: Date, default: Date.now },
+    expires_at: { type: Date, required: true, index: true }
+});
+const VerifiedEmail = mongoose.models.VerifiedEmail || mongoose.model('VerifiedEmail', verifiedEmailSchema);
 const ActivityLog = mongoose.model('ActivityLog', activityLogSchema);
 const TechnicalAcknowledgement = mongoose.model('TechnicalAcknowledgement', technicalAcknowledgementSchema);
 
@@ -2142,6 +2247,13 @@ async function initDb() {
         expires_at DATETIME,
         attempts INTEGER DEFAULT 0,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )`);
+
+    await db.run(`CREATE TABLE IF NOT EXISTS verified_emails (
+        email TEXT PRIMARY KEY,
+        token TEXT,
+        verified_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        expires_at DATETIME NOT NULL
     )`);
 
     await db.run(`CREATE TABLE IF NOT EXISTS activity_logs (
@@ -4173,29 +4285,29 @@ app.post(['/api/auth/verify-email-otp', '/api/auth/verify-otp'], otpVerifyLimite
 
         const cleanEmail = email.trim().toLowerCase();
 
-        function createEmailToken(verifiedEmail) {
+        async function persistEmailVerification(verifiedEmail) {
             const token = jwt.sign(
                 { email: verifiedEmail, purpose: 'registration_email_verified', iat: Math.floor(Date.now() / 1000) },
                 JWT_SECRET,
-                { expiresIn: '2h', algorithm: 'HS256' }
+                { expiresIn: '24h', algorithm: 'HS256' }
             );
-            serverVerifiedEmails.set(verifiedEmail, { token, timestamp: Date.now() });
+            await markEmailAsVerified(verifiedEmail, token, EMAIL_VERIFICATION_VALIDITY_HOURS);
             return token;
         }
 
-        if (verificationOtps[email] && verificationOtps[email] === otp) {
-            delete verificationOtps[email];
-            await deleteOtp(email, { isMongoConnected: isDbMongo(), OtpModel: Otp, db });
-            await logActivity('OTP VERIFIED', `Email address "${email}" successfully verified via OTP`);
-            const verificationToken = createEmailToken(cleanEmail);
+        if (verificationOtps[cleanEmail] && verificationOtps[cleanEmail] === otp) {
+            delete verificationOtps[cleanEmail];
+            await deleteOtp(cleanEmail, { isMongoConnected: isDbMongo(), OtpModel: Otp, db });
+            await logActivity('OTP VERIFIED', `Email address "${cleanEmail}" successfully verified via OTP`);
+            const verificationToken = await persistEmailVerification(cleanEmail);
             return res.json({ success: true, message: 'Email address verified successfully!', verificationToken });
         }
 
-        const result = await verifyOtp({ email, inputOtp: otp, isMongoConnected: isDbMongo(), OtpModel: Otp, db });
+        const result = await verifyOtp({ email: cleanEmail, inputOtp: otp, isMongoConnected: isDbMongo(), OtpModel: Otp, db });
         if (result.success) {
-            delete verificationOtps[email];
-            await logActivity('OTP VERIFIED', `Email address "${email}" successfully verified via OTP`);
-            const verificationToken = createEmailToken(cleanEmail);
+            delete verificationOtps[cleanEmail];
+            await logActivity('OTP VERIFIED', `Email address "${cleanEmail}" successfully verified via OTP`);
+            const verificationToken = await persistEmailVerification(cleanEmail);
             return res.json({ success: true, message: 'Email address verified successfully!', verificationToken });
         } else {
             await logActivity('OTP FAILED', `Failed OTP verification attempt for email "${email}": ${result.error || 'Invalid OTP code'}`);
@@ -4492,9 +4604,9 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             });
         }
 
-        // Server-Side Email OTP Verification Guard (Cryptographically Enforced)
+        // Server-Side Email OTP Verification Guard (JWT + Persistent DB Check across Vercel instances)
         const leaderEmail = (validEmail || members[0]?.email || '').trim().toLowerCase();
-        const clientToken = req.body.emailVerificationToken || req.headers['x-email-verification-token'];
+        const clientToken = req.body.emailVerificationToken || req.body.verificationToken || req.headers['x-email-verification-token'];
 
         let isEmailVerified = false;
         if (clientToken) {
@@ -4504,14 +4616,11 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
                     isEmailVerified = true;
                 }
             } catch (e) {
-                // Token invalid or expired
+                // Token invalid or expired — fall through to persistent DB verification lookup
             }
         }
-        if (!isEmailVerified && serverVerifiedEmails.has(leaderEmail)) {
-            const entry = serverVerifiedEmails.get(leaderEmail);
-            if (Date.now() - entry.timestamp < 2 * 60 * 60 * 1000) {
-                isEmailVerified = true;
-            }
+        if (!isEmailVerified) {
+            isEmailVerified = await isEmailVerifiedPersistently(leaderEmail);
         }
 
         if (!isEmailVerified) {
@@ -4735,7 +4844,7 @@ app.post('/api/auth/register-with-payment', registrationLimiter, upload.single('
             await deleteRegistrationDraftRecord(req.body.draftToken);
         }
         if (leaderEmail) {
-            serverVerifiedEmails.delete(leaderEmail);
+            await clearVerifiedEmailRecord(leaderEmail);
         }
         res.json({
             success: true,
