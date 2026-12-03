@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   
   <link rel="stylesheet" href="tailwind.css?v=5.5" />
-  <link rel="stylesheet" href="styles.css?v=5.8">
+  <link rel="stylesheet" href="styles.css?v=5.7">
   <link rel="icon" type="image/jpeg" href="Favicon.jpeg">
   <link rel="apple-touch-icon" href="Favicon.jpeg">
 
@@ -200,7 +200,7 @@
     <div class="swiss-college-branding">
       <div class="swiss-branding-container">
         <a href="https://prathyusha.edu.in" target="_blank" rel="noopener noreferrer" class="swiss-college-seal-link" title="Prathyusha Engineering College - Estd. 2001">
-          <img src="PEC Logo.webp" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="105" height="105" />
+          <img src="PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="105" height="105" />
         </a>
         <div class="swiss-college-details">
           <p class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</p>
@@ -217,7 +217,7 @@
     <!-- Tier 2: Institutional & Partner Logo Strip -->
     <div class="swiss-partner-strip">
       <div class="swiss-partner-container">
-        <img src="Header(2nd).webp" alt="Institutional Accreditations: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" />
+        <img src="Header(2nd).jpeg" alt="Institutional Accreditations: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" />
       </div>
     </div>
 
@@ -249,7 +249,7 @@
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       <!-- Left: Brand Logo -->
       <a href="index.html" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
-        <img src="xploitx_logo.webp" alt="XPLOITX 2.0 Logo" class="h-9 sm:h-11 md:h-12 w-auto object-contain transition-transform group-hover:scale-105" />
+        <img src="xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-9 sm:h-11 md:h-12 w-auto object-contain transition-transform group-hover:scale-105" />
       </a>
 
       <!-- Center: Navigation Links -->
@@ -363,8 +363,33 @@
             <p class="text-[10.5px] text-slate-400 mt-1">Both Team Leaders and registered Squad Members can sign in.</p>
           </div>
 
+          <!-- Step 1: Request Portal Login Code -->
+          <div id="portal-otp-request-wrap" class="space-y-2">
+            <button type="button" id="portal-send-otp-btn" onclick="handleRequestPortalOtp()"
+              class="w-full py-2 px-4 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fas fa-paper-plane text-xs"></i>
+              <span>Send 6-Digit Login OTP</span>
+            </button>
+            <div id="portal-otp-status" class="hidden text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-2"></div>
+          </div>
+
+          <!-- Step 2: Enter Verification Code -->
+          <div id="portal-otp-group" class="hidden space-y-1.5">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700" for="login-otp">
+              Email Verification Code (OTP) <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                <i class="fas fa-key text-sm"></i>
+              </span>
+              <input type="text" id="login-otp" maxlength="6" placeholder="Enter 6-digit code"
+                class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 focus:border-[#00c84d] focus:ring-2 focus:ring-[#00e659]/20 font-mono text-sm tracking-widest text-slate-900 placeholder:text-slate-400 transition"
+                autocomplete="one-time-code" />
+            </div>
+          </div>
+
           <button type="submit" id="login-submit-btn"
-            class="w-full py-2.5 px-4 rounded-xl bg-[#00e659] hover:bg-[#00c84d] active:scale-[0.99] text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_4px_16px_rgba(0,230,89,0.25)] flex items-center justify-center gap-2 mt-5">
+            class="w-full py-2.5 px-4 rounded-xl bg-[#00e659] hover:bg-[#00c84d] active:scale-[0.99] text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_4px_16px_rgba(0,230,89,0.25)] flex items-center justify-center gap-2 mt-3">
             <span>Sign In to Team Portal</span>
             <i class="fas fa-arrow-right text-xs"></i>
           </button>
@@ -1165,7 +1190,7 @@
             <!-- Institutional Header on Confirmation Slip -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-slate-900 pb-4 mb-5">
               <div class="flex items-center gap-3.5 min-w-0">
-                <img src="PEC Logo.webp" alt="PEC Crest" class="h-12 sm:h-14 w-auto object-contain flex-shrink-0" />
+                <img src="PEC Logo.png" alt="PEC Crest" class="h-12 sm:h-14 w-auto object-contain flex-shrink-0" />
                 <div class="min-w-0">
                   <h2 class="text-sm sm:text-lg font-bold uppercase tracking-wider text-slate-950">PRATHYUSHA ENGINEERING COLLEGE</h2>
                   <p class="text-[11px] text-slate-600 font-semibold">[AN AUTONOMOUS INSTITUTION]</p>
@@ -1314,7 +1339,7 @@
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
               <div class="flex items-center gap-3.5">
                 <div class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 p-1 flex items-center justify-center flex-shrink-0">
-                  <img src="PEC Logo.webp" alt="PEC Crest" class="h-full w-auto object-contain" />
+                  <img src="PEC Logo.png" alt="PEC Crest" class="h-full w-auto object-contain" />
                 </div>
                 <div>
                   <div class="flex items-center gap-2">
@@ -1631,7 +1656,7 @@
   <script>
     // State management
     let state = {
-      token: localStorage.getItem('xploitx_portal_token') || null,
+      token: sessionStorage.getItem('xploitx_portal_token') || null,
       team: null,
       members: [],
       changeRequests: [],
@@ -1866,16 +1891,64 @@
       document.getElementById('nav-auth-actions').classList.remove('hidden');
     }
 
+    async function handleRequestPortalOtp() {
+      const teamId = document.getElementById('login-team-id').value.trim();
+      const email = document.getElementById('login-email').value.trim();
+      const errBanner = document.getElementById('login-error-banner');
+      const errText = document.getElementById('login-error-text');
+      const statusBox = document.getElementById('portal-otp-status');
+      const otpGroup = document.getElementById('portal-otp-group');
+      const sendBtn = document.getElementById('portal-send-otp-btn');
+
+      errBanner.classList.add('hidden');
+      if (!teamId || !email) {
+        errText.textContent = 'Enter both Team ID and Registered Email before requesting OTP.';
+        errBanner.classList.remove('hidden');
+        return;
+      }
+
+      sendBtn.disabled = true;
+      sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin text-xs"></i><span>Sending Code...</span>';
+      try {
+        const res = await fetch('/api/portal/request-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ teamId, email })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Failed to dispatch OTP code.');
+
+        otpGroup.classList.remove('hidden');
+        statusBox.textContent = data.message || 'Verification code dispatched. Check your email inbox.';
+        statusBox.classList.remove('hidden');
+        document.getElementById('login-otp')?.focus();
+      } catch (err) {
+        errText.textContent = err.message || 'Unable to request OTP.';
+        errBanner.classList.remove('hidden');
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.innerHTML = '<i class="fas fa-paper-plane text-xs"></i><span>Resend Login OTP</span>';
+      }
+    }
+
     // 1. Submit Login
     async function handleLoginSubmit(e) {
       e.preventDefault();
       const teamId = document.getElementById('login-team-id').value.trim();
       const email = document.getElementById('login-email').value.trim();
+      const otp = (document.getElementById('login-otp')?.value || '').trim();
       const errBanner = document.getElementById('login-error-banner');
       const errText = document.getElementById('login-error-text');
       const submitBtn = document.getElementById('login-submit-btn');
 
       errBanner.classList.add('hidden');
+      if (!otp) {
+        document.getElementById('portal-otp-group')?.classList.remove('hidden');
+        errBanner.classList.remove('hidden');
+        errText.textContent = 'Click "Send 6-Digit Login OTP" first, then enter the code sent to your email.';
+        return;
+      }
+
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-1.5"></i> Authenticating...';
 
@@ -1883,7 +1956,8 @@
         const res = await fetch('/api/portal/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ teamId, email })
+          credentials: 'include',
+          body: JSON.stringify({ teamId, email, otp })
         });
         const data = await res.json();
 
@@ -1892,8 +1966,8 @@
         }
 
         state.token = data.token;
-        localStorage.setItem('xploitx_portal_token', data.token);
-        state.currentUser = data.user || data.member;
+        sessionStorage.setItem('xploitx_portal_token', data.token);
+        state.currentUser = data.currentMember || data.user || data.member || state.currentUser;
 
         await fetchDashboardData();
         showDashboardView();
@@ -1930,7 +2004,7 @@
       state.changeRequests = [];
       state.currentUser = null;
       state.odStatus = null;
-      localStorage.removeItem('xploitx_portal_token');
+      sessionStorage.removeItem('xploitx_portal_token');
       showLoginView();
       showToast('Signed out of Team Portal securely.', 'info');
     }
@@ -3678,6 +3752,6 @@
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="script.js?v=5.3" defer></script>
+  <script src="script.js?v=5.2" defer></script>
 </body>
 </html>

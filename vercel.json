@@ -1,12 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
-  "framework": null,
-  "outputDirectory": "public",
   "cleanUrls": true,
   "functions": {
     "api/index.js": {
-      "excludeFiles": "{frontend/**,public/**,docs/**,tests/**,backend/data/**,backend/node_modules/**,node_modules/sqlite3/**,node_modules/sqlite/**}"
+      "excludeFiles": "{frontend/**,public/**,docs/**,tests/**,scripts/**,*.md}"
     }
   },
   "redirects": [
@@ -92,20 +90,11 @@
       ]
     },
     {
-      "source": "/(.*)\\.(css|js)",
+      "source": "/(.*)\\.(css|js|webp|png|jpg|jpeg|JPG|svg|ico|woff2)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400, stale-while-revalidate=604800"
-        }
-      ]
-    },
-    {
-      "source": "/(.*)\\.(webp|png|jpg|jpeg|JPG|svg|ico|woff2|pdf)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800, stale-while-revalidate=2592000"
         }
       ]
     }
@@ -124,56 +113,264 @@
       "destination": "/api/index.js"
     },
     {
+      "source": "/",
+      "destination": "/frontend/index.html"
+    },
+    {
       "source": "/home",
-      "destination": "/index.html"
+      "destination": "/frontend/index.html"
     },
     {
       "source": "/index",
-      "destination": "/index.html"
+      "destination": "/frontend/index.html"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/frontend/index.html"
+    },
+    {
+      "source": "/portal",
+      "destination": "/frontend/pages/portal.html"
+    },
+    {
+      "source": "/portal.html",
+      "destination": "/frontend/pages/portal.html"
+    },
+    {
+      "source": "/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d",
+      "destination": "/frontend/pages/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html"
+    },
+    {
+      "source": "/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html",
+      "destination": "/frontend/pages/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html"
+    },
+    {
+      "source": "/attendance",
+      "destination": "/frontend/pages/attendance.html"
+    },
+    {
+      "source": "/attendance.html",
+      "destination": "/frontend/pages/attendance.html"
     },
     {
       "source": "/attendance-login",
-      "destination": "/attendance.html"
+      "destination": "/frontend/pages/attendance.html"
+    },
+    {
+      "source": "/register",
+      "destination": "/frontend/pages/register.html"
+    },
+    {
+      "source": "/register.html",
+      "destination": "/frontend/pages/register.html"
+    },
+    {
+      "source": "/register-international",
+      "destination": "/frontend/pages/register-international.html"
+    },
+    {
+      "source": "/register-international.html",
+      "destination": "/frontend/pages/register-international.html"
+    },
+    {
+      "source": "/register-national",
+      "destination": "/frontend/pages/register-national.html"
+    },
+    {
+      "source": "/register-national.html",
+      "destination": "/frontend/pages/register-national.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/frontend/pages/about.html"
+    },
+    {
+      "source": "/about.html",
+      "destination": "/frontend/pages/about.html"
+    },
+    {
+      "source": "/challenges",
+      "destination": "/frontend/pages/challenges.html"
+    },
+    {
+      "source": "/challenges.html",
+      "destination": "/frontend/pages/challenges.html"
+    },
+    {
+      "source": "/schedule",
+      "destination": "/frontend/pages/schedule.html"
+    },
+    {
+      "source": "/schedule.html",
+      "destination": "/frontend/pages/schedule.html"
+    },
+    {
+      "source": "/rules",
+      "destination": "/frontend/pages/rules.html"
+    },
+    {
+      "source": "/rules.html",
+      "destination": "/frontend/pages/rules.html"
     },
     {
       "source": "/rulebook",
-      "destination": "/rules.html"
+      "destination": "/frontend/pages/rules.html"
     },
     {
-      "source": "/assets/brand/(.*)",
-      "destination": "/$1"
+      "source": "/leaderboard",
+      "destination": "/frontend/pages/leaderboard.html"
     },
     {
-      "source": "/assets/gallery/(.*)",
-      "destination": "/gallery/$1"
+      "source": "/leaderboard.html",
+      "destination": "/frontend/pages/leaderboard.html"
     },
     {
-      "source": "/assets/tracks/(.*)",
-      "destination": "/tracks/$1"
+      "source": "/gallery",
+      "destination": "/frontend/pages/gallery.html"
     },
     {
-      "source": "/assets/sponsors/(.*)",
-      "destination": "/$1"
+      "source": "/gallery.html",
+      "destination": "/frontend/pages/gallery.html"
     },
     {
-      "source": "/assets/docs/(.*)",
-      "destination": "/$1"
+      "source": "/prizes",
+      "destination": "/frontend/pages/prizes.html"
     },
     {
-      "source": "/assets/(.*)",
-      "destination": "/$1"
+      "source": "/prizes.html",
+      "destination": "/frontend/pages/prizes.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/frontend/pages/faq.html"
+    },
+    {
+      "source": "/faq.html",
+      "destination": "/frontend/pages/faq.html"
     },
     {
       "source": "/css/(.*)",
-      "destination": "/$1"
+      "destination": "/frontend/css/$1"
     },
     {
       "source": "/js/(.*)",
-      "destination": "/$1"
+      "destination": "/frontend/js/$1"
+    },
+    {
+      "source": "/assets/(.*)",
+      "destination": "/frontend/assets/$1"
     },
     {
       "source": "/pages/(.*)",
-      "destination": "/$1"
+      "destination": "/frontend/pages/$1"
+    },
+    {
+      "source": "/google055d25ee15558478.html",
+      "destination": "/frontend/google055d25ee15558478.html"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/frontend/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/frontend/sitemap.xml"
+    },
+    {
+      "source": "/styles.css",
+      "destination": "/frontend/css/styles.css"
+    },
+    {
+      "source": "/tailwind.css",
+      "destination": "/frontend/css/tailwind.css"
+    },
+    {
+      "source": "/register.css",
+      "destination": "/frontend/css/register.css"
+    },
+    {
+      "source": "/script.js",
+      "destination": "/frontend/js/script.js"
+    },
+    {
+      "source": "/register.js",
+      "destination": "/frontend/js/register.js"
+    },
+    {
+      "source": "/register-international.js",
+      "destination": "/frontend/js/register-international.js"
+    },
+    {
+      "source": "/config.js",
+      "destination": "/frontend/js/config.js"
+    },
+    {
+      "source": "/tailwind.min.js",
+      "destination": "/frontend/js/tailwind.min.js"
+    },
+    {
+      "source": "/three.min.js",
+      "destination": "/frontend/js/three.min.js"
+    },
+    {
+      "source": "/cyber_globe_art.webp",
+      "destination": "/frontend/assets/brand/cyber_globe_art.webp"
+    },
+    {
+      "source": "/cyber_globe_art.png",
+      "destination": "/frontend/assets/brand/cyber_globe_art.png"
+    },
+    {
+      "source": "/xploitx_logo.png",
+      "destination": "/frontend/assets/brand/xploitx_logo.png"
+    },
+    {
+      "source": "/PEC Logo.png",
+      "destination": "/frontend/assets/brand/PEC Logo.png"
+    },
+    {
+      "source": "/Favicon.jpeg",
+      "destination": "/frontend/assets/brand/Favicon.jpeg"
+    },
+    {
+      "source": "/feature_trophy.jpg",
+      "destination": "/frontend/assets/brand/feature_trophy.jpg"
+    },
+    {
+      "source": "/Poster.jpeg",
+      "destination": "/frontend/assets/brand/Poster.jpeg"
+    },
+    {
+      "source": "/Header(2nd).jpeg",
+      "destination": "/frontend/assets/brand/Header(2nd).jpeg"
+    },
+    {
+      "source": "/sponsors.pdf",
+      "destination": "/frontend/assets/docs/sponsors.pdf"
+    },
+    {
+      "source": "/XploitX 2.0 Beta final OD pdf.pdf",
+      "destination": "/frontend/assets/docs/XploitX 2.0 Beta final OD pdf.pdf"
+    },
+    {
+      "source": "/gallery/(.*)",
+      "destination": "/frontend/assets/gallery/$1"
+    },
+    {
+      "source": "/tracks/(.*)",
+      "destination": "/frontend/assets/tracks/$1"
+    },
+    {
+      "source": "/White-hub.jpeg",
+      "destination": "/frontend/assets/sponsors/White-Hub.jpeg"
+    },
+    {
+      "source": "/white-hub.jpeg",
+      "destination": "/frontend/assets/sponsors/White-Hub.jpeg"
+    },
+    {
+      "source": "/White-Hub.jpeg",
+      "destination": "/frontend/assets/sponsors/White-Hub.jpeg"
     }
   ]
 }
