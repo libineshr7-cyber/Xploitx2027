@@ -947,8 +947,10 @@ const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
+const IS_VERCEL_SERVERLESS = process.env.VERCEL === '1' || !!process.env.VERCEL_ENV;
 
-// Fast, zero-stream-bug gzip middleware for static web assets (.html, .css, .js, .svg)
+// Fast, zero-stream-bug gzip middleware for static web assets when running outside Vercel CDN
+if (!IS_VERCEL_SERVERLESS) {
 const gzStaticCache = new Map();
 const gzMimeMap = {
     '.html': 'text/html; charset=utf-8',
@@ -1013,6 +1015,7 @@ app.use(async (req, res, next) => {
     }
     next();
 });
+}
 
 // Enforce HTTPS and canonical www host redirection in production behind reverse proxies
 app.use((req, res, next) => {
@@ -1473,6 +1476,7 @@ const verifyTeamAuth = async (req, res, next) => {
     }
 };
 
+if (!IS_VERCEL_SERVERLESS) {
 app.get(['/portal', '/portal.html'], (req, res) => {
     const filePath = fs.existsSync(path.join(__dirname, '../frontend/pages/portal.html'))
         ? path.join(__dirname, '../frontend/pages/portal.html')
@@ -1511,6 +1515,7 @@ app.get(['/register-national', '/register-national.html'], (req, res) => {
         : path.join(__dirname, '../public/register-national.html');
     res.sendFile(filePath);
 });
+}
 
 app.get('/api/health', (req, res) => {
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
@@ -1544,7 +1549,8 @@ app.get('/google055d25ee15558478', (req, res) => {
     res.send('google-site-verification: google055d25ee15558478.html');
 });
 
-// Structured Frontend Serving Architecture (with fast-revalidate cache headers)
+// Structured Frontend Serving Architecture (served by Vercel Static CDN in serverless; Express static locally/Render)
+if (!IS_VERCEL_SERVERLESS) {
 const staticCacheOpts = {
     etag: true,
     setHeaders: (res, filePath) => {
@@ -1582,6 +1588,7 @@ if (fs.existsSync(frontendDir)) {
 // 3. Fallback to public/ if present
 if (fs.existsSync(path.join(__dirname, '../public'))) {
     app.use(express.static(path.join(__dirname, '../public'), staticHtmlCacheOpts));
+}
 }
 
 
@@ -3709,9 +3716,12 @@ async function generateQrWithLogo(qrData) {
 
     const qrPng = PNG.sync.read(qrBuffer);
 
-    const logoPath = fs.existsSync(path.join(__dirname, '../frontend/assets/brand/xploitx_logo.png'))
-        ? path.join(__dirname, '../frontend/assets/brand/xploitx_logo.png')
-        : path.join(__dirname, '../public/xploitx_logo.png');
+    const logoCandidates = [
+        path.join(__dirname, 'assets/xploitx_logo.png'),
+        path.join(__dirname, '../frontend/assets/brand/xploitx_logo.png'),
+        path.join(__dirname, '../public/xploitx_logo.png')
+    ];
+    const logoPath = logoCandidates.find(p => fs.existsSync(p)) || logoCandidates[0];
     if (fs.existsSync(logoPath)) {
         try {
             const logoBuffer = fs.readFileSync(logoPath);
@@ -3837,28 +3847,36 @@ app.get('/api/registration/pricing-config', (req, res) => {
 app.get('/api/registration/terms', (req, res) => {
     res.json({
         version: TERMS_VERSION,
-        title: 'XPLOITX 2027 Official Rules & Competition Terms',
+        title: 'XPLOITX 2027 – National Track Terms & Conditions',
         effectiveDate: '2026-10-20',
         sections: [
             {
                 title: '1. Eligibility & Team Composition',
-                content: 'XPLOITX 2027 National Offline Track is open to bonafide college and university students across India. Teams must consist of 1 to 4 members, including the team leader. Each participant may register with only one team.'
+                content: 'XPLOITX 2027 National Track is an in-person, on-campus cybersecurity competition held at Prathyusha Engineering College, Chennai. Participation is strictly open to bona fide college and university students across India pursuing undergraduate or postgraduate programs. Teams may consist of 1 to 4 members (1 Team Leader and up to 3 Squad Members). Each participant may register with only one team. All participants must provide valid institutional details during registration.'
             },
             {
-                title: '2. On-Campus Code of Conduct',
-                content: 'Participants must abide by Prathyusha Engineering College campus regulations, maintain academic integrity, and compete ethically. Denial-of-Service attacks against competition infrastructure, organizers, or fellow teams are strictly prohibited.'
+                title: '2. On-Campus Code of Conduct & Ethics',
+                content: 'All participants must abide by Prathyusha Engineering College campus safety regulations, academic honesty, and ethical hacking principles. Strictly prohibited activities include Denial-of-Service (DoS/DDoS) attacks against competition infrastructure or the college network, physical tampering with networking hardware or event infrastructure, unauthorized interference with fellow teams or their systems, and any activity that disrupts the competition or compromises its integrity.'
             },
             {
-                title: '3. Physical Attendance & OD Letter Requirement',
-                content: 'All registered members must carry valid institutional identity cards. Physical on-campus entry requires completing arrival check-in. Official On-Duty (OD) certificates will be issued based on verified physical attendance.'
+                title: '3. Physical Attendance & OD Letter Policy',
+                content: 'Every registered team member must report physically to Prathyusha Engineering College, Chennai, on 10 & 11 February 2027 by 08:00 AM IST, carrying a valid institutional identity card. Physical on-campus entry check-in is mandatory. Official Anna University / Prathyusha Engineering College On-Duty (OD) letters are issued exclusively to participants who complete physical attendance check-in. Participants must follow the prescribed campus entry and verification procedures.'
             },
             {
-                title: '4. Fixed Package Pricing & Post-Payment Changes',
-                content: 'Fixed national package fees apply: 1 Member = ₹150, 2 Members = ₹300, 3 Members = ₹450, 4 Members = ₹600. Registration is finalized upon organizer verification. Post-payment roster modifications require official approval through the Team Portal.'
+                title: '4. Fixed Package Pricing & Modifications',
+                content: 'The National Track operates under a fixed registration fee of ₹150 per participant: 1 Member (Solo Leader) = ₹150, 2 Members = ₹300, 3 Members = ₹450, 4 Members = ₹600. Package includes full 24-hour event participation and competition access, and official On-Duty (OD) certificates subject to attendance and verification requirements. Food and refreshments are not included in the registration fee; food stalls and mess facilities will be available at the venue, and food tokens will be provided at the venue for convenient food purchases. ₹0 hidden charges and ₹0 additional taxes apply. Post-registration squad composition changes must receive formal approval through the official Team Portal.'
             },
             {
-                title: '5. Organizer Notice & Legal Disclaimer',
-                content: '[OFFICIAL NOTICE: Final formal legal terms and conditions will be provided by the organizing committee prior to competition commencement. These rules represent the authoritative operational guidelines for XPLOITX 2027.]'
+                title: '5. Equipment & Network Environment',
+                content: 'Participants are expected to bring their own laptops and chargers. The organizers will provide isolated gigabit LAN connections, Wi-Fi connectivity as a fallback, and UPS power backup for network infrastructure. Organizers will not be liable for personal hardware damage incurred through improper power usage, faulty equipment, or external devices.'
+            },
+            {
+                title: '6. Organizer Authority & Disqualification',
+                content: 'The XPLOITX 2027 Technical Committee and jury reserve the authority to make final decisions regarding challenge scoring, flag validations, rule violations, and competition disputes. Activities that may result in immediate disqualification include flag sharing between teams, credential trading or unauthorized sharing of access credentials, malicious activities targeting competition infrastructure, and any attempt to manipulate scores or compromise competition fairness. The Technical Committee\'s decisions shall be final.'
+            },
+            {
+                title: '7. Registration, Withdrawal & Refund Policy',
+                content: 'All registration fees are strictly non-refundable once registration has been completed, regardless of the reason for cancellation or withdrawal. Participants who voluntarily leave or withdraw from the event while the competition is in progress will not be eligible to receive event participation certificates. No refund will be provided to participants who leave the event before its official conclusion. All participants are expected to remain present and comply with the event schedule and participation requirements.'
             }
         ]
     });
@@ -5167,11 +5185,12 @@ async function generateODPdfInternal(teamObj, options = {}) {
                 return;
             }
 
-            const brandDir = path.join(__dirname, '../frontend/assets/brand');
-            const publicDir = path.join(__dirname, '../public');
-            const pecLogoPath = fs.existsSync(path.join(brandDir, 'PEC Logo.png'))
-                ? path.join(brandDir, 'PEC Logo.png')
-                : path.join(publicDir, 'PEC Logo.png');
+            const pecCandidates = [
+                path.join(__dirname, 'assets/PEC Logo.png'),
+                path.join(__dirname, '../frontend/assets/brand/PEC Logo.png'),
+                path.join(__dirname, '../public/PEC Logo.png')
+            ];
+            const pecLogoPath = pecCandidates.find(p => fs.existsSync(p)) || pecCandidates[0];
 
             // 1. Institutional Header
             let headerY = 32;

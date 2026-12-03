@@ -2,7 +2,6 @@
   "name": "xploitx-2027",
   "version": "3.0.0",
   "description": "XPLOITX 2027 - International 24-Hour Cybersecurity CTF & Hackathon",
-  "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",
     "build": "node -e \"console.log('Build completed successfully')\""
