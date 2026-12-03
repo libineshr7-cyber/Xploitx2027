@@ -816,6 +816,7 @@ async function approveChangeRequestAdmin(req, res) {
             return res.status(400).json({ error: 'Team already at maximum capacity.' });
         }
         const leader = members[0] || {};
+        const addFee = Number(payload.fee) || (String(team.participation_type || '').toLowerCase() === 'online' ? 5 : 150);
         if (isDbMongo()) {
             await models.Member.create({
                 team_id: team.team_id,
@@ -832,6 +833,7 @@ async function approveChangeRequestAdmin(req, res) {
                 country: payload.country || 'India',
                 role: 'MEMBER'
             });
+            await models.Team.updateOne({ team_id: team.team_id }, { $inc: { amount_inr: addFee, total_fee: addFee } });
         } else {
             await getSqliteDb().run(
                 `INSERT INTO members (team_db_id, name, age, email, phone, whatsapp, college, district, department, year, register_no, country, role)
@@ -844,6 +846,7 @@ async function approveChangeRequestAdmin(req, res) {
                     payload.register_no || '', payload.country || 'India'
                 ]
             );
+            await getSqliteDb().run(`UPDATE teams SET amount_inr = COALESCE(amount_inr, 0) + ? WHERE id = ?`, [addFee, team.id]);
         }
     } else if (rType === 'REMOVE_MEMBER' && cr.target_member_id) {
         if (members.length <= TEAM_LIMITS.MIN_MEMBERS) {

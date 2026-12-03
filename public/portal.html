@@ -1259,19 +1259,46 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
                 <h5 class="font-bold text-slate-900 flex items-center gap-1.5">
-                  <i class="fas fa-flag text-emerald-600"></i> Flag Format
+                  <i class="fas fa-users text-emerald-600"></i> Eligibility &amp; Squad Size
                 </h5>
                 <p class="text-slate-600 leading-relaxed">
-                  All challenge solutions must adhere strictly to the format: <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-mono text-emerald-700 font-bold">XCTF{flag_string_here}</code> unless specified otherwise in the challenge description.
+                  Open to bona fide college/university students (1–4 members per squad). Each participant may register with only one team and must carry a valid institutional ID card.
                 </p>
               </div>
 
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
                 <h5 class="font-bold text-slate-900 flex items-center gap-1.5">
-                  <i class="fas fa-calculator text-blue-600"></i> Dynamic Scoring Model
+                  <i class="fas fa-calendar-check text-blue-600"></i> Event Schedule &amp; Reporting
                 </h5>
                 <p class="text-slate-600 leading-relaxed">
-                  Points decay dynamically based on the total number of valid team solves. First solves receive decay protection bonuses.
+                  Competition runs <strong>Feb 10–11, 2027 (10:00 AM – 2:00 PM next day)</strong>. National Offline squads must report physically at PEC Chennai on <strong>10 Feb 2027 by 08:00 AM IST</strong>.
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                <h5 class="font-bold text-slate-900 flex items-center gap-1.5">
+                  <i class="fas fa-indian-rupee-sign text-emerald-600"></i> Fee, Additions &amp; Admin Approval
+                </h5>
+                <p class="text-slate-600 leading-relaxed">
+                  Fixed fee: <strong>₹150/member</strong> (National) / <strong>$5 USD/member</strong> (International). Adding or editing teammates requires Administrator approval; additions require ₹150/$5 payment &amp; UTR verification.
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                <h5 class="font-bold text-slate-900 flex items-center gap-1.5">
+                  <i class="fas fa-laptop-code text-amber-600"></i> Hardware, Network &amp; OD Policy
+                </h5>
+                <p class="text-slate-600 leading-relaxed">
+                  Personal laptop &amp; charger mandatory; mobile hotspot recommended alongside campus network. Refreshments included. Official OD letters are issued only after physical attendance check-in.
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                <h5 class="font-bold text-slate-900 flex items-center gap-1.5">
+                  <i class="fas fa-flag text-emerald-600"></i> Flag Format &amp; Dynamic Scoring
+                </h5>
+                <p class="text-slate-600 leading-relaxed">
+                  Flags must match <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-mono text-emerald-700 font-bold">XCTF{flag_string_here}</code>. Points decay dynamically with solves; top teams must submit write-ups for verification.
                 </p>
               </div>
 
@@ -1280,16 +1307,7 @@
                   <i class="fas fa-ban text-rose-600"></i> Prohibited Conduct
                 </h5>
                 <p class="text-slate-600 leading-relaxed">
-                  Attacking the scoring server, brute-forcing submission endpoints, sharing flags across teams, or attacking campus networks outside target containers results in immediate disqualification.
-                </p>
-              </div>
-
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-                <h5 class="font-bold text-slate-900 flex items-center gap-1.5">
-                  <i class="fas fa-shield-alt text-amber-600"></i> On-Site Coordination
-                </h5>
-                <p class="text-slate-600 leading-relaxed">
-                  Physical participants must remain in designated lab benches. Power strips and wired LAN connections are provided per bench.
+                  DoS/DDoS, attacking scoring servers, brute-forcing endpoints, sharing flags across teams, or tampering with campus infrastructure results in immediate disqualification.
                 </p>
               </div>
             </div>
@@ -1466,7 +1484,27 @@
           </div>
         </div>
 
-        <input type="hidden" id="add-mem-utr" value="DIRECT_FREE_MEMBER" />
+        <!-- Payment Verification for New Teammate -->
+        <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2.5">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-900">
+            <span><i class="fas fa-credit-card text-blue-600 mr-1.5"></i> Additional Member Payment</span>
+            <span id="add-mem-fee-badge" class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-mono">₹150 / $5</span>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1" for="add-mem-utr">
+              UTR / Transaction Reference ID <span class="text-rose-500">*</span>
+            </label>
+            <input type="text" id="add-mem-utr" required minlength="6" placeholder="e.g. 412345678901 or INTL-REF-01"
+              class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-mono focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1" for="add-mem-proof">
+              Payment Proof Screenshot (Optional)
+            </label>
+            <input type="file" id="add-mem-proof" accept="image/png,image/jpeg,image/webp"
+              class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-slate-800" />
+          </div>
+        </div>
 
         <!-- National Offline Technical Readiness Confirmation for Newly Added Participant -->
         <div id="add-mem-tech-readiness-box" class="p-3.5 rounded-xl bg-slate-50 border border-slate-300 space-y-2.5 hidden">
@@ -1489,7 +1527,7 @@
 
         <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs">
           <i class="fas fa-info-circle mr-1"></i>
-          The official team capacity is up to 4 members. The added member will be added directly to your squad.
+          Team additions and edits require Administrator approval and database payment verification before your official roster updates.
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2.5">
@@ -2522,6 +2560,17 @@
         return;
       }
 
+      let paymentProofData = '';
+      const proofFile = document.getElementById('add-mem-proof')?.files?.[0];
+      if (proofFile) {
+        paymentProofData = await new Promise((resolve) => {
+          const r = new FileReader();
+          r.onload = () => resolve(String(r.result || ''));
+          r.onerror = () => resolve('');
+          r.readAsDataURL(proofFile);
+        });
+      }
+
       const proposedData = {
         name: document.getElementById('add-mem-name').value.trim(),
         email: document.getElementById('add-mem-email').value.trim(),
@@ -2532,7 +2581,9 @@
         country: document.getElementById('add-mem-country').value.trim(),
         age: parseInt(document.getElementById('add-mem-age').value, 10) || 20,
         utr: utr,
-        fee: 0,
+        paymentReference: utr,
+        paymentProofData,
+        fee: isTeamOffline ? 150 : 5,
         laptopAck: isTeamOffline ? laptopAck : false,
         internetAck: isTeamOffline ? internetAck : false
       };
@@ -2546,7 +2597,7 @@
           },
           body: JSON.stringify({
             requestType: 'ADD_MEMBER',
-            data: proposedData,
+            requestedData: proposedData,
             proposedData
           })
         });

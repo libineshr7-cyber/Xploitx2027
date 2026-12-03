@@ -8,7 +8,7 @@ const { encryptMessagePayload, decryptMessagePayload } = require('../security/cr
 const { escapeRegex } = require('../security/sanitize');
 const { getCookieOptions, revokeSessionToken, signSessionToken } = require('../security/secrets');
 const { sendEmailOtpChallenge, verifyEmailOtp } = require('../services/otpService');
-const { findTeamById, getTeamMembers, mapMongoDoc, models } = require('../services/dataAccess');
+const { findTeamById, findTeamByUTR, findRegistrationByEmail, findRegistrationByPhone, getTeamMembers, mapMongoDoc, models } = require('../services/dataAccess');
 const { portalLoginSchema, changeRequestSchema, teamMessageSchema } = require('../validators/schemas');
 const { logActivity, sendTeamNotification } = require('../utils/logger');
 const { extractClientIp } = require('../middleware/rateLimiters');
@@ -283,8 +283,15 @@ async function submitChangeRequest(req, res) {
         }
         const checkName = safeHumanName('Member name').safeParse(rawReqData.name || '');
         if (!checkName.success) return res.status(400).json({ error: checkName.error.issues[0].message });
-        if (!isValidEmail(rawReqData.email || '')) return res.status(400).json({ error: 'Valid new member email is required.' });
-        if (!isValidPhone(rawReqData.phone || '', 'India')) return res.status(400).json({ error: 'Valid 10-digit mobile number is required.' });
+        const newEmail = String(rawReqData.email || '').trim().toLowerCase();
+        const newPhone = String(rawReqData.phone || '').trim();
+        const payRef = String(rawReqData.paymentReference || rawReqData.utr || '').trim();
+        if (!isValidEmail(newEmail)) return res.status(400).json({ error: 'Valid new member email is required.' });
+        if (!isValidPhone(newPhone, 'India')) return res.status(400).json({ error: 'Valid 10-digit mobile number is required.' });
+        if (!payRef || payRef.length < 6) return res.status(400).json({ error: 'Valid payment UTR / Transaction Reference (min 6 chars) is required for adding a teammate.' });
+        if (await findRegistrationByEmail(newEmail)) return res.status(409).json({ error: 'This email is already registered in the database.' });
+        if (await findRegistrationByPhone(newPhone)) return res.status(409).json({ error: 'This phone number is already registered in the database.' });
+        if (await findTeamByUTR(payRef)) return res.status(409).json({ error: 'This UTR / Transaction Reference is already used in the database.' });
     } else if (requestType === 'REMOVE_MEMBER') {
         if (!targetMember) return res.status(400).json({ error: 'Target member is required for removal.' });
         if (String(targetMember.role).toUpperCase() === 'LEADER') {
