@@ -367,7 +367,9 @@ test('Full Security, Registration, Portal, OD Lifecycle, RBAC/MFA & Attendance I
                     phone: '9876543219',
                     college: 'Prathyusha Engineering College',
                     department: 'Cyber Security',
-                    year: '3rd Year'
+                    year: '3rd Year',
+                    paymentReference: 'UTR-ADD-MEM-998811',
+                    fee: 150
                 }
             })
         });
