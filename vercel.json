@@ -92,11 +92,20 @@
       ]
     },
     {
-      "source": "/(.*)\\.(css|js|webp|png|jpg|jpeg|JPG|svg|ico|woff2)",
+      "source": "/(.*)\\.(css|js)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(webp|png|jpg|jpeg|JPG|svg|ico|woff2|pdf)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
         }
       ]
     }

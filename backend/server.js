@@ -949,6 +949,28 @@ app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 const IS_VERCEL_SERVERLESS = process.env.VERCEL === '1' || !!process.env.VERCEL_ENV;
 
+// Lightweight built-in gzip compression for API JSON payloads > 1KB to minimize Fast Origin Transfer
+app.use('/api', (req, res, next) => {
+    const acceptEnc = String(req.headers['accept-encoding'] || '');
+    if (!/\bgzip\b/i.test(acceptEnc)) return next();
+    const origJson = res.json.bind(res);
+    res.json = (body) => {
+        if (res.headersSent) return origJson(body);
+        try {
+            const raw = Buffer.from(JSON.stringify(body), 'utf8');
+            if (raw.length < 1024) return origJson(body);
+            const gz = zlib.gzipSync(raw, { level: 6 });
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.setHeader('Content-Encoding', 'gzip');
+            res.setHeader('Vary', 'Accept-Encoding');
+            return res.send(gz);
+        } catch {
+            return origJson(body);
+        }
+    };
+    next();
+});
+
 // Fast, zero-stream-bug gzip middleware for static web assets when running outside Vercel CDN
 if (!IS_VERCEL_SERVERLESS) {
 const gzStaticCache = new Map();
@@ -1091,6 +1113,9 @@ const allowedOrigins = [
     'https://xploitxctf.me',
     'https://www.xploitxctf.me',
     'https://xploitx-2027.vercel.app',
+    'https://xploitx-2027-sepia.vercel.app',
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null,
+    process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : null,
     process.env.FRONTEND_URL
 ].filter(Boolean);
 

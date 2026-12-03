@@ -37,39 +37,60 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function ensureIntroOverlay() {
     let overlay = document.getElementById('xploitx-intro-overlay');
-    if (!overlay) {
-        overlay = document.createElement('div');
-        overlay.id = 'xploitx-intro-overlay';
-        overlay.className = 'xploitx-intro-overlay';
-        overlay.setAttribute('role', 'dialog');
-        overlay.setAttribute('aria-label', 'XPLOITX Intro');
-        overlay.setAttribute('aria-modal', 'true');
-        overlay.innerHTML = `
-            <canvas id="intro-canvas" class="intro-canvas"></canvas>
-            <div class="intro-x-light" id="intro-x-light">
-                <div class="intro-x-beam intro-x-beam-1"></div>
-                <div class="intro-x-beam intro-x-beam-2"></div>
-                <div class="intro-x-glow"></div>
+    if (overlay) {
+        overlay.remove();
+    }
+    overlay = document.createElement('div');
+    overlay.id = 'xploitx-intro-overlay';
+    overlay.className = 'xploitx-intro-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-label', 'XPLOITX 2027 Intro');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.innerHTML = `
+        <div class="intro-scanline" aria-hidden="true"></div>
+        <div class="intro-hud-corners" aria-hidden="true">
+            <span class="intro-corner intro-corner-tl"></span>
+            <span class="intro-corner intro-corner-tr"></span>
+            <span class="intro-corner intro-corner-bl"></span>
+            <span class="intro-corner intro-corner-br"></span>
+        </div>
+        <div class="intro-stage" id="intro-stage">
+            <div class="intro-telemetry-pill">
+                <span class="intro-telemetry-dot"></span>
+                <span>SYS.BOOT // ARENA ONLINE</span>
             </div>
-            <div class="intro-stage" id="intro-stage">
+            <div class="intro-emblem-shell">
+                <div class="intro-orbit-ring intro-orbit-ring-outer" aria-hidden="true"></div>
+                <div class="intro-orbit-ring intro-orbit-ring-inner" aria-hidden="true"></div>
                 <div class="intro-logo-wrap" id="intro-logo-wrap">
                     <div class="intro-logo-box">
-                        <img src="xploitx_logo.png" alt="XPLOITX 2.0" class="intro-logo-img" id="intro-logo-img" />
+                        <img src="xploitx_logo.webp" alt="XPLOITX 2027" class="intro-logo-img" id="intro-logo-img" />
                         <div class="intro-light-sweep" id="intro-light-sweep"></div>
                     </div>
                 </div>
-                <div class="intro-event-wrap" id="intro-event-wrap">
-                    <div class="intro-event-hybrid" id="intro-event-hybrid">INTERNATIONAL HYBRID</div>
-                    <div class="intro-event-ctf" id="intro-event-ctf">CAPTURE THE FLAG</div>
+            </div>
+            <div class="intro-event-wrap" id="intro-event-wrap">
+                <div class="intro-org-eyebrow">PRATHYUSHA ENGINEERING COLLEGE &bull; CYBER SECURITY</div>
+                <div class="intro-event-hybrid" id="intro-event-hybrid">INTERNATIONAL HYBRID</div>
+                <div class="intro-event-ctf" id="intro-event-ctf">CAPTURE THE FLAG</div>
+                <div class="intro-date-chip">FEB 10 &ndash; 11, 2027 &bull; 24-HOUR ARENA</div>
+            </div>
+            <div class="intro-progress-wrap" aria-hidden="true">
+                <div class="intro-progress-track">
+                    <div class="intro-progress-fill"></div>
+                </div>
+                <div class="intro-progress-meta">
+                    <span id="intro-progress-label">INITIALIZING NODE...</span>
+                    <span id="intro-progress-pct">0%</span>
                 </div>
             </div>
-            <button type="button" class="intro-skip-btn" id="intro-skip-btn" aria-label="Skip Intro Animation">
-                <span>SKIP INTRO</span>
-                <span class="intro-skip-arrow">→</span>
-            </button>
-        `;
-        document.body.prepend(overlay);
-    }
+        </div>
+        <button type="button" class="intro-skip-btn" id="intro-skip-btn" aria-label="Skip Intro Animation">
+            <span>SKIP INTRO</span>
+            <span class="intro-skip-arrow">→</span>
+        </button>
+    `;
+    document.body.prepend(overlay);
     return overlay;
 }
 
@@ -77,7 +98,6 @@ function initDeterministicIntro(forceReplay = false) {
     const SESSION_KEY = 'xploitx_intro_seen';
     const FORCE_KEY = 'xploitx_force_intro';
 
-    // Check if force replay requested via flag or URL parameter
     let isForced = forceReplay;
     try {
         if (sessionStorage.getItem(FORCE_KEY) === 'true') {
@@ -90,7 +110,6 @@ function initDeterministicIntro(forceReplay = false) {
         isForced = true;
     }
 
-    // 1. Safe session storage check
     let hasSeenIntro = false;
     try {
         hasSeenIntro = sessionStorage.getItem(SESSION_KEY) === 'true';
@@ -98,10 +117,8 @@ function initDeterministicIntro(forceReplay = false) {
         hasSeenIntro = false;
     }
 
-    // 2. Accessibility: Reduced motion check
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 3. Route check: Only eligible on the homepage (index.html)
     const rawPath = window.location.pathname.toLowerCase();
     let pageName = rawPath.split('/').filter(Boolean).pop() || 'index.html';
     if (pageName === '' || pageName === '/' || rawPath.endsWith('/')) {
@@ -113,7 +130,6 @@ function initDeterministicIntro(forceReplay = false) {
     }
     const isHomePage = (pageName === 'index.html');
 
-    // If subpage, or (already seen and not forced), or reduced motion:
     if (!isHomePage || (!isForced && hasSeenIntro) || prefersReducedMotion) {
         const existingOverlay = document.getElementById('xploitx-intro-overlay');
         if (existingOverlay && existingOverlay.parentNode) {
@@ -128,86 +144,66 @@ function initDeterministicIntro(forceReplay = false) {
         return;
     }
 
-    // Ensure overlay element exists and is reset
     const overlay = ensureIntroOverlay();
-    overlay.style.opacity = '1';
-    overlay.style.display = 'flex';
-    overlay.classList.remove('intro-fade-out-fast');
-
     if (isForced) {
         window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    // Lock scroll during intro
     document.documentElement.classList.add('intro-locked');
     document.body.classList.add('intro-locked');
 
-    // Cached element references
-    const canvas = document.getElementById('intro-canvas');
-    const xLight = document.getElementById('intro-x-light');
-    const logoWrap = document.getElementById('intro-logo-wrap');
-    const lightSweep = document.getElementById('intro-light-sweep');
-    const title = document.getElementById('intro-title');
-    const hybridText = document.getElementById('intro-event-hybrid');
-    const ctfText = document.getElementById('intro-event-ctf');
     const skipBtn = document.getElementById('intro-skip-btn');
+    const pctEl = document.getElementById('intro-progress-pct');
+    const labelEl = document.getElementById('intro-progress-label');
 
-    // Reset initial element states
-    if (xLight) xLight.style.opacity = '0';
-    if (logoWrap) { logoWrap.style.opacity = '0'; logoWrap.style.transform = 'scale(0.96)'; }
-    if (title) title.style.opacity = '0';
-    if (lightSweep) { lightSweep.style.left = '-120%'; lightSweep.style.opacity = '0'; }
-    if (hybridText) { hybridText.style.opacity = '0'; hybridText.style.transform = 'translateY(8px)'; }
-    if (ctfText) { ctfText.style.opacity = '0'; ctfText.style.transform = 'translateY(8px)'; }
-
-    let animationFrameId = null;
     let isFinished = false;
-    let startTime = null;
+    let exitTimer = null;
+    let cleanupTimer = null;
+    let pctInterval = null;
 
-    const DURATION_TOTAL = 6000;
-    const FADE_START = 5200;
-
-    // Cleanup and completion handler
     function finishIntro(isFastSkip = false) {
         if (isFinished) return;
         isFinished = true;
 
-        if (animationFrameId) {
-            cancelAnimationFrame(animationFrameId);
-            animationFrameId = null;
-        }
+        clearTimeout(exitTimer);
+        clearTimeout(cleanupTimer);
+        clearInterval(pctInterval);
+        document.removeEventListener('keydown', handleKeyDown);
 
         try {
             sessionStorage.setItem(SESSION_KEY, 'true');
         } catch (e) {}
 
-        window.removeEventListener('resize', handleResize);
-        document.removeEventListener('keydown', handleKeyDown);
+        if (pctEl) pctEl.textContent = '100%';
+        if (labelEl) labelEl.textContent = 'ARENA READY';
 
-        if (isFastSkip) {
-            overlay.classList.add('intro-fade-out-fast');
-            setTimeout(() => {
-                if (overlay && overlay.parentNode) overlay.remove();
-                document.documentElement.classList.remove('intro-locked');
-                document.body.classList.remove('intro-locked');
-                window.dispatchEvent(new CustomEvent('xploitx:entered_index'));
-            }, 150);
-        } else {
+        overlay.classList.add(isFastSkip ? 'intro-fade-out-fast' : 'intro-curtain-exit');
+        setTimeout(() => {
             if (overlay && overlay.parentNode) overlay.remove();
             document.documentElement.classList.remove('intro-locked');
             document.body.classList.remove('intro-locked');
             window.dispatchEvent(new CustomEvent('xploitx:entered_index'));
-        }
+        }, isFastSkip ? 200 : 350);
     }
 
-    // Safety watchdog: Guarantees website is never blocked indefinitely
-    setTimeout(() => {
-        if (!isFinished) {
-            finishIntro(false);
+    // Smooth GPU progress readout (no canvas frame blocking)
+    const startMs = performance.now();
+    pctInterval = setInterval(() => {
+        if (isFinished) return;
+        const p = Math.min(100, Math.round(((performance.now() - startMs) / 1700) * 100));
+        if (pctEl) pctEl.textContent = `${p}%`;
+        if (labelEl) {
+            if (p < 40) labelEl.textContent = 'VERIFYING TELEMETRY...';
+            else if (p < 85) labelEl.textContent = 'LOADING CTF ARENA...';
+            else labelEl.textContent = 'ARENA READY';
         }
-    }, 6050);
+        if (p >= 100) clearInterval(pctInterval);
+    }, 60);
 
-    // Skip Button (Visible at 0ms)
+    // Sleek 1.85s hold -> 350ms curtain exit (2.2s total) + fail-safe watchdog
+    exitTimer = setTimeout(() => finishIntro(false), 1850);
+    cleanupTimer = setTimeout(() => finishIntro(true), 2350);
+
     if (skipBtn) {
         skipBtn.onclick = (e) => {
             e.preventDefault();
@@ -216,365 +212,18 @@ function initDeterministicIntro(forceReplay = false) {
         };
     }
 
-    // Keyboard Skip (Esc or Enter)
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+            finishIntro(true);
+        }
+    });
+
     function handleKeyDown(e) {
-        if (e.key === 'Escape' || e.key === 'Enter') {
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
             finishIntro(true);
         }
     }
     document.addEventListener('keydown', handleKeyDown);
-
-    // Canvas rendering setup
-    let ctx = null;
-    let W = window.innerWidth;
-    let H = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    try {
-        if (canvas && canvas.getContext) {
-            ctx = canvas.getContext('2d');
-        }
-    } catch (e) {
-        console.warn('Intro canvas context unavailable:', e.message);
-    }
-
-    function handleResize() {
-        if (!canvas || !ctx) return;
-        W = window.innerWidth;
-        H = window.innerHeight;
-        canvas.width = W * dpr;
-        canvas.height = H * dpr;
-        if (ctx.resetTransform) ctx.resetTransform();
-        ctx.scale(dpr, dpr);
-    }
-    handleResize();
-    window.addEventListener('resize', handleResize);
-
-    // Subtle Particle System (High Contrast on White Theme)
-    const particles = [];
-    const colors = ['#00B4D8', '#00C864', '#EF4444', '#2563EB', '#64748B'];
-    for (let i = 0; i < 35; i++) {
-        particles.push({
-            x: Math.random() * W,
-            y: Math.random() * H,
-            vx: (Math.random() - 0.5) * 0.6,
-            vy: (Math.random() - 0.5) * 0.6,
-            r: Math.random() * 1.5 + 0.7,
-            color: colors[Math.floor(Math.random() * colors.length)],
-            alpha: Math.random() * 0.5 + 0.35
-        });
-    }
-
-    // Thin Green, Blue, and Red Light Trails (Crisp Contrast on White)
-    const lightTrails = [
-        { x: -100, y: H * 0.22, speed: 2.1, len: 140, color: 'rgba(0, 190, 80, 0.85)' },
-        { x: -260, y: H * 0.36, speed: 2.7, len: 210, color: 'rgba(37, 99, 235, 0.85)' },
-        { x: -160, y: H * 0.49, speed: 2.3, len: 160, color: 'rgba(239, 68, 68, 0.85)' },
-        { x: -320, y: H * 0.62, speed: 2.9, len: 230, color: 'rgba(0, 180, 216, 0.85)' },
-        { x: -190, y: H * 0.76, speed: 2.2, len: 150, color: 'rgba(0, 190, 80, 0.85)' },
-        { x: -240, y: H * 0.87, speed: 2.5, len: 180, color: 'rgba(239, 68, 68, 0.85)' }
-    ];
-
-    // Cyber Globe Coordinates (32 Mathematical 3D Sphere Points)
-    const globeNodes = [];
-    for (let i = 0; i < 32; i++) {
-        const phi = (Math.random() - 0.5) * Math.PI * 0.75;
-        const lambda = Math.random() * Math.PI * 2;
-        globeNodes.push({
-            phi,
-            lambda,
-            color: Math.random() > 0.45 ? '#2563EB' : '#00C864',
-            radius: Math.random() * 1.4 + 1.8,
-            pulseOffset: Math.random() * Math.PI * 2
-        });
-    }
-
-    // Network Connections / Arcs between Nodes
-    const arcs = [
-        [0, 5], [1, 8], [3, 12], [4, 15], [7, 18], [10, 22], [14, 25], [16, 28], [20, 30]
-    ];
-
-    // Monotonic Animation Frame (performance.now())
-    function render(now) {
-        if (isFinished) return;
-        if (startTime === null) startTime = now;
-        const elapsed = now - startTime;
-
-        // 5200–6000ms: Homepage Transition & Complete at exactly 6000ms
-        if (elapsed >= DURATION_TOTAL) {
-            finishIntro(false);
-            return;
-        }
-
-        if (elapsed >= FADE_START) {
-            const fadeProg = (elapsed - FADE_START) / (DURATION_TOTAL - FADE_START);
-            overlay.style.opacity = Math.max(0, 1 - fadeProg);
-        }
-
-        // 900–2400ms: Globe Reveal & X-Shaped Light Effect
-        let globeProg = 0;
-        let globeScale = 0.7;
-        let globeAlpha = 0;
-        if (elapsed >= 900) {
-            globeProg = Math.min(1, (elapsed - 900) / 1500);
-            const easeGlobe = 1 - Math.pow(1 - globeProg, 3);
-            globeScale = 0.7 + 0.3 * easeGlobe;
-            globeAlpha = Math.min(1, (elapsed - 900) / 600);
-
-            // Subtle X-shaped light effect
-            if (xLight) {
-                let xAlpha = 0;
-                if (elapsed < 2400) {
-                    xAlpha = Math.min(0.85, (elapsed - 900) / 1000 * 0.85);
-                } else {
-                    xAlpha = Math.max(0.2, 0.85 - (elapsed - 2400) / 1800 * 0.65);
-                }
-                xLight.style.opacity = xAlpha.toFixed(3);
-            }
-        }
-
-        // 2400–4200ms: Logo Reveal with Horizontal Light Sweep & Title
-        if (elapsed >= 2400) {
-            const logoProg = Math.min(1, (elapsed - 2400) / 1800);
-            const easeLogo = 1 - Math.pow(1 - logoProg, 2);
-            const logoScale = 0.96 + 0.04 * easeLogo;
-            const logoAlpha = Math.min(1, (elapsed - 2400) / 750);
-
-            if (logoWrap) {
-                logoWrap.style.opacity = logoAlpha.toFixed(3);
-                logoWrap.style.transform = `scale(${logoScale.toFixed(4)})`;
-            }
-
-            if (title) {
-                const titleAlpha = Math.min(1, Math.max(0, (elapsed - 2500) / 750));
-                title.style.opacity = titleAlpha.toFixed(3);
-            }
-
-            // Horizontal Specular Light Sweep (2700ms–3950ms)
-            if (lightSweep) {
-                if (elapsed >= 2700 && elapsed <= 3950) {
-                    const sweepT = (elapsed - 2700) / 1250;
-                    const sweepPos = -120 + sweepT * 320;
-                    lightSweep.style.left = `${sweepPos.toFixed(1)}%`;
-                    lightSweep.style.opacity = '1';
-                } else if (elapsed > 3950) {
-                    lightSweep.style.left = '200%';
-                    lightSweep.style.opacity = '0';
-                }
-            }
-
-            // Globe transitions to subtle cyber background
-            globeAlpha = Math.max(0.28, 1 - (elapsed - 2400) / 1800 * 0.72);
-        }
-
-        // 4200–5200ms: Event Title (INTERNATIONAL HYBRID & Emerald CAPTURE THE FLAG)
-        if (elapsed >= 4200) {
-            if (hybridText) {
-                const hybProg = Math.min(1, (elapsed - 4200) / 600);
-                hybridText.style.opacity = hybProg.toFixed(3);
-                hybridText.style.transform = `translateY(${(8 * (1 - hybProg)).toFixed(1)}px)`;
-            }
-
-            if (ctfText && elapsed >= 4400) {
-                const ctfProg = Math.min(1, (elapsed - 4400) / 650);
-                ctfText.style.opacity = ctfProg.toFixed(3);
-                ctfText.style.transform = `translateY(${(8 * (1 - ctfProg)).toFixed(1)}px)`;
-            }
-        }
-
-        // Canvas Painting Routine (White Theme)
-        if (ctx) {
-            try {
-                ctx.clearRect(0, 0, W, H);
-
-                // 0–900ms Digital Awakening: Fade in particles & RGB trails
-                const awakenAlpha = Math.min(1, elapsed / 800);
-
-                // Floating Particles
-                for (let i = 0; i < particles.length; i++) {
-                    const p = particles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    if (p.x < 0) p.x = W;
-                    if (p.x > W) p.x = 0;
-                    if (p.y < 0) p.y = H;
-                    if (p.y > H) p.y = 0;
-
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = p.color;
-                    ctx.globalAlpha = p.alpha * awakenAlpha * 0.75;
-                    ctx.fill();
-                }
-
-                // Thin Green, Blue, and Red Light Trails
-                for (let i = 0; i < lightTrails.length; i++) {
-                    const trail = lightTrails[i];
-                    trail.x += trail.speed;
-                    if (trail.x - trail.len > W) {
-                        trail.x = -trail.len - Math.random() * 100;
-                    }
-                    const grad = ctx.createLinearGradient(trail.x - trail.len, trail.y, trail.x, trail.y);
-                    grad.addColorStop(0, 'transparent');
-                    grad.addColorStop(0.7, trail.color);
-                    grad.addColorStop(1, '#0F172A');
-
-                    ctx.beginPath();
-                    ctx.moveTo(trail.x - trail.len, trail.y);
-                    ctx.lineTo(trail.x, trail.y);
-                    ctx.strokeStyle = grad;
-                    ctx.lineWidth = 1.8;
-                    ctx.globalAlpha = awakenAlpha * 0.85;
-                    ctx.stroke();
-                }
-
-                // Cyber Globe (900–5200ms on White Background)
-                if (globeAlpha > 0.01) {
-                    const cx = W / 2;
-                    const cy = H / 2 - (elapsed >= 2400 ? 15 : 0);
-                    const maxR = Math.min(W * 0.36, H * 0.22, 140);
-                    const R = maxR * globeScale;
-                    const rot = (elapsed - 900) * 0.0009;
-                    const tilt = 0.36;
-
-                    // Globe Aura Glow
-                    const sphereGlow = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.25);
-                    sphereGlow.addColorStop(0, 'rgba(0, 200, 100, 0.05)');
-                    sphereGlow.addColorStop(0.65, 'rgba(37, 99, 235, 0.04)');
-                    sphereGlow.addColorStop(1, 'transparent');
-                    ctx.beginPath();
-                    ctx.arc(cx, cy, R * 1.2, 0, Math.PI * 2);
-                    ctx.fillStyle = sphereGlow;
-                    ctx.globalAlpha = globeAlpha;
-                    ctx.fill();
-
-                    // Outer Sphere Ring
-                    ctx.beginPath();
-                    ctx.arc(cx, cy, R, 0, Math.PI * 2);
-                    ctx.strokeStyle = 'rgba(37, 99, 235, 0.35)';
-                    ctx.lineWidth = 1.5;
-                    ctx.globalAlpha = globeAlpha;
-                    ctx.stroke();
-
-                    // Latitude Rings
-                    const lats = [-0.65, -0.35, 0, 0.35, 0.65];
-                    ctx.strokeStyle = 'rgba(15, 23, 42, 0.12)';
-                    ctx.lineWidth = 1.0;
-                    for (let i = 0; i < lats.length; i++) {
-                        const phi = lats[i] * (Math.PI / 2);
-                        const ry = Math.cos(phi) * R * Math.sin(tilt);
-                        const rx = Math.cos(phi) * R;
-                        const yOffset = cy - Math.sin(phi) * R * Math.cos(tilt);
-                        ctx.beginPath();
-                        ctx.ellipse(cx, yOffset, rx, Math.max(1, ry), 0, 0, Math.PI * 2);
-                        ctx.stroke();
-                    }
-
-                    // Rotating Meridian Longitude Rings
-                    const merCount = 6;
-                    for (let m = 0; m < merCount; m++) {
-                        const mAng = (m * Math.PI) / merCount + rot;
-                        const rx = Math.abs(Math.cos(mAng)) * R;
-                        ctx.beginPath();
-                        ctx.ellipse(cx, cy, Math.max(1, rx), R, tilt, 0, Math.PI * 2);
-                        ctx.strokeStyle = (Math.cos(mAng) > 0) ? 'rgba(0, 190, 80, 0.32)' : 'rgba(15, 23, 42, 0.09)';
-                        ctx.stroke();
-                    }
-
-                    // 3D Projected Points on Globe
-                    const projectedNodes = [];
-                    for (let i = 0; i < globeNodes.length; i++) {
-                        const n = globeNodes[i];
-                        const curLambda = n.lambda + rot;
-                        const x3d = R * Math.cos(n.phi) * Math.sin(curLambda);
-                        const y3d = R * Math.sin(n.phi);
-                        const z3d = R * Math.cos(n.phi) * Math.cos(curLambda);
-
-                        const yProj = y3d * Math.cos(tilt) - z3d * Math.sin(tilt);
-                        const zProj = y3d * Math.sin(tilt) + z3d * Math.cos(tilt);
-                        const xProj = x3d;
-
-                        projectedNodes.push({
-                            x: cx + xProj,
-                            y: cy - yProj,
-                            z: zProj,
-                            visible: zProj > -R * 0.15,
-                            color: n.color,
-                            r: n.radius,
-                            pulse: n.pulseOffset
-                        });
-                    }
-
-                    // Connecting Network Arcs
-                    ctx.lineWidth = 1.3;
-                    for (let a = 0; a < arcs.length; a++) {
-                        const n1 = projectedNodes[arcs[a][0]];
-                        const n2 = projectedNodes[arcs[a][1]];
-                        if (n1 && n2 && n1.visible && n2.visible) {
-                            const midX = (n1.x + n2.x) / 2;
-                            const midY = (n1.y + n2.y) / 2;
-                            const dx = midX - cx;
-                            const dy = midY - cy;
-                            const dist = Math.sqrt(dx * dx + dy * dy) || 1;
-                            const ctrlX = midX + (dx / dist) * (R * 0.32);
-                            const ctrlY = midY + (dy / dist) * (R * 0.32);
-
-                            ctx.beginPath();
-                            ctx.moveTo(n1.x, n1.y);
-                            ctx.quadraticCurveTo(ctrlX, ctrlY, n2.x, n2.y);
-                            ctx.strokeStyle = 'rgba(0, 190, 80, 0.45)';
-                            ctx.globalAlpha = globeAlpha;
-                            ctx.stroke();
-
-                            // High-speed cyber photon packet along arc
-                            const tPacket = ((elapsed * 0.0014 + a * 0.18) % 1);
-                            const invT = 1 - tPacket;
-                            const px = invT * invT * n1.x + 2 * invT * tPacket * ctrlX + tPacket * tPacket * n2.x;
-                            const py = invT * invT * n1.y + 2 * invT * tPacket * ctrlY + tPacket * tPacket * n2.y;
-
-                            ctx.beginPath();
-                            ctx.arc(px, py, 2.2, 0, Math.PI * 2);
-                            ctx.fillStyle = '#2563EB';
-                            ctx.globalAlpha = globeAlpha * 0.95;
-                            ctx.fill();
-                        }
-                    }
-
-                    // Draw Globe Nodes
-                    for (let i = 0; i < projectedNodes.length; i++) {
-                        const n = projectedNodes[i];
-                        if (!n.visible) continue;
-                        const depth = (n.z + R) / (2 * R);
-                        const nodeR = n.r * (0.8 + depth * 0.4);
-
-                        ctx.beginPath();
-                        ctx.arc(n.x, n.y, nodeR, 0, Math.PI * 2);
-                        ctx.fillStyle = n.color;
-                        ctx.globalAlpha = globeAlpha * (0.6 + depth * 0.4);
-                        ctx.fill();
-
-                        if (i % 3 === 0) {
-                            const pulseRad = nodeR + ((elapsed * 0.004 + n.pulse) % 4) * 1.5;
-                            ctx.beginPath();
-                            ctx.arc(n.x, n.y, pulseRad, 0, Math.PI * 2);
-                            ctx.strokeStyle = n.color;
-                            ctx.lineWidth = 0.9;
-                            ctx.globalAlpha = globeAlpha * Math.max(0, 0.6 - (pulseRad / 8));
-                            ctx.stroke();
-                        }
-                    }
-                }
-                ctx.globalAlpha = 1.0;
-            } catch (canvasErr) {
-                console.warn('Intro canvas render error, falling back:', canvasErr.message);
-            }
-        }
-
-        animationFrameId = requestAnimationFrame(render);
-    }
-
-    // Launch monotonic timeline at t = 0 immediately
-    animationFrameId = requestAnimationFrame(render);
 }
 
 // Global hook to launch or replay intro anytime
@@ -591,12 +240,11 @@ function initLogoIntroTriggers() {
     if (!pageName.includes('.')) pageName = pageName + '.html';
     const isHomePage = (pageName === 'index.html');
 
-    // Target all navbar, header, and hero XPLOITX logos
     const logos = document.querySelectorAll(
         'a[href="index.html"] img[src*="xploitx_logo"],' +
         'a[href="/"] img[src*="xploitx_logo"],' +
         'a[aria-label="XPLOITX Home"],' +
-        'img[src*="xploitx_logo.png"],' +
+        'img[src*="xploitx_logo"],' +
         '.logo-intro-trigger'
     );
 
