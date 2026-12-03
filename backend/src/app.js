@@ -133,6 +133,8 @@ function createApp() {
     // Compatibility static fallback folders (non-executable assets only)
     app.use('/tracks', express.static(path.join(FRONTEND_DIR, 'assets/tracks'), { maxAge: prod ? '7d' : 0 }));
     app.use('/gallery', express.static(path.join(FRONTEND_DIR, 'assets/gallery'), { maxAge: prod ? '7d' : 0 }));
+    app.use(express.static(path.join(FRONTEND_DIR, 'css'), { index: false, maxAge: prod ? '1d' : 0 }));
+    app.use(express.static(path.join(FRONTEND_DIR, 'js'), { index: false, maxAge: prod ? '1d' : 0 }));
     app.use(express.static(path.join(FRONTEND_DIR, 'assets/brand'), { index: false }));
     app.use(express.static(path.join(FRONTEND_DIR, 'assets/team'), { index: false }));
     app.use(express.static(path.join(FRONTEND_DIR, 'assets/sponsors'), { index: false }));

@@ -76,6 +76,9 @@ module.exports = async function runLoginSpec({ page, baseUrl, mfaSecret, smtp, t
 
     // 5. Team Portal wrong OTP rejected cleanly + valid 2-step OTP login + Portal Requests filter buttons test
     await page.goto(`${baseUrl}/portal.html?teamId=${encodeURIComponent(teamInfo.teamId)}`, { waitUntil: 'domcontentloaded' });
+    if (!(await page.inputValue('#login-team-id')).trim()) {
+        await page.fill('#login-team-id', teamInfo.teamId);
+    }
     await page.fill('#login-email', teamInfo.email);
     const mailBefore = smtp.capturedEmails.length;
     await page.click('#portal-send-otp-btn');

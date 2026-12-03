@@ -1017,10 +1017,6 @@
 
         if (currentProtocol === 'file:') {
             API_BASE_URL = 'http://localhost:3000';
-        } else if (currentHostname === 'localhost' || currentHostname === '127.0.0.1') {
-            API_BASE_URL = (currentPort === '3000' || !currentPort) ? '' : 'http://localhost:3000';
-        } else if (currentHostname.startsWith('192.168.') || currentHostname.startsWith('10.') || currentHostname.startsWith('172.')) {
-            API_BASE_URL = currentPort === '3000' ? '' : `http://${currentHostname}:3000`;
         } else {
             API_BASE_URL = '';
         }

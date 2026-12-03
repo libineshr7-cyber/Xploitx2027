@@ -365,7 +365,7 @@
             const data = await res.json();
             if (res.ok && data.success) {
                 isEmailVerified = true;
-                emailVerificationToken = data.verificationToken || '';
+                emailVerificationToken = data.emailVerificationToken || data.verificationToken || '';
                 if (emailVerificationToken) {
                     sessionStorage.setItem('xploitx_email_token', emailVerificationToken);
                 }
@@ -1044,10 +1044,18 @@
         if (!input.files || input.files.length === 0) return;
         const file = input.files[0];
 
+        if (file.size <= 0) {
+            showAlertBanner('error', 'Uploaded payment file is empty (0 bytes).');
+            if (typeof showFieldError === 'function') showFieldError('paymentProof', 'Uploaded payment file is empty.');
+            input.value = '';
+            return;
+        }
+
         // Validate file type
-        const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
         if (!allowedTypes.includes(file.type)) {
-            showAlertBanner('error', 'Only JPG, PNG, and WebP image files are accepted for payment screenshot.');
+            showAlertBanner('error', 'Only JPG, PNG, WebP, and PDF files are accepted for payment screenshot.');
+            if (typeof showFieldError === 'function') showFieldError('paymentProof', 'Only JPG, PNG, WebP, and PDF files are accepted.');
             input.value = '';
             return;
         }
@@ -1201,6 +1209,7 @@
                 window.scrollTo({ top: 100, behavior: 'smooth' });
             } else {
                 showAlertBanner('error', data.error || 'Registration submission failed. Please verify your details.');
+                if (typeof window.fetchCaptchaChallenge === 'function') window.fetchCaptchaChallenge();
                 if (submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = '<i class="fas fa-shield-halved"></i> CONFIRM &amp; COMPLETE REGISTRATION';

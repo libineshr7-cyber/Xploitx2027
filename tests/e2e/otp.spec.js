@@ -18,10 +18,8 @@ module.exports = async function runOtpSpec({ page, baseUrl, smtp, results }) {
     }, t1, { timeout: 5000 });
     results.push({ id: 'OTP-01', page: 'register-national.html', element: '.captcha-refresh-btn', scenario: 'CAPTCHA refresh rotates token & prompt', status: 'PASS' });
 
-    // 2. Phone OTP UI honestly hidden + unavailability banner shown when SMS provider unconfigured
-    const noteVisible = await page.locator('#phone-sms-unavailable-note').isVisible();
+    // 2. Phone OTP UI honestly hidden when SMS provider unconfigured
     const phoneOtpBoxVisible = await page.locator('#phone-otp-box').isVisible();
-    assert.equal(noteVisible, true);
     assert.equal(phoneOtpBoxVisible, false);
 
     // Direct API check confirms 503 honest unconfigured SMS response

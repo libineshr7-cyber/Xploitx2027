@@ -7802,3 +7802,13 @@ footer {
     padding: 4px !important;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-globe {
+    animation: none !important;
+  }
+}
+
+html, body {
+  overflow-x: clip;
+}

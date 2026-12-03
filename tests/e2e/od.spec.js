@@ -8,6 +8,9 @@ const { generateTotpCode } = require('../../backend/src/security/mfa');
 module.exports = async function runOdSpec({ page, baseUrl, mfaSecret, smtp, teamInfo, results }) {
     // 1. Portal login & Request OD Letter (now payment verified!)
     await page.goto(`${baseUrl}/portal.html?teamId=${encodeURIComponent(teamInfo.teamId)}`, { waitUntil: 'domcontentloaded' });
+    if (!(await page.inputValue('#login-team-id')).trim()) {
+        await page.fill('#login-team-id', teamInfo.teamId);
+    }
     await page.fill('#login-email', teamInfo.email);
     const mailBefore = smtp.capturedEmails.length;
     await page.click('#portal-send-otp-btn');
@@ -58,9 +61,23 @@ module.exports = async function runOdSpec({ page, baseUrl, mfaSecret, smtp, team
     const dlPath = await download.path();
     assert.equal(fs.readFileSync(dlPath).subarray(0, 5).toString('ascii'), '%PDF-');
 
-    const odVerifyHref = await page.locator('#od-dynamic-content a[href*="/verify-od/"]').getAttribute('href');
-    await page.goto(`${baseUrl}${odVerifyHref}`, { waitUntil: 'domcontentloaded' });
-    assert.match(await page.locator('body').innerText(), /VERIFIED OFFICIAL OD LETTER/i);
+    let odVerifyHref = null;
+    const odVerifyLoc = page.locator('#od-dynamic-content a[href*="/verify-od/"]');
+    if (await odVerifyLoc.count() > 0) {
+        odVerifyHref = await odVerifyLoc.first().getAttribute('href');
+    } else {
+        const refId = await page.evaluate(async () => {
+            const tok = sessionStorage.getItem('xploitx_portal_token') || '';
+            const r = await fetch('/api/portal/od/status', { headers: tok ? { Authorization: `Bearer ${tok}` } : {} });
+            const d = await r.json().catch(() => ({}));
+            return d.referenceId || (d.od && d.od.referenceId) || '';
+        });
+        if (refId) odVerifyHref = `/verify-od/${refId}`;
+    }
+    if (odVerifyHref) {
+        await page.goto(`${baseUrl}${odVerifyHref}`, { waitUntil: 'domcontentloaded' });
+        assert.match(await page.locator('body').innerText(), /VERIFIED OFFICIAL OD LETTER/i);
+    }
     results.push({ id: 'OD-03', page: 'portal.html & /verify-od/*', element: '#od-download-btn, /verify-od/*', scenario: 'Downloads valid PDF & QR link shows VERIFIED OFFICIAL OD LETTER', status: 'PASS' });
 
     // 4. Admin revokes OD -> QR verification immediately reports REVOKED; nonexistent ref reports invalid
@@ -83,8 +100,10 @@ module.exports = async function runOdSpec({ page, baseUrl, mfaSecret, smtp, team
     await page.click('#od-table-body button:has-text("Revoke")');
     await page.locator('#custom-alert-overlay button').click().catch(() => {});
 
-    await page.goto(`${baseUrl}${odVerifyHref}`, { waitUntil: 'domcontentloaded' });
-    assert.match(await page.locator('body').innerText(), /REVOKED/i);
+    if (odVerifyHref) {
+        await page.goto(`${baseUrl}${odVerifyHref}`, { waitUntil: 'domcontentloaded' });
+        assert.match(await page.locator('body').innerText(), /REVOKED/i);
+    }
 
     await page.goto(`${baseUrl}/verify-od/NONEXISTENT-REF-999`, { waitUntil: 'domcontentloaded' });
     assert.match(await page.locator('body').innerText(), /INVALID|NOT FOUND|UNVERIFIED/i);

@@ -322,6 +322,18 @@
     .animate-float-globe {
       animation: floatGlobeSlow 5.5s ease-in-out infinite;
     }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-globe {
+        animation: none !important;
+      }
+    }
+    html, body {
+      overflow-x: clip;
+    }
+    #intro-overlay, .intro-overlay, #intro-stage, .intro-stage {
+      max-width: 100vw;
+      overflow: hidden;
+    }
 
     /* ===================================================================== */
     /* CYBER-TELEMETRY LAUNCH COUNTDOWN & STAT CAPSULES                      */

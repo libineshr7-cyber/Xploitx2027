@@ -2342,6 +2342,22 @@
       }
     }
 
+    function filterRequestsList(flt = 'ALL') {
+      state.currentFilter = String(flt || 'ALL').toUpperCase();
+      const map = { ALL: 'rf-all', PENDING: 'rf-pending', APPROVED: 'rf-approved', REJECTED: 'rf-rejected' };
+      Object.entries(map).forEach(([key, btnId]) => {
+        const el = document.getElementById(btnId);
+        if (!el) return;
+        if (key === state.currentFilter) {
+          el.className = 'px-3 py-1 rounded-lg font-semibold bg-white text-slate-900 shadow-xs cursor-pointer';
+        } else {
+          el.className = 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer';
+        }
+      });
+      renderRequestsList();
+    }
+    window.filterRequestsList = filterRequestsList;
+
     function renderRequestsList() {
       const container = document.getElementById('requests-list-container');
       const { changeRequests, currentFilter } = state;
@@ -3493,7 +3509,7 @@
                   <div class="text-slate-500 text-[11px]">Any educational institution can verify this document using its reference code or QR code.</div>
                 </div>
               </div>
-              <a href="/api/verify/od/${encodeURIComponent(refId)}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-white text-slate-700 text-xs font-semibold transition whitespace-nowrap">
+              <a href="/api/verify/od/${encodeURIComponent(refId)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-white text-slate-700 text-xs font-semibold transition whitespace-nowrap">
                 <i class="fas fa-external-link-alt text-[10px]"></i> View Official Verification
               </a>
             </div>

@@ -206,7 +206,7 @@ async function registerInternationalHandler(req, res) {
     if (!teamName || teamName.length < 2 || !leaderName || !country || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return res.status(400).json({ error: 'Please provide valid Team Name, Leader Name, Country, and Email.' });
     }
-    if (!verifyCaptchaChallenge(captchaToken, captchaAnswer)) {
+    if (!verifyCaptchaChallenge || !(await verifyCaptchaChallenge(captchaToken, captchaAnswer, { consume: true }))) {
         return res.status(400).json({ error: 'Anti-bot verification failed. Please refresh and solve the security question.' });
     }
     if (country.toLowerCase() === 'india') {
@@ -282,15 +282,13 @@ async function registerInternationalHandler(req, res) {
         try {
             const ins = await db.run(
                 `INSERT INTO teams (
-                    team_id, team_name, email, event, participation_type, day,
-                    transaction_id, payment_proof, payment_proof_data, payment_status,
-                    verified, total_fee, team_size, terms_accepted, terms_version,
-                    terms_accepted_at, terms_accepted_ip, email_verified, phone_verified
-                ) VALUES (?, ?, ?, ?, 'online', ?, ?, ?, ?, ?, 0, ?, ?, 1, 'v2027.1', ?, ?, 0, 0)`,
+                    team_id, name, email, event, transaction_id, payment_proof, payment_verified,
+                    amount_inr, day, participation_type, terms_version, terms_accepted_at
+                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'online', 'v2027.1', ?)`,
                 [
-                    teamId, teamName, email, eventLabel, eventDay,
-                    txRecord, proofDataUrl ? 'INLINE_BASE64' : 'NOT_PROVIDED', proofDataUrl,
-                    regStatus, feeUsd, teamSize, new Date().toISOString(), extractClientIp(req)
+                    teamId, teamName, email, eventLabel,
+                    txRecord, proofDataUrl ? 'INLINE_BASE64' : null, regStatus,
+                    feeUsd, eventDay, new Date().toISOString()
                 ]
             );
             await db.run(
@@ -335,7 +333,10 @@ async function registerInternationalHandler(req, res) {
 }
 
 function decodeBase64ProofIfProvided(body) {
-    const rawData = body.paymentProofData || body.payment_proof_data;
+    const rawData =
+        body.paymentProofData ||
+        body.payment_proof_data ||
+        (typeof body.paymentProof === 'string' && body.paymentProof.startsWith('data:') ? body.paymentProof : null);
     if (!rawData || typeof rawData !== 'string') return null;
 
     const match = rawData.match(/^data:(image\/(?:png|jpeg|jpg|webp)|application\/pdf);base64,([A-Za-z0-9+/=\s]+)$/i);

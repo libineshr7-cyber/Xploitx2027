@@ -124,6 +124,7 @@ async function verifyEmailOtpHandler(req, res) {
         verified: true,
         email,
         emailVerificationToken,
+        verificationToken: emailVerificationToken,
         message: 'Email address verified successfully.'
     });
 }
