@@ -625,6 +625,8 @@
       <!-- Left Column: Typography & CTAs -->
       <div class="lg:col-span-7 z-10 pt-2 text-center lg:text-left">
 
+        <img src="xploitx_logo.png" alt="XPLOITX 2027 Logo" class="h-14 sm:h-16 md:h-20 w-auto object-contain mx-auto lg:mx-0 mb-3" />
+
         <h1 class="font-display font-extrabold text-xl xs:text-2xl sm:text-4xl xl:text-[40px] tracking-tight text-blue-700 uppercase mt-2 sm:mt-3 leading-[1.12]">
           INTERNATIONAL HYBRID<br />
           <span class="ctf-green-glow text-2xl xs:text-3xl sm:text-4xl xl:text-[44px]">CAPTURE THE FLAG</span>
@@ -669,31 +671,32 @@
         </div>
 
         <!-- Live Event Countdown Timer -->
-        <div id="launch-countdown-hud" class="mt-4 max-w-xl mx-auto lg:mx-0 rounded-2xl border border-slate-200 bg-white/95 p-3.5 sm:p-4 shadow-sm font-mono">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 text-[10px] font-bold uppercase tracking-wider">
-            <span class="text-emerald-700 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              FEB 10–11, 2027 • 10:00 AM – 2:00 PM IST
-            </span>
-            <span class="text-slate-500">REPORTING: FEB 10, 08:00 AM</span>
+        <div id="launch-countdown-hud" class="mt-4 inline-flex flex-col items-center lg:items-start">
+          <div class="rounded-2xl border border-emerald-500/40 bg-emerald-950/95 px-5 sm:px-7 py-3.5 sm:py-4 shadow-[0_10px_28px_rgba(16,185,129,0.2)]">
+            <div class="flex items-center justify-center gap-2.5 sm:gap-4 font-display">
+              <div class="text-center min-w-[42px] sm:min-w-[54px]">
+                <div id="cd-days" class="text-2xl sm:text-4xl font-extrabold text-emerald-400 leading-none tracking-tight">00</div>
+                <div class="text-[10px] sm:text-xs font-medium text-emerald-200/80 lowercase mt-1.5">days</div>
+              </div>
+              <span class="text-xl sm:text-3xl font-bold text-emerald-500/70 -mt-4 select-none">:</span>
+              <div class="text-center min-w-[42px] sm:min-w-[54px]">
+                <div id="cd-hours" class="text-2xl sm:text-4xl font-extrabold text-emerald-400 leading-none tracking-tight">00</div>
+                <div class="text-[10px] sm:text-xs font-medium text-emerald-200/80 lowercase mt-1.5">hours</div>
+              </div>
+              <span class="text-xl sm:text-3xl font-bold text-emerald-500/70 -mt-4 select-none">:</span>
+              <div class="text-center min-w-[42px] sm:min-w-[54px]">
+                <div id="cd-minutes" class="text-2xl sm:text-4xl font-extrabold text-emerald-400 leading-none tracking-tight">00</div>
+                <div class="text-[10px] sm:text-xs font-medium text-emerald-200/80 lowercase mt-1.5">minutes</div>
+              </div>
+              <span class="text-xl sm:text-3xl font-bold text-emerald-500/70 -mt-4 select-none">:</span>
+              <div class="text-center min-w-[42px] sm:min-w-[54px]">
+                <div id="cd-seconds" class="text-2xl sm:text-4xl font-extrabold text-emerald-300 leading-none tracking-tight">00</div>
+                <div class="text-[10px] sm:text-xs font-medium text-emerald-200/80 lowercase mt-1.5">seconds</div>
+              </div>
+            </div>
           </div>
-          <div class="grid grid-cols-4 gap-2 text-center">
-            <div class="rounded-xl bg-slate-50 border border-slate-200/80 py-2 px-1">
-              <div id="cd-days" class="text-lg sm:text-xl font-black text-slate-950 font-display leading-none">00</div>
-              <div class="text-[9px] text-slate-500 font-bold uppercase mt-1">DAYS</div>
-            </div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200/80 py-2 px-1">
-              <div id="cd-hours" class="text-lg sm:text-xl font-black text-slate-950 font-display leading-none">00</div>
-              <div class="text-[9px] text-slate-500 font-bold uppercase mt-1">HRS</div>
-            </div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200/80 py-2 px-1">
-              <div id="cd-minutes" class="text-lg sm:text-xl font-black text-slate-950 font-display leading-none">00</div>
-              <div class="text-[9px] text-slate-500 font-bold uppercase mt-1">MIN</div>
-            </div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200/80 py-2 px-1">
-              <div id="cd-seconds" class="text-lg sm:text-xl font-black text-emerald-600 font-display leading-none">00</div>
-              <div class="text-[9px] text-slate-500 font-bold uppercase mt-1">SEC</div>
-            </div>
+          <div class="mt-2 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+            FEB 10–11, 2027 • 10:00 AM – 2:00 PM IST &bull; REPORT FEB 10, 08:00 AM
           </div>
         </div>
 
