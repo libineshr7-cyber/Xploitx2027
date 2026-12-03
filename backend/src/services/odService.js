@@ -160,7 +160,7 @@ async function generateODPdfInternal(teamObj, options = {}) {
             currentY += 26;
 
             doc.font('Times-Roman').text('The event is scheduled to be conducted from ', 35, currentY, { continued: true });
-            doc.font('Times-Bold').text('10th February 2027, 08:00 AM to 11th February 2027, 10:00 AM', { continued: true });
+            doc.font('Times-Bold').text('10th February 2027, 10:00 AM to 11th February 2027, 02:00 PM', { continued: true });
             doc.font('Times-Roman').text(' at ', { continued: true });
             doc.font('Times-Bold').text('Prathyusha Engineering College, Tiruvallur.');
             currentY += 26;
@@ -236,7 +236,7 @@ async function generateODPdfInternal(teamObj, options = {}) {
             const evtDetails = [
                 { label: 'Event Name', val: 'XPLOITX 2027' },
                 { label: 'Organized By', val: 'Department of Cybersecurity, Prathyusha Engineering College' },
-                { label: 'Date & Time', val: '10th February 2027, 08:00 AM to 11th February 2027, 10:00 AM' },
+                { label: 'Date & Time', val: '10th February 2027, 10:00 AM to 11th February 2027, 02:00 PM' },
                 { label: 'Venue', val: 'Prathyusha Engineering College, Tiruvallur' },
                 { label: 'Purpose', val: 'Participation in XPLOITX 2027' }
             ];

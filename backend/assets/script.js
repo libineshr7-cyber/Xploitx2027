@@ -8,7 +8,7 @@ const EVENT_CONFIG = {
     eventEdition: "INTERNATIONAL HYBRID CTF",
     eventFormat: "24-HOUR INTERNATIONAL HYBRID CYBERSECURITY CTF & HACKATHON",
 
-    eventDate: "2027-02-10T08:00:00+05:30",
+    eventDate: "2027-02-10T10:00:00+05:30",
     registrationDeadline: "TBA / February 2027",
     venue: "Online Worldwide (International) + PEC Chennai (National)",
     registrationLink: "register.html",

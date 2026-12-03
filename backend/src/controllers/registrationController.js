@@ -69,7 +69,7 @@ function getRegistrationTerms(req, res) {
             },
             {
                 title: '3. Physical Attendance & OD Letter Policy',
-                content: 'Every registered team member must report physically to Prathyusha Engineering College, Chennai, on 10 & 11 February 2027 by 08:00 AM IST, carrying a valid institutional identity card. Physical on-campus entry check-in is mandatory. Official Anna University / Prathyusha Engineering College On-Duty (OD) letters are issued exclusively to participants who complete physical attendance check-in. Participants must follow the prescribed campus entry and verification procedures.'
+                content: 'Every registered team member must report physically to Prathyusha Engineering College, Chennai, on 10 February 2027 by 08:00 AM IST, carrying a valid institutional identity card. Physical on-campus entry check-in is mandatory. Official Anna University / Prathyusha Engineering College On-Duty (OD) letters are issued exclusively to participants who complete physical attendance check-in. Participants must follow the prescribed campus entry and verification procedures.'
             },
             {
                 title: '4. Fixed Package Pricing & Modifications',
