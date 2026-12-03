@@ -450,6 +450,101 @@
 
 <body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
 
+<<<<<<< Updated upstream
+=======
+  <!-- ==================== XPLOITX DETERMINISTIC 4-SECOND INTRO TRANSITION ==================== -->
+  <div id="xploitx-intro-overlay" class="xploitx-intro-overlay" role="dialog" aria-label="XPLOITX Intro" aria-modal="true">
+    <canvas id="intro-canvas" class="intro-canvas"></canvas>
+
+    <!-- Subtle X-shaped Light Effect -->
+    <div class="intro-x-light" id="intro-x-light">
+      <div class="intro-x-beam intro-x-beam-1"></div>
+      <div class="intro-x-beam intro-x-beam-2"></div>
+      <div class="intro-x-glow"></div>
+    </div>
+
+    <!-- Central Stage: Logo, Title, Event -->
+    <div class="intro-stage" id="intro-stage">
+      <div class="intro-logo-wrap" id="intro-logo-wrap">
+        <div class="intro-logo-box">
+          <img src="xploitx_logo.png" alt="XPLOITX 2.0" class="intro-logo-img" id="intro-logo-img" />
+          <div class="intro-light-sweep" id="intro-light-sweep"></div>
+        </div>
+      </div>
+
+      <div class="intro-event-wrap" id="intro-event-wrap">
+        <div class="intro-event-hybrid" id="intro-event-hybrid">INTERNATIONAL HYBRID</div>
+        <div class="intro-event-ctf" id="intro-event-ctf">CAPTURE THE FLAG</div>
+      </div>
+    </div>
+
+    <!-- Skip Button (Visible at 0ms) -->
+    <button type="button" class="intro-skip-btn" id="intro-skip-btn" aria-label="Skip Intro Animation">
+      <span>SKIP INTRO</span>
+      <span class="intro-skip-arrow">→</span>
+    </button>
+  </div>
+  <script>
+    (function() {
+      try {
+        var forceIntro = sessionStorage.getItem('xploitx_force_intro') === 'true' || 
+                         (window.location.search && window.location.search.indexOf('intro=1') !== -1);
+        if (!forceIntro) {
+          if (sessionStorage.getItem('xploitx_intro_seen') === 'true' || 
+              (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+            var intro = document.getElementById('xploitx-intro-overlay');
+            if (intro) {
+              intro.style.display = 'none';
+              intro.remove();
+            }
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- DECORATIVE SWISS GRID CROSSHAIRS (+) -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <span class="absolute top-28 left-6 sm:left-10 text-slate-300 font-mono text-sm select-none">+</span>
+    <span class="absolute top-28 right-6 sm:right-10 text-slate-300 font-mono text-sm select-none">+</span>
+    <span class="absolute top-[480px] left-8 sm:left-12 text-blue-400/60 font-mono text-base select-none">+</span>
+    <span class="absolute top-[880px] right-8 sm:right-12 text-slate-300 font-mono text-sm select-none">+</span>
+    <span class="absolute bottom-72 left-6 sm:left-10 text-blue-500/60 font-mono text-base select-none">+</span>
+    <span class="absolute bottom-72 right-6 sm:right-10 text-blue-500/60 font-mono text-base select-none">+</span>
+  </div>
+
+  <!-- FLOATING REGISTER CTA (03 ESPORTS GRADIENT EDITION) -->
+  <a href="register.html" class="register-floating-btn" id="floating-reg-btn" title="Join The CTF - Register Now">
+    <div class="esports-btn-inner">
+      <div class="esports-main-body">
+        <!-- Glowing Shield Icon with X -->
+        <div class="esports-shield-wrap" aria-hidden="true">
+          <svg class="esports-shield-svg" viewBox="0 0 34 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 1.5L31 6.5V17C31 25.5 24.8 32.8 17 35.5C9.2 32.8 3 25.5 3 17V6.5L17 1.5Z" stroke="#00F0FF" stroke-width="2.6" fill="rgba(0, 240, 255, 0.16)" stroke-linejoin="round"/>
+            <path d="M11 12.5L23 24.5M23 12.5L11 24.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Slanted Cyan Divider -->
+        <div class="esports-divider" aria-hidden="true"></div>
+
+        <!-- Text Stack -->
+        <div class="esports-content">
+          <span class="esports-title">JOIN THE CTF</span>
+          <span class="esports-subtitle">REGISTER NOW</span>
+        </div>
+      </div>
+
+      <!-- Right Green Arrow Chevron Plate -->
+      <div class="esports-arrow-plate" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 12H18M18 12L12 6M18 12L12 18" stroke="#032313" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </a>
+
+>>>>>>> Stashed changes
   <!-- TOP INSTITUTIONAL COLLEGE HEADER (CLEAN SWISS LIGHT 3-TIER ARCHITECTURE) -->
   <header class="swiss-institutional-header" role="banner">
     <!-- Tier 1: College Branding Strip -->
