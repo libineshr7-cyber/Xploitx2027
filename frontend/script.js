@@ -8,7 +8,7 @@ const EVENT_CONFIG = {
     eventEdition: "INTERNATIONAL HYBRID CTF",
     eventFormat: "24-HOUR INTERNATIONAL HYBRID CYBERSECURITY CTF & HACKATHON",
 
-    eventDate: "2027-02-15T09:30:00+05:30",
+    eventDate: "2027-02-10T08:00:00+05:30",
     registrationDeadline: "TBA / February 2027",
     venue: "Online Worldwide (International) + PEC Chennai (National)",
     registrationLink: "register.html",
@@ -164,8 +164,8 @@ function initDeterministicIntro(forceReplay = false) {
     let isFinished = false;
     let startTime = null;
 
-    const DURATION_TOTAL = 6000;
-    const FADE_START = 5200;
+    const DURATION_TOTAL = 3400;
+    const FADE_START = 2800;
 
     // Cleanup and completion handler
     function finishIntro(isFastSkip = false) {
@@ -205,7 +205,7 @@ function initDeterministicIntro(forceReplay = false) {
         if (!isFinished) {
             finishIntro(false);
         }
-    }, 6050);
+    }, 3450);
 
     // Skip Button (Visible at 0ms)
     if (skipBtn) {
@@ -311,34 +311,25 @@ function initDeterministicIntro(forceReplay = false) {
             overlay.style.opacity = Math.max(0, 1 - fadeProg);
         }
 
-        // 900–2400ms: Globe Reveal & X-Shaped Light Effect
-        let globeProg = 0;
-        let globeScale = 0.7;
-        let globeAlpha = 0;
-        if (elapsed >= 900) {
-            globeProg = Math.min(1, (elapsed - 900) / 1500);
-            const easeGlobe = 1 - Math.pow(1 - globeProg, 3);
-            globeScale = 0.7 + 0.3 * easeGlobe;
-            globeAlpha = Math.min(1, (elapsed - 900) / 600);
+        // 0–900ms: Globe Reveal & X-Shaped Light Effect
+        let globeProg = Math.min(1, elapsed / 900);
+        const easeGlobe = 1 - Math.pow(1 - globeProg, 3);
+        let globeScale = 0.78 + 0.22 * easeGlobe;
+        let globeAlpha = Math.min(1, elapsed / 350);
 
-            // Subtle X-shaped light effect
-            if (xLight) {
-                let xAlpha = 0;
-                if (elapsed < 2400) {
-                    xAlpha = Math.min(0.85, (elapsed - 900) / 1000 * 0.85);
-                } else {
-                    xAlpha = Math.max(0.2, 0.85 - (elapsed - 2400) / 1800 * 0.65);
-                }
-                xLight.style.opacity = xAlpha.toFixed(3);
-            }
+        if (xLight) {
+            let xAlpha = elapsed < 1200
+                ? Math.min(0.85, (elapsed / 600) * 0.85)
+                : Math.max(0.2, 0.85 - ((elapsed - 1200) / 1400) * 0.65);
+            xLight.style.opacity = xAlpha.toFixed(3);
         }
 
-        // 2400–4200ms: Logo Reveal with Horizontal Light Sweep & Title
-        if (elapsed >= 2400) {
-            const logoProg = Math.min(1, (elapsed - 2400) / 1800);
+        // 450–1450ms: Logo Reveal with Horizontal Light Sweep & Title
+        if (elapsed >= 450) {
+            const logoProg = Math.min(1, (elapsed - 450) / 800);
             const easeLogo = 1 - Math.pow(1 - logoProg, 2);
             const logoScale = 0.96 + 0.04 * easeLogo;
-            const logoAlpha = Math.min(1, (elapsed - 2400) / 750);
+            const logoAlpha = Math.min(1, (elapsed - 450) / 450);
 
             if (logoWrap) {
                 logoWrap.style.opacity = logoAlpha.toFixed(3);
@@ -346,37 +337,37 @@ function initDeterministicIntro(forceReplay = false) {
             }
 
             if (title) {
-                const titleAlpha = Math.min(1, Math.max(0, (elapsed - 2500) / 750));
+                const titleAlpha = Math.min(1, Math.max(0, (elapsed - 550) / 450));
                 title.style.opacity = titleAlpha.toFixed(3);
             }
 
-            // Horizontal Specular Light Sweep (2700ms–3950ms)
+            // Horizontal Specular Light Sweep (700ms–1650ms)
             if (lightSweep) {
-                if (elapsed >= 2700 && elapsed <= 3950) {
-                    const sweepT = (elapsed - 2700) / 1250;
+                if (elapsed >= 700 && elapsed <= 1650) {
+                    const sweepT = (elapsed - 700) / 950;
                     const sweepPos = -120 + sweepT * 320;
                     lightSweep.style.left = `${sweepPos.toFixed(1)}%`;
                     lightSweep.style.opacity = '1';
-                } else if (elapsed > 3950) {
+                } else if (elapsed > 1650) {
                     lightSweep.style.left = '200%';
                     lightSweep.style.opacity = '0';
                 }
             }
 
             // Globe transitions to subtle cyber background
-            globeAlpha = Math.max(0.28, 1 - (elapsed - 2400) / 1800 * 0.72);
+            globeAlpha = Math.max(0.28, 1 - ((elapsed - 450) / 1200) * 0.72);
         }
 
-        // 4200–5200ms: Event Title (INTERNATIONAL HYBRID & Emerald CAPTURE THE FLAG)
-        if (elapsed >= 4200) {
+        // 1000–1700ms: Event Title (INTERNATIONAL HYBRID & Emerald CAPTURE THE FLAG)
+        if (elapsed >= 1000) {
             if (hybridText) {
-                const hybProg = Math.min(1, (elapsed - 4200) / 600);
+                const hybProg = Math.min(1, (elapsed - 1000) / 450);
                 hybridText.style.opacity = hybProg.toFixed(3);
                 hybridText.style.transform = `translateY(${(8 * (1 - hybProg)).toFixed(1)}px)`;
             }
 
-            if (ctfText && elapsed >= 4400) {
-                const ctfProg = Math.min(1, (elapsed - 4400) / 650);
+            if (ctfText && elapsed >= 1150) {
+                const ctfProg = Math.min(1, (elapsed - 1150) / 450);
                 ctfText.style.opacity = ctfProg.toFixed(3);
                 ctfText.style.transform = `translateY(${(8 * (1 - ctfProg)).toFixed(1)}px)`;
             }
@@ -902,7 +893,7 @@ function initMobileNav() {
         drawerFooter.className = 'mobile-drawer-footer';
         drawerFooter.innerHTML = `
             <div class="mobile-footer-text">XPLOITX 2027</div>
-            <div class="mobile-footer-sub">24-HOUR CYBERSECURITY CTF • 15 FEB 2027</div>
+            <div class="mobile-footer-sub">24-HOUR CYBERSECURITY CTF • 10 &amp; 11 FEB 2027</div>
         `;
         navMenu.appendChild(drawerFooter);
     }
