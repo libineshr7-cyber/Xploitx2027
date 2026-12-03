@@ -902,7 +902,7 @@ function initMobileNav() {
         drawerFooter.className = 'mobile-drawer-footer';
         drawerFooter.innerHTML = `
             <div class="mobile-footer-text">XPLOITX 2027</div>
-            <div class="mobile-footer-sub">24-HOUR CYBERSECURITY CTF • 10 &amp; 11 FEB 2027</div>
+            <div class="mobile-footer-sub">24-HOUR CYBERSECURITY CTF • 15 FEB 2027</div>
         `;
         navMenu.appendChild(drawerFooter);
     }
