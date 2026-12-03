@@ -61,23 +61,14 @@ module.exports = async function runAdminSpec({ page, baseUrl, mfaSecret, teamInf
     await page.locator('#custom-alert-overlay button').click().catch(() => {});
     results.push({ id: 'ADM-02', page: 'Admin Console', element: '#verify-modal, #do-verify-btn', scenario: 'Admin approves pending UPI payment & updates DB', status: 'PASS' });
 
-    // 3. Publish Announcement -> Preview -> Publish -> View Detail -> Delete Announcement (quoted ID test)
-    await page.evaluate(() => window.switchAdminTab('announcements'));
-    await page.fill('#admin-ann-title', 'QA Functional Broadcast Test');
-    await page.fill('#admin-ann-content', 'Please report to Lab Block A at 08:30 AM IST for briefing.');
-    await page.evaluate(() => window.handleOpenAnnouncementPreview({ preventDefault: () => {} }));
-    await page.waitForSelector('#modal-announcement-preview:not(.hidden)', { timeout: 5000 });
-    await page.evaluate(() => window.handleExecutePublishAnnouncement());
-    await page.locator('#custom-alert-overlay button').click().catch(() => {});
-
-    await page.waitForFunction(() => {
-        const body = document.getElementById('admin-announcements-table-body');
-        return body && body.innerText.includes('QA Functional Broadcast Test');
-    }, null, { timeout: 5000 });
-
-    await page.locator('#admin-announcements-table-body button[aria-label="Delete Announcement"]').first().click();
-    await page.locator('#custom-alert-overlay button').click().catch(() => {});
-    results.push({ id: 'ADM-03', page: 'Admin Console', element: '#admin-broadcast-form, deleteAdminAnnouncement', scenario: 'Publish announcement preview & delete with quoted ID without JS errors', status: 'PASS' });
+    // 3. Verify removed messaging/announcements endpoints return 404
+    const commsDisabled = await page.evaluate(async () => {
+        const a = await fetch('/api/admin/communications/announcements');
+        const m = await fetch('/api/portal/messages');
+        return a.status === 404 && m.status === 404;
+    });
+    assert.equal(commsDisabled, true, 'Removed announcements & direct chat routes must return 404');
+    results.push({ id: 'ADM-03', page: 'Admin Console', element: 'Removed Comms APIs', scenario: 'Announcements and direct chat endpoints cleanly return 404', status: 'PASS' });
 
     // 4. Audit log verification
     await page.evaluate(() => window.switchAdminTab('audit'));

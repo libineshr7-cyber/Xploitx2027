@@ -321,12 +321,7 @@ test('Full Security, Registration, Portal, OD Lifecycle, RBAC/MFA & Attendance I
             },
             body: JSON.stringify({ messageText: 'Need arrival pass timing confirmation.', category: 'General' })
         });
-        assert.equal(msgPost.status, 201);
-        const msgList = await (await fetch(`${baseUrl}/api/portal/messages`, {
-            headers: { Authorization: `Bearer ${portalToken}` }
-        })).json();
-        assert.equal(msgList.messages.length, 1);
-        assert.equal(msgList.messages[0].message_text, 'Need arrival pass timing confirmation.');
+        assert.equal(msgPost.status, 404);
 
         // Request OD letter
         const odReq = await fetch(`${baseUrl}/api/portal/od-letter/request`, {

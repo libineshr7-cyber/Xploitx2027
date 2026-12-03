@@ -139,11 +139,6 @@ function createRouter() {
     router.get('/api/portal/team', verifyTeamAuth, portalController.getPortalTeamDashboard);
     router.post('/api/portal/notifications/mark-read', verifyTeamAuth, portalController.markPortalNotificationsRead);
     router.post('/api/portal/change-requests', verifyTeamAuth, portalRequestLimiter, portalController.submitChangeRequest);
-    router.get('/api/portal/messages', verifyTeamAuth, portalController.getPortalMessages);
-    router.post('/api/portal/messages', verifyTeamAuth, portalRequestLimiter, portalController.postPortalMessage);
-    router.post('/api/portal/messages/mark-read', verifyTeamAuth, portalController.markPortalMessagesRead);
-    router.get('/api/portal/announcements', verifyTeamAuth, portalController.getPortalAnnouncements);
-    router.post('/api/portal/announcements/:id/mark-read', verifyTeamAuth, portalController.markPortalAnnouncementRead);
 
     router.get('/api/portal/od-letter/status', verifyTeamAuth, odController.getPortalOdStatus);
     router.post('/api/portal/od-letter/request', verifyTeamAuth, portalRequestLimiter, odController.submitPortalOdRequest);
@@ -178,15 +173,6 @@ function createRouter() {
     router.get('/api/admin/change-requests', verifyAdmin, requirePermission('change_requests:review'), adminController.listChangeRequestsAdmin);
     router.post('/api/admin/change-requests/:id/approve', verifyAdmin, requirePermission('change_requests:review'), adminController.approveChangeRequestAdmin);
     router.post('/api/admin/change-requests/:id/reject', verifyAdmin, requirePermission('change_requests:review'), adminController.rejectChangeRequestAdmin);
-
-    router.get('/api/admin/communications/teams', verifyAdmin, requirePermission('comms:read'), adminController.getAdminCommTeams);
-    router.get('/api/admin/communications/messages/:teamId', verifyAdmin, requirePermission('comms:read'), adminController.getAdminTeamMessages);
-    router.post('/api/admin/communications/message', verifyAdmin, requirePermission('comms:send'), adminController.postAdminTeamMessage);
-
-    router.get('/api/admin/communications/announcements', verifyAdmin, requirePermission('comms:read'), adminController.listAnnouncementsAdmin);
-    router.get('/api/admin/communications/announcement/:id', verifyAdmin, requirePermission('comms:read'), adminController.getAnnouncementByIdAdmin);
-    router.post('/api/admin/communications/announcement', verifyAdmin, requirePermission('announcements:publish'), adminController.createAnnouncementAdmin);
-    router.delete('/api/admin/communications/announcement/:id', verifyAdmin, requirePermission('announcements:publish'), adminController.deleteAnnouncementAdmin);
 
     router.get('/api/admin/od-letters', verifyAdmin, requirePermission('od:read'), odController.listAdminOdLetters);
     router.post('/api/admin/od-letters/:id/approve', verifyAdmin, requirePermission('od:approve'), odController.approveAdminOdLetter);
