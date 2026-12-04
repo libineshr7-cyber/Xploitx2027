@@ -11,6 +11,7 @@ const {
     sendPhoneOtpChallenge,
     verifyPhoneOtp,
     createEmailVerificationToken,
+    createAndPersistEmailVerificationToken,
     createPhoneVerificationToken
 } = require('../services/otpService');
 const {
@@ -118,7 +119,9 @@ async function verifyEmailOtpHandler(req, res) {
         return res.status(400).json({ error: result.error });
     }
 
-    const emailVerificationToken = createEmailVerificationToken(email);
+    const emailVerificationToken = purpose === 'registration'
+        ? await createAndPersistEmailVerificationToken(email)
+        : createEmailVerificationToken(email);
     return res.json({
         success: true,
         verified: true,

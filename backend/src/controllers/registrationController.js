@@ -7,7 +7,12 @@ const { isDbMongo, getSqliteDb } = require('../config/database');
 const { verifyCaptchaChallenge } = require('../security/captcha');
 const { validateVerifiedPaymentProof, storeVerifiedPaymentProof } = require('../security/uploadSecurity');
 const { escapeHtml } = require('../security/sanitize');
-const { verifyEmailVerificationToken, verifyPhoneVerificationToken } = require('../services/otpService');
+const {
+    verifyEmailVerificationToken,
+    verifyPhoneVerificationToken,
+    isEmailVerifiedPersistently,
+    clearVerifiedEmailRecord
+} = require('../services/otpService');
 const { sendEmail, getEmailHeaderHtml, getEmailFooterHtml, wrapEmailHtml } = require('../services/emailService');
 const {
     findTeamByName,
@@ -245,8 +250,11 @@ async function registerInternationalHandler(req, res) {
     if (isDbMongo()) {
         const createdTeam = await models.Team.create({
             team_id: teamId,
+            name: teamName,
+            name_lower: teamName.toLowerCase(),
             team_name: teamName,
             email,
+            email_lower: email,
             event: eventLabel,
             participation_type: 'online',
             day: eventDay,
@@ -254,6 +262,7 @@ async function registerInternationalHandler(req, res) {
             payment_proof: proofDataUrl ? 'INLINE_BASE64' : 'NOT_PROVIDED',
             payment_proof_data: proofDataUrl,
             payment_status: regStatus,
+            payment_verified: 0,
             verified: 0,
             total_fee: feeUsd,
             team_size: teamSize,
@@ -491,9 +500,11 @@ async function registerWithPayment(req, res) {
         return res.status(400).json({ error: 'Security verification (CAPTCHA) failed or already used. Please refresh and solve again.' });
     }
 
-    // 2. Verify Leader Email OTP token
+    // 2. Verify Leader Email OTP token OR persistent verified-email DB record
     const leaderEmail = (validData.email || validData.members[0].email).toLowerCase();
-    if (!verifyEmailVerificationToken(validData.emailVerificationToken, leaderEmail)) {
+    const isEmailVerified = verifyEmailVerificationToken(validData.emailVerificationToken, leaderEmail) ||
+        await isEmailVerifiedPersistently(leaderEmail);
+    if (!isEmailVerified) {
         return res.status(403).json({ error: 'Email verification expired or missing. Please verify Leader email via OTP first.' });
     }
 
@@ -712,6 +723,7 @@ async function registerWithPayment(req, res) {
     if (validData.draftToken) {
         await deleteDraft(validData.draftToken).catch(() => {});
     }
+    await clearVerifiedEmailRecord(leaderEmail).catch(() => {});
 
     await sendTeamNotification(
         teamId,

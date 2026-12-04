@@ -158,6 +158,7 @@ function createRouter() {
 
     router.get('/api/admin/data', verifyAdmin, requirePermission('teams:read'), adminController.getAdminDashboardData);
     router.get('/api/team/:id', verifyAdmin, requirePermission('teams:read'), adminController.getTeamByIdAdmin);
+    router.get('/api/admin/payment-proof/:teamId', verifyAdmin, requirePermission('teams:read'), uploadController.getAdminTeamPaymentProof);
     router.get('/api/registration/count', verifyAdmin, requirePermission('teams:read'), adminController.getRegistrationCountAdmin);
 
     router.post('/api/admin/update_team', verifyAdmin, requirePermission('teams:update'), adminController.updateTeamPostHandler);

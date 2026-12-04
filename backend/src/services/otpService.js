@@ -1,18 +1,20 @@
 'use strict';
 
 const { isDbMongo, getSqliteDb } = require('../config/database');
-const { Otp, PhoneOtp } = require('../models/mongooseModels');
+const { Otp, PhoneOtp, VerifiedEmail } = require('../models/mongooseModels');
 const { hashOtp, generateSecureOtp, timingSafeEqualHex } = require('../security/crypto');
 const { signSessionToken, verifySessionToken } = require('../security/secrets');
 const { getEmailHeaderHtml, getEmailFooterHtml, wrapEmailHtml, sendEmail } = require('./emailService');
 const { sendSMS } = require('./smsService');
 
 const OTP_DURATION_MINUTES = 10;
+const EMAIL_VERIFICATION_VALIDITY_HOURS = 24;
 const RESEND_COOLDOWN_SECONDS = 30;
 const MAX_OTP_ATTEMPTS = 5;
 
 const fallbackEmailOtps = new Map();
 const fallbackPhoneOtps = new Map();
+const fallbackVerifiedEmails = new Map();
 
 function buildOtpKey(identifier, purpose) {
     return `${String(purpose || 'registration').toLowerCase()}:${String(identifier || '').trim().toLowerCase()}`;
@@ -389,11 +391,113 @@ async function sendPhoneOtpChallenge({ phone, purpose = 'registration' }) {
     };
 }
 
+async function markEmailAsVerified(email, token, durationHours = EMAIL_VERIFICATION_VALIDITY_HOURS) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return;
+    const now = new Date();
+    const expiresAt = new Date(now.getTime() + durationHours * 60 * 60 * 1000);
+    fallbackVerifiedEmails.set(cleanEmail, {
+        token: token || '',
+        verifiedAt: now.getTime(),
+        expiresAt: expiresAt.getTime()
+    });
+
+    if (isDbMongo() && VerifiedEmail) {
+        try {
+            await VerifiedEmail.findOneAndUpdate(
+                { email: cleanEmail },
+                { $set: { email: cleanEmail, token: token || '', verified_at: now, expires_at: expiresAt } },
+                { upsert: true }
+            );
+        } catch {
+            // Keep L1 cache & SQLite fallback functional
+        }
+    }
+
+    const db = getSqliteDb();
+    if (db) {
+        try {
+            await db.run(
+                'INSERT OR REPLACE INTO verified_emails (email, token, verified_at, expires_at) VALUES (?, ?, ?, ?)',
+                [cleanEmail, token || '', now.toISOString(), expiresAt.toISOString()]
+            );
+        } catch {
+            // Ignore transient SQLite error
+        }
+    }
+}
+
+async function isEmailVerifiedPersistently(email) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return false;
+    const nowMs = Date.now();
+
+    if (fallbackVerifiedEmails.has(cleanEmail)) {
+        const entry = fallbackVerifiedEmails.get(cleanEmail);
+        if (entry && entry.expiresAt > nowMs) return true;
+        fallbackVerifiedEmails.delete(cleanEmail);
+    }
+
+    if (isDbMongo() && VerifiedEmail) {
+        try {
+            const doc = await VerifiedEmail.findOne({ email: cleanEmail }).lean();
+            if (doc && doc.expires_at && new Date(doc.expires_at).getTime() > nowMs) {
+                fallbackVerifiedEmails.set(cleanEmail, {
+                    token: doc.token || '',
+                    verifiedAt: new Date(doc.verified_at || nowMs).getTime(),
+                    expiresAt: new Date(doc.expires_at).getTime()
+                });
+                return true;
+            }
+        } catch {
+            // Fall through
+        }
+    }
+
+    const db = getSqliteDb();
+    if (db) {
+        try {
+            const row = await db.get('SELECT * FROM verified_emails WHERE email = ?', [cleanEmail]);
+            if (row && row.expires_at && new Date(row.expires_at).getTime() > nowMs) {
+                fallbackVerifiedEmails.set(cleanEmail, {
+                    token: row.token || '',
+                    verifiedAt: new Date(row.verified_at || nowMs).getTime(),
+                    expiresAt: new Date(row.expires_at).getTime()
+                });
+                return true;
+            }
+        } catch {
+            // Fall through
+        }
+    }
+
+    return false;
+}
+
+async function clearVerifiedEmailRecord(email) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return;
+    fallbackVerifiedEmails.delete(cleanEmail);
+    if (isDbMongo() && VerifiedEmail) {
+        try { await VerifiedEmail.deleteMany({ email: cleanEmail }); } catch { }
+    }
+    const db = getSqliteDb();
+    if (db) {
+        try { await db.run('DELETE FROM verified_emails WHERE email = ?', [cleanEmail]); } catch { }
+    }
+}
+
 function createEmailVerificationToken(email) {
     return signSessionToken(
         { email: String(email || '').trim().toLowerCase(), purpose: 'registration_email_verified' },
-        '2h'
+        '24h'
     );
+}
+
+async function createAndPersistEmailVerificationToken(email) {
+    const token = createEmailVerificationToken(email);
+    await markEmailAsVerified(email, token, EMAIL_VERIFICATION_VALIDITY_HOURS);
+    return token;
 }
 
 function verifyEmailVerificationToken(token, expectedEmail) {
@@ -448,7 +552,11 @@ module.exports = {
     deletePhoneOtp,
     sendPhoneOtpChallenge,
     createEmailVerificationToken,
+    createAndPersistEmailVerificationToken,
     verifyEmailVerificationToken,
+    markEmailAsVerified,
+    isEmailVerifiedPersistently,
+    clearVerifiedEmailRecord,
     createPhoneVerificationToken,
     verifyPhoneVerificationToken
 };

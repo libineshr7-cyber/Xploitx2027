@@ -18,8 +18,47 @@
     let currentStep = 1;
     let maxStepReached = 1;
     let selectedTeamSize = 2; // Default: 2 members (Leader + 1)
+    const EMAIL_TOKEN_STORAGE_KEY = 'xploitx_email_token';
+    const EMAIL_TOKEN_ADDR_KEY = 'xploitx_email_token_addr';
+
+    function readStoredEmailToken(expectedEmail) {
+        let tok = '';
+        let addr = '';
+        try {
+            tok = sessionStorage.getItem(EMAIL_TOKEN_STORAGE_KEY) || localStorage.getItem(EMAIL_TOKEN_STORAGE_KEY) || '';
+            addr = (sessionStorage.getItem(EMAIL_TOKEN_ADDR_KEY) || localStorage.getItem(EMAIL_TOKEN_ADDR_KEY) || '').trim().toLowerCase();
+        } catch {
+            tok = '';
+        }
+        if (!tok) return '';
+        if (expectedEmail && addr && addr !== expectedEmail.trim().toLowerCase()) return '';
+        return tok;
+    }
+
+    function persistStoredEmailToken(token, email) {
+        emailVerificationToken = token || '';
+        try {
+            if (token) {
+                sessionStorage.setItem(EMAIL_TOKEN_STORAGE_KEY, token);
+                localStorage.setItem(EMAIL_TOKEN_STORAGE_KEY, token);
+                if (email) {
+                    const norm = email.trim().toLowerCase();
+                    sessionStorage.setItem(EMAIL_TOKEN_ADDR_KEY, norm);
+                    localStorage.setItem(EMAIL_TOKEN_ADDR_KEY, norm);
+                }
+            } else {
+                sessionStorage.removeItem(EMAIL_TOKEN_STORAGE_KEY);
+                localStorage.removeItem(EMAIL_TOKEN_STORAGE_KEY);
+                sessionStorage.removeItem(EMAIL_TOKEN_ADDR_KEY);
+                localStorage.removeItem(EMAIL_TOKEN_ADDR_KEY);
+            }
+        } catch {
+            // Ignore private-browsing storage quota issues
+        }
+    }
+
     let isEmailVerified = false;
-    let emailVerificationToken = sessionStorage.getItem('xploitx_email_token') || '';
+    let emailVerificationToken = readStoredEmailToken('');
     let isPhoneVerified = true; // Phone OTP removed; verified by 10-digit format
     let termsScrolledToBottom = false;
     let termsAccepted = false;
@@ -365,16 +404,14 @@
             const data = await res.json();
             if (res.ok && data.success) {
                 isEmailVerified = true;
-                emailVerificationToken = data.emailVerificationToken || data.verificationToken || '';
-                if (emailVerificationToken) {
-                    sessionStorage.setItem('xploitx_email_token', emailVerificationToken);
-                }
+                persistStoredEmailToken(data.emailVerificationToken || data.verificationToken || '', email);
                 clearFieldError('leaderEmail');
                 clearFieldError('emailOtpCode');
                 document.getElementById('email-otp-input-row').style.display = 'none';
                 document.getElementById('btn-send-email-otp').style.display = 'none';
                 document.getElementById('email-otp-verified-badge').style.display = 'flex';
                 document.getElementById('leaderEmail').readOnly = true;
+                saveRegistrationDraft(false);
                 showAlertBanner('success', 'Email successfully verified via secure OTP!');
             } else {
                 setFieldError('emailOtpCode', data.error || 'Invalid verification code. Please check and re-enter.');
@@ -386,6 +423,34 @@
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fas fa-check-circle"></i> Confirm Code';
             }
+        }
+    };
+
+    window.resetVerifiedEmail = function (opts = {}) {
+        isEmailVerified = false;
+        persistStoredEmailToken('', '');
+        const emailInput = document.getElementById('leaderEmail');
+        const sendBtn = document.getElementById('btn-send-email-otp');
+        const badge = document.getElementById('email-otp-verified-badge');
+        const otpRow = document.getElementById('email-otp-input-row');
+        const otpInput = document.getElementById('emailOtpCode');
+
+        if (emailInput) {
+            emailInput.readOnly = false;
+            if (!opts.preserveEmail) emailInput.value = '';
+        }
+        if (badge) badge.style.display = 'none';
+        if (otpRow) otpRow.style.display = 'none';
+        if (otpInput) otpInput.value = '';
+        if (sendBtn) {
+            sendBtn.style.display = 'inline-flex';
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = '<i class="fas fa-paper-plane text-xs"></i><span>Send Verification Code</span>';
+        }
+        saveRegistrationDraft(false);
+        if (opts.reason) {
+            updateUIForStep(1);
+            showAlertBanner('error', opts.reason);
         }
     };
 
@@ -1067,14 +1132,61 @@
             return;
         }
 
-        const reader = new FileReader();
-        reader.onload = function (e) {
-            uploadedPaymentBase64 = e.target.result;
+        const applyPaymentProofDataUrl = (dataUrl, labelSizeKb) => {
+            uploadedPaymentBase64 = dataUrl;
             const dropzoneText = document.getElementById('dropzone-text');
             const dropzoneIcon = document.getElementById('dropzone-icon');
-            if (dropzoneText) dropzoneText.textContent = `✓ Uploaded: ${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
+            const displayKb = labelSizeKb || Math.max(1, Math.round(file.size / 1024));
+            if (dropzoneText) dropzoneText.textContent = `✓ Uploaded: ${file.name} (${displayKb} KB)`;
             if (dropzoneIcon) dropzoneIcon.className = 'fas fa-circle-check text-2xl text-emerald-600';
             clearFieldError('paymentProof');
+        };
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            const rawDataUrl = e.target.result;
+            if (!file.type.startsWith('image/') || file.size <= 350 * 1024) {
+                applyPaymentProofDataUrl(rawDataUrl, (file.size / 1024).toFixed(0));
+                return;
+            }
+
+            const img = new Image();
+            img.onload = function () {
+                try {
+                    const maxDim = 1600;
+                    let targetW = img.naturalWidth || img.width;
+                    let targetH = img.naturalHeight || img.height;
+                    if (targetW > maxDim || targetH > maxDim) {
+                        const scale = Math.min(maxDim / targetW, maxDim / targetH);
+                        targetW = Math.max(1, Math.round(targetW * scale));
+                        targetH = Math.max(1, Math.round(targetH * scale));
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = targetW;
+                    canvas.height = targetH;
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) {
+                        applyPaymentProofDataUrl(rawDataUrl, (file.size / 1024).toFixed(0));
+                        return;
+                    }
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, targetW, targetH);
+                    ctx.drawImage(img, 0, 0, targetW, targetH);
+
+                    let compressed = canvas.toDataURL('image/jpeg', 0.78);
+                    if (compressed.length > 1.15 * 1024 * 1024) {
+                        compressed = canvas.toDataURL('image/jpeg', 0.6);
+                    }
+                    const approxKb = Math.max(1, Math.round((compressed.length * 0.75) / 1024));
+                    applyPaymentProofDataUrl(compressed, approxKb);
+                } catch {
+                    applyPaymentProofDataUrl(rawDataUrl, (file.size / 1024).toFixed(0));
+                }
+            };
+            img.onerror = function () {
+                applyPaymentProofDataUrl(rawDataUrl, (file.size / 1024).toFixed(0));
+            };
+            img.src = rawDataUrl;
         };
         reader.readAsDataURL(file);
     };
@@ -1162,7 +1274,8 @@
 
         const totalFee = NATIONAL_PACKAGE_PRICING[selectedTeamSize] || (selectedTeamSize * 150);
 
-        const registrationPayload = {
+            const resolvedEmailToken = readStoredEmailToken(leaderEmail) || emailVerificationToken || '';
+            const registrationPayload = {
             teamName: document.getElementById('teamName')?.value.trim(),
             email: leaderEmail,
             event: 'XPLOITX 2027',
@@ -1178,7 +1291,7 @@
             captchaToken: document.getElementById('captchaToken')?.value || '',
             captchaAnswer: document.getElementById('captchaAnswer')?.value.trim() || '',
             draftToken: draftToken || undefined,
-            emailVerificationToken: emailVerificationToken || sessionStorage.getItem('xploitx_email_token') || ''
+            emailVerificationToken: resolvedEmailToken
         };
 
         try {
@@ -1186,15 +1299,16 @@
                 method: 'POST',
                 headers: { 
                     'Content-Type': 'application/json',
-                    'x-email-verification-token': emailVerificationToken || sessionStorage.getItem('xploitx_email_token') || ''
+                    'x-email-verification-token': resolvedEmailToken
                 },
                 body: JSON.stringify(registrationPayload)
             });
 
             const data = await res.json();
             if (res.ok && data.success) {
-                // Clear local draft upon success
+                // Clear local draft and verification token upon success
                 localStorage.removeItem('xploitx_reg_draft');
+                persistStoredEmailToken('', '');
 
                 // Populate Confirmation Screen (Stage 5)
                 if (document.getElementById('conf-team-id')) document.getElementById('conf-team-id').textContent = data.teamId;
@@ -1208,7 +1322,12 @@
                 updateUIForStep(5);
                 window.scrollTo({ top: 100, behavior: 'smooth' });
             } else {
-                showAlertBanner('error', data.error || 'Registration submission failed. Please verify your details.');
+                const errMsg = data.error || 'Registration submission failed. Please verify your details.';
+                if (res.status === 403 && errMsg.toLowerCase().includes('email')) {
+                    window.resetVerifiedEmail({ preserveEmail: true, reason: errMsg });
+                } else {
+                    showAlertBanner('error', errMsg);
+                }
                 if (typeof window.fetchCaptchaChallenge === 'function') window.fetchCaptchaChallenge();
                 if (submitBtn) {
                     submitBtn.disabled = false;
@@ -1590,8 +1709,12 @@
             if (fd.leaderCity) document.getElementById('leaderCity').value = fd.leaderCity;
             if (fd.leaderEmail) {
                 document.getElementById('leaderEmail').value = fd.leaderEmail;
+                const restoredEmailToken = fd.emailVerificationToken || readStoredEmailToken(fd.leaderEmail);
                 if (fd.emailVerified) {
                     isEmailVerified = true;
+                    if (restoredEmailToken) {
+                        persistStoredEmailToken(restoredEmailToken, fd.leaderEmail);
+                    }
                     document.getElementById('email-otp-verified-badge').style.display = 'flex';
                     document.getElementById('btn-send-email-otp').style.display = 'none';
                     document.getElementById('leaderEmail').readOnly = true;
@@ -1662,6 +1785,7 @@
             leaderEmail: document.getElementById('leaderEmail')?.value.trim().toLowerCase() || '',
             leaderPhone: document.getElementById('leaderPhone')?.value.trim() || '',
             emailVerified: isEmailVerified,
+            emailVerificationToken: emailVerificationToken || readStoredEmailToken(document.getElementById('leaderEmail')?.value.trim().toLowerCase() || '') || '',
             phoneVerified: isPhoneVerified,
             termsAccepted: termsAccepted,
             termsAcceptedAt: termsAcceptedAt,

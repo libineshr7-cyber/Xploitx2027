@@ -1924,7 +1924,7 @@
       const total = window.teamsData.length;
       const verified = window.teamsData.filter(t => parseInt(t.payment_verified, 10) === 1).length;
       const standby = window.teamsData.filter(t => parseInt(t.payment_verified, 10) === 0).length;
-      const pending = window.teamsData.filter(t => parseInt(t.payment_verified, 10) !== 1 && parseInt(t.payment_verified, 10) !== -1 && (!t.transaction_id && (!t.payment_proof || t.payment_proof === 'NOT_PROVIDED'))).length;
+      const pending = window.teamsData.filter(t => parseInt(t.payment_verified, 10) !== 1 && parseInt(t.payment_verified, 10) !== -1 && (!t.transaction_id && !t.has_payment_proof && (!t.payment_proof || t.payment_proof === 'NOT_PROVIDED'))).length;
 
       let totalParticipants = 0;
       window.teamsData.forEach(t => {
@@ -2038,7 +2038,7 @@
           : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-bold"><i class="fas fa-globe"></i> International Online</span>';
 
         let proofHtml = '<span class="text-slate-400 font-mono text-xs">No File</span>';
-        if ((t.payment_proof && t.payment_proof !== 'NOT_PROVIDED') || t.payment_proof_data) {
+        if (t.has_payment_proof || (t.payment_proof && t.payment_proof !== 'NOT_PROVIDED' && t.payment_proof !== 'NOT_REQUIRED') || t.payment_proof_data) {
           proofHtml = `<button onclick="openVerifyModal('${t.team_id}')" class="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-900 font-bold text-xs"><i class="fas fa-eye"></i> View</button>`;
         } else if (t.transaction_id) {
           proofHtml = `<span class="text-amber-700 font-mono text-xs"><i class="fas fa-receipt"></i> UTR Stored</span>`;
@@ -2122,7 +2122,7 @@
       } else if (window.currentStatusFilter === 'STANDBY') {
         filtered = filtered.filter(t => parseInt(t.payment_verified, 10) === 0);
       } else if (window.currentStatusFilter === 'PENDING') {
-        filtered = filtered.filter(t => parseInt(t.payment_verified, 10) !== 1 && parseInt(t.payment_verified, 10) !== -1 && (!t.transaction_id && (!t.payment_proof || t.payment_proof === 'NOT_PROVIDED')));
+        filtered = filtered.filter(t => parseInt(t.payment_verified, 10) !== 1 && parseInt(t.payment_verified, 10) !== -1 && (!t.transaction_id && !t.has_payment_proof && (!t.payment_proof || t.payment_proof === 'NOT_PROVIDED')));
       } else if (window.currentStatusFilter === 'UNTRACKED') {
         filtered = filtered.filter(t => parseInt(t.payment_verified, 10) === -1);
       }
@@ -2178,19 +2178,79 @@
     };
 
     // Verification Modal
+    let activeVerifyProofBlobUrl = null;
+    function revokeVerifyProofBlobUrl() {
+      if (activeVerifyProofBlobUrl) {
+        URL.revokeObjectURL(activeVerifyProofBlobUrl);
+        activeVerifyProofBlobUrl = null;
+      }
+    }
+
+    function renderVerifyProofMedia(container, srcUrl, contentTypeHint) {
+      container.innerHTML = '';
+      const isPdf = (contentTypeHint && contentTypeHint.toLowerCase().includes('pdf')) ||
+        (typeof srcUrl === 'string' && srcUrl.startsWith('data:application/pdf'));
+
+      if (isPdf) {
+        const wrap = document.createElement('div');
+        wrap.className = 'w-full flex flex-col items-center gap-2';
+        const frame = document.createElement('iframe');
+        frame.src = srcUrl;
+        frame.className = 'w-full h-[380px] rounded-lg border border-slate-300 bg-white';
+        const link = document.createElement('a');
+        link.href = srcUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.download = 'payment-proof.pdf';
+        link.className = 'inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:underline';
+        link.innerHTML = '<i class="fas fa-external-link-alt"></i> Open / Download PDF Proof';
+        wrap.appendChild(frame);
+        wrap.appendChild(link);
+        container.appendChild(wrap);
+        return;
+      }
+
+      const img = document.createElement('img');
+      img.src = srcUrl;
+      img.className = "max-w-full max-h-[400px] object-contain rounded-lg border border-slate-300 shadow-xs";
+      img.onerror = () => {
+        container.innerHTML = '<span class="text-rose-600 font-mono font-bold text-xs"><i class="fas fa-exclamation-triangle"></i> FILE EXPIRED / NOT FOUND ON DISK</span>';
+      };
+      container.appendChild(img);
+    }
+
+    async function fetchProtectedProofBlob(url) {
+      const headers = inMemoryAdminToken ? { 'Authorization': `Bearer ${inMemoryAdminToken}` } : {};
+      const res = await fetch(url, {
+        headers,
+        credentials: 'same-origin'
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP_${res.status}`);
+      }
+      const blob = await res.blob();
+      const contentType = res.headers.get('content-type') || blob.type || '';
+      return { blob, contentType };
+    }
+
     function openVerifyModal(teamId) {
       const team = window.teamsData.find(t => t.team_id === teamId);
       if (!team) return;
 
+      revokeVerifyProofBlobUrl();
+
       let proofUrl = null;
+      const adminFallbackUrl = `${API_BASE_URL}/api/admin/payment-proof/${encodeURIComponent(team.team_id)}`;
       if (team.payment_proof_data) {
         proofUrl = team.payment_proof_data;
-      } else if (team.payment_proof && team.payment_proof !== 'NOT_PROVIDED') {
-        const tokenParam = inMemoryAdminToken ? `?token=${encodeURIComponent(inMemoryAdminToken)}` : '';
+      } else if (team.payment_proof && team.payment_proof !== 'NOT_PROVIDED' && team.payment_proof !== 'NOT_REQUIRED') {
         if (team.payment_proof.startsWith('data:')) proofUrl = team.payment_proof;
-        else if (team.payment_proof.startsWith('/uploads/')) proofUrl = `${API_BASE_URL}${team.payment_proof}${tokenParam}`;
-        else if (team.payment_proof.startsWith('/')) proofUrl = `${API_BASE_URL}${team.payment_proof}${tokenParam}`;
-        else proofUrl = `${API_BASE_URL}/uploads/${team.payment_proof}${tokenParam}`;
+        else if (team.payment_proof === 'INLINE_BASE64') proofUrl = adminFallbackUrl;
+        else if (team.payment_proof.startsWith('/uploads/')) proofUrl = `${API_BASE_URL}${team.payment_proof}`;
+        else if (team.payment_proof.startsWith('/')) proofUrl = `${API_BASE_URL}${team.payment_proof}`;
+        else proofUrl = `${API_BASE_URL}/uploads/${team.payment_proof}`;
+      } else if (team.has_payment_proof) {
+        proofUrl = adminFallbackUrl;
       }
 
       document.getElementById('verify-team-id').innerText = team.team_id;
@@ -2198,24 +2258,51 @@
 
       const imgContainer = document.getElementById('verify-img-container');
       imgContainer.innerHTML = '';
-      if (proofUrl) {
-        const img = document.createElement('img');
-        img.src = proofUrl;
-        img.className = "max-w-full max-h-[400px] object-contain rounded-lg border border-slate-300 shadow-xs";
-        img.onerror = () => {
-          imgContainer.innerHTML = '<span class="text-rose-600 font-mono font-bold text-xs"><i class="fas fa-exclamation-triangle"></i> FILE EXPIRED / NOT FOUND ON DISK</span>';
-        };
-        imgContainer.appendChild(img);
-      } else {
-        imgContainer.innerHTML = '<span class="text-slate-500 font-bold text-xs">NO PAYMENT PROOF UPLOADED YET</span>';
-      }
 
       document.getElementById('verify-modal').style.display = 'flex';
+      document.getElementById('verify-modal').dataset.activeTeamId = team.team_id;
       document.getElementById('do-verify-btn').onclick = () => performVerification(team.team_id);
       document.getElementById('do-reject-btn').onclick = () => performReject(team.team_id);
+
+      if (!proofUrl) {
+        imgContainer.innerHTML = '<span class="text-slate-500 font-bold text-xs">NO PAYMENT PROOF UPLOADED YET</span>';
+        return;
+      }
+
+      if (proofUrl.startsWith('data:')) {
+        renderVerifyProofMedia(imgContainer, proofUrl, '');
+        return;
+      }
+
+      imgContainer.innerHTML = '<span class="text-slate-500 font-mono text-xs"><i class="fas fa-spinner fa-spin mr-1"></i> Loading payment proof...</span>';
+      (async () => {
+        try {
+          let result;
+          try {
+            result = await fetchProtectedProofBlob(proofUrl);
+          } catch (primaryErr) {
+            if (proofUrl !== adminFallbackUrl) {
+              result = await fetchProtectedProofBlob(adminFallbackUrl);
+            } else {
+              throw primaryErr;
+            }
+          }
+          if (document.getElementById('verify-modal').dataset.activeTeamId !== team.team_id) return;
+          activeVerifyProofBlobUrl = URL.createObjectURL(result.blob);
+          renderVerifyProofMedia(imgContainer, activeVerifyProofBlobUrl, result.contentType);
+        } catch (err) {
+          if (document.getElementById('verify-modal').dataset.activeTeamId !== team.team_id) return;
+          imgContainer.innerHTML = '<span class="text-rose-600 font-mono font-bold text-xs"><i class="fas fa-exclamation-triangle"></i> FILE EXPIRED / NOT FOUND ON DISK</span>';
+        }
+      })();
     }
     function closeVerifyModal() {
-      document.getElementById('verify-modal').style.display = 'none';
+      revokeVerifyProofBlobUrl();
+      const modal = document.getElementById('verify-modal');
+      if (modal) {
+        modal.style.display = 'none';
+        delete modal.dataset.activeTeamId;
+      }
     }
 
     async function performVerification(teamId) {

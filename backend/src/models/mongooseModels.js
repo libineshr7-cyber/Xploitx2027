@@ -254,6 +254,13 @@ const internationalInterestSchema = new mongoose.Schema({
     created_at: { type: Date, default: Date.now }
 });
 
+const verifiedEmailSchema = new mongoose.Schema({
+    email: { type: String, unique: true, required: true, index: true },
+    token: { type: String, default: '' },
+    verified_at: { type: Date, default: Date.now },
+    expires_at: { type: Date, required: true, index: { expires: 0 } }
+});
+
 const Team = mongoose.models.Team || mongoose.model('Team', teamSchema);
 const Member = mongoose.models.Member || mongoose.model('Member', memberSchema);
 const Attendance = mongoose.models.Attendance || mongoose.model('Attendance', attendanceSchema);
@@ -274,6 +281,7 @@ const AdminUser = mongoose.models.AdminUser || mongoose.model('AdminUser', admin
 const PaymentProofBlob = mongoose.models.PaymentProofBlob || mongoose.model('PaymentProofBlob', paymentProofBlobSchema);
 const UsedCaptcha = mongoose.models.UsedCaptcha || mongoose.model('UsedCaptcha', usedCaptchaSchema);
 const InternationalInterest = mongoose.models.InternationalInterest || mongoose.model('InternationalInterest', internationalInterestSchema);
+const VerifiedEmail = mongoose.models.VerifiedEmail || mongoose.model('VerifiedEmail', verifiedEmailSchema);
 
 module.exports = {
     Team,
@@ -295,5 +303,6 @@ module.exports = {
     AdminUser,
     PaymentProofBlob,
     UsedCaptcha,
-    InternationalInterest
+    InternationalInterest,
+    VerifiedEmail
 };

@@ -127,6 +127,13 @@ async function initSqliteSchema(db) {
     await safeAlter(db, `ALTER TABLE otps ADD COLUMN purpose TEXT DEFAULT 'registration'`);
     await safeAlter(db, `ALTER TABLE otps ADD COLUMN last_sent_at DATETIME`);
 
+    await db.run(`CREATE TABLE IF NOT EXISTS verified_emails (
+        email TEXT PRIMARY KEY,
+        token TEXT,
+        verified_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        expires_at DATETIME NOT NULL
+    )`);
+
     await db.run(`CREATE TABLE IF NOT EXISTS phone_otps (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         phone TEXT NOT NULL,

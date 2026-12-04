@@ -196,12 +196,41 @@ async function getTeamDataWithMembers(teamId) {
 }
 
 async function getAllTeamsData() {
+    const normalizeTeamProofFields = (teamObj, blobTeamIds, hasInlineProof) => {
+        const rawProof = teamObj.payment_proof || '';
+        const hasBlob = blobTeamIds.has(teamObj.team_id);
+        const hasDiskOrPath = Boolean(
+            rawProof &&
+            rawProof !== 'NOT_PROVIDED' &&
+            rawProof !== 'INLINE_BASE64' &&
+            rawProof !== 'NOT_REQUIRED'
+        );
+        const hasPaymentProof = hasDiskOrPath || hasBlob || hasInlineProof;
+        const resolvedPaymentProof = hasDiskOrPath
+            ? rawProof
+            : (hasBlob || hasInlineProof)
+                ? `/api/admin/payment-proof/${encodeURIComponent(teamObj.team_id)}`
+                : (rawProof || 'NOT_PROVIDED');
+        return {
+            has_payment_proof: hasPaymentProof,
+            payment_proof: resolvedPaymentProof
+        };
+    };
+
     if (isDbMongo()) {
-        const [teams, allMembers, allAttendance] = await Promise.all([
-            Team.find().sort({ created_at: -1 }).lean(),
+        const [teams, allMembers, allAttendance, blobTeamRows, inlineProofRows] = await Promise.all([
+            Team.find({}, { payment_proof_data: 0 }).sort({ created_at: -1 }).lean(),
             Member.find().lean(),
-            Attendance.find().lean()
+            Attendance.find().lean(),
+            PaymentProofBlob.find({}, { team_id: 1, _id: 0 }).lean().catch(() => []),
+            Team.find(
+                { payment_proof_data: { $exists: true, $nin: [null, ''] } },
+                { team_id: 1, _id: 0 }
+            ).lean().catch(() => [])
         ]);
+
+        const blobTeamIds = new Set((blobTeamRows || []).map((b) => b.team_id).filter(Boolean));
+        const inlineProofTeamIds = new Set((inlineProofRows || []).map((t) => t.team_id).filter(Boolean));
 
         const memberMap = new Map();
         for (const m of allMembers) {
@@ -219,8 +248,10 @@ async function getAllTeamsData() {
             const members = memberMap.get(t.team_id) || [];
             const att = attMap.get(t.team_id);
             const leader = members.find((m) => m.role === 'LEADER') || members[0];
+            const proofMeta = normalizeTeamProofFields(t, blobTeamIds, inlineProofTeamIds.has(t.team_id));
             return {
                 ...t,
+                ...proofMeta,
                 id: String(t._id),
                 members,
                 leader_name: leader ? leader.name : t.name,
@@ -233,11 +264,14 @@ async function getAllTeamsData() {
 
     const db = getSqliteDb();
     if (db) {
-        const [teams, allMembers, allAttendance] = await Promise.all([
+        const [teams, allMembers, allAttendance, blobTeamRows] = await Promise.all([
             db.all('SELECT * FROM teams ORDER BY id DESC'),
             db.all('SELECT * FROM members ORDER BY id ASC'),
-            db.all('SELECT * FROM attendance')
+            db.all('SELECT * FROM attendance'),
+            db.all('SELECT DISTINCT team_id FROM payment_proof_blobs').catch(() => [])
         ]);
+
+        const blobTeamIds = new Set((blobTeamRows || []).map((b) => b.team_id).filter(Boolean));
 
         const memberMap = new Map();
         for (const m of allMembers) {
@@ -252,11 +286,14 @@ async function getAllTeamsData() {
         }
 
         return teams.map((t) => {
+            const { payment_proof_data: inlineData, ...safeTeam } = t;
             const members = memberMap.get(String(t.id)) || [];
             const att = attMap.get(t.team_id);
             const leader = members.find((m) => m.role === 'LEADER') || members[0];
+            const proofMeta = normalizeTeamProofFields(safeTeam, blobTeamIds, Boolean(inlineData));
             return {
-                ...t,
+                ...safeTeam,
+                ...proofMeta,
                 id: String(t.id),
                 members,
                 leader_name: leader ? leader.name : t.name,

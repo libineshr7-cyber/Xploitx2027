@@ -28,7 +28,7 @@ for (const rule of (vercelConfig.rewrites || [])) {
     const dest = String(rule.destination || '').split('?')[0];
     if (!dest.startsWith('/')) continue;
     const cleanDest = dest.replace(/^\/+/, '');
-    if (cleanDest === 'api/index.js') {
+    if (cleanDest === 'api' || cleanDest === 'api/index.js') {
         if (!fs.existsSync(path.join(ROOT, 'api/index.js'))) {
             throw new Error(`vercel.json rewrite target missing: ${dest}`);
         }
