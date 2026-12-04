@@ -637,8 +637,38 @@
           <span class="font-bold text-slate-950">Think. Exploit. Defend.</span>
         </p>
 
+        <!-- Live Event Countdown Timer -->
+        <div id="launch-countdown-hud" class="mt-4 inline-flex flex-col items-center lg:items-start">
+          <div class="rounded-2xl border border-emerald-500/40 bg-emerald-950/95 px-4 sm:px-7 py-3 sm:py-4 shadow-[0_10px_28px_rgba(16,185,129,0.2)]">
+            <div class="flex items-center justify-center gap-2.5 sm:gap-4 font-display">
+              <div class="text-center min-w-[42px] sm:min-w-[54px]">
+                <div id="cd-days" class="text-2xl sm:text-4xl font-extrabold text-emerald-400 leading-none tracking-tight">00</div>
+                <div class="text-[10px] sm:text-xs font-medium text-emerald-200/80 lowercase mt-1.5">days</div>
+              </div>
+              <span class="text-xl sm:text-3xl font-bold text-emerald-500/70 -mt-4 select-none">:</span>
+              <div class="text-center min-w-[42px] sm:min-w-[54px]">
+                <div id="cd-hours" class="text-2xl sm:text-4xl font-extrabold text-emerald-400 leading-none tracking-tight">00</div>
+                <div class="text-[10px] sm:text-xs font-medium text-emerald-200/80 lowercase mt-1.5">hours</div>
+              </div>
+              <span class="text-xl sm:text-3xl font-bold text-emerald-500/70 -mt-4 select-none">:</span>
+              <div class="text-center min-w-[42px] sm:min-w-[54px]">
+                <div id="cd-minutes" class="text-2xl sm:text-4xl font-extrabold text-emerald-400 leading-none tracking-tight">00</div>
+                <div class="text-[10px] sm:text-xs font-medium text-emerald-200/80 lowercase mt-1.5">minutes</div>
+              </div>
+              <span class="text-xl sm:text-3xl font-bold text-emerald-500/70 -mt-4 select-none">:</span>
+              <div class="text-center min-w-[42px] sm:min-w-[54px]">
+                <div id="cd-seconds" class="text-2xl sm:text-4xl font-extrabold text-emerald-300 leading-none tracking-tight">00</div>
+                <div class="text-[10px] sm:text-xs font-medium text-emerald-200/80 lowercase mt-1.5">seconds</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-2 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+            FEB 10–11, 2027 &bull; REPORT FEB 10, 08:00 AM
+          </div>
+        </div>
+
         <!-- Tactical Metric Capsules (Clean 3-Column Alignment) -->
-        <div class="mt-6 grid grid-cols-1 xs:grid-cols-3 gap-2.5 sm:gap-3.5 max-w-xl mx-auto lg:mx-0 font-mono">
+        <div class="mt-5 sm:mt-6 grid grid-cols-1 xs:grid-cols-3 gap-2.5 sm:gap-3.5 max-w-xl mx-auto lg:mx-0 font-mono">
           <!-- 24 HRS -->
           <div class="stat-capsule stat-capsule-amber p-3.5 sm:p-4 text-left bg-white min-w-0">
             <div class="flex items-center justify-start gap-1.5 mb-1.5 text-amber-500">
@@ -667,36 +697,6 @@
             </div>
             <div class="text-lg sm:text-xl xl:text-2xl font-black text-blue-600 font-display tracking-tight leading-none whitespace-nowrap">8 DOMAINS</div>
             <div class="text-[9px] xs:text-[10px] text-blue-800 uppercase tracking-wider font-bold mt-1.5">ATTACK VECTORS</div>
-          </div>
-        </div>
-
-        <!-- Live Event Countdown Timer -->
-        <div id="launch-countdown-hud" class="mt-4 inline-flex flex-col items-center lg:items-start">
-          <div class="rounded-2xl border border-emerald-500/40 bg-emerald-950/95 px-5 sm:px-7 py-3.5 sm:py-4 shadow-[0_10px_28px_rgba(16,185,129,0.2)]">
-            <div class="flex items-center justify-center gap-2.5 sm:gap-4 font-display">
-              <div class="text-center min-w-[42px] sm:min-w-[54px]">
-                <div id="cd-days" class="text-2xl sm:text-4xl font-extrabold text-emerald-400 leading-none tracking-tight">00</div>
-                <div class="text-[10px] sm:text-xs font-medium text-emerald-200/80 lowercase mt-1.5">days</div>
-              </div>
-              <span class="text-xl sm:text-3xl font-bold text-emerald-500/70 -mt-4 select-none">:</span>
-              <div class="text-center min-w-[42px] sm:min-w-[54px]">
-                <div id="cd-hours" class="text-2xl sm:text-4xl font-extrabold text-emerald-400 leading-none tracking-tight">00</div>
-                <div class="text-[10px] sm:text-xs font-medium text-emerald-200/80 lowercase mt-1.5">hours</div>
-              </div>
-              <span class="text-xl sm:text-3xl font-bold text-emerald-500/70 -mt-4 select-none">:</span>
-              <div class="text-center min-w-[42px] sm:min-w-[54px]">
-                <div id="cd-minutes" class="text-2xl sm:text-4xl font-extrabold text-emerald-400 leading-none tracking-tight">00</div>
-                <div class="text-[10px] sm:text-xs font-medium text-emerald-200/80 lowercase mt-1.5">minutes</div>
-              </div>
-              <span class="text-xl sm:text-3xl font-bold text-emerald-500/70 -mt-4 select-none">:</span>
-              <div class="text-center min-w-[42px] sm:min-w-[54px]">
-                <div id="cd-seconds" class="text-2xl sm:text-4xl font-extrabold text-emerald-300 leading-none tracking-tight">00</div>
-                <div class="text-[10px] sm:text-xs font-medium text-emerald-200/80 lowercase mt-1.5">seconds</div>
-              </div>
-            </div>
-          </div>
-          <div class="mt-2 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700">
-            FEB 10–11, 2027 &bull; REPORT FEB 10, 08:00 AM
           </div>
         </div>
 
