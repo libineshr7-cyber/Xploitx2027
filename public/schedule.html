@@ -208,281 +208,384 @@
     </div>
   </div>
 
-    <!-- PAGE HERO HEADER -->
-    <header class="swiss-page-header">
+    <style>
+      .sch-hero-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06); }
+      .sch-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9999px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 12px; font-weight: 600; color: #334155; }
+      .sch-wave-line { position: relative; }
+      .sch-wave-btn { text-align: left; width: 100%; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; transition: border-color .2s, box-shadow .2s, transform .2s; cursor: pointer; }
+      .sch-wave-btn:hover, .sch-wave-btn[aria-expanded="true"] { border-color: #00c853; box-shadow: 0 8px 20px rgba(0, 200, 83, 0.12); transform: translateY(-2px); }
+      .sch-filter-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .sch-filter-scroll::-webkit-scrollbar { display: none; }
+      .sch-filter-btn { flex-shrink: 0; padding: 8px 16px; border-radius: 9999px; border: 1px solid #e2e8f0; background: #ffffff; color: #475569; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; min-height: 38px; }
+      .sch-filter-btn:hover { border-color: #0f172a; color: #0f172a; }
+      .sch-filter-btn.active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+      .sch-tl-item { position: relative; padding-left: 26px; }
+      .sch-tl-item::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: -20px; width: 2px; background: #e2e8f0; }
+      .sch-tl-item:last-child::before { display: none; }
+      .sch-tl-dot { position: absolute; left: 0; top: 8px; width: 16px; height: 16px; border-radius: 9999px; background: #ffffff; border: 3px solid #00c853; }
+      .sch-tl-dot.dot-red { border-color: #dc2626; }
+      .sch-tl-dot.dot-amber { border-color: #d97706; }
+      .sch-tl-dot.dot-blue { border-color: #2563eb; }
+      .sch-reveal { opacity: 0; transform: translateY(12px); transition: opacity .35s ease, transform .35s ease; }
+      .sch-reveal.is-visible { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .sch-reveal { opacity: 1; transform: none; transition: none; }
+        .sch-wave-btn, .sch-filter-btn { transition: none; }
+      }
+    </style>
+
+    <!-- 2. HERO SECTION – THE 24-HOUR MISSION -->
+    <header class="swiss-page-header" style="padding-bottom: 32px;">
         <div class="container">
-            <div class="swiss-page-tag text-blue">
-                <i class="fas fa-clock"></i> 24-HOUR COMPETITION TIMELINE
+            <div class="sch-hero-card p-6 sm:p-9">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-xs font-bold mb-3">
+                            <i class="fas fa-satellite-dish" aria-hidden="true"></i> XPLOITX 2.0 • 24-HOUR COMPETITION TIMELINE
+                        </div>
+                        <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-slate-950 tracking-tight leading-[1.12] m-0">
+                            24-HOUR <span class="cyber-text-blue">COMPETITION</span> <span class="cyber-text-green">TIMELINE</span>
+                        </h1>
+                        <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                            A synchronized 24-hour international cybersecurity challenge bringing together National and International participants.
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="sch-pill"><i class="fas fa-calendar-alt text-blue-600"></i> February 10–11, 2027</span>
+                            <span class="sch-pill"><i class="fas fa-clock text-emerald-600"></i> 24 Hours Nonstop</span>
+                            <span class="sch-pill"><i class="fas fa-globe text-blue-600"></i> National &amp; International CTF</span>
+                            <span class="sch-pill"><i class="fas fa-layer-group text-emerald-600"></i> Hybrid Competition</span>
+                            <span class="sch-pill"><i class="fas fa-map-marker-alt text-red-500"></i> Prathyusha Engineering College, India</span>
+                        </div>
+                    </div>
+
+                    <!-- Date-Aware Live Countdown -->
+                    <div class="rounded-2xl border border-emerald-500/35 bg-emerald-950 text-white p-5 sm:p-6 min-w-[260px] shadow-md">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span id="sch-state-label" class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-300">COUNTDOWN TO LAUNCH</span>
+                            <span id="sch-state-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">UPCOMING</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-center font-display">
+                            <div><div id="sch-cd-d" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">00</div><div class="text-[10px] text-emerald-200/80 uppercase">Days</div></div>
+                            <div><div id="sch-cd-h" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">00</div><div class="text-[10px] text-emerald-200/80 uppercase">Hrs</div></div>
+                            <div><div id="sch-cd-m" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">00</div><div class="text-[10px] text-emerald-200/80 uppercase">Min</div></div>
+                            <div><div id="sch-cd-s" class="text-2xl sm:text-3xl font-extrabold text-emerald-300">00</div><div class="text-[10px] text-emerald-200/80 uppercase">Sec</div></div>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-emerald-800/70 font-mono text-[10px] text-emerald-200/90 text-center">
+                            FEB 10, 10:00 AM IST → FEB 11, 10:00 AM IST
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 24-Hour Mission Progress Indicator -->
+                <div class="mt-6 pt-5 border-t border-slate-200">
+                    <div class="flex items-center justify-between text-[11px] font-mono font-bold text-slate-500 mb-2">
+                        <span>08:00 REPORTING</span>
+                        <span>10:00 LAUNCH (DAY 1)</span>
+                        <span class="hidden sm:inline">00:00 MIDNIGHT SURGE</span>
+                        <span>10:00 CLOSE (DAY 2)</span>
+                        <span>14:00 VALEDICTORY</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-100 border border-slate-200 overflow-hidden">
+                        <div id="sch-mission-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-blue-500 to-emerald-400 transition-all duration-500" style="width: 12%;"></div>
+                    </div>
+                </div>
             </div>
-            <h1 class="swiss-page-title">
-                24-HOUR <span class="cyber-text-blue">COMPETITION</span> <span class="cyber-text-green">SCHEDULE</span>
-            </h1>
-            <p class="swiss-page-subtitle">
-                A synchronized 24-hour hybrid sprint from opening briefings and platform flag unlocks to the critical midnight freeze, write-up audit, and grand trophy valedictory.
-            </p>
         </div>
     </header>
 
     <!-- MAIN CONTENT -->
-    <main class="swiss-page-content">
-        <div class="container">
+    <main class="swiss-page-content" style="padding-top: 12px;">
+        <div class="container space-y-12">
 
-            <!-- 5 SEQUENTIAL COMPETITION PHASES -->
-            <div style="margin-bottom: 50px;">
-                <div class="swiss-section-header-split">
+            <!-- 7. IMPORTANT EVENT INFORMATION -->
+            <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sch-reveal" aria-label="Event Overview">
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                    <div class="font-display text-lg font-extrabold text-slate-950">24 HOURS</div>
+                    <div class="text-xs text-slate-600 mt-0.5">Continuous competition</div>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                    <div class="font-display text-lg font-extrabold text-emerald-600">5 CHALLENGE WAVES</div>
+                    <div class="text-xs text-slate-600 mt-0.5">Staggered challenge releases</div>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                    <div class="font-display text-lg font-extrabold text-blue-600">8 SECURITY TRACKS</div>
+                    <div class="text-xs text-slate-600 mt-0.5">Multiple cybersecurity domains</div>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                    <div class="font-display text-lg font-extrabold text-slate-950">2 COMPETITIONS</div>
+                    <div class="text-xs text-slate-600 mt-0.5">National and International</div>
+                </div>
+                <div class="col-span-2 sm:col-span-1 bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                    <div class="font-display text-lg font-extrabold text-emerald-700">HYBRID FORMAT</div>
+                    <div class="text-xs text-slate-600 mt-0.5">On-site and online participation</div>
+                </div>
+            </section>
+
+            <!-- 3. FIVE CHALLENGE WAVES -->
+            <section aria-labelledby="waves-heading" class="sch-reveal">
+                <div class="swiss-section-header-split mb-5">
                     <div>
-                        <h2 class="swiss-section-title">THE 5 <span class="cyber-text-green">CHALLENGE WAVES</span></h2>
-                        <p class="swiss-section-subtitle">Staggered challenge-release waves across all 8 security tracks during the 24-hour warfare.</p>
+                        <h2 id="waves-heading" class="swiss-section-title">THE 5 <span class="cyber-text-green">CHALLENGE WAVES</span></h2>
+                        <p class="swiss-section-subtitle">Click any wave to inspect release details across all 8 security tracks.</p>
                     </div>
                 </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sch-wave-line" id="sch-waves-grid"></div>
+                <div id="sch-wave-detail" class="mt-3 bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm text-sm text-slate-700"></div>
+            </section>
 
-                <div class="swiss-phases-chain">
-                    <div class="swiss-phase-node">
-                        <div class="swiss-phase-pill">
-                            <span class="phase-num-circle phase-green">01</span>
-                            <div class="phase-title-wrap">
-                                <span class="p-title">First Signal</span>
-                                <span class="p-sub">Wave 1 Challenge Drop</span>
-                            </div>
-                        </div>
-                        <i class="fas fa-chevron-right phase-chevron"></i>
-                    </div>
-
-                    <div class="swiss-phase-node">
-                        <div class="swiss-phase-pill">
-                            <span class="phase-num-circle phase-blue">02</span>
-                            <div class="phase-title-wrap">
-                                <span class="p-title">Breach Point</span>
-                                <span class="p-sub">Wave 2 Challenge Drop</span>
-                            </div>
-                        </div>
-                        <i class="fas fa-chevron-right phase-chevron"></i>
-                    </div>
-
-                    <div class="swiss-phase-node">
-                        <div class="swiss-phase-pill">
-                            <span class="phase-num-circle phase-green">03</span>
-                            <div class="phase-title-wrap">
-                                <span class="p-title">Deep Access</span>
-                                <span class="p-sub">Wave 3 Challenge Drop</span>
-                            </div>
-                        </div>
-                        <i class="fas fa-chevron-right phase-chevron"></i>
-                    </div>
-
-                    <div class="swiss-phase-node">
-                        <div class="swiss-phase-pill">
-                            <span class="phase-num-circle phase-red">04</span>
-                            <div class="phase-title-wrap">
-                                <span class="p-title">Critical Vector</span>
-                                <span class="p-sub">Wave 4 Challenge Drop</span>
-                            </div>
-                        </div>
-                        <i class="fas fa-chevron-right phase-chevron"></i>
-                    </div>
-
-                    <div class="swiss-phase-node">
-                        <div class="swiss-phase-pill">
-                            <span class="phase-num-circle phase-blue">05</span>
-                            <div class="phase-title-wrap">
-                                <span class="p-title">Final Drop</span>
-                                <span class="p-sub">Wave 5 Hardcore Drop</span>
-                            </div>
-                        </div>
-                    </div>
+            <!-- 5. INTERACTIVE 24-HOUR JOURNEY -->
+            <section aria-labelledby="journey-heading" class="sch-reveal">
+                <div class="mb-4">
+                    <h2 id="journey-heading" class="swiss-section-title">24-HOUR <span class="cyber-text-blue">COMPETITION JOURNEY</span></h2>
+                    <p class="swiss-section-subtitle">High-level progression from Day 1 launch through the final valedictory ceremony.</p>
                 </div>
-            </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5" id="sch-journey-grid"></div>
+            </section>
 
-            <!-- DETAILED 24-HOUR SCHEDULE TABLE -->
-            <div style="margin-bottom: 50px;">
-                <div class="swiss-section-header-split">
+            <!-- 4. DETAILED EVENT TIMELINE -->
+            <section aria-labelledby="timeline-heading" class="sch-reveal">
+                <div class="swiss-section-header-split mb-4">
                     <div>
-                        <h2 class="swiss-section-title">DETAILED <span class="cyber-text-black">TIMETABLE</span></h2>
-                        <p class="swiss-section-subtitle">All times listed in Indian Standard Time (IST / UTC+5:30). Synchronized for both in-person and remote international teams.</p>
+                        <h2 id="timeline-heading" class="swiss-section-title">DETAILED <span class="cyber-text-black">EVENT TIMELINE</span></h2>
+                        <p class="swiss-section-subtitle">All times listed in Indian Standard Time (IST / UTC+5:30). Synchronized for in-person and remote international teams.</p>
                     </div>
                     <span class="cyber-badge cyber-badge-green"><i class="fas fa-satellite-dish"></i> HYBRID SYNC</span>
                 </div>
 
-                <div class="swiss-table-responsive" tabindex="0" role="region" aria-label="24-Hour Competition Schedule">
-                    <table class="swiss-table" style="min-width: 680px;">
-                        <thead>
-                            <tr>
-                                <th style="width: 170px;">Time (IST)</th>
-                                <th>Activity / Agenda</th>
-                                <th>Mode & Location</th>
-                                <th style="width: 150px;">Category</th>
-                                <th style="width: 120px;">Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>08:00 - 09:15</strong></td>
-                                <td>
-                                    <strong>Offline Reporting & Credential Issuance</strong>
-                                    <div style="font-size: 0.85rem; color: #64748B;">Campus badging, workstation network setup, Wi-Fi keys, swag kits.</div>
-                                </td>
-                                <td>PEC Chennai (Auditorium & Labs)</td>
-                                <td><span class="cyber-badge cyber-badge-black">ONBOARDING</span></td>
-                                <td><span class="cyber-badge cyber-badge-green">SCHEDULED</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>09:15 - 09:45</strong></td>
-                                <td>
-                                    <strong>Online Portal Check-In & Discord Sync</strong>
-                                    <div style="font-size: 0.85rem; color: #64748B;">Global participants verified on the competition platform, VPN integrity check.</div>
-                                </td>
-                                <td>Discord & Live Stream</td>
-                                <td><span class="cyber-badge cyber-badge-blue">HYBRID SYNC</span></td>
-                                <td><span class="cyber-badge cyber-badge-green">SCHEDULED</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>09:45 - 10:00</strong></td>
-                                <td>
-                                    <strong>Inaugural Address & Briefing of Rules</strong>
-                                    <div style="font-size: 0.85rem; color: #64748B;">Address by Head of Department, Cyber Security, Prathyusha Engineering College.</div>
-                                </td>
-                                <td>PEC Main Hall / Broadcast</td>
-                                <td><span class="cyber-badge cyber-badge-black">CEREMONY</span></td>
-                                <td><span class="cyber-badge cyber-badge-green">SCHEDULED</span></td>
-                            </tr>
-                            <tr style="background: #F0FDF4;">
-                                <td><strong style="color: #059669;">10:00 (DAY 1)</strong></td>
-                                <td>
-                                    <strong style="color: #059669;"><i class="fas fa-play"></i> 24-HOUR CTF OFFICIALLY LAUNCHES</strong>
-                                    <div style="font-size: 0.85rem; color: #166534;">First wave of challenges unlocked across all 8 tracks. Real-time scoring begins.</div>
-                                </td>
-                                <td>Global CTF Platform</td>
-                                <td><span class="cyber-badge cyber-badge-green">START FLAG</span></td>
-                                <td><span class="cyber-badge cyber-badge-green">LOCKED IN</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>13:00 - 14:00</strong></td>
-                                <td>
-                                    <strong>Midday Operational Break & Wave 2 Drop</strong>
-                                    <div style="font-size: 0.85rem; color: #64748B;">Medium difficulty PWN, Web, and Crypto problem sets released. Catering provided on campus.</div>
-                                </td>
-                                <td>PEC Dining Hall / Online</td>
-                                <td><span class="cyber-badge cyber-badge-blue">CHALLENGE DROP</span></td>
-                                <td><span class="cyber-badge cyber-badge-green">SCHEDULED</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>17:30 - 18:30</strong></td>
-                                <td>
-                                    <strong>Afternoon Checkpoint & Technical Sync</strong>
-                                    <div style="font-size: 0.85rem; color: #64748B;">Review of active network issues and participant support checkpoints.</div>
-                                </td>
-                                <td>PEC Cyber Lab Complex</td>
-                                <td><span class="cyber-badge cyber-badge-black">CHECKPOINT</span></td>
-                                <td><span class="cyber-badge cyber-badge-green">SCHEDULED</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>20:30 - 21:30</strong></td>
-                                <td>
-                                    <strong>Evening Checkpoint & Scoreboard Review</strong>
-                                    <div style="font-size: 0.85rem; color: #64748B;">Half-time ranking pulse. Dinner served for on-campus competitors.</div>
-                                </td>
-                                <td>PEC Food Court</td>
-                                <td><span class="cyber-badge cyber-badge-black">LOGISTICS</span></td>
-                                <td><span class="cyber-badge cyber-badge-green">SCHEDULED</span></td>
-                            </tr>
-                            <tr style="background: #FEF2F2;">
-                                <td><strong style="color: #DC2626;">00:00 (MIDNIGHT)</strong></td>
-                                <td>
-                                    <strong style="color: #DC2626;"><i class="fas fa-fire"></i> MIDNIGHT HARDCORE SURGE</strong>
-                                    <div style="font-size: 0.85rem; color: #991B1B;">Release of maximum-difficulty 0-day exploitation and kernel pwn challenges.</div>
-                                </td>
-                                <td>CTF Arena</td>
-                                <td><span class="cyber-badge cyber-badge-red">HARDCORE DROP</span></td>
-                                <td><span class="cyber-badge cyber-badge-red">CRITICAL</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>03:00 - 05:00</strong></td>
-                                <td>
-                                    <strong>Late-Night Sprint & Refreshment Break</strong>
-                                    <div style="font-size: 0.85rem; color: #64748B;">Late-night challenge sprint. Refreshments provided to on-campus squads.</div>
-                                </td>
-                                <td>PEC CTF Lounge</td>
-                                <td><span class="cyber-badge cyber-badge-black">SUPPORT</span></td>
-                                <td><span class="cyber-badge cyber-badge-green">SCHEDULED</span></td>
-                            </tr>
-                            <tr style="background: #FFFBEB;">
-                                <td><strong style="color: #B45309;">08:00 (DAY 2)</strong></td>
-                                <td>
-                                    <strong style="color: #B45309;"><i class="fas fa-snowflake"></i> SCOREBOARD FREEZE</strong>
-                                    <div style="font-size: 0.85rem; color: #92400E;">Public ranks are frozen. Submissions continue in stealth until 10:00 IST.</div>
-                                </td>
-                                <td>Platform Wide</td>
-                                <td><span class="cyber-badge cyber-badge-black" style="background: #D97706; color: #FFF;">FREEZE</span></td>
-                                <td><span class="cyber-badge cyber-badge-blue">STEALTH MODE</span></td>
-                            </tr>
-                            <tr style="background: #FEF2F2;">
-                                <td><strong style="color: #DC2626;">10:00 (DAY 2)</strong></td>
-                                <td>
-                                    <strong style="color: #DC2626;"><i class="fas fa-flag-checkered"></i> 24-HOUR CTF OFFICIALLY CONCLUDES</strong>
-                                    <div style="font-size: 0.85rem; color: #991B1B;">Flag submission terminates immediately. Write-up portal opens.</div>
-                                </td>
-                                <td>Global Portal</td>
-                                <td><span class="cyber-badge cyber-badge-red">CEASEFIRE</span></td>
-                                <td><span class="cyber-badge cyber-badge-red">FINAL</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>10:00 - 11:15</strong></td>
-                                <td>
-                                    <strong>Technical Write-Up & Proof Audit</strong>
-                                    <div style="font-size: 0.85rem; color: #64748B;">Top 10 teams submit exploitation scripts and technical methodology to jury.</div>
-                                </td>
-                                <td>Jury Verification Room</td>
-                                <td><span class="cyber-badge cyber-badge-blue">AUDIT</span></td>
-                                <td><span class="cyber-badge cyber-badge-green">SCHEDULED</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>11:30 - 14:00 (2:00 PM)</strong></td>
-                                <td>
-                                    <strong>Valedictory Ceremony & Prize Distribution</strong>
-                                    <div style="font-size: 0.85rem; color: #64748B;">Announcement of winners, presentation of National (₹50,000) &amp; International ($500) cash prizes, trophies &amp; certificates.</div>
-                                </td>
-                                <td>PEC Auditorium / Live Stream</td>
-                                <td><span class="cyber-badge cyber-badge-green">VALEDICTORY</span></td>
-                                <td><span class="cyber-badge cyber-badge-green">SCHEDULED</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- VENUE & CAMPUS AMENITIES CARD -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
-                <div class="swiss-card-white">
-                    <div class="cyber-badge cyber-badge-blue" style="margin-bottom: 10px;">
-                        <i class="fas fa-map-marked-alt"></i> PHYSICAL LOCATION
-                    </div>
-                    <h3 style="font-family: var(--font-heading); font-size: 1.15rem; color: #080A0D; margin-bottom: 8px;">
-                        Prathyusha Engineering College
-                    </h3>
-                    <p style="font-size: 0.9rem; color: #475569; margin: 0 0 12px 0; line-height: 1.6;">
-                        Poonamallee-Tiruvallur Road, Aranvoyalkuppam, Chennai, Tamil Nadu 602025.<br>
-                        Equipped with high-bandwidth optical fiber, uninterrupted UPS backup, and air-conditioned research centers.
-                    </p>
-                    <a href="https://maps.google.com/?q=Prathyusha+Engineering+College" target="_blank" rel="noopener noreferrer" style="font-family: var(--font-mono); font-size: 0.85rem; color: #2563EB; font-weight: 700; text-decoration: none;">
-                        Open in Google Maps <i class="fas fa-external-link-alt" style="font-size: 0.75rem;"></i>
-                    </a>
+                <!-- Filter Bar (Horizontally Scrollable on Mobile) -->
+                <div class="sch-filter-scroll mb-6" role="tablist" aria-label="Filter schedule events" id="sch-filter-bar">
+                    <button type="button" class="sch-filter-btn active" data-filter="all" aria-selected="true">All Events</button>
+                    <button type="button" class="sch-filter-btn" data-filter="on-site" aria-selected="false">On-site</button>
+                    <button type="button" class="sch-filter-btn" data-filter="online" aria-selected="false">Online</button>
+                    <button type="button" class="sch-filter-btn" data-filter="hybrid" aria-selected="false">Hybrid</button>
+                    <button type="button" class="sch-filter-btn" data-filter="competition" aria-selected="false">Competition</button>
+                    <button type="button" class="sch-filter-btn" data-filter="ceremonies" aria-selected="false">Ceremonies</button>
                 </div>
 
-                <div class="swiss-card-white">
-                    <div class="cyber-badge cyber-badge-green" style="margin-bottom: 10px;">
-                        <i class="fas fa-wifi"></i> REMOTE INTERNATIONAL CONNECTIVITY
-                    </div>
-                    <h3 style="font-family: var(--font-heading); font-size: 1.15rem; color: #080A0D; margin-bottom: 8px;">
-                        Global Discord & WireGuard VPN
-                    </h3>
-                    <p style="font-size: 0.9rem; color: #475569; margin: 0; line-height: 1.6;">
-                        Remote participants receive dedicated WireGuard VPN configs to access internal CTF challenge subnetworks. Real-time support and ticketing available 24/7 on the official Discord community.
-                    </p>
+                <!-- Vertical Timeline Container -->
+                <div id="sch-timeline-list" class="space-y-4"></div>
+            </section>
+
+            <!-- 6. NATIONAL AND INTERNATIONAL PARTICIPATION -->
+            <section aria-labelledby="hybrid-heading" class="sch-reveal">
+                <div class="mb-5">
+                    <h2 id="hybrid-heading" class="swiss-section-title">NATIONAL &amp; <span class="cyber-text-green">INTERNATIONAL PARTICIPATION</span></h2>
+                    <p class="swiss-section-subtitle">Two synchronized tracks operating simultaneously under a unified hybrid architecture.</p>
                 </div>
-            </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white border border-slate-200 border-t-4 border-t-blue-600 rounded-2xl p-6 shadow-sm">
+                        <div class="cyber-badge cyber-badge-blue mb-3"><i class="fas fa-map-marked-alt"></i> NATIONAL – ON-SITE</div>
+                        <h3 class="font-display text-xl font-bold text-slate-950 mb-2">Prathyusha Engineering College, Chennai, India</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Poonamallee-Tiruvallur Road, Aranvoyalkuppam, Chennai, Tamil Nadu 602025. Campus reporting opens at 08:00 AM IST with credential badging, workstation setup, high-bandwidth optical fiber, uninterrupted UPS backup, and air-conditioned research labs.
+                        </p>
+                        <a href="https://maps.google.com/?q=Prathyusha+Engineering+College" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-mono text-xs font-bold text-blue-600 hover:underline">
+                            Open Venue in Google Maps <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 border-t-4 border-t-emerald-500 rounded-2xl p-6 shadow-sm">
+                        <div class="cyber-badge cyber-badge-green mb-3"><i class="fas fa-globe"></i> INTERNATIONAL – ONLINE</div>
+                        <h3 class="font-display text-xl font-bold text-slate-950 mb-2">Official Competition Platform &amp; Discord</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Global teams compete remotely through the official online portal after Discord sync check-in (09:15–09:45 IST). Remote participants receive dedicated WireGuard VPN configs for internal CTF subnetworks with 24/7 support and ticketing on Discord.
+                        </p>
+                        <a href="portal.html" class="inline-flex items-center gap-2 font-mono text-xs font-bold text-emerald-700 hover:underline">
+                            Access Team Portal <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. AWARDS AND CLOSING CEREMONY + 10. CTAS -->
+            <section aria-labelledby="closing-heading" class="bg-slate-950 text-white rounded-2xl p-6 sm:p-9 shadow-lg sch-reveal">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <span class="font-mono text-xs font-bold uppercase tracking-widest text-xGreen">AWARDS &amp; VALEDICTORY • DAY 2 (10:00 – 14:00 IST)</span>
+                        <h2 id="closing-heading" class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1.5">
+                            Technical Audit, Final Rankings &amp; Prize Distribution
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
+                            Following the 10:00 IST cease-fire, Top 10 squads complete the Technical Write-Up &amp; Proof Audit (10:00–11:15) before the Valedictory Ceremony (11:30–14:00) featuring National (₹50,000) and International ($500) winners, trophies, and certificates.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="register.html" class="px-6 py-3 rounded-xl bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-sm transition">Register Now</a>
+                        <a href="rules.html" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition">View Rulebook</a>
+                        <a href="challenges.html" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition">Explore Challenges</a>
+                        <a href="index.html" class="px-5 py-3 rounded-xl bg-transparent hover:bg-white/10 text-slate-300 font-semibold text-sm border border-slate-700 transition">Return to Homepage</a>
+                    </div>
+                </div>
+            </section>
 
         </div>
     </main>
+
+    <script>
+      (function () {
+        const EVENT_START = new Date('2027-02-10T10:00:00+05:30').getTime();
+        const EVENT_END = new Date('2027-02-11T10:00:00+05:30').getTime();
+
+        const WAVES = [
+          { num: '01', name: 'FIRST SIGNAL', sub: 'Wave 1 Challenge Drop', time: '10:00 IST (Day 1)', desc: 'First wave of challenges unlocked across all 8 security tracks. Real-time scoring begins.', diff: 'Intro & Core' },
+          { num: '02', name: 'BREACH POINT', sub: 'Wave 2 Challenge Drop', time: '13:00–14:00 IST (Day 1)', desc: 'Medium difficulty PWN, Web, and Crypto problem sets released during midday operations.', diff: 'Intermediate' },
+          { num: '03', name: 'DEEP ACCESS', sub: 'Wave 3 Challenge Drop', time: 'Scheduled Release', desc: 'Escalated multi-step exploitation and forensics vectors across active tracks.', diff: 'Advanced' },
+          { num: '04', name: 'CRITICAL VECTOR', sub: 'Wave 4 Challenge Drop', time: 'Scheduled Release', desc: 'High-impact reverse engineering, cloud, and network pivot challenges.', diff: 'High' },
+          { num: '05', name: 'FINAL DROP', sub: 'Wave 5 Hardcore Drop', time: '00:00 IST (Midnight)', desc: 'Release of maximum-difficulty 0-day exploitation and kernel pwn challenges.', diff: 'Hardcore' }
+        ];
+
+        const JOURNEY = [
+          { step: 'Day 1 Morning', title: 'Registration & Competition Launch', time: '08:00–10:00' },
+          { step: 'Day 1 Afternoon', title: 'Challenge Progress', time: '13:00–14:00' },
+          { step: 'Day 1 Evening', title: 'Technical Checkpoints', time: '17:30–21:30' },
+          { step: 'Midnight', title: 'Hardcore Challenge Phase', time: '00:00 IST' },
+          { step: 'Day 2 Early AM', title: 'Final Sprint', time: '03:00–08:00' },
+          { step: 'Day 2 Morning', title: 'Competition Conclusion', time: '10:00–11:15' },
+          { step: 'Day 2 Afternoon', title: 'Awards & Valedictory', time: '11:30–14:00' }
+        ];
+
+        const SCHEDULE_EVENTS = [
+          { time: '08:00 – 09:15', title: 'Offline Reporting & Credential Issuance', desc: 'Campus badging, workstation network setup, Wi-Fi keys, swag kits.', mode: 'PEC Chennai (Auditorium & Labs)', category: 'ONBOARDING', filters: ['all', 'on-site'], dot: '' },
+          { time: '09:15 – 09:45', title: 'Online Portal Check-In & Discord Sync', desc: 'Global participants verified on the competition platform, VPN integrity check.', mode: 'Discord & Live Stream', category: 'HYBRID SYNC', filters: ['all', 'online', 'hybrid'], dot: 'dot-blue' },
+          { time: '09:45 – 10:00', title: 'Inaugural Address & Briefing of Rules', desc: 'Address by Head of Department, Cyber Security, Prathyusha Engineering College.', mode: 'PEC Main Hall / Broadcast', category: 'CEREMONY', filters: ['all', 'hybrid', 'ceremonies'], dot: '' },
+          { time: '10:00 (Day 1)', title: '24-Hour CTF Officially Launches', desc: 'First wave of challenges unlocked across all 8 tracks. Real-time scoring begins.', mode: 'Global CTF Platform', category: 'START FLAG', filters: ['all', 'hybrid', 'competition'], dot: '' },
+          { time: '13:00 – 14:00', title: 'Midday Operational Break & Wave 2 Drop', desc: 'Medium difficulty PWN, Web, and Crypto problem sets released. Catering provided on campus.', mode: 'PEC Dining Hall / Online', category: 'CHALLENGE DROP', filters: ['all', 'hybrid', 'competition'], dot: 'dot-blue' },
+          { time: '17:30 – 18:30', title: 'Afternoon Checkpoint & Technical Sync', desc: 'Review of active network issues and participant support checkpoints.', mode: 'PEC Cyber Lab Complex', category: 'CHECKPOINT', filters: ['all', 'on-site'], dot: '' },
+          { time: '20:30 – 21:30', title: 'Evening Checkpoint & Scoreboard Review', desc: 'Half-time ranking pulse. Dinner served for on-campus competitors.', mode: 'PEC Food Court', category: 'LOGISTICS', filters: ['all', 'on-site'], dot: '' },
+          { time: '00:00 (Midnight)', title: 'Midnight Hardcore Surge', desc: 'Release of maximum-difficulty 0-day exploitation and kernel pwn challenges.', mode: 'CTF Arena', category: 'HARDCORE DROP', filters: ['all', 'hybrid', 'competition'], dot: 'dot-red' },
+          { time: '03:00 – 05:00', title: 'Late-Night Sprint & Refreshment Break', desc: 'Late-night challenge sprint. Refreshments provided to on-campus squads.', mode: 'PEC CTF Lounge', category: 'SUPPORT', filters: ['all', 'on-site', 'competition'], dot: '' },
+          { time: '08:00 (Day 2)', title: 'Scoreboard Freeze', desc: 'Public ranks are frozen. Submissions continue in stealth until 10:00 IST.', mode: 'Platform Wide', category: 'FREEZE', filters: ['all', 'hybrid', 'competition'], dot: 'dot-amber' },
+          { time: '10:00 (Day 2)', title: '24-Hour CTF Officially Concludes', desc: 'Flag submission terminates immediately. Write-up portal opens.', mode: 'Global Portal', category: 'CEASEFIRE', filters: ['all', 'hybrid', 'competition'], dot: 'dot-red' },
+          { time: '10:00 – 11:15', title: 'Technical Write-Up & Proof Audit', desc: 'Top 10 teams submit exploitation scripts and technical methodology to jury.', mode: 'Jury Verification Room', category: 'AUDIT', filters: ['all', 'hybrid', 'competition'], dot: 'dot-blue' },
+          { time: '11:30 – 14:00', title: 'Valedictory Ceremony & Prize Distribution', desc: 'Announcement of winners, presentation of National (₹50,000) & International ($500) cash prizes, trophies & certificates.', mode: 'PEC Auditorium / Live Stream', category: 'VALEDICTORY', filters: ['all', 'hybrid', 'ceremonies'], dot: '' }
+        ];
+
+        function getEventState(now) {
+          if (now < EVENT_START) return 'UPCOMING';
+          if (now <= EVENT_END) return 'LIVE';
+          return 'COMPLETED';
+        }
+
+        function updateClock() {
+          const now = Date.now();
+          const state = getEventState(now);
+          const badge = document.getElementById('sch-state-badge');
+          const label = document.getElementById('sch-state-label');
+          const bar = document.getElementById('sch-mission-bar');
+          let diff = 0;
+          if (state === 'UPCOMING') {
+            diff = EVENT_START - now;
+            if (label) label.textContent = 'COUNTDOWN TO LAUNCH';
+            if (badge) badge.textContent = 'UPCOMING';
+            if (bar) bar.style.width = '12%';
+          } else if (state === 'LIVE') {
+            diff = EVENT_END - now;
+            if (label) label.textContent = 'TIME REMAINING';
+            if (badge) badge.textContent = 'LIVE NOW';
+            const pct = Math.min(100, Math.max(15, ((now - EVENT_START) / (EVENT_END - EVENT_START)) * 100));
+            if (bar) bar.style.width = pct.toFixed(1) + '%';
+          } else {
+            diff = 0;
+            if (label) label.textContent = 'COMPETITION STATUS';
+            if (badge) badge.textContent = 'COMPLETED';
+            if (bar) bar.style.width = '100%';
+          }
+          const d = Math.floor(diff / 86400000);
+          const h = Math.floor((diff % 86400000) / 3600000);
+          const m = Math.floor((diff % 3600000) / 60000);
+          const s = Math.floor((diff % 60000) / 1000);
+          const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v).padStart(2, '0'); };
+          set('sch-cd-d', d); set('sch-cd-h', h); set('sch-cd-m', m); set('sch-cd-s', s);
+        }
+
+        function renderWaves() {
+          const grid = document.getElementById('sch-waves-grid');
+          const detail = document.getElementById('sch-wave-detail');
+          if (!grid || !detail) return;
+          const status = getEventState(Date.now());
+          let activeIdx = 0;
+          function paint() {
+            grid.innerHTML = WAVES.map((w, i) => `
+              <button type="button" class="sch-wave-btn" aria-expanded="${i === activeIdx}" data-wave="${i}">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="font-mono text-xs font-bold text-emerald-700">WAVE ${w.num}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-100 text-slate-700">${status}</span>
+                </div>
+                <div class="font-display font-bold text-slate-950 text-sm">${w.name}</div>
+                <div class="text-xs text-slate-500 mt-0.5">${w.sub}</div>
+              </button>
+            `).join('');
+            const cur = WAVES[activeIdx];
+            detail.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 mb-1"><strong class="font-display text-slate-950">Wave ${cur.num} – ${cur.name} (${cur.sub})</strong><span class="font-mono text-xs font-bold text-blue-700">${cur.time} • ${cur.diff}</span></div><p class="m-0 text-slate-600">${cur.desc}</p>`;
+            grid.querySelectorAll('.sch-wave-btn').forEach(btn => {
+              btn.addEventListener('click', () => { activeIdx = Number(btn.dataset.wave); paint(); });
+            });
+          }
+          paint();
+        }
+
+        function renderJourney() {
+          const el = document.getElementById('sch-journey-grid');
+          if (!el) return;
+          el.innerHTML = JOURNEY.map((j, i) => `
+            <div class="bg-white border ${i === 0 ? 'border-emerald-500 shadow-sm' : 'border-slate-200'} rounded-xl p-3.5">
+              <div class="font-mono text-[10px] font-bold uppercase ${i === 0 ? 'text-emerald-700' : 'text-slate-500'}">${j.step}</div>
+              <div class="font-display font-bold text-xs sm:text-sm text-slate-950 mt-1">${j.title}</div>
+              <div class="font-mono text-[11px] text-slate-500 mt-1">${j.time}</div>
+            </div>
+          `).join('');
+        }
+
+        function renderTimeline(filter) {
+          const list = document.getElementById('sch-timeline-list');
+          if (!list) return;
+          const status = getEventState(Date.now());
+          const rows = SCHEDULE_EVENTS.filter(ev => ev.filters.includes(filter));
+          list.innerHTML = rows.map(ev => `
+            <article class="sch-tl-item">
+              <span class="sch-tl-dot ${ev.dot}" aria-hidden="true"></span>
+              <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm hover:border-slate-300 transition">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-900">${ev.time}</span>
+                    <span class="cyber-badge cyber-badge-blue">${ev.category}</span>
+                  </div>
+                  <span class="font-mono text-[11px] font-bold text-emerald-700">${status}</span>
+                </div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-slate-950 m-0">${ev.title}</h3>
+                <p class="text-sm text-slate-600 mt-1 mb-2">${ev.desc}</p>
+                <div class="font-mono text-xs text-slate-500"><i class="fas fa-location-dot mr-1" aria-hidden="true"></i>${ev.mode}</div>
+              </div>
+            </article>
+          `).join('');
+        }
+
+        document.querySelectorAll('#sch-filter-bar .sch-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#sch-filter-bar .sch-filter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+            renderTimeline(btn.dataset.filter);
+          });
+        });
+
+        updateClock();
+        setInterval(updateClock, 1000);
+        renderWaves();
+        renderJourney();
+        renderTimeline('all');
+
+        const reveals = document.querySelectorAll('.sch-reveal');
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+          }, { threshold: 0.08 });
+          reveals.forEach(r => io.observe(r));
+        } else {
+          reveals.forEach(r => r.classList.add('is-visible'));
+        }
+      })();
+    </script>
 
       <!-- UNIFIED SWISS FOOTER -->
   <footer class="swiss-footer">
