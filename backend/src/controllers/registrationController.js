@@ -48,7 +48,8 @@ function getPricingConfig(req, res) {
         capabilities: {
             emailOtpEnabled: isEmailConfigured(),
             phoneOtpEnabled: isSmsConfigured(),
-            captchaRequired: true
+            captchaRequired: true,
+            internationalRegistrationEnabled: process.env.ENABLE_INTERNATIONAL_REGISTRATION === 'true'
         }
     });
 }
@@ -194,6 +195,11 @@ async function registerInternationalInterest(req, res) {
 }
 
 async function registerInternationalHandler(req, res) {
+    if (process.env.ENABLE_INTERNATIONAL_REGISTRATION !== 'true') {
+        return res.status(503).json({
+            error: 'International Online Registration and payments are currently Opening Soon. Please join the early-access waitlist to be notified when registration opens.'
+        });
+    }
     if (!isDbMongo() && !getSqliteDb()) return res.status(503).json({ error: 'Database unavailable.' });
 
     const body = req.body || {};
@@ -449,6 +455,14 @@ async function registerWithPayment(req, res) {
     }
 
     const body = req.body || {};
+    const rawParticipation = String(body.participationType || '').trim().toLowerCase();
+    const rawEvent = String(body.event || '').trim().toLowerCase();
+    if ((rawParticipation === 'online' || rawEvent.includes('international')) && process.env.ENABLE_INTERNATIONAL_REGISTRATION !== 'true') {
+        return res.status(503).json({
+            error: 'International Online Registration is currently closed (Opening Soon) while payment gateway configuration is finalized.'
+        });
+    }
+
     let parsedMembers;
     try {
         parsedMembers = typeof body.members === 'string' ? JSON.parse(body.members) : body.members;

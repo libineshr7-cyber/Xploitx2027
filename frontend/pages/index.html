@@ -764,7 +764,7 @@
           </div>
           <div>
             <h3 class="font-display font-bold text-slate-900 text-sm sm:text-[15px]">International</h3>
-            <p class="text-xs text-slate-600 mt-0.5">Online participation</p>
+            <p class="text-xs text-slate-600 mt-0.5">Online participation (Opening Soon)</p>
           </div>
         </div>
 
@@ -1375,7 +1375,7 @@
       <!-- Division Switcher -->
       <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl mt-5">
         <button id="regTabIntl" onclick="switchRegDivision('international')" class="py-2.5 px-3 rounded-lg font-display font-bold text-xs transition bg-white text-slate-950 shadow-sm">
-          International (Online)
+          International (Opening Soon)
         </button>
         <button id="regTabNatl" onclick="switchRegDivision('national')" class="py-2.5 px-3 rounded-lg font-display font-bold text-xs transition text-slate-600 hover:text-slate-950">
           🇮🇳 National (Offline - PEC)
@@ -1406,11 +1406,11 @@
           <label class="block text-xs font-bold text-slate-700 mb-1">University & Country / CTFtime ID</label>
           <input type="text" required placeholder="e.g., ETH Zurich / CTFtime #18492" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
         </div>
-        <div id="regVenueBadge" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-medium">
-          ✓ <strong>Global Online Track:</strong> Cloud instances & VPN credentials will be unlocked 1 hour before Wave 1.
+        <div id="regVenueBadge" class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
+          ⏳ <strong>International Online Track (Opening Soon):</strong> International registration &amp; USD payments are opening shortly. <a href="register-international.html" class="underline font-bold">Join waitlist →</a>
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-xGreen hover:bg-xGreenDark text-slate-950 font-display font-bold text-sm shadow-[0_8px_22px_rgba(0,230,118,0.4)] transition">
-          Confirm Team Registration →
+        <button id="regModalSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-display font-bold text-sm shadow-[0_8px_22px_rgba(245,158,11,0.3)] transition">
+          International Opening Soon — Join Waitlist →
         </button>
       </form>
     </div>
@@ -1517,10 +1517,13 @@
       switchRegDivision(division);
     }
 
+    let activeModalDivision = 'international';
     function switchRegDivision(division) {
+      activeModalDivision = division === 'national' ? 'national' : 'international';
       const tabIntl = document.getElementById('regTabIntl');
       const tabNatl = document.getElementById('regTabNatl');
       const badge = document.getElementById('regVenueBadge');
+      const submitBtn = document.getElementById('regModalSubmitBtn');
       const extraLabel = document.querySelector('#regExtraField label');
       const extraInput = document.querySelector('#regExtraField input');
 
@@ -1533,14 +1536,22 @@
           badge.className = 'p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900 font-medium';
           badge.innerHTML = '<strong>National Offline Track:</strong> Physical 24-Hour Arena at Prathyusha Engineering College, Chennai. College ID card is mandatory.';
         }
+        if (submitBtn) {
+          submitBtn.className = 'w-full py-3 rounded-xl bg-xGreen hover:bg-xGreenDark text-slate-950 font-display font-bold text-sm shadow-[0_8px_22px_rgba(0,230,118,0.4)] transition';
+          submitBtn.textContent = 'Continue to National Registration →';
+        }
       } else {
         if (tabIntl) tabIntl.className = 'py-2.5 px-3 rounded-lg font-display font-bold text-xs transition bg-white text-slate-950 shadow-sm';
         if (tabNatl) tabNatl.className = 'py-2.5 px-3 rounded-lg font-display font-bold text-xs transition text-slate-600 hover:text-slate-950';
         if (extraLabel) extraLabel.textContent = 'University & Country / CTFtime ID *';
         if (extraInput) extraInput.placeholder = 'e.g., TU Munich, Germany / CTFtime #18492';
         if (badge) {
-          badge.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-medium';
-          badge.innerHTML = '<strong>Global Online Track:</strong> Cloud instances & VPN credentials will be unlocked 1 hour before Phase 1 kickoff.';
+          badge.className = 'p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium';
+          badge.innerHTML = '⏳ <strong>International Online Track (Opening Soon):</strong> International registration &amp; USD payments are opening shortly. <a href="register-international.html" class="underline font-bold">Join waitlist →</a>';
+        }
+        if (submitBtn) {
+          submitBtn.className = 'w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-display font-bold text-sm shadow-[0_8px_22px_rgba(245,158,11,0.3)] transition';
+          submitBtn.textContent = 'International Opening Soon — Join Waitlist →';
         }
       }
     }
@@ -1554,7 +1565,7 @@
     function submitRegistration(e) {
       e.preventDefault();
       closeModal('registerModal');
-      showToast('Team Enlisted! Verification details sent to your captain email.');
+      window.location.href = activeModalDivision === 'national' ? 'register-national.html' : 'register-international.html';
     }
 
     function showToast(msg) {

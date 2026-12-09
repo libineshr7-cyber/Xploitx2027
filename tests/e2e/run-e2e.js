@@ -113,30 +113,15 @@ async function runE2E() {
         await page.setViewportSize({ width: 1366, height: 900 });
         summary.lifecycleStepsPassed.push('All 12 responsive viewport widths (320x568-1920x1080) passed with <=2px horizontal overflow');
 
-        // 4. International Interest Waitlist E2E
+        // 4. International Interest Waitlist E2E (Opening Soon)
         await page.goto(`${baseUrl}/register-international.html`, { waitUntil: 'domcontentloaded' });
-        await page.fill('#intlTeamName', 'E2E Global Knights');
         await page.fill('#intlLeaderName', 'Alice International');
         await page.fill('#intlCountry', 'Singapore');
         await page.fill('#intlEmail', 'alice.intl@xploitx.test');
-        await page.fill('#intlDiscord', 'alice_e2e#0001');
-        await page.waitForFunction(() => {
-            const el = document.getElementById('intl-captcha-question');
-            return el && /\d+/.test(el.textContent || '');
-        }, { timeout: 5000 });
-        const intlCaptchaText = await page.locator('#intl-captcha-question').innerText();
-        const m = intlCaptchaText.match(/(\d+)\s*([+\-×*x])\s*(\d+)/i);
-        let intlAns = '0';
-        if (m) {
-            const a = parseInt(m[1], 10);
-            const b = parseInt(m[3], 10);
-            const op = m[2];
-            intlAns = String(op === '+' ? a + b : op === '-' ? a - b : a * b);
-        }
-        await page.fill('#intlCaptchaAnswer', intlAns);
+        await page.fill('#intlInstitution', 'NUS CyberSec');
         await page.click('#btn-submit-intl');
         await page.waitForSelector('#intl-success-msg:not(.hidden)', { timeout: 5000 });
-        summary.lifecycleStepsPassed.push('International registration submitted via /api/auth/register-international');
+        summary.lifecycleStepsPassed.push('International early-access waitlist submitted via /api/international/interest (Opening Soon)');
 
         // 5. National Offline 5-Stage Registration Wizard E2E
         const leaderEmail = 'e2e.leader@xploitx.test';

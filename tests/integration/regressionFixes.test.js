@@ -222,4 +222,75 @@ test('Regression Fixes: Persistent Email OTP Fallback & Admin Legacy Payment Pro
         assert.equal(proof3Res.status, 200);
         assert.equal(proof3Res.headers.get('content-type'), 'image/png');
     });
+
+    await t.test('International registration & payments are gated as Opening Soon while waitlist stays open', async () => {
+        delete process.env.ENABLE_INTERNATIONAL_REGISTRATION;
+
+        const cfgRes = await fetch(`${baseUrl}/api/registration/pricing-config`);
+        assert.equal(cfgRes.status, 200);
+        const cfg = await cfgRes.json();
+        assert.equal(cfg.capabilities.internationalRegistrationEnabled, false);
+
+        const intlRes = await fetch(`${baseUrl}/api/auth/register-international`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                teamName: 'Blocked Intl Squad',
+                leaderName: 'Bob Tester',
+                country: 'Germany',
+                email: 'bob@intl.test'
+            })
+        });
+        assert.equal(intlRes.status, 503);
+        const intlData = await intlRes.json();
+        assert.match(intlData.error, /opening soon/i);
+
+        const onlineRes = await fetch(`${baseUrl}/api/auth/register-with-payment`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                teamName: 'Blocked Intl Payment',
+                email: 'bob2@intl.test',
+                participationType: 'online',
+                event: 'XPLOITX 2027 International',
+                transactionId: 'INTLBLOCK123',
+                paymentProof: pngDataUrl,
+                captchaToken: 'dummy',
+                captchaAnswer: '1',
+                members: [
+                    {
+                        name: 'Bob Tester',
+                        role: 'LEADER',
+                        email: 'bob2@intl.test',
+                        phone: '+4915123456789',
+                        college: 'TU Munich',
+                        district: 'Munich',
+                        state: 'Bavaria',
+                        year: '3rd Year',
+                        registerNo: 'INTL001',
+                        laptopAck: true,
+                        internetAck: true
+                    }
+                ]
+            })
+        });
+        assert.equal(onlineRes.status, 503);
+        const onlineData = await onlineRes.json();
+        assert.match(onlineData.error, /opening soon/i);
+
+        const waitlistRes = await fetch(`${baseUrl}/api/international/interest`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                name: 'Bob Waitlist',
+                email: 'waitlist.intl@xploitx.test',
+                country: 'Germany',
+                organization: 'TU Munich',
+                roleType: 'Student'
+            })
+        });
+        assert.equal(waitlistRes.status, 201);
+        const waitlistData = await waitlistRes.json();
+        assert.equal(waitlistData.success, true);
+    });
 });

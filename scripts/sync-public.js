@@ -46,8 +46,8 @@ function copyDirRecursive(srcDir, dstDir) {
 ensureDir(PUBLIC);
 
 let copied = 0;
-copied += copyFlatDir(FRONTEND, PUBLIC, (name) => /\.(html|txt|xml)$/i.test(name));
 copied += copyFlatDir(path.join(FRONTEND, 'pages'), PUBLIC, (name) => /\.html$/i.test(name));
+copied += copyFlatDir(FRONTEND, PUBLIC, (name) => /\.(html|txt|xml)$/i.test(name));
 copied += copyFlatDir(path.join(FRONTEND, 'css'), PUBLIC);
 copied += copyFlatDir(path.join(FRONTEND, 'js'), PUBLIC);
 copied += copyFlatDir(path.join(FRONTEND, 'assets', 'brand'), PUBLIC);
