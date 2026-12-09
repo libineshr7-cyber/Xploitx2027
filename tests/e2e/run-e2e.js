@@ -113,15 +113,14 @@ async function runE2E() {
         await page.setViewportSize({ width: 1366, height: 900 });
         summary.lifecycleStepsPassed.push('All 12 responsive viewport widths (320x568-1920x1080) passed with <=2px horizontal overflow');
 
-        // 4. International Interest Waitlist E2E (Opening Soon)
+        // 4. International Track Opening Soon E2E (no user data collection form)
         await page.goto(`${baseUrl}/register-international.html`, { waitUntil: 'domcontentloaded' });
-        await page.fill('#intlLeaderName', 'Alice International');
-        await page.fill('#intlCountry', 'Singapore');
-        await page.fill('#intlEmail', 'alice.intl@xploitx.test');
-        await page.fill('#intlInstitution', 'NUS CyberSec');
-        await page.click('#btn-submit-intl');
-        await page.waitForSelector('#intl-success-msg:not(.hidden)', { timeout: 5000 });
-        summary.lifecycleStepsPassed.push('International early-access waitlist submitted via /api/international/interest (Opening Soon)');
+        await page.waitForSelector('#intl-opening-soon-card', { state: 'visible', timeout: 5000 });
+        const intlCardText = await page.locator('#intl-opening-soon-card').innerText();
+        assert.match(intlCardText, /opening soon/i);
+        const intlFormCount = await page.locator('#intl-opening-soon-card form, #intl-opening-soon-card input, #intl-opening-soon-card select').count();
+        assert.equal(intlFormCount, 0, 'International Opening Soon page must not prompt for registration or payment inputs');
+        summary.lifecycleStepsPassed.push('International Track & Payment displayed cleanly as Opening Soon without collecting user information');
 
         // 5. National Offline 5-Stage Registration Wizard E2E
         const leaderEmail = 'e2e.leader@xploitx.test';
